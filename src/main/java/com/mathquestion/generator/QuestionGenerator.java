@@ -183,6 +183,7 @@ public class QuestionGenerator {
             case G7T2_4 -> genG7T2_4();
             case G7T2_5 -> genG7T2_5();
             case G7T2_6 -> genG7T2_6();
+            case G7T2_7 -> genG7T2_7();
 
             // 八年级第一学期
             case G8T1_1 -> genG8T1_1();
@@ -190,6 +191,7 @@ public class QuestionGenerator {
             case G8T1_3 -> genG8T1_3();
             case G8T1_4 -> genG8T1_4();
             case G8T1_5 -> genG8T1_5();
+            case G8T1_6 -> genG8T1_6();
 
             // 八年级第二学期
             case G8T2_1 -> genG8T2_1();
@@ -197,6 +199,7 @@ public class QuestionGenerator {
             case G8T2_3 -> genG8T2_3();
             case G8T2_4 -> genG8T2_4();
             case G8T2_5 -> genG8T2_5();
+            case G8T2_6 -> genG8T2_6();
 
             // 九年级第一学期
             case G9T1_1 -> genG9T1_1();
@@ -1388,6 +1391,18 @@ public class QuestionGenerator {
         return new Question(k + "x－" + b + "＝" + (k * ans - b) + ", x＝", String.valueOf(ans));
     }
 
+    private Question genG7T2_7() { // 七年级下综合
+        int r = random.nextInt(6);
+        return switch (r) {
+            case 0 -> genG7T2_1();
+            case 1 -> genG7T2_2();
+            case 2 -> genG7T2_3();
+            case 3 -> genG7T2_4();
+            case 4 -> genG7T2_5();
+            default -> genG7T2_6();
+        };
+    }
+
     // ==========================================
     // 八年级第一学期 (初中 / 苏科版)
     // ==========================================
@@ -1448,6 +1463,17 @@ public class QuestionGenerator {
                 int b = 2 + random.nextInt(5);
                 yield new Question("(-" + b + ")⁰＋√4＝", "3");
             }
+        };
+    }
+
+    private Question genG8T1_6() { // 八年级上综合
+        int r = random.nextInt(5);
+        return switch (r) {
+            case 0 -> genG8T1_1();
+            case 1 -> genG8T1_2();
+            case 2 -> genG8T1_3();
+            case 3 -> genG8T1_4();
+            default -> genG8T1_5();
         };
     }
 
@@ -1515,6 +1541,17 @@ public class QuestionGenerator {
                 yield new Question("(" + k + "x/y)÷(x/y)＝", String.valueOf(k));
             }
             default -> new Question("(m/n)·(n/p)＝", "m/p");
+        };
+    }
+
+    private Question genG8T2_6() { // 八年级下综合
+        int r = random.nextInt(5);
+        return switch (r) {
+            case 0 -> genG8T2_1();
+            case 1 -> genG8T2_2();
+            case 2 -> genG8T2_3();
+            case 3 -> genG8T2_4();
+            default -> genG8T2_5();
         };
     }
 

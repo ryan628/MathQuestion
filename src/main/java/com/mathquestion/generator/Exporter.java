@@ -14,7 +14,15 @@ import java.util.List;
  */
 public class Exporter {
 
-    public static final String DEFAULT_EXPORT_DIR = "C:\\口算题";
+    public static final String DEFAULT_EXPORT_DIR = resolveDefaultExportDir();
+
+    private static String resolveDefaultExportDir() {
+        String os = System.getProperty("os.name", "").toLowerCase();
+        if (os.contains("win")) {
+            return "C:\\口算题";
+        }
+        return new File(System.getProperty("user.home"), "口算题").getAbsolutePath();
+    }
 
     /**
      * 导出结果集封装 (仅保留口算题.docx)

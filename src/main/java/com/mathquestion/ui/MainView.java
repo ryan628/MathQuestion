@@ -723,7 +723,10 @@ public class MainView extends BorderPane {
 
     private void openFileInDesktop(File file) {
         try {
-            if (Desktop.isDesktopSupported()) {
+            String os = System.getProperty("os.name", "").toLowerCase();
+            if (os.contains("mac")) {
+                new ProcessBuilder("open", file.getAbsolutePath()).start();
+            } else if (Desktop.isDesktopSupported()) {
                 Desktop.getDesktop().open(file);
             } else {
                 showAlert("系统不支持自动打开，请手动访问: " + file.getAbsolutePath());
