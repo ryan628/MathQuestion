@@ -1,0 +1,29 @@
+# 题型选择页选择题型
+#
+# 关联: # → input-count-pages-and-dir.gherkin
+
+Feature: 桌面出卷界面 — 题型选择页选择题型
+
+  Rule: 题型选择页列出本学期题型并进入题量输入
+
+    @happy-path
+    Scenario: BH-05 题型选择页列出该学期全部题型
+      Given 用户已选择某学期
+      When 用户进入题型选择页
+      Then 页面以三列按钮列出该学期全部题型
+
+    Scenario: BH-06 点击题型进入题量输入页
+      Given 用户位于题型选择页
+      When 用户点击某题型按钮
+      Then 进入该题型的题量输入页
+
+    Scenario: BH-07 按退出键返回首页
+      Given 用户位于题型选择页
+      When 用户按下退出键
+      Then 返回首页
+
+    Scenario: BH-08 点击返回按钮回到首页
+      Given 用户位于题型选择页
+      When 用户点击返回按钮
+      Then 返回首页
+    # covers: BR-MainView-showTypeSelectionPage--254

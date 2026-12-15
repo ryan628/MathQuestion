@@ -1,0 +1,50 @@
+# 一年级口算随机变式
+#
+# 关联: # → grade-term-catalog.gherkin
+
+Feature: 口算题生成 — 一年级口算随机变式
+
+  Rule: 一年级各题型的随机变式符合口算范围
+
+    @happy-path
+    Scenario: BH-25 十以内连续加减综合随机出加后减或减后加
+      Given 用户已选定 10以内连续加减综合
+      When 用户连续生成多道题目
+      Then 题目在加后减与减后加两种形式间随机出现
+    # covers: BR-QuestionGenerator-gen10ContinuousMixed--253
+
+    Scenario: BH-26 二十以内不退位减法可减一位数或减十几
+      Given 用户已选定 20以内不退位减法
+      When 用户连续生成多道题目
+      Then 减数是一位数或十几且个位不退位
+    # covers: BR-QuestionGenerator-gen20NoBorrowSub--286
+
+    Scenario: BH-27 二十以内连续加减综合随机出加后减或减后加
+      Given 用户已选定 20以内连续加减综合
+      When 用户连续生成多道题目
+      Then 题目在加后减与减后加两种形式间随机出现
+    # covers: BR-QuestionGenerator-gen20ContinuousMixed--346
+
+    Scenario: BH-28 一百以内不进位加整十数可交换加数位置
+      Given 用户已选定 100以内不进位加整十数
+      When 用户连续生成多道题目
+      Then 加整十数可出现在算式左侧或右侧
+    # covers: BR-QuestionGenerator-gen100AddTens--386
+
+    Scenario: BH-29 一百以内不进位加一位数可交换加数位置
+      Given 用户已选定 100以内不进位加一位数
+      When 用户连续生成多道题目
+      Then 加一位数可出现在算式左侧或右侧
+    # covers: BR-QuestionGenerator-gen100AddDigitNoCarry--399
+
+    Scenario: BH-30 一百以内两位数不进不退加减随机出加减
+      Given 用户已选定 100以内两位数不进不退加减
+      When 用户连续生成多道题目
+      Then 题目在两位数不进位加法与不退位减法间随机出现
+    # covers: BR-QuestionGenerator-gen100TwoDigitsNoCarryBorrow--445
+
+    Scenario: BH-31 一百以内连续加减综合随机出加后减或减后加
+      Given 用户已选定 100以内连续加减综合
+      When 用户连续生成多道题目
+      Then 题目在加后减与减后加两种形式间随机出现
+    # covers: BR-QuestionGenerator-gen100ContinuousMixed--486

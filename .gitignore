@@ -38,3 +38,5 @@ dist/
 *.docx
 *.pdf
 .sdlc/
+.claude/rules/sdlc/
+.deepcritique/profiles

@@ -1,0 +1,57 @@
+# 生成并展示结果页
+#
+# 关联: # → preview-questions.gherkin
+
+Feature: 桌面出卷界面 — 生成并展示结果页
+
+  Rule: 用户确认后生成题目并查看结果与打开文件
+
+    @happy-path
+    Scenario: BH-21 确定后按页生成题目并导出文档
+      Given 用户已在输入页确认题量与页数
+      When 系统执行生成
+      Then 按页循环生成题目并导出文档
+      And 跳转到生成结果页
+
+    Scenario: BH-22 结果页显示选择摘要与出题规格
+      Given 用户已生成试卷并位于结果页
+      When 用户查看左侧摘要
+      Then 显示所选学期题型与出题规格及总题数
+
+    Scenario: BH-23 结果页显示导出文件路径
+      Given 用户已生成试卷并位于结果页
+      When 用户查看文件卡片
+      Then 显示口算题文档及其保存路径
+
+    @exception
+    Scenario: BH-24 导出失败时弹窗提示错误
+      Given 用户位于输入页
+      When 生成或导出过程发生异常
+      Then 弹窗提示导出文件失败及原因
+
+    Scenario: BH-25 点击在 Word 中打开试卷
+      Given 当前系统支持桌面打开能力
+      When 用户点击在 Word 中打开试卷按钮
+      Then 调用系统默认程序打开口算题文档
+    # covers: BR-MainView-openFileInDesktop--726
+
+    Scenario: BH-26 系统不支持自动打开时提示手动访问
+      Given 当前系统不支持桌面打开能力
+      When 用户点击在 Word 中打开试卷按钮
+      Then 弹窗提示系统不支持并给出文件路径
+    # covers: BR-MainView-openFileInDesktop--726
+
+    Scenario: BH-27 点击打开所在文件夹
+      Given 用户位于结果页
+      When 用户点击打开文件所在文件夹按钮
+      Then 调用系统默认程序打开保存目录
+
+    Scenario: BH-28 点击再出一组题重新生成
+      Given 用户位于结果页
+      When 用户点击再出一组题按钮
+      Then 按当前选择重新生成并刷新结果页
+
+    Scenario: BH-29 点击返回主菜单回到首页
+      Given 用户位于结果页
+      When 用户点击返回主菜单按钮
+      Then 返回首页

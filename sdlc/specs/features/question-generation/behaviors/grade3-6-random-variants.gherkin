@@ -1,0 +1,68 @@
+# 小学中高段分数小数运算随机变式
+#
+# 关联: # → grade2-random-variants.gherkin
+
+Feature: 口算题生成 — 小学中高段分数小数运算随机变式
+
+  Rule: 三至六年级分数小数与运算律题型的随机变式符合范围
+
+    @happy-path
+    Scenario: BH-40 同分母分数减法随机出整一减分数或分数相减
+      Given 用户已选定同分母分数减法口算
+      When 用户连续生成多道题目
+      Then 题目在整一减分数与同分母分数相减间随机出现
+    # covers: BR-QuestionGenerator-genG3T1_6--803
+
+    Scenario: BH-41 乘加乘减两步随机出乘加或乘减
+      Given 用户已选定乘加乘减两步口算
+      When 用户连续生成多道题目
+      Then 题目在乘加与乘减两种形式间随机出现
+    # covers: BR-QuestionGenerator-genG3T2_4--858
+
+    Scenario: BH-42 除加除减两步随机出除加或除减
+      Given 用户已选定除加除减两步口算
+      When 用户连续生成多道题目
+      Then 题目在除加与除减两种形式间随机出现
+    # covers: BR-QuestionGenerator-genG3T2_5--872
+
+    Scenario: BH-43 乘法交换律简算随机出二十五乘四或一百二十五乘八
+      Given 用户已选定乘法交换律与结合律简算
+      When 用户连续生成多道题目
+      Then 题目在二十五乘四与一百二十五乘八凑整间随机出现
+    # covers: BR-QuestionGenerator-genG4T2_2--950
+
+    Scenario: BH-44 小数移动小数点随机出乘或除十百倍
+      Given 用户已选定小数移动小数点乘除法
+      When 用户连续生成多道题目
+      Then 题目在扩大十倍百倍与缩小十倍百倍间随机出现
+    # covers: BR-QuestionGenerator-genG5T1_6--1037
+
+    Scenario: BH-45 最大公因数与最小公倍数随机出求公因数或公倍数
+      Given 用户已选定最大公因数与最小公倍数
+      When 用户连续生成多道题目
+      Then 题目在求最大公因数与求最小公倍数间随机出现
+    # covers: BR-QuestionGenerator-genG5T2_1--1066
+
+    Scenario: BH-46 异分母分数减法保证被减分数大于减分数
+      Given 用户已选定异分母分数减法口算
+      When 用户连续生成多道题目
+      Then 被减分数不小于减分数且答案非负
+    # covers: BR-QuestionGenerator-genG5T2_3--1096
+
+    Scenario: BH-47 分数加减混合随机出五种混算模式
+      Given 用户已选定分数加减混合运算口算
+      When 用户连续生成多道题目
+      Then 题目涵盖整一减两分数等五种混算模式
+    # covers: BR-QuestionGenerator-genG5T2_4--1112
+
+    Scenario: BH-48 一步简易方程随机出加法式或乘法式
+      Given 用户已选定一步简易方程求解口算
+      When 用户连续生成多道题目
+      Then 方程在未知数加常数与系数乘未知数间随机出现
+    # covers: BR-QuestionGenerator-genG5T2_5--1141
+
+    Scenario: BH-49 分数除法随机出三种除法形式
+      Given 用户已选定分数除法口算
+      When 用户连续生成多道题目
+      Then 题目在分数除整数整数除分数分数除分数间随机出现
+    # covers: BR-QuestionGenerator-genG6T1_4--1190

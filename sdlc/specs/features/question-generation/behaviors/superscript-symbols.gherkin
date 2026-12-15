@@ -1,0 +1,34 @@
+# 数学上标符号规范
+#
+# 关联: # → grade-term-catalog.gherkin
+
+Feature: 口算题生成 — 数学上标符号规范
+
+  Rule: 幂次与数学符号以规范上标字符表达
+
+    @happy-path
+    Scenario: BH-55 数字转换为规范数学上标字符
+      Given 用户准备一个整数幂次 2
+      When 用户将其转换为数学上标字符
+      Then 转换结果为上标字符 ²
+
+    Scenario: BH-56 符号与字母转换为上标字符
+      Given 用户准备含正负号括号与字母的文本
+      When 用户将其转换为数学上标字符
+      Then 负号转上标负号且字母 m n x y 转对应上标
+
+    Scenario: BH-57 脱字符在转换时被滤除
+      Given 用户准备含脱字符的幂表达式
+      When 用户将其转换为数学上标字符
+      Then 结果中不含脱字符
+
+    @boundary
+    Scenario: BH-58 空值转换为上标得到空串
+      Given 用户传入空值作为待转换文本
+      When 用户将其转换为数学上标字符
+      Then 返回空字符串
+
+    Scenario: BH-59 幂运算题型的题面与答案不含脱字符
+      Given 用户已选定含幂运算的初中题型
+      When 用户连续生成多道题目
+      Then 题面与答案中均不出现脱字符

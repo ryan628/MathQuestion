@@ -1,0 +1,56 @@
+# 混合题型随机变式（综合题型在同学期子题型间随机切换）
+#
+# 关联: # → generate-question-by-type.gherkin
+
+Feature: 口算题生成 — 混合题型随机变式
+
+  Rule: 综合类题型在同学期的子题型间随机出题
+
+    @happy-path
+    Scenario: BH-17 十以内加减综合随机出加法或减法
+      Given 用户已选定 10以内加减综合
+      When 用户连续生成多道题目
+      Then 题目在十以内加法与十以内减法间随机出现
+    # covers: BR-QuestionGenerator-generateSingle--48
+
+    Scenario: BH-18 二十以内不进不退综合随机出加减法
+      Given 用户已选定 20以内不进位不退位综合
+      When 用户连续生成多道题目
+      Then 题目在不进位加法与不退位减法间随机出现
+    # covers: BR-QuestionGenerator-generateSingle--54
+
+    Scenario: BH-19 二十以内进位退位综合随机出加减法
+      Given 用户已选定 20以内进位退位加减综合
+      When 用户连续生成多道题目
+      Then 题目在进位加法与退位减法间随机出现
+    # covers: BR-QuestionGenerator-generateSingle--57
+
+    Scenario: BH-20 一百以内不进位加综合随机出两种加数
+      Given 用户已选定 100以内不进位加综合
+      When 用户连续生成多道题目
+      Then 题目在加整十数与加一位数间随机出现
+    # covers: BR-QuestionGenerator-generateSingle--67
+
+    Scenario: BH-21 一百以内不退位减综合随机出两种减数
+      Given 用户已选定 100以内不退位减综合
+      When 用户连续生成多道题目
+      Then 题目在减整十数与减一位数间随机出现
+    # covers: BR-QuestionGenerator-generateSingle--70
+
+    Scenario: BH-22 一百以内进位退位综合随机出加减法
+      Given 用户已选定 100以内进位退位加减综合
+      When 用户连续生成多道题目
+      Then 题目在进位加法与退位减法间随机出现
+    # covers: BR-QuestionGenerator-generateSingle--76
+
+    Scenario: BH-23 表内乘除综合随机出乘法或除法
+      Given 用户已选定表内乘除综合
+      When 用户连续生成多道题目
+      Then 题目在表内乘法与表内除法间随机出现
+    # covers: BR-QuestionGenerator-generateSingle--86
+
+    Scenario: BH-24 连乘连除综合随机出连乘或连除
+      Given 用户已选定连乘连除综合
+      When 用户连续生成多道题目
+      Then 题目在表内连乘与表内连除间随机出现
+    # covers: BR-QuestionGenerator-generateSingle--89

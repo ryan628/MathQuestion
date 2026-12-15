@@ -1,0 +1,37 @@
+# 输出目录偏好记忆
+#
+# 关联: # → input-count-pages-and-dir.gherkin
+
+Feature: 桌面出卷界面 — 输出目录偏好记忆
+
+  Rule: 应用跨会话记住用户选择的导出目录
+
+    @happy-path
+    Scenario: BH-38 启动时读取已保存的输出目录
+      Given 用户偏好中已保存有效的输出目录
+      When 用户启动应用
+      Then 输入页显示该已保存目录
+    # covers: BR-MainView-loadSavedOutputDirectory--51
+
+    Scenario: BH-39 无已保存目录时使用默认目录
+      Given 用户偏好中未保存输出目录
+      When 用户启动应用
+      Then 输出目录为默认目录 C:\口算题
+    # covers: BR-MainView-loadSavedOutputDirectory--51
+
+    Scenario: BH-40 已保存目录不存在时自动创建
+      Given 用户偏好中保存的目录尚不存在
+      When 用户启动应用
+      Then 尝试创建该目录并在成功后使用
+    # covers: BR-MainView-loadSavedOutputDirectory--53
+
+    Scenario: BH-41 已保存目录存在时直接使用
+      Given 用户偏好中保存的目录已存在
+      When 用户启动应用
+      Then 直接使用该目录
+    # covers: BR-MainView-loadSavedOutputDirectory--53
+
+    Scenario: BH-42 更改目录后写入用户偏好
+      Given 用户位于题量输入页
+      When 用户选择新的保存目录
+      Then 新目录写入用户偏好供下次启动读取

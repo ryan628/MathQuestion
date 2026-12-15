@@ -1,0 +1,57 @@
+# 按题型生成题目
+#
+# 关联: # → question-type-random-variants.gherkin
+
+Feature: 口算题生成 — 按题型生成题目
+
+  Rule: 用户按选定题型获得数量与内容符合预期的题目
+
+    @happy-path
+    Scenario: BH-08 批量生成数量与请求一致且题目非空
+      Given 用户已选定题型 10以内加法
+      When 用户请求批量生成 20 道题
+      Then 返回 20 道题目
+      And 每道题的算式与答案均非空白
+
+    Scenario: BH-09 完整等式由算式与答案直接拼接
+      Given 用户已生成一道题目
+      When 用户读取该题目的完整等式
+      Then 完整等式等于算式后接答案
+
+    Scenario: BH-10 全部一百三十种题型均可生成题目
+      Given 系统内置全部一百三十种题型
+      When 用户逐一请求每种题型二十道题
+      Then 每种题型均返回二十道题
+      And 生成过程不抛出异常
+
+    Scenario: BH-11 一二年级题型答案均为非负整数
+      Given 用户已选定属于一或二年级的题型
+      When 用户请求批量生成 10 道题
+      Then 每道题答案均为非负整数
+
+    Scenario: BH-12 综合练习题型随机抽取本学期子题型
+      Given 用户已选定一年级第一学期综合练习
+      When 用户连续生成多道题目
+      Then 题目在本学期多种子题型间随机出现
+
+    Scenario: BH-13 初中代数题型答案以代数式表达
+      Given 用户已选定平方差公式口算
+      When 用户生成一道题目
+      Then 题目算式为两项之和与两项之差相乘
+      And 答案由字母与平方项组成
+
+    Scenario: BH-14 固定随机种子时批量结果可复现
+      Given 使用相同随机种子构造两个题目生成器
+      When 两次按同一题型批量生成
+      Then 两次结果逐题相同
+
+    Scenario: BH-15 表内除法题目的答案为整数商
+      Given 用户已选定表内除法
+      When 用户生成多道题目
+      Then 每道题的答案为一位整数商
+
+    @boundary
+    Scenario: BH-16 请求零道题时返回空列表
+      Given 用户已选定任一题型
+      When 用户请求批量生成 0 道题
+      Then 返回空题目列表

@@ -1,0 +1,79 @@
+# 题量页数输入与保存目录选择
+#
+# 关联: # → generate-result-page.gherkin
+
+Feature: 桌面出卷界面 — 题量页数输入与保存目录选择
+
+  Rule: 用户在输入页设置题量页数保存目录并确认
+
+    @happy-path
+    Scenario: BH-09 输入每页题量与页数并确认
+      Given 用户位于题量输入页
+      When 用户输入每页题量二十页数一并点击确定
+      Then 进入生成并跳转到结果页
+
+    Scenario: BH-10 点击预设题量快捷按钮填入题量
+      Given 用户位于题量输入页
+      When 用户点击一百题快捷按钮
+      Then 题量输入框填入一百
+
+    Scenario: BH-11 点击预设页数快捷按钮填入页数
+      Given 用户位于题量输入页
+      When 用户点击三页快捷按钮
+      Then 页数输入框填入三
+
+    Scenario: BH-12 题量与页数均为正数时显示总题数
+      Given 用户位于题量输入页
+      When 用户输入每页五十题并输入两页
+      Then 汇总提示显示共计一百道题
+    # covers: BR-MainView-showCountInputPage--340
+
+    Scenario: BH-13 题量或页数为零时提示输入有效数字
+      Given 用户位于题量输入页
+      When 用户输入每页零题
+      Then 汇总提示要求输入大于零的有效数字
+    # covers: BR-MainView-showCountInputPage--340
+
+    @exception
+    Scenario: BH-14 题量超过二百时提示并阻止生成
+      Given 用户位于题量输入页
+      When 用户输入每页二百零一题并点击确定
+      Then 弹窗提示每页题目数需为一到二百
+      And 停留在输入页不生成
+    # covers: BR-MainView-showCountInputPage--400
+
+    @exception
+    Scenario: BH-15 页数超过五十时提示并阻止生成
+      Given 用户位于题量输入页
+      When 用户输入五十一页并点击确定
+      Then 弹窗提示出题页数范围为一到五十
+      And 停留在输入页不生成
+    # covers: BR-MainView-showCountInputPage--404
+
+    @exception
+    Scenario: BH-16 输入非数字时提示输入合法数字
+      Given 用户位于题量输入页
+      When 用户输入非数字字符并点击确定
+      Then 弹窗提示请输入合法的数字
+
+    Scenario: BH-17 按回车键触发确定
+      Given 用户位于题量输入页
+      When 用户按下回车键
+      Then 执行与点击确定相同的处理
+    # covers: BR-MainView-showCountInputPage--432
+
+    Scenario: BH-18 按退出键返回题型选择页
+      Given 用户位于题量输入页
+      When 用户按下退出键
+      Then 返回题型选择页
+
+    Scenario: BH-19 更改目录时当前目录存在则作为初始目录
+      Given 用户位于题量输入页
+      When 用户点击更改目录并当前目录存在
+      Then 目录选择器以当前保存目录为初始目录
+    # covers: BR-MainView-showCountInputPage--364
+
+    Scenario: BH-20 更改目录后保存路径文本与偏好更新
+      Given 用户位于题量输入页
+      When 用户选择新的保存目录
+      Then 页面显示新保存路径并写入用户偏好

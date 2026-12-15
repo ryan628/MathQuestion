@@ -1,0 +1,67 @@
+# 试卷排版与分页
+#
+# 关联: # → export-paper-docx.gherkin
+
+Feature: 试卷导出 — 试卷排版与分页
+
+  Rule: 每页试卷按四列排版并带标题与学生信息栏
+
+    @happy-path
+    Scenario: BH-07 试卷包含主标题与题型副标题
+      Given 用户导出一年级第一学期某题型的试卷
+      When 用户打开生成的口算题文档
+      Then 文档包含一年级第一学期口算题主标题
+      And 文档包含该题型名称副标题
+    # covers: BR-DocxGenerator-buildMultiPageDocumentXml--177
+
+    Scenario: BH-08 试卷包含班级学号姓名成绩信息栏
+      Given 用户导出题目卷
+      When 用户查看试卷标题下方
+      Then 显示班级学号姓名成绩填写栏
+    # covers: BR-DocxGenerator-buildMultiPageDocumentXml--196
+
+    Scenario: BH-09 多页导出副标题显示当前页与总页数
+      Given 用户准备两页题目
+      When 用户执行多页导出
+      Then 每页副标题附带第几页与共几页
+    # covers: BR-DocxGenerator-buildMultiPageDocumentXml--144
+
+    Scenario: BH-10 单页导出副标题仅显示题型名称
+      Given 用户准备一页题目
+      When 用户执行单页导出
+      Then 副标题仅显示题型名称不含页码
+    # covers: BR-DocxGenerator-buildMultiPageDocumentXml--144
+
+    Scenario: BH-11 多页导出在页与页之间插入分页符
+      Given 用户准备两页题目
+      When 用户执行多页导出
+      Then 除第一页外每页前插入分页符
+    # covers: BR-DocxGenerator-buildMultiPageDocumentXml--136
+
+    Scenario: BH-12 题目按每行四列排布
+      Given 用户导出包含八道题的一页
+      When 用户查看题目表格
+      Then 每行按四列排布题目
+    # covers: BR-DocxGenerator-buildMultiPageDocumentXml--246
+
+    Scenario: BH-13 行末不足四列时补齐空白单元格
+      Given 用户导出一页包含六道题
+      When 用户查看最后一行
+      Then 最后一行补齐为四个单元格
+    # covers: BR-DocxGenerator-buildMultiPageDocumentXml--273, BR-DocxGenerator-buildMultiPageDocumentXml--274
+
+    Scenario: BH-14 每页达到八十题时启用紧凑排版
+      Given 用户导出一页包含一百道题
+      When 用户查看该页标题间距与题行高度
+      Then 该页采用紧凑间距与更小字号排版
+
+    Scenario: BH-15 试卷页面为 A4 且题目表格无边框
+      Given 用户导出任意试卷
+      When 用户查看页面设置与表格样式
+      Then 页面为 A4 纸型且表格无可见边框
+
+    Scenario: BH-16 答案卷不显示学生信息栏
+      Given 用户生成答案卷
+      When 用户查看答案卷标题下方
+      Then 不显示班级学号姓名成绩信息栏
+    # covers: BR-DocxGenerator-buildMultiPageDocumentXml--196

@@ -1,0 +1,29 @@
+# 首页按学段选择年级学期
+#
+# 关联: # → select-question-type.gherkin
+
+Feature: 桌面出卷界面 — 首页按学段选择年级学期
+
+  Rule: 首页展示年级卡片并让用户进入某学期
+
+    @happy-path
+    Scenario: BH-01 首页展示小学与初中年级卡片
+      Given 用户启动应用进入首页
+      When 用户查看学期选择区域
+      Then 小学阶段展示六个年级卡片
+      And 初中阶段展示三个年级卡片
+
+    Scenario: BH-02 年级卡片显示上下册题型总数
+      Given 用户位于首页
+      When 用户查看某年级卡片标题
+      Then 显示该年级上下册题型数量之和
+
+    Scenario: BH-03 点击上册进入该学期题型选择页
+      Given 用户位于首页
+      When 用户点击某年级的上册按钮
+      Then 进入该学期上册的题型选择页
+
+    Scenario: BH-04 点击下册进入该学期题型选择页
+      Given 用户位于首页
+      When 用户点击某年级的下册按钮
+      Then 进入该学期下册的题型选择页

@@ -1,0 +1,43 @@
+# 导出试卷文档
+#
+# 关联: # → docx-layout-and-pagination.gherkin
+
+Feature: 试卷导出 — 导出试卷文档
+
+  Rule: 用户将分页题目导出为标准试卷文档
+
+    @happy-path
+    Scenario: BH-01 单页导出生成口算题文档
+      Given 用户准备一页二十道题
+      When 用户按指定学期与题型执行单页导出
+      Then 目标目录生成口算题文档
+      And 导出结果记录一页二十题
+
+    Scenario: BH-02 多页导出记录页数与总题数
+      Given 用户准备两页各一百道题
+      When 用户执行多页导出
+      Then 导出结果记录两页二百题
+
+    Scenario: BH-03 目标目录不存在时自动创建
+      Given 指定的目标目录尚不存在
+      When 用户执行导出
+      Then 系统创建目标目录并写入文档
+    # covers: BR-Exporter-exportPages--48
+
+    @exception
+    Scenario: BH-04 目标目录无法创建时导出失败
+      Given 指定的目标目录路径无法创建
+      When 用户执行导出
+      Then 导出失败并提示无法创建输出目录
+    # covers: BR-Exporter-exportPages--50, BR-Exporter-exportPages--51
+
+    Scenario: BH-05 导出仅生成口算题文档不生成其他格式
+      Given 用户执行一次导出
+      When 用户查看目标目录
+      Then 仅生成口算题文档
+      And 不生成旧版文档或答案文件
+
+    Scenario: BH-06 默认导出目录为 C:\口算题
+      Given 用户未更改保存目录
+      When 用户查看默认导出目录
+      Then 默认导出目录固定为 C:\口算题

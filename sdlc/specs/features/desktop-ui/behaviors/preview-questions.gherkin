@@ -1,0 +1,53 @@
+# 预览题目与参考答案
+#
+# 关联: # → generate-result-page.gherkin
+
+Feature: 桌面出卷界面 — 预览题目与参考答案
+
+  Rule: 用户在预览弹窗中查看题目与参考答案
+
+    @happy-path
+    Scenario: BH-30 预览弹窗显示题目与答案两个标签页
+      Given 用户已生成试卷并位于结果页
+      When 用户点击实时预览题目按钮
+      Then 弹出预览对话框并显示试卷题目与参考答案两页签
+
+    Scenario: BH-31 多页时预览弹窗显示页码选择器
+      Given 已生成的试卷包含多页
+      When 用户打开预览弹窗
+      Then 顶部显示当前预览页码选择器与汇总
+    # covers: BR-MainView-showPreviewDialog--632
+
+    Scenario: BH-32 切换页码更新题目与答案内容
+      Given 预览弹窗当前显示第一页
+      When 用户选择第二页
+      Then 题目页签与答案页签更新为第二页内容
+
+    Scenario: BH-33 单页时不显示页码选择器
+      Given 已生成的试卷仅有一页
+      When 用户打开预览弹窗
+      Then 不显示页码选择器仅显示页签区域
+    # covers: BR-MainView-showPreviewDialog--632
+
+    Scenario: BH-34 预览中不含分数的题目按普通文本显示
+      Given 预览弹窗中某题算式不含分数
+      When 渲染该题题目
+      Then 以普通文本标签显示该算式
+    # covers: BR-MainView-buildMathPreviewNode--665
+
+    Scenario: BH-35 预览中含分数的题目渲染为上下分数
+      Given 预览弹窗中某题算式包含分数
+      When 渲染该题题目
+      Then 分数显示为分子在上分母在下的上下结构
+    # covers: BR-MainView-buildMathPreviewNode--665
+
+    Scenario: BH-36 预览分数的分子分母与前后文本分段显示
+      Given 预览弹窗中某题算式为分数与文本混合
+      When 渲染该题题目
+      Then 分数前后的文本与分数块按原顺序分段显示
+    # covers: BR-MainView-buildMathPreviewNode--678, BR-MainView-buildMathPreviewNode--709
+
+    Scenario: BH-37 答案页签以深红色显示完整等式
+      Given 预览弹窗切换至参考答案页签
+      When 用户查看题目内容
+      Then 完整等式以深红色文字显示

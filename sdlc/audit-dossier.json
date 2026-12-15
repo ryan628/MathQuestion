@@ -1,0 +1,84 @@
+{
+  "gate": "g0",
+  "slug": "adopt",
+  "layers_run": [
+    "L1",
+    "L2"
+  ],
+  "lenses_run": [
+    "feasibility",
+    "adversarial-security",
+    "consistency",
+    "completeness"
+  ],
+  "stop_reason": "lens-exhausted",
+  "dimension_set": [
+    {
+      "name": "spec-completeness",
+      "taxonomy": [
+        "stage-purpose"
+      ]
+    },
+    {
+      "name": "baseline-consistency",
+      "taxonomy": [
+        "stage-purpose"
+      ]
+    },
+    {
+      "name": "criterion-adequacy",
+      "taxonomy": [
+        "criterion-adequacy"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "minor",
+      "lens": "consistency",
+      "artifact_pointer": "sdlc/specs/brief.md",
+      "counterexample": "- 代码许可证：MIT License；README 声明内置字体遵循 SIL Open Font License 1.1（当前资源缺失，待补）",
+      "message": "brief 约束中的 MIT License 仅来自 README 文字声明，仓库根无 LICENSE 文件（许可文件缺失，待后续确认/补齐）",
+      "disposition": "carried-to-caller"
+    }
+  ],
+  "residual": [
+    {
+      "finding_pointer": "F-001",
+      "severity": "minor",
+      "disposition": "carried-to-caller",
+      "summary": "LICENSE 文件缺失：brief 约束引用 README 的 MIT License 声明，仓库尚未放置 LICENSE 文件"
+    }
+  ],
+  "validation_probe": [
+    {
+      "probe": "把 Q&A 确认「计划后续补入/待补功能/待清理」的能力写进「明确排除」，可能被后续 backlog 误判为 out-of-scope",
+      "target": "sdlc/specs/brief.md",
+      "verdict": "not-violates",
+      "rationale": "已修正 brief：明确排除仅保留真排除项（无网络/在线题库/账号体系），待补项单列为「当前未实现（Q&A 确认待补/待清理，非本基线现状）」"
+    },
+    {
+      "probe": "sdlc/backlog/_index.md 的占位行 | — | — | — | — | 被 session-start 统计为 1 条活跃需求（backlog_active: 1）",
+      "target": "sdlc/backlog/_index.md",
+      "verdict": "not-violates",
+      "rationale": "已移除 backlog/_index.md 与 sdlc/_index.md 的占位数据行，改为 HTML 注释说明；session-start 统计无数据行 → backlog_active 归零"
+    },
+    {
+      "probe": "brief 目标用户（教师/家长）与 Q&A Q1 口径不一致",
+      "target": "sdlc/specs/brief.md",
+      "verdict": "not-violates",
+      "rationale": "brief 目标用户与 Q1 确认的「面向教师/家长」口径一致；产品愿景/范围与代码现状（130 题型、18 学期、口算题.docx）交叉核对一致"
+    }
+  ],
+  "gaps": [
+    "G0 为 advisory 门：本 dossier 由 L1/L2 自审产出（无 L3 跨家族外部校准；当前宿主单模型会话）"
+  ],
+  "dossier_audit_trail": [
+    {
+      "reason_for_reaudit": "G0 passed 后写入 Gate Reviews Q&A 段、bootstrap_status: completed、resync 基线戳；对最终产物刷新自审指纹"
+    }
+  ],
+  "produced_by": "dc-qualify-audit",
+  "derived_from_artifact_hash": "0ee496e768a0650a3f309b02381c3f013057b5842ac258a00dbd98534086213d"
+}

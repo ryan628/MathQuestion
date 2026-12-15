@@ -1,0 +1,36 @@
+# 应用启动与窗口初始化
+#
+# 关联: # → output-directory-preference.gherkin
+
+Feature: 桌面出卷界面 — 应用启动与窗口初始化
+
+  Rule: 应用启动时初始化主窗口与资源
+
+    @happy-path
+    Scenario: BH-43 启动显示主窗口标题与尺寸
+      Given 用户启动应用
+      When 主窗口显示
+      Then 窗口标题为中小学数学口算题出题系统
+      And 窗口初始尺寸为八百八十乘六百二十
+
+    Scenario: BH-44 启动加载应用图标与样式表
+      Given 应用资源包含应用图标与样式文件
+      When 用户启动应用
+      Then 窗口图标加载为应用图标
+      And 场景加载样式表
+
+    Scenario: BH-45 启动参数指定截图路径时保存快照
+      Given 启动参数包含界面快照保存路径
+      When 主窗口显示完成
+      Then 将当前场景保存为图片文件
+
+    Scenario: BH-46 快照后附带退出参数时自动退出
+      Given 启动参数包含界面快照与自动退出
+      When 快照保存完成
+      Then 应用自动退出
+
+    @boundary
+    Scenario: BH-47 资源缺失时启动不中断
+      Given 应用图标或样式文件无法加载
+      When 用户启动应用
+      Then 记录错误信息并继续显示主窗口

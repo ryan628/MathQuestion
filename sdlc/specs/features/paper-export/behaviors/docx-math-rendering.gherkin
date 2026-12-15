@@ -1,0 +1,38 @@
+# 分数的数学排版与答案着色
+#
+# 关联: # → docx-layout-and-pagination.gherkin
+
+Feature: 试卷导出 — 分数的数学排版与答案着色
+
+  Rule: 含分数的算式以真分式排版，答案卷以深红色显示答案
+
+    @happy-path
+    Scenario: BH-17 不含分数的算式按普通数学文本渲染
+      Given 待渲染的算式为整数加法
+      When 用户导出该题目卷
+      Then 该题以普通文本呈现且使用规范字体
+    # covers: BR-DocxGenerator-buildCellMathXml--304
+
+    Scenario: BH-18 含分数的算式渲染为上下真分式
+      Given 待渲染的算式包含分数
+      When 用户导出该题目卷
+      Then 分数以上下真分式形式呈现
+    # covers: BR-DocxGenerator-buildCellMathXml--304
+
+    Scenario: BH-19 分数前后的算式文本原样保留
+      Given 待渲染的算式为分数与整数混合运算
+      When 用户导出该题目卷
+      Then 分数前后的文本按原顺序呈现
+    # covers: BR-DocxGenerator-buildCellMathXml--323, BR-DocxGenerator-buildCellMathXml--340
+
+    Scenario: BH-20 答案卷的普通算式文字显示为深红色
+      Given 用户导出答案卷
+      When 用户查看不含分数的答案文字
+      Then 答案文字为深红色
+    # covers: BR-DocxGenerator-buildCellMathXml--311
+
+    Scenario: BH-21 答案卷真分式的分子与分母显示为深红色
+      Given 用户导出含分数的答案卷
+      When 用户查看真分式的分子与分母
+      Then 分子与分母均为深红色
+    # covers: BR-DocxGenerator-appendOmmlRun--354

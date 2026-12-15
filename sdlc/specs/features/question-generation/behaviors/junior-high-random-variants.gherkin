@@ -1,0 +1,38 @@
+# 初中代数运算随机变式
+#
+# 关联: # → grade3-6-random-variants.gherkin
+
+Feature: 口算题生成 — 初中代数运算随机变式
+
+  Rule: 七至九年级代数题型的随机变式符合代数运算规则
+
+    @happy-path
+    Scenario: BH-50 有理数乘除随机出乘法或除法
+      Given 用户已选定有理数乘法与除法口算
+      When 用户连续生成多道题目
+      Then 题目在有理数乘法与除法两种形式间随机出现
+    # covers: BR-QuestionGenerator-genG7T1_3--1315
+
+    Scenario: BH-51 同底数幂乘除随机出乘法或除法
+      Given 用户已选定同底数幂乘除口算
+      When 用户连续生成多道题目
+      Then 题目在同底数幂相乘与相除间随机出现
+    # covers: BR-QuestionGenerator-genG7T2_1--1354
+
+    Scenario: BH-52 平方根与立方根口算随机出平方根或立方根
+      Given 用户已选定平方根与立方根口算
+      When 用户连续生成多道题目
+      Then 题目在正负平方根与立方根间随机出现
+    # covers: BR-QuestionGenerator-genG8T1_2--1400
+
+    Scenario: BH-53 二次根式加减混合随机出加法或减法
+      Given 用户已选定二次根式加减混合口算
+      When 用户连续生成多道题目
+      Then 题目在二次根式加法与减法间随机出现
+    # covers: BR-QuestionGenerator-genG8T2_3--1477
+
+    Scenario: BH-54 分式约分随机出三种约分变式
+      Given 用户已选定分式约分口算
+      When 用户连续生成多道题目
+      Then 约分题在含字母平方的分式等三种变式间随机出现
+    # covers: BR-QuestionGenerator-genG8T2_4--1495

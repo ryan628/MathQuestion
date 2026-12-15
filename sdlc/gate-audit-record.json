@@ -1,0 +1,19 @@
+{
+  "g0": {
+    "accepted_residuals": [],
+    "validation_probe_verdicts": [
+      { "probe": "把 Q&A 确认「计划后续补入/待补功能/待清理」的能力写进「明确排除」，可能被后续 backlog 误判为 out-of-scope", "verdict": "not-violates" },
+      { "probe": "sdlc/backlog/_index.md 的占位行被 session-start 统计为 1 条活跃需求（backlog_active: 1）", "verdict": "not-violates" },
+      { "probe": "brief 目标用户（教师/家长）与 Q&A Q1 口径不一致", "verdict": "not-violates" }
+    ],
+    "gap_dispositions": [
+      { "gap": "G0 为 advisory 门：本 dossier 由 L1/L2 自审产出（无 L3 跨家族外部校准；当前宿主单模型会话）", "disposition": "排除：G0 为 onboarding advisory 门，L1/L2 自审已执行（dc-audit emit + attest 记录）；L3 跨家族校准不适用单模型宿主，Human 在 G0 Inline Digest 可见此缺口" }
+    ],
+    "stop_reason": "lens-exhausted",
+    "passed_as": "advisory",
+    "dossier_audit_trail": [
+      { "reason_for_reaudit": "G0 passed 后写入 Gate Reviews Q&A 段、bootstrap_status: completed、resync 基线戳；对最终产物刷新自审指纹" }
+    ],
+    "accepted_via": "inline-digest"
+  }
+}

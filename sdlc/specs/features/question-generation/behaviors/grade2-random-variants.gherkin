@@ -1,0 +1,57 @@
+# 二年级乘除与整百加减随机变式
+#
+# 关联: # → grade1-random-variants.gherkin
+
+Feature: 口算题生成 — 二年级乘除与整百加减随机变式
+
+  Rule: 二年级乘除加减与整百整十加减题型的随机变式符合范围
+
+    @happy-path
+    Scenario: BH-32 连续乘除综合随机出乘后除或除后乘
+      Given 用户已选定连续乘除综合二
+      When 用户连续生成多道题目
+      Then 题目在乘后除与除后乘两种形式间随机出现
+    # covers: BR-QuestionGenerator-genContinuousMulDivMixed--560
+
+    Scenario: BH-33 乘后除题目由两个一位数因子相乘构造
+      Given 用户已选定连续乘除综合二
+      When 用户连续生成多道题目
+      Then 乘后除题目的被除数由两个一位数因子相乘得到
+    # covers: BR-QuestionGenerator-genContinuousMulDivMixed--568
+
+    @boundary
+    Scenario: BH-34 无可用一位数因子组合时回退固定算式
+      Given 用户已选定连续乘除综合二
+      When 候选因子组合枚举结果为空
+      Then 题目回退为固定算式四乘六除以三
+    # covers: BR-QuestionGenerator-genContinuousMulDivMixed--572
+
+    Scenario: BH-35 乘加减两步不退位随机出乘加或乘减
+      Given 用户已选定乘加减两步不进不退
+      When 用户连续生成多道题目
+      Then 题目在乘加与乘减两种形式间随机出现
+    # covers: BR-QuestionGenerator-genMulAddSubNoCarryBorrow--592
+
+    Scenario: BH-36 乘加减两步进退位随机出乘加或乘减
+      Given 用户已选定乘加减两步进位退位
+      When 用户连续生成多道题目
+      Then 题目在乘加与乘减两种形式间随机出现
+    # covers: BR-QuestionGenerator-genMulAddSubCarryBorrow--613
+
+    Scenario: BH-37 除加减两步不进不退随机出除加或除减
+      Given 用户已选定除加减两步不进不退
+      When 用户连续生成多道题目
+      Then 题目在除加与除减两种形式间随机出现
+    # covers: BR-QuestionGenerator-genDivAddSubNoCarryBorrow--635
+
+    Scenario: BH-38 除加减两步进退位随机出除加或除减
+      Given 用户已选定除加减两步进位退位
+      When 用户连续生成多道题目
+      Then 题目在除加与除减两种形式间随机出现
+    # covers: BR-QuestionGenerator-genDivAddSubCarryBorrow--653
+
+    Scenario: BH-39 整百数加减法随机出整百加或整百减
+      Given 用户已选定整百数加减法
+      When 用户连续生成多道题目
+      Then 题目在整百加法与整百减法间随机出现
+    # covers: BR-QuestionGenerator-genHundredsAddSub--683
