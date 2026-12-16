@@ -4,7 +4,7 @@ created_at: "2026-12-16"
 phases_appended: [define]
 dimensions:
   verify_safety_net: 待累积
-  spec_gap_test_value: 待累积
+  spec_gap_test_value: 已填
   flow_blockage: 待累积
   experience: 待累积
 ---
@@ -34,7 +34,11 @@ dimensions:
 
 **spec 缺口**（每项可追溯到具体 Feature）：
 
-**待累积**
+**[已修复] 规格基线滞后于已合并代码（题型 130→133、默认导出目录按 OS、macOS 打开分支、打包说明） → Feature question-generation / paper-export / desktop-ui**
+- 现象：[define] 展开 behaviors 时确认 `sdlc/specs` 仍写 130 题型、固定 `C:\口算题`、仅 Desktop API 打开行为，与已合并代码（133 题型、Exporter 按 OS 解析默认目录、MainView macOS `open` 分支、`package-mac.sh`）不符
+- 现状：adopt 基线快照后代码继续演进，`/sdlc:resync` 自动语义层只落模板注记，未更新真实语义
+- 期望：specs 各层追平代码现状并计数自洽（本 Delivery 已修订）
+- 根因：adopt 冻结基线后代码漂移，resync 语义层未覆盖真实行为变化
 
 **test-cases 质量贡献**（正面评价，不套格式）：
 - 待累积
