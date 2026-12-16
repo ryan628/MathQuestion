@@ -1,5 +1,5 @@
 {
-  "gate": "g2",
+  "gate": "g3",
   "slug": "D-001-fix-spec-semantic-drift",
   "layers_run": [
     "L1",
@@ -14,25 +14,19 @@
   "stop_reason": "lens-exhausted",
   "dimension_set": [
     {
-      "name": "upstream-g1-traceability",
-      "taxonomy": [
-        "carry-from:G1"
-      ]
-    },
-    {
-      "name": "behaviors-completeness",
+      "name": "adr-completeness",
       "taxonomy": [
         "stage-purpose"
       ]
     },
     {
-      "name": "gwt-format",
+      "name": "tasks-dag-validity",
       "taxonomy": [
         "stage-purpose"
       ]
     },
     {
-      "name": "stories-behaviors-mapping",
+      "name": "scope-tasks-consistency",
       "taxonomy": [
         "stage-purpose",
         "carry-from:G1"
@@ -43,84 +37,84 @@
       "taxonomy": [
         "criterion-adequacy"
       ]
+    },
+    {
+      "name": "upstream-g2-traceability",
+      "taxonomy": [
+        "carry-from:G2"
+      ]
     }
   ],
   "findings": [
     {
-      "id": "F-005",
+      "id": "F-001",
       "severity": "minor",
-      "lens": "consistency",
-      "artifact_pointer": "sdlc/specs/features/desktop-ui/storylines/desktop-paper-flow.md",
-      "counterexample": "- behavior: desktop-ui/generate-result-page#BH-25, desktop-ui/generate-result-page#BH-27, desktop-ui/generate-result-page#SC-48",
-      "message": "新增的 SC-49（打开文件过程抛出异常时提示打开失败）未挂到 desktop-paper-flow 步骤 7 的 behavior 引用；同一步骤已挂 BH-25/BH-27/SC-48，遗漏会让 storyline 追溯链不完整",
+      "lens": "completeness",
+      "artifact_pointer": "sdlc/deliveries/D-001-fix-spec-semantic-drift/tasks.md",
+      "counterexample": "- **覆盖场景**：新增 SC-60, SC-61, SC-62, SC-22, SC-48, SC-49；修改 BH-03, BH-06, BH-10, BH-25, BH-26, BH-39（其余历史场景未改动）",
+      "message": "tasks.md「覆盖场景」只列本次变动场景，未按「扫描一：水平扫描」说明其余历史场景的处置/豁免（全文 133 个场景 ID 差集未闭合说明），人工核对时无法确认是否存在遗漏",
       "disposition": "fixed-mechanical"
     }
   ],
   "residual": [],
   "validation_probe": [
     {
-      "probe": "L2 发现（completeness）：generate-result-page 缺 openFileInDesktop 统一 catch 异常分支场景",
-      "target": "sdlc/specs/features/desktop-ui/behaviors/generate-result-page.gherkin",
+      "probe": "L2 发现（major）：T1 验证对学期分布只求和 133，不逐学期核对 QuestionType，且 US-02/US-03 文档类 AC 无机械断言",
+      "target": "sdlc/deliveries/D-001-fix-spec-semantic-drift/tasks.md",
       "verdict": "not-violates",
-      "rationale": "已修订：新增 SC-49 打开文件过程抛出异常时提示打开失败；desktop-ui 场景 48→49、generate-result-page 10→11、索引/coverage/pc-result covers 同步"
+      "rationale": "已修订：T1 验证改为 6 条机械断言（git diff src/src/test 为空、specs 变更 27 文件、逐学期枚举计数逐项比对、grep 旧值/中文数字、索引计数 62/22/49 一致性、关键字检查）"
     },
     {
-      "probe": "L2 发现（consistency）：architecture/system.md 打开行为行未记统一异常提示（US-03 AC-4 漏改）",
-      "target": "sdlc/specs/architecture/system.md",
+      "probe": "L2 发现（minor）：缺 src/** 与 src/test/** 未改动核验",
+      "target": "sdlc/deliveries/D-001-fix-spec-semantic-drift/tasks.md",
       "verdict": "not-violates",
-      "rationale": "已修订：system.md:126 补「打开调用抛异常时统一 catch → Alert「打开失败: {原因}（换行）请手动访问: {路径}」」"
+      "rationale": "已修订：T1 变更点与验证 ① 明确 `git diff --name-only 7b0fe6b..HEAD -- src src/test` 输出为空"
     },
     {
-      "probe": "L2 发现（consistency）：contracts.md/pc-result.md 把 macOS open 失败过度声明为必然弹窗（实际仅 start() 抛异常才进 catch）",
-      "target": "sdlc/specs/features/desktop-ui/contracts.md",
+      "probe": "L2 发现（minor）：decisions/design-digest 写 26 个 specs 文档，实际 git diff 为 27",
+      "target": "sdlc/deliveries/D-001-fix-spec-semantic-drift/decisions.md",
       "verdict": "not-violates",
-      "rationale": "已修订：contracts.md 改为「`ProcessBuilder.start()` 或 `Desktop.open` 抛异常时」；pc-result.md 同步措辞"
+      "rationale": "已修订：decisions.md 与 design-digest.md 均改为 27 个 specs 文档；T1 验证 ② 加入 git diff 27 文件断言"
     },
     {
-      "probe": "L2 发现（completeness）：scope.md In Scope 未逐 AC 说明映射与文档类 AC 验收方式",
-      "target": "sdlc/deliveries/D-001-fix-spec-semantic-drift/scope.md",
+      "probe": "L2 发现（minor）：T1 落点依据缺 package-mac.sh / app.icns / system.md 等，定位方式未闭合 US-02 AC-2/3、US-03 AC-2/3/4",
+      "target": "sdlc/deliveries/D-001-fix-spec-semantic-drift/tasks.md",
       "verdict": "not-violates",
-      "rationale": "已修订：scope.md 补 AC 映射说明（哪些 AC 由 behaviors 承接、文档类 AC 由静态核对与 grep 核验承接）与 SC-49 计数说明"
+      "rationale": "已修订：T1 规格来源补 architecture/system.md 与 desktop-ui/contracts.md，代码落点补 package-mac.sh 与 app.icns，定位方式补全 US-02 AC-1~AC-3 / US-03 AC-1/AC-3/AC-4 链"
     },
     {
-      "probe": "criterion-adequacy 反例尝试：只把阿拉伯数字 130 改成 133、遗留中文「一百三十」即可通过 DoD 的 grep 检查",
+      "probe": "旧计数残留反例：只改阿拉伯数字 130 而遗留中文「一百三十」",
       "target": "sdlc/specs/features/question-generation/behaviors/grade-term-catalog.gherkin",
       "verdict": "not-violates",
-      "rationale": "不成立：sdlc/specs 全文检索「一百三十」仅命中「一百三十三」形式（grade-term-catalog BH-03、generate-question-by-type BH-10、algorithms.md covers），旧计数无残留"
+      "rationale": "不成立：sdlc/specs 检索「一百三十」仅命中「一百三十三」形态；检索 130 仅命中行号 1300-1520"
     },
     {
-      "probe": "criterion-adequacy 反例尝试：只补 macOS happy-path 场景而不把原 Desktop API 分支限定为非 macOS、不同步 pc-result.md/desktop-ui 索引",
-      "target": "sdlc/specs/features/desktop-ui/behaviors/generate-result-page.gherkin",
+      "probe": "mvn 测试数量反例：8 个 JUnit 5 用例是否属实",
+      "target": "src/test/java/com/mathquestion/generator/QuestionGeneratorTest.java",
       "verdict": "not-violates",
-      "rationale": "不成立：BH-25/BH-26 的 Given 已明确「当前系统为非 macOS」，SC-48 覆盖 macOS 分支，pc-result.md 条件表与 desktop-ui/_index.md 计数/coverage 均已同步"
+      "rationale": "不成立：QuestionGeneratorTest 6 个 @Test + AllFeaturesVerificationTest 2 个 @Test = 8；本机 mvn test 退出码 0"
     },
     {
-      "probe": "feasibility 核验：133 题型与学期分布、generateSingle switch、Exporter 默认目录按 OS、MainView macOS 分支、package-mac.sh 与 app.icns",
-      "target": "sdlc/specs/features/question-generation/contracts.md",
+      "probe": "跨 Feature 契约增量遗漏反例：delivery contracts.md 未单列 openFileInDesktop 变化",
+      "target": "sdlc/deliveries/D-001-fix-spec-semantic-drift/contracts.md",
       "verdict": "not-violates",
-      "rationale": "不成立：QuestionType 枚举 133（G7T2=7 / G8T1=6 / G8T2=6，18 学期合计 133），generateSingle switch 含 133 分支；Exporter.java:17-25 与 MainView.java:724-737 与规格一致；package-mac.sh 从 app.png 生成根 app.icns 且文件存在"
+      "rationale": "不成立：openFileInDesktop 无公开 API 签名变化，macOS 分支由 behaviors SC-48 / pc-result / system.md 承载；contracts.md 已覆盖三份 spec contracts 实际变更"
     },
     {
-      "probe": "consistency 核验：三份 behaviors/_index.md 与 feature _index.md 计数及 coverage 区间",
-      "target": "sdlc/specs/features/desktop-ui/behaviors/_index.md",
+      "probe": "SC 编号延续性反例：SC-60~62 / SC-22 / SC-48 / SC-49 是否符合编号约定",
+      "target": "sdlc/deliveries/D-001-fix-spec-semantic-drift/decisions.md",
       "verdict": "not-violates",
-      "rationale": "不成立：desktop-ui 4+4+12+11+8+5+5=49、paper-export 7+10+5=22、question-generation 7+9+8+7+8+10+8+5=62，与各 feature _index.md 的总数/coverage 行自洽"
-    },
-    {
-      "probe": "adversarial-security 核验：macOS open 分支是否引入命令注入/路径越权风险",
-      "target": "sdlc/specs/architecture/system.md",
-      "verdict": "not-violates",
-      "rationale": "不成立：规格记录 ProcessBuilder(\"open\", path) 参数列表调用而非 shell 拼接；本交付不改产品代码，单机桌面无网络/鉴权输入面"
+      "rationale": "不成立：各 SC 均延续对应 Feature 最大序号并使用 SC 前缀（历史 BH 双接受），ADR-01 已记录被否定方案"
     }
   ],
   "gaps": [
-    "G2 为 hard 门：本 dossier 由 L1/L2 自审产出（无 L3 跨家族外部校准；当前宿主单模型会话）"
+    "G3 为 hard 门：本 dossier 由 L1/L2 自审产出（无 L3 跨家族外部校准；当前宿主单模型会话）"
   ],
   "dossier_audit_trail": [
     {
-      "reason_for_reaudit": "修复 F-005 后重审刷新指纹：SC-49 补挂入 desktop-paper-flow 步骤 7 behavior 引用"
+      "reason_for_reaudit": "同步设计摘要（T1 6 条机械断言表述）后重审刷新指纹"
     }
   ],
   "produced_by": "dc-qualify-audit",
-  "derived_from_artifact_hash": "28494c3b6dde97d2ddb82267a7a6904ccd15c9c9cf7b14b339b21840b4f242be"
+  "derived_from_artifact_hash": "a7289fa2d5075640b622a8f57d6b69998d75c86a575d0b7fd431037e24befc1f"
 }

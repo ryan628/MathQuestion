@@ -20,5 +20,28 @@
       { "reason_for_reaudit": "修复 F-005（SC-49 补挂 desktop-paper-flow 步骤 7 behavior 引用）后重审刷新指纹" }
     ],
     "accepted_via": "inline-digest"
+  },
+  "g3": {
+    "accepted_residuals": [],
+    "validation_probe_verdicts": [
+      { "probe": "L2 冷审 4 条发现（T1 验证力度 / src 未改核验 / 26→27 文件数 / T1 落点依据不全）已修订回写", "verdict": "not-violates" },
+      { "probe": "F-001：tasks.md 覆盖场景未说明历史场景差集豁免 → 已补充并复验 fixed-attested", "verdict": "not-violates" },
+      { "probe": "criterion-adequacy：反转学期分布 / 篡改 src 两反例均已由 T1 6 条机械断言拦截", "verdict": "not-violates" },
+      { "probe": "feasibility / consistency / adversarial-security 镜头核验", "verdict": "not-violates" }
+    ],
+    "gap_dispositions": [
+      {
+        "gap": "G3 为 hard 门：本 dossier 由 L1/L2 自审产出（无 L3 跨家族外部校准；当前宿主单模型会话）",
+        "disposition": "排除：当前宿主为单模型会话，无跨家族外部模型可做 L3 校准；已执行 L1 机械检查（0 命中）+ L2 独立只读冷审（4 镜头），4 条发现已修订回写、F-001 复验 fixed-attested；该缺口将随 Inline Digest 呈现供 Human 决策"
+      }
+    ],
+    "stop_reason": "lens-exhausted",
+    "passed_as": "normal",
+    "dossier_audit_trail": [
+      { "reason_for_reaudit": "首次产 G3 dossier（含 F-001 有效发现）" },
+      { "reason_for_reaudit": "修复 F-001（补覆盖场景差集说明）后重审刷新指纹" },
+      { "reason_for_reaudit": "同步设计摘要（T1 6 条机械断言表述）后重审刷新指纹" }
+    ],
+    "accepted_via": "inline-digest"
   }
 }

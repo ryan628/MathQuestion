@@ -16,13 +16,13 @@ T2 回归基线执行（mvn test）
 ### T1: 静态一致性核验（specs 旧值与计数）
 
 - **层级**：INFRA
-- **变更点**：核验 `sdlc/specs/**` 无旧计数残留（`130` 题型语境、非「一百三十三」的「一百三十」）、各学期分布在 `contracts.md` / `concepts/question-type.md` 合计 133、三 Feature behaviors 计数与索引自洽（62 / 22 / 49）；确认默认导出目录按 OS 解析、macOS 打开分支与异常提示、macOS 打包说明已在 specs 同步；核对 delivery 变更清单覆盖全部改动
+- **变更点**：核验 `sdlc/specs/**` 无旧计数残留（`130` 题型语境、非「一百三十三」的「一百三十」）、逐学期分布与 `QuestionType` 枚举逐学期实际计数逐项相等且合计 133、三 Feature behaviors 计数与索引自洽（62 / 22 / 49）；确认默认导出目录按 OS 解析、macOS 打开分支与异常提示、macOS 打包说明已在 specs 同步；确认 `src/**` 与 `src/test/**` 相对基准 7b0fe6b 无改动、specs 变更文件数 27 与变更清单一致
 - **落点依据**：
-    - 规格来源：`sdlc/backlog/fix-spec-semantic-drift/stories.md#US-01` ~ `#US-03`；`sdlc/specs/features/question-generation/_index.md#不变量`（INV-002 / INV-004）
-    - 代码落点：`src/main/java/com/mathquestion/model/QuestionType.java:179`（G7T2_7）、`src/main/java/com/mathquestion/generator/Exporter.java:17-25`（resolveDefaultExportDir）、`src/main/java/com/mathquestion/ui/MainView.java:724-737`（openFileInDesktop）
-    - 定位方式：stories.md#US-01 AC-2 → QuestionType.java:179,189,199 枚举计数 133 → 追踪闭合；stories.md#US-02 AC-1 → Exporter.java:17-25 resolveDefaultExportDir → 追踪闭合；stories.md#US-03 AC-1 → MainView.java:724-737 openFileInDesktop → 追踪闭合
-- **覆盖场景**：新增 SC-60, SC-61, SC-62, SC-22, SC-48, SC-49；修改 BH-03, BH-06, BH-10, BH-25, BH-26, BH-39（其余历史场景未改动）
-- **验证**：grep 核验——`130` 仅命中行号 `1300-1520`（非计数）、非「一百三十三」的「一百三十」零命中；学期分布求和 = 133；三份 behaviors/_index.md 与 feature `_index.md` 计数一致
+    - 规格来源：`sdlc/backlog/fix-spec-semantic-drift/stories.md#US-01` ~ `#US-03`；`sdlc/specs/features/question-generation/_index.md#不变量`（INV-002 / INV-004）；`sdlc/specs/architecture/system.md#外部依赖`（打开分支/异常提示、打包说明）；`sdlc/specs/features/desktop-ui/contracts.md#公共数据结构`（打开失败提示）
+    - 代码落点：`src/main/java/com/mathquestion/model/QuestionType.java:179,189,199`、`src/main/java/com/mathquestion/generator/Exporter.java:17-25`、`src/main/java/com/mathquestion/ui/MainView.java:724-737`、`package-mac.sh`、`app.icns`
+    - 定位方式：US-01 AC-2 → QuestionType.java:179,189,199 枚举逐学期计数 133 → 追踪闭合；US-02 AC-1~AC-3 → Exporter.java:17-25 resolveDefaultExportDir → 默认目录规格同步 → 追踪闭合；US-03 AC-1/AC-4 → MainView.java:724-737 openFileInDesktop（macOS open / Desktop API / catch 异常提示）→ behaviors/contracts/pc-result 同步 → 追踪闭合；US-03 AC-3 → package-mac.sh:17-58（sips/iconutil 生成 app.icns + jpackage）→ architecture/system.md 技术栈行 → 追踪闭合
+- **覆盖场景**：新增 SC-60, SC-61, SC-62, SC-22, SC-48, SC-49；修改 BH-03, BH-06, BH-10, BH-25, BH-26, BH-39；其余历史场景（未列者）本次未改动行为，其 covers 归属与既有实现不变，不属本交付回归范围
+- **验证**：① `git diff --name-only 7b0fe6b..HEAD -- src src/test` 输出为空；② `git diff --name-only 7b0fe6b..HEAD -- sdlc/specs` 为 27 个文件（与变更清单一致）；③ 逐学期分布：按 `QuestionType.java` 枚举逐学期统计常量数，与 `question-generation/contracts.md` 与 `concepts/question-type.md` 的 18 个学期数字逐项相等、合计 133；④ grep：`130` 仅命中行号 `1300-1520`（非计数）、非「一百三十三」的「一百三十」零命中；⑤ 三 Feature `behaviors/_index.md` 总数 62 / 22 / 49 与各 feature `_index.md` 一致；⑥ specs 含 `Windows → C:\口算题；其他 → ${user.home}/口算题`、`ProcessBuilder("open", path)`、`打开失败: {原因}`、`package-mac.sh` 字样
 - **影响范围回归**：无（纯文档核验）
 - **依赖**：无
 - **地基验证**：已验证（本机 JDK 17 + Maven 可用，`mvn test` 可执行）

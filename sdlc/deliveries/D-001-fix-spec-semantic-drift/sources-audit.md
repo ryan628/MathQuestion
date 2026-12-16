@@ -36,9 +36,35 @@ phases:
         verdict: consistent
         note: '同文件 729-730 行仅在非 mac 且 Desktop.isDesktopSupported() 时走 Desktop API；package-mac.sh 与仓库根 app.icns 均存在'
   g3:
-    state: todo
-    audited_at: null
-    evidence: []
+    state: done
+    audited_at: "2026-12-16T19:11:53+08:00"
+    evidence:
+      - artifact: decisions.md
+        assertion: 'desktop-ui 新增 `SC-49 打开文件过程抛出异常时提示打开失败`（desktop-ui 场景 48→49），并在 storyline 步骤 7 补挂 behavior 引用、scope.md 注明计数变化'
+        source_ref: sdlc/specs/features/desktop-ui/behaviors/generate-result-page.gherkin:50
+        excerpt: 'Scenario: SC-49 打开文件过程抛出异常时提示打开失败'
+        verdict: consistent
+        note: 'desktop-ui/behaviors/_index.md:17 显示「**总计**: 7 Rules, 49 Scenarios」，与 48→49 一致；同 gherkin 文件 44 行存在 SC-48'
+      - artifact: decisions.md
+        assertion: '新增场景延续 Feature 最大序号并使用 `SC-NN` 前缀（question-generation SC-60~SC-62、paper-export SC-22、desktop-ui SC-48 / SC-49）'
+        source_ref: sdlc/specs/features/question-generation/behaviors/junior-high-random-variants.gherkin:40
+        excerpt: 'Scenario: SC-60 七年级下学期综合练习随机抽取本学期子题型'
+        verdict: consistent
+        note: '同文件 45/50 行存在 SC-61/SC-62；paper-export/behaviors/export-paper-docx.gherkin:45 存在 SC-22；desktop-ui/behaviors/generate-result-page.gherkin:44/50 存在 SC-48/SC-49'
+      - artifact: tasks.md
+        assertion: '各学期分布在 `contracts.md` / `concepts/question-type.md` 合计 133、三 Feature behaviors 计数与索引自洽（62 / 22 / 49）'
+        source_ref: sdlc/specs/concepts/question-type.md:15
+        excerpt: '各学期题型数量：一年级上册 17、一年级下册 15、二年级上册 12、二年级下册 7、三年级上册 7、三年级下册 6、四年级上册 6、四年级下册 6、五年级上册 7、五年级下册 6、六年级上册 6、六年级下册 5、七年级上册 6、七年级下册 7、八年级上册 6、八年级下册 6、九年级上册 4、九年级下册 4（合计 133）。'
+        verdict: consistent
+        note: '三份 behaviors/_index.md 总计分别为 8 Rules, 62 Scenarios（question-generation:18）、3 Rules, 22 Scenarios（paper-export:13）、7 Rules, 49 Scenarios（desktop-ui:17）'
+      - artifact: tasks.md
+        assertion: '运行 `mvn test` 确认既有 8 个 JUnit 5 用例全绿，证明本次纯规格文档交付未影响代码回归基线'
+        source_ref: src/test/java/com/mathquestion/generator/QuestionGeneratorTest.java:20
+        excerpt: |-
+          @Test
+          public void testAllQuestionTypesGenerateValidQuestions() {
+        verdict: consistent
+        note: 'QuestionGeneratorTest 含 6 个 @Test（20/41/56/73/95/115 行），AllFeaturesVerificationTest 含 2 个 @Test（22/49 行），合计 8 个 JUnit 5 用例'
   g4:
     state: todo
     audited_at: null

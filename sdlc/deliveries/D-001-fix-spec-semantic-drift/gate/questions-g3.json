@@ -1,0 +1,22 @@
+[
+  {
+    "key": "g3_solution",
+    "text": "本次纯规格文档追平的 Design 方案：历史 BH 编号不重排、新增场景续编 SC 编号（ADR-01）；因无运行时测试面声明 test_surface: none，以静态一致性核验（T1 六条机械断言）+ mvn test 回归基线（T2）作为验收（ADR-02）；G2 冷审补充的 SC-49 打开异常场景计入 desktop-ui 场景数 49（ADR-03）。这套方案是否可行、可作为 Implement 蓝图？",
+    "recommend": "通过（推荐）：决策与契约和已合并代码一致、任务落点依据齐全、验收断言可机械执行；接受后进入 Implement。",
+    "multiSelect": false,
+    "options": [
+      {
+        "label": "通过（推荐）",
+        "description": "确认方案与任务计划可行并放行 G3；进入 Implement 执行 T1/T2 验收任务，代价是后续若发现方案偏差需回退。"
+      },
+      {
+        "label": "退回修改",
+        "description": "指出决策/任务需调整之处；保持 Design 阶段返工，代价是需重新自审并重跑 G3 审核。"
+      },
+      {
+        "label": "暂缓",
+        "description": "保持 G3 pending 不进入 Implement；适用于还需补充材料或证据的情况。"
+      }
+    ]
+  }
+]
