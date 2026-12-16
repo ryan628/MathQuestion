@@ -24,13 +24,16 @@ phases:
     has_ui: false
 gates:
   g1: { type: "hard", status: "passed", decided_at: "2026-12-16" }
-  g2: { type: "hard", status: "pending", decided_at: null }
+  g2: { type: "hard", status: "passed", decided_at: "2026-12-16", pinned_commit: "c0a90705b92d1191f7e5853b7a14787478e9ad7b" }
   g3: { type: "hard", status: "pending", decided_at: null }
   g4: { type: "hard", status: "pending", decided_at: null }
   g5: { type: "soft", status: "pending", decided_at: null }
 test_surface: none
 test_surface_reason: "纯规格文档追平交付（仅编辑 sdlc/specs/** 文档），无产品源码/API/UI 运行时实现变更"
 artifacts:
+  gate_events:
+    path: gate-events.md
+    role: 统一 gate 事件账本（正向行机械追加 + 回退向先记账；纯 append-only，行序即时间序）
   scope:
     path: scope.md
     role: 交付范围（G1 审查）
@@ -146,7 +149,7 @@ blockers: []
 **Q2**: 逐条人审（12 条新增/修改场景，相对基准 7b0fe6b）：确认已阅读整组且无疑义？
 **A**: 确认阅读整组，无疑义（human_review: confirmed=true, objections=[]）。
 
-**review_id**: fdd3d56461276313f9147b005a0f08d6603518ff96634f46eaec6566c06aa9ea
-**reviewed_commit**: 2b1005268d236622185aa1e7b10267d1b2c164dd
+**review_id**: 166d1aad36486e7dbf2fb8e6e5fffadc5757eac786a2502000cee0f6ee25c462
+**reviewed_commit**: c0a90705b92d1191f7e5853b7a14787478e9ad7b
 
 **Decision**: passed — 2026-12-16 15:40
