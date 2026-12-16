@@ -12,7 +12,7 @@ extensions: []
 
 | 条目 | 状态 | 优先级 | 描述 |
 |------|------|--------|------|
-<!-- 暂无活跃条目（Brownfield adopt 阶段不创建 Backlog 条目，需求由 /sdlc:backlog 录入） -->
+| [fix-spec-semantic-drift/](fix-spec-semantic-drift/) | ready | P1 | 追平 resync 未覆盖的规格语义漂移（题型 130→133 / 默认导出目录按 OS / macOS 打开分支 / 打包脚本） |
 
 ## 快速导航
 
