@@ -32,7 +32,7 @@ artifacts:
 
 | 文件 | 摘要 |
 |------|------|
-| [behaviors/_index.md](behaviors/_index.md) | 7 Rules, 48 Scenarios（学期选择 / 题型选择 / 题量页数目录输入 / 生成结果页 / 预览弹窗 / 输出目录偏好 / 应用启动） |
+| [behaviors/_index.md](behaviors/_index.md) | 7 Rules, 49 Scenarios（学期选择 / 题型选择 / 题量页数目录输入 / 生成结果页 / 预览弹窗 / 输出目录偏好 / 应用启动） |
 | [contracts.md](contracts.md) | 6 条契约索引项 + 界面状态字段 + 文案常量 + 跨模块调用（QuestionGenerator / Exporter / Preferences / 启动参数） |
 | [ui/views/_index.md](ui/views/_index.md) | 5 视图（首页 / 题型选择页 / 参数输入页 / 生成结果页 / 预览弹窗）+ 跳转关系图 |
 | [storylines/_index.md](storylines/_index.md) | 1 业务主线: desktop-paper-flow（7 步） |
@@ -45,7 +45,7 @@ artifacts:
 | BH-01 ~ BH-04 首页按学段选择年级学期（4） | `ui/views/pc-home.md` + `ui/MainView.java`（showHomePage / createGradeCard） |
 | BH-05 ~ BH-08 题型选择页选择题型（4） | `ui/views/pc-type-selection.md` + `ui/MainView.java`（showTypeSelectionPage） |
 | BH-09 ~ BH-20 题量页数输入与保存目录选择（12） | `ui/views/pc-count-input.md` + `ui/MainView.java`（showCountInputPage） |
-| BH-21 ~ BH-29 生成并展示结果页（9）+ SC-48 macOS 下打开文件分支（1） | `ui/views/pc-result.md` + `ui/MainView.java`（executeGenerate / showResultPage / openFileInDesktop） |
+| BH-21 ~ BH-29 生成并展示结果页（9）+ SC-48 macOS 下打开文件分支（1）+ SC-49 打开异常提示（1） | `ui/views/pc-result.md` + `ui/MainView.java`（executeGenerate / showResultPage / openFileInDesktop） |
 | BH-30 ~ BH-37 预览题目与参考答案（8） | `ui/views/pc-preview-dialog.md` + `algorithms.md#ALG-001` + `ui/MainView.java`（showPreviewDialog / buildMathPreviewNode） |
 | BH-38 ~ BH-42 输出目录偏好记忆（5） | `contracts.md#数据传递契约`（Preferences key `custom_output_dir`）+ `ui/MainView.java`（loadSavedOutputDirectory / saveOutputDirectory） |
 | BH-43 ~ BH-47 应用启动与窗口初始化（5） | `contracts.md#数据传递契约`（App.start / 启动参数）+ `App.java`、`Launcher.java` |

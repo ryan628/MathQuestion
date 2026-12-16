@@ -1,0 +1,24 @@
+{
+  "g2": {
+    "accepted_residuals": [],
+    "validation_probe_verdicts": [
+      { "probe": "L2 冷审 4 条发现（SC-49 异常分支场景 / system.md 统一异常提示 / 措辞过度声明 / scope 逐 AC 映射）已修订回写", "verdict": "not-violates" },
+      { "probe": "F-005：SC-49 未挂入 desktop-paper-flow 步骤 7 behavior 引用 → 已补挂并复验 fixed-attested", "verdict": "not-violates" },
+      { "probe": "criterion-adequacy：中文数字一百三十 / 只补 happy path 不限定非 macOS", "verdict": "not-violates" },
+      { "probe": "feasibility / consistency / adversarial-security 镜头核验", "verdict": "not-violates" }
+    ],
+    "gap_dispositions": [
+      {
+        "gap": "G2 为 hard 门：本 dossier 由 L1/L2 自审产出（无 L3 跨家族外部校准；当前宿主单模型会话）",
+        "disposition": "排除：当前宿主为单模型会话，无跨家族外部模型可做 L3 校准；已执行 L1 机械检查（0 命中）+ L2 独立只读冷审（4 镜头），4 条发现已修订回写、F-005 复验 fixed-attested；该缺口将随 Inline Digest 呈现供 Human 决策"
+      }
+    ],
+    "stop_reason": "lens-exhausted",
+    "passed_as": "normal",
+    "dossier_audit_trail": [
+      { "reason_for_reaudit": "首次产 G2 dossier（含 F-005 有效发现）" },
+      { "reason_for_reaudit": "修复 F-005（SC-49 补挂 desktop-paper-flow 步骤 7 behavior 引用）后重审刷新指纹" }
+    ],
+    "accepted_via": "inline-digest"
+  }
+}

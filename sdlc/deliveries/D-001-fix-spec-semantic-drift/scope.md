@@ -21,6 +21,10 @@
 - US-01 题型计数与目录 130→133（含 G7T2_7 / G8T1_6 / G8T2_6 三个综合练习题型）— 原文出处：`backlog/fix-spec-semantic-drift/stories.md#US-01`
 - US-02 默认导出目录按 OS 解析（Windows → `C:\口算题`；其他 → `${user.home}/口算题`）— 原文出处：`stories.md#US-02`
 - US-03 macOS 打开文件行为（`os.name` 含 mac → `ProcessBuilder("open", path)`）与 macOS 打包说明（`package-mac.sh`、仓库根 `app.icns`）— 原文出处：`stories.md#US-03`
+- **AC 映射说明**：
+  - 由 behaviors Gherkin 直接承接：US-01 AC-3（SC-60 ~ SC-62 三个综合练习场景）、US-02 AC-1（BH-06 + SC-22 默认导出目录场景）、US-03 AC-1（BH-25/BH-26 + SC-48 macOS 分支）与 AC-4（SC-49 打开异常提示）
+  - 文档类 AC（US-01 AC-1/AC-2/AC-4、US-02 AC-2/AC-3、US-03 AC-2/AC-3 与 AC-4 文档部分）不直接映射 Scenario，由静态核对与 grep 核验承接（逐文件清单见本交付变更清单与 tasks）
+- **scope 说明**：冷审补入 SC-49（打开异常提示）使 desktop-ui 场景总数为 49（较 G1 stories AC-1 预估 48 多 1），属既有代码异常分支的行为完整性补全，非需求扩大
 
 ---
 
@@ -47,6 +51,6 @@
 <!-- sources-manifest:begin -->
 ### D-001 @ 2026-12-16
 
-- specs：`sdlc/specs/_index.md`、`sdlc/specs/brief.md`、`sdlc/specs/architecture/system.md`、`sdlc/specs/architecture/_index.md`、`sdlc/specs/concepts/question-type.md`、`sdlc/specs/concepts/paper.md`、`sdlc/specs/features/question-generation/_index.md`、`sdlc/specs/features/question-generation/contracts.md`、`sdlc/specs/features/question-generation/algorithms.md`、`sdlc/specs/features/question-generation/behaviors/*.gherkin`、`sdlc/specs/features/paper-export/contracts.md`、`sdlc/specs/features/paper-export/_index.md`、`sdlc/specs/features/desktop-ui/_index.md`、`sdlc/specs/features/desktop-ui/contracts.md`、`sdlc/specs/features/desktop-ui/behaviors/generate-result-page.gherkin`、`sdlc/specs/features/desktop-ui/behaviors/output-directory-preference.gherkin`、`sdlc/specs/features/desktop-ui/ui/views/pc-result.md`
-- code：`src/main/java/com/mathquestion/model/QuestionType.java:179,189,199`；`src/main/java/com/mathquestion/generator/QuestionGenerator.java:1394,1469,1547`；`src/main/java/com/mathquestion/generator/Exporter.java:17-25`；`src/main/java/com/mathquestion/ui/MainView.java:724-737`；`package-mac.sh`；`app.icns`
+- specs：`sdlc/specs/_index.md#产品概述`、`sdlc/specs/brief.md#产品范围`、`sdlc/specs/architecture/system.md#技术栈`、`sdlc/specs/architecture/_index.md#架构决策记录`、`sdlc/specs/concepts/question-type.md#定义`、`sdlc/specs/concepts/paper.md#属性`、`sdlc/specs/features/question-generation/_index.md#不变量`、`sdlc/specs/features/question-generation/contracts.md#公共数据结构`、`sdlc/specs/features/question-generation/algorithms.md#ALG-001`、`sdlc/specs/features/question-generation/behaviors/grade-term-catalog.gherkin#BH-03`、`sdlc/specs/features/question-generation/behaviors/generate-question-by-type.gherkin#BH-10`、`sdlc/specs/features/question-generation/behaviors/junior-high-random-variants.gherkin#SC-60`、`sdlc/specs/features/paper-export/contracts.md#数据传递契约`、`sdlc/specs/features/paper-export/_index.md#边界声明`、`sdlc/specs/features/desktop-ui/_index.md#不变量`、`sdlc/specs/features/desktop-ui/contracts.md#公共数据结构`、`sdlc/specs/features/desktop-ui/behaviors/generate-result-page.gherkin#BH-25`、`sdlc/specs/features/desktop-ui/behaviors/output-directory-preference.gherkin#BH-39`、`sdlc/specs/features/desktop-ui/ui/views/pc-result.md#操作`
+- code：`src/main/java/com/mathquestion/model/QuestionType.java:179`、`src/main/java/com/mathquestion/model/QuestionType.java:189`、`src/main/java/com/mathquestion/model/QuestionType.java:199`、`src/main/java/com/mathquestion/generator/QuestionGenerator.java:1394`、`src/main/java/com/mathquestion/generator/QuestionGenerator.java:1469`、`src/main/java/com/mathquestion/generator/QuestionGenerator.java:1547`、`src/main/java/com/mathquestion/generator/Exporter.java:17-25`、`src/main/java/com/mathquestion/ui/MainView.java:724-737`、`package-mac.sh`、`app.icns`
 <!-- sources-manifest:end -->

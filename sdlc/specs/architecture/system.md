@@ -123,4 +123,4 @@
 
 | 服务 | 用途 | 接入方式 |
 |------|------|---------|
-| 无 | — | 无网络/外部服务依赖；打开文件：macOS 走 `ProcessBuilder("open", path)`，非 macOS 走 `java.awt.Desktop.open` 委托本机系统默认程序 |
+| 无 | — | 无网络/外部服务依赖；打开文件：macOS 走 `ProcessBuilder("open", path)`，非 macOS 走 `java.awt.Desktop.open` 委托本机系统默认程序；打开调用抛异常时统一 catch → Alert「打开失败: {原因}（换行）请手动访问: {路径}」 |

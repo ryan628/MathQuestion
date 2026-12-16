@@ -1,0 +1,22 @@
+[
+  {
+    "key": "g2_behavior_contract",
+    "text": "本次规格追平更新了三个 Feature 的行为契约（question-generation 新增 SC-60~SC-62 综合练习场景、paper-export 拆分 Windows/非 Windows 默认导出目录 BH-06+SC-22、desktop-ui 补充 macOS 打开分支 SC-48 与打开异常提示 SC-49）及对应契约/索引/全局说明。更新后的行为契约是否完整、准确，可作为后续 Design / Implement 与验收基准？",
+    "recommend": "通过（推荐）：行为契约与已合并代码一致、覆盖 stories 的 AC（文档类 AC 由静态核对与 grep 核验承接），自审冷审发现已全部修订并复验；接受后进入 Design。",
+    "multiSelect": false,
+    "options": [
+      {
+        "label": "通过（推荐）",
+        "description": "确认行为契约完整准确并放行 G2；好处是进入 Design/Implement 与后续验收有了可信基准，代价是仍需在 G4 按最终验证结果复核。"
+      },
+      {
+        "label": "退回修改",
+        "description": "指出需补充或修正的行为契约；保持 Define 阶段返工，代价是需要重新自审并重跑 G2 审核。"
+      },
+      {
+        "label": "暂缓",
+        "description": "保持 G2 pending 不进入 Design；适用于还需要补充材料或证据的情况。"
+      }
+    ]
+  }
+]

@@ -54,7 +54,7 @@ updated_at: 2026-12-16
 
 ### 7. 打开试卷文档
 - actor: user → system
-- behavior: desktop-ui/generate-result-page#BH-25, desktop-ui/generate-result-page#BH-27, desktop-ui/generate-result-page#SC-48
+- behavior: desktop-ui/generate-result-page#BH-25, desktop-ui/generate-result-page#BH-27, desktop-ui/generate-result-page#SC-48, desktop-ui/generate-result-page#SC-49
 - 描述：用户点击「在 Word 中打开试卷」或「打开文件所在文件夹」，系统通过默认程序打开 `口算题.docx` 或其所在目录。
 
 ## Alternative / Exception Flow

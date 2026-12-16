@@ -46,6 +46,12 @@ Feature: 桌面出卷界面 — 生成并展示结果页
       When 用户点击在 Word 中打开试卷按钮
       Then 通过 open 命令调用系统默认程序打开口算题文档
 
+    @exception
+    Scenario: SC-49 打开文件过程抛出异常时提示打开失败
+      Given 用户位于结果页
+      When 用户点击在 Word 中打开试卷按钮且打开过程抛出异常
+      Then 弹窗提示打开失败原因并给出手动访问路径
+
     Scenario: BH-27 点击打开所在文件夹
       Given 用户位于结果页
       When 用户点击打开文件所在文件夹按钮

@@ -70,7 +70,48 @@ blockers: []
 <!-- change-ledger:begin -->
 ## 本交付变更清单
 
-> （待 G2 首次刷新——本段由机械派生维护，手工编辑会被覆盖）
+> `7e6fbe0...0db2b3a` @ 2026-12-16 · 机械派生，手工编辑会被覆盖
+
+**specs 变更**：
+
+| 变更 | 文件 |
+|------|------|
+| 修改 | [_index.md](../../specs/_index.md) <!-- sdlc/specs/_index.md --> |
+| 修改 | [_index.md](../../specs/architecture/_index.md) <!-- sdlc/specs/architecture/_index.md --> |
+| 修改 | [system.md](../../specs/architecture/system.md) <!-- sdlc/specs/architecture/system.md --> |
+| 修改 | [brief.md](../../specs/brief.md) <!-- sdlc/specs/brief.md --> |
+| 修改 | [_index.md](../../specs/concepts/_index.md) <!-- sdlc/specs/concepts/_index.md --> |
+| 修改 | [paper.md](../../specs/concepts/paper.md) <!-- sdlc/specs/concepts/paper.md --> |
+| 修改 | [question-type.md](../../specs/concepts/question-type.md) <!-- sdlc/specs/concepts/question-type.md --> |
+| 修改 | [_index.md](../../specs/features/desktop-ui/_index.md) <!-- sdlc/specs/features/desktop-ui/_index.md --> |
+| 修改 | [_index.md](../../specs/features/desktop-ui/behaviors/_index.md) <!-- sdlc/specs/features/desktop-ui/behaviors/_index.md --> |
+| 修改 | [generate-result-page.gherkin](../../specs/features/desktop-ui/behaviors/generate-result-page.gherkin) <!-- sdlc/specs/features/desktop-ui/behaviors/generate-result-page.gherkin --> |
+| 修改 | [output-directory-preference.gherkin](../../specs/features/desktop-ui/behaviors/output-directory-preference.gherkin) <!-- sdlc/specs/features/desktop-ui/behaviors/output-directory-preference.gherkin --> |
+| 修改 | [contracts.md](../../specs/features/desktop-ui/contracts.md) <!-- sdlc/specs/features/desktop-ui/contracts.md --> |
+| 修改 | [desktop-paper-flow.md](../../specs/features/desktop-ui/storylines/desktop-paper-flow.md) <!-- sdlc/specs/features/desktop-ui/storylines/desktop-paper-flow.md --> |
+| 修改 | [pc-result.md](../../specs/features/desktop-ui/ui/views/pc-result.md) <!-- sdlc/specs/features/desktop-ui/ui/views/pc-result.md --> |
+| 修改 | [_index.md](../../specs/features/paper-export/_index.md) <!-- sdlc/specs/features/paper-export/_index.md --> |
+| 修改 | [_index.md](../../specs/features/paper-export/behaviors/_index.md) <!-- sdlc/specs/features/paper-export/behaviors/_index.md --> |
+| 修改 | [export-paper-docx.gherkin](../../specs/features/paper-export/behaviors/export-paper-docx.gherkin) <!-- sdlc/specs/features/paper-export/behaviors/export-paper-docx.gherkin --> |
+| 修改 | [contracts.md](../../specs/features/paper-export/contracts.md) <!-- sdlc/specs/features/paper-export/contracts.md --> |
+| 修改 | [_index.md](../../specs/features/question-generation/_index.md) <!-- sdlc/specs/features/question-generation/_index.md --> |
+| 修改 | [algorithms.md](../../specs/features/question-generation/algorithms.md) <!-- sdlc/specs/features/question-generation/algorithms.md --> |
+| 修改 | [_index.md](../../specs/features/question-generation/behaviors/_index.md) <!-- sdlc/specs/features/question-generation/behaviors/_index.md --> |
+| 修改 | [generate-question-by-type.gherkin](../../specs/features/question-generation/behaviors/generate-question-by-type.gherkin) <!-- sdlc/specs/features/question-generation/behaviors/generate-question-by-type.gherkin --> |
+| 修改 | [grade-term-catalog.gherkin](../../specs/features/question-generation/behaviors/grade-term-catalog.gherkin) <!-- sdlc/specs/features/question-generation/behaviors/grade-term-catalog.gherkin --> |
+| 修改 | [junior-high-random-variants.gherkin](../../specs/features/question-generation/behaviors/junior-high-random-variants.gherkin) <!-- sdlc/specs/features/question-generation/behaviors/junior-high-random-variants.gherkin --> |
+| 修改 | [contracts.md](../../specs/features/question-generation/contracts.md) <!-- sdlc/specs/features/question-generation/contracts.md --> |
+| 修改 | [nfr-baseline.md](../../specs/nfr-baseline.md) <!-- sdlc/specs/nfr-baseline.md --> |
+| 修改 | [paper-generation-flow.md](../../specs/storylines/paper-generation-flow.md) <!-- sdlc/specs/storylines/paper-generation-flow.md --> |
+
+**本 delivery 产物**：
+
+| 变更 | 文件 |
+|------|------|
+| 新增 | [design-digest.md](design-digest.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/design-digest.md --> |
+| 新增 | [ops-checklist.md](ops-checklist.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/ops-checklist.md --> |
+| 新增 | [scope.md](scope.md)（未提交） <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/scope.md --> |
+| 新增 | [sources-audit.md](sources-audit.md)（未提交） <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/sources-audit.md --> |
 
 <!-- change-ledger:end -->
 
