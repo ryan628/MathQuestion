@@ -28,8 +28,11 @@ gates:
   g3: { type: "hard", status: "pending", decided_at: null }
   g4: { type: "hard", status: "pending", decided_at: null }
   g5: { type: "soft", status: "pending", decided_at: null }
+  storylines_touched: [specs/features/desktop-ui/storylines/desktop-paper-flow.md, specs/storylines/paper-generation-flow.md]
 test_surface: none
 test_surface_reason: "纯规格文档追平交付（仅编辑 sdlc/specs/** 文档），无产品源码/API/UI 运行时实现变更"
+flow_diagrams_waived: true
+flow_diagrams_waive_reason: "纯规格文档追平交付，无流程分支/跨服务交互"
 artifacts:
   gate_events:
     path: gate-events.md

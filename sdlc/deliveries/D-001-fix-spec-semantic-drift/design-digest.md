@@ -29,25 +29,27 @@
 ## 3. 核心改法 `[design]`
 <!-- review-section: approach -->
 
-<!-- placeholder:design — 按用户操作或执行步骤讲做法、理由、谁得到收益和谁承担代价、依赖是否可用及怎样验证，派生自 decisions.md + tasks.md。必要的 SQL/API/字段名说明与本次选择的关系；具体待选项只在 Gate 题集中维护 -->
+采用「规格文档追平 + 静态核对」方案，不触碰产品代码与测试：以已合并代码为唯一事实来源（`QuestionType` 133 常量 / `Exporter.resolveDefaultExportDir` / `MainView.openFileInDesktop` / `package-mac.sh`），在 Delivery 分支内完成 26 个 specs 文档修订（行为契约已在 Define 完成并 G2 锁定）。编号策略：历史 BH 编号保持不动，新增场景按 Feature 最大序号续编并使用 SC 前缀（SC-60~SC-62 / SC-22 / SC-48 / SC-49）。验收由 `test_surface: none` 豁免四件套：T1 静态一致性核验（grep 旧值与计数自洽）+ T2 `mvn test` 回归基线（8 用例）。代价：无自动化脚本守护规格文本，内容正确性依赖 L2 冷审、spec-reviewer 与本交付静态核对及人工 G2/G3 审查。
 
 ## 4. 修改位置与任务 `[design]`
 <!-- review-section: implementation -->
 
-<!-- placeholder:design — 仅在详情阅读。填写涉及部分 / 文件 / 修改内容 / 对应任务；派生自 tasks.md。文件和任务用具名链接，默认核心改法须已说清步骤和影响，不让审核人靠表格拼出方案 -->
-
 | 涉及部分 | 文件 | 修改内容 | 对应任务 |
 |---|---|---|---|
+| specs 一致性 | `sdlc/specs/**`（26 个文档，清单见交付变更清单） | 133 计数 / OS 默认目录 / macOS 打开与异常 / 打包说明 | T1 |
+| 回归基线 | `src/test/java/com/mathquestion/generator/QuestionGeneratorTest.java`、`AllFeaturesVerificationTest.java`（只读） | 运行 `mvn test` 确认 8 用例全绿（无代码改动） | T2 |
 
 ## 5. 实施前需确认的事 `[design]`
 <!-- review-section: open-items -->
 
-<!-- placeholder:design — 还缺什么证据、可能影响什么、谁如何补齐；影响当前决定的项同时写入 Gate 正文的可见风险段，不藏在详情 -->
+- 无待确认的架构/技术选择；唯一 scope 调整（SC-49 补场景使 desktop-ui 计数 48→49）已在 `scope.md` 显式说明并经 G2 审查确认。
+- 实施前核对：T1 的 grep 核验以本分支当前 specs 文本为准；如发现漏改则回退 G2 补 spec 后再继续。
+- 未纳入范围：`CLAUDE.md` 等仓库说明中的旧计数（不在 stories AC 内），留待后续 backlog 观察。
 
 ## 6. 本次不做 `[define 初版 → design 定稿]`
 <!-- review-section: scope -->
 
-派生自 `scope.md`「不包含」：不改产品代码（`src/**`）与测试；不修复 `/sdlc:resync` 自动语义分类的缺陷；不重写未受上述漂移影响的规格内容；不处理其他未识别漂移（发现则另立 backlog）。
+派生自 `scope.md`「不包含」：不改产品代码（`src/**`）与测试；不修复 `/sdlc:resync` 自动语义分类的缺陷；不重写未受上述漂移影响的规格内容；不处理其他未识别漂移（发现则另立 backlog）。design 定稿复核：范围无变化。
 
 ## 7. 验证结论 `[verify]`
 <!-- review-section: verification -->
