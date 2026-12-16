@@ -12,6 +12,16 @@ features_affected:
   - "paper-export"
   - "desktop-ui"
 lifecycle: "in_progress"
+phases:
+  define: done
+  design: pending
+  implement: pending
+  verify: pending
+  deliver: pending
+  define_summary:
+    behaviors_generated: ["BH-08","BH-09","BH-10","BH-11","BH-12","BH-13","BH-14","BH-15","BH-16","BH-01","BH-02","BH-03","BH-04","BH-05","BH-06","BH-07","BH-25","BH-26","BH-27","BH-28","BH-29","BH-30","BH-31","BH-32","BH-33","BH-34","BH-35","BH-36","BH-37","BH-38","BH-39","BH-40","BH-41","BH-42","BH-43","BH-44","BH-45","BH-46","BH-47","BH-48","BH-49","BH-50","BH-51","BH-52","BH-53","BH-54","SC-60","SC-61","SC-62","BH-17","BH-18","BH-19","BH-20","BH-21","BH-22","BH-23","BH-24","BH-55","BH-56","BH-57","BH-58","BH-59","BH-07","BH-08","BH-09","BH-10","BH-11","BH-12","BH-13","BH-14","BH-15","BH-16","BH-17","BH-18","BH-19","BH-20","BH-21","BH-01","BH-02","BH-03","BH-04","BH-05","BH-06","SC-22","BH-43","BH-44","BH-45","BH-46","BH-47","BH-21","BH-22","BH-23","BH-24","BH-25","BH-26","SC-48","SC-49","BH-27","BH-28","BH-29","BH-09","BH-10","BH-11","BH-12","BH-13","BH-14","BH-15","BH-16","BH-17","BH-18","BH-19","BH-20","BH-38","BH-39","BH-40","BH-41","BH-42","BH-30","BH-31","BH-32","BH-33","BH-34","BH-35","BH-36","BH-37","BH-01","BH-02","BH-03","BH-04","BH-05","BH-06","BH-07","BH-08"]
+    behaviors_count: 133
+    has_ui: false
 gates:
   g1: { type: "hard", status: "passed", decided_at: "2026-12-16" }
   g2: { type: "hard", status: "pending", decided_at: null }
@@ -123,3 +133,20 @@ blockers: []
 ---
 
 <!-- Delivery：D-001-fix-spec-semantic-drift | 创建于：2026-12-16 -->
+
+---
+
+## Gate Reviews
+
+### G2 Review — 2026-12-16 15:40
+
+**Q1**: 本次规格追平更新了三个 Feature 的行为契约（question-generation 新增 SC-60~SC-62 综合练习场景、paper-export 拆分 Windows/非 Windows 默认导出目录 BH-06+SC-22、desktop-ui 补充 macOS 打开分支 SC-48 与打开异常提示 SC-49）及对应契约/索引/全局说明。更新后的行为契约是否完整、准确，可作为后续 Design / Implement 与验收基准？
+**A**: 通过（推荐）—— 行为契约与已合并代码一致、覆盖 stories AC，自审收敏。
+
+**Q2**: 逐条人审（12 条新增/修改场景，相对基准 7b0fe6b）：确认已阅读整组且无疑义？
+**A**: 确认阅读整组，无疑义（human_review: confirmed=true, objections=[]）。
+
+**review_id**: fdd3d56461276313f9147b005a0f08d6603518ff96634f46eaec6566c06aa9ea
+**reviewed_commit**: 2b1005268d236622185aa1e7b10267d1b2c164dd
+
+**Decision**: passed — 2026-12-16 15:40

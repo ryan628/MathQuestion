@@ -11,7 +11,7 @@
 - 打开文件：macOS 走 `open` 命令（SC-48），非 macOS 走 Desktop API（BH-25）或不支持时提示（BH-26），打开过程抛异常统一弹窗提示（SC-49）；契约、视图与架构说明同步
 - macOS 打包：`package-mac.sh` 用 jpackage 构建 `.app`/`.dmg`，缺 `app.icns` 时由 `sips`/`iconutil` 从 `app.png` 生成仓库根 `app.icns`；`system.md` 技术栈行记录
 
-影响面为 26 个 `sdlc/specs/**` 文档，无产品代码 / 测试文件改动（`test_surface: none`）。变更清单见 [本交付变更清单](../_index.md)。
+影响面为 26 个 `sdlc/specs/**` 文档，无产品代码 / 测试文件改动（`test_surface: none`）。变更清单见交付账本 `_index.md` 的「本交付变更清单」段。
 
 ## 尚未确认的问题
 
@@ -32,6 +32,5 @@
 - OS 默认导出目录契约：[paper-export/contracts.md — Exporter.DEFAULT_EXPORT_DIR](../../../specs/features/paper-export/contracts.md)
 - macOS 打开分支与异常场景：[desktop-ui/behaviors/generate-result-page.gherkin — SC-48 / SC-49](../../../specs/features/desktop-ui/behaviors/generate-result-page.gherkin)
 - 架构与打包说明：[architecture/system.md — 技术栈 / 外部依赖](../../../specs/architecture/system.md)
-- 变更清单：[_index.md — 本交付变更清单](../_index.md)
 
 <!-- changes:auto -->

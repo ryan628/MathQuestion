@@ -13,7 +13,7 @@
 ## 1. 需求摘要 `[define]`
 <!-- review-section: requirements -->
 
-`sdlc/specs` 落后于已合并代码：题型仍写 130（实际 133，含 3 个综合练习题型）、默认导出目录仍写死 `C:\口算题`（实际按 OS 解析）、打开文件只描述 Desktop API（实际 macOS 优先 `ProcessBuilder("open", path)`）、macOS 打包脚本 `package-mac.sh` 与仓库根 `app.icns` 未入规格。读 specs 做增量交付或验收的维护者/AI 协作者会被旧值误导。本次只改规格文档，把上述内容对齐代码现状并让各层计数自洽（题型合计 133），改后 spec 重新成为可信真相源。
+`sdlc/specs` 落后于已合并代码：题型仍写 130（实际 133，含 3 个综合练习题型）、默认导出目录仍写死 `C:\口算题`（实际按 OS 解析）、打开文件只描述 Desktop API（实际 macOS 优先 `ProcessBuilder("open", path)`，打开异常有统一提示）、macOS 打包脚本 `package-mac.sh` 与仓库根 `app.icns` 未入规格。读 specs 做增量交付或验收的维护者/AI 协作者会被旧值误导。本次只改规格文档，把上述内容对齐代码现状并让各层计数自洽（题型合计 133），改后 spec 重新成为可信真相源。
 
 ## 2. 已核实的现有情况 `[define]`
 <!-- review-section: current-facts -->
