@@ -1,7 +1,7 @@
 ---
 delivery: "D-001-fix-spec-semantic-drift"
 created_at: "2026-12-16"
-phases_appended: [define]
+phases_appended: [define, design]
 dimensions:
   verify_safety_net: 待累积
   spec_gap_test_value: 已填
@@ -39,6 +39,8 @@ dimensions:
 - 现状：adopt 基线快照后代码继续演进，`/sdlc:resync` 自动语义层只落模板注记，未更新真实语义
 - 期望：specs 各层追平代码现状并计数自洽（本 Delivery 已修订）
 - 根因：adopt 冻结基线后代码漂移，resync 语义层未覆盖真实行为变化
+
+[design] 复核：behaviors/contracts 与索引计数（62 / 22 / 49）与 G2 审查结论一致；design 阶段未发现新的 spec 缺口。流程无阻塞（Dimension③ 暂仍待累积）。
 
 **test-cases 质量贡献**（正面评价，不套格式）：
 - 待累积
