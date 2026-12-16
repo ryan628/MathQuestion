@@ -1,0 +1,55 @@
+---
+delivery: "D-001-fix-spec-semantic-drift"
+created_at: "2026-12-16"
+phases_appended: [define]
+dimensions:
+  verify_safety_net: 待累积
+  spec_gap_test_value: 待累积
+  flow_blockage: 待累积
+  experience: 待累积
+---
+
+# 正向防护网复盘：D-001-fix-spec-semantic-drift
+
+> 每个 Delivery 正向流程**贯穿累积**：Delivery 创建时种入本骨架，define/design/implement/verify/deliver 各阶段 skill 追加对应维度观察（增量、标来源阶段如 `[verify]`），G5 校验 4 维齐全（无"待累积"残留，否则阻断放行）。
+>
+> **填写约定**：
+> - **说人话（贯穿全文）**：所有填写内容用大白话写清，让没参与本 Delivery 的人也读得懂——少堆术语缩写、不用黑话；非写不可的术语/代号首次出现配一句白话解释。现象/现状/期望/根因/经验都按这个标准，写完自检一遍"外人能不能看懂"。
+> - 某维度本 Delivery 确无内容 → frontmatter 对应值改 `N/A` + 段内写一句显式声明（非静默留空）；有内容 → 改 `已填`。
+> - **每条问题/缺口/阻塞按四项写清**（不许只写一句结论）：`现象`（带证据：文件/行号/commit）· `现状`（完全缺失还是部分缺失、目前什么样）· `期望`（应变成什么样；非缺陷写 —）· `根因`（为什么会这样），并标一个**状态**：`已修复` / `确认是真问题` / `疑似-还没实测` / `查过了-不是问题`。
+> - **插件优化建议（条件填）**：仅当**防护网失职**（该拦没拦 / 误拦 / 插件设计有缺陷）才补一条；**插件成功兜住的**（如 dc 在 G2 拦下、guard 正常生效）不写。
+> - 正面评价 / 价值记录 / 经验沉淀按原样写，**不套**上面格式。
+
+## 维度① 执行 verify 遇到的问题（正向防护网）
+
+<!-- 来源阶段：verify（流程阻塞同步看维度③）。frontmatter 键：verify_safety_net -->
+<!-- 记 verify 暴露的问题 + 正向防护网是否拦住：起作用 / 该拦未拦 / 误拦。内容独立完整，不依赖 validation-report 引用即可读懂。-->
+<!-- 无暴露问题则显式写"本 Delivery verify 无暴露问题"。-->
+
+**待累积**
+
+## 维度② specs 缺失的内容 + test-cases 是否提高 implement 质量
+
+<!-- 来源阶段：define/design（早期 spec 缺口回填）→ implement（test 价值现场）。frontmatter 键：spec_gap_test_value -->
+
+**spec 缺口**（每项可追溯到具体 Feature）：
+
+**待累积**
+
+**test-cases 质量贡献**（正面评价，不套格式）：
+- 待累积
+
+## 维度③ 正向流程是否阻塞
+
+<!-- 来源阶段：全程。frontmatter 键：flow_blockage -->
+<!-- 记哪里被阻塞 / 卡在哪个 Gate / 哪个阶段返工 + 原因；可标是否值得立 follow-up backlog。-->
+<!-- 无阻塞则显式写"本 Delivery 正向流程无阻塞"。-->
+
+**待累积**
+
+## 维度④ 经验沉淀（对话中需遗留在项目中的）
+
+<!-- 来源阶段：deliver 收口。frontmatter 键：experience -->
+<!-- 本 Delivery 对话中产生的可复用经验 / 教训，直接落此处（不分流 sdlc/lessons/）。确无新经验须显式声明。-->
+
+**待累积**
