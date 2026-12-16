@@ -1,0 +1,25 @@
+{
+  "g1": {
+    "accepted_residuals": [],
+    "validation_probe_verdicts": [
+      { "probe": "L2 冷审 6 条发现（图标路径/一百三十/默认目录清单/feature 级索引/影响文件清单/openFileInDesktop 目标）已修订回写", "verdict": "not-violates" },
+      { "probe": "F-001：产品承诺「受 3 项漂移影响」与 4 项漂移证据口径不一致 → 已改为「上述 4 项漂移」", "verdict": "not-violates" },
+      { "probe": "criterion-adequacy：只补 macOS happy-path 场景不限定非 macOS 分支、只改总数不改学期分布", "verdict": "not-violates" },
+      { "probe": "feasibility / adversarial-security 镜头：代码现状一致性与 ProcessBuilder 注入面", "verdict": "not-violates" }
+    ],
+    "gap_dispositions": [
+      {
+        "gap": "G1 为 hard 门：本 dossier 由 L1/L2 自审产出（无 L3 跨家族外部校准；当前宿主单模型会话）",
+        "disposition": "排除：当前宿主为单模型会话，无跨家族外部模型可做 L3 校准；已执行 L1 机械检查（0 命中）+ L2 独立只读冷审（4 镜头），其 6 条发现已修订回写，F-001 经复验为 fixed-attested 收敛态；该缺口已在 Inline Digest 呈现，Human 决策放行（G1 Review Q1）"
+      }
+    ],
+    "stop_reason": "lens-exhausted",
+    "passed_as": "normal",
+    "dossier_audit_trail": [
+      { "reason_for_reaudit": "首次产 dossier（含 F-001 有效发现）" },
+      { "reason_for_reaudit": "修复 F-001（产品承诺「3 项漂移」→「上述 4 项漂移」）后重审刷新指纹" },
+      { "reason_for_reaudit": "G1 审查放行后写入 G1 Review Q&A 段并更新 updated_at，重审刷新指纹" }
+    ],
+    "accepted_via": "inline-digest"
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "mode": "apply",
+  "baseline": "72bcfa88faeca7e51d483c3e27d3a7db06925364",
+  "target": "c3b99950d1686a5cc4370e4f5c1f4a43189efd5f",
+  "funnel": {
+    "total": 13,
+    "affected": 3,
+    "refreshed": 3,
+    "landed": 3
+  },
+  "per_feature": [
+    {
+      "feature": "paper-export",
+      "affected": 1,
+      "refreshed": 1,
+      "landed": 1,
+      "pending": 0
+    },
+    {
+      "feature": "question-generation",
+      "affected": 2,
+      "refreshed": 2,
+      "landed": 2,
+      "pending": 0
+    }
+  ],
+  "orphans": [],
+  "unassigned": [],
+  "gate_results": {
+    "usage_errors": [],
+    "legacy_debt": [],
+    "new_failures": [],
+    "undetermined": [],
+    "baseline": {
+      "status": "unavailable",
+      "reason": "生产装配路径尚无基线失败集合来源（上一轮报告已持久化但无读回逻辑，且当前时序是算完新结论直接覆写、无先读后写的留白）",
+      "covered_scope": null
+    },
+    "run_mode": "apply"
+  },
+  "staged_reconcile": {
+    "staged": 3,
+    "landed": 3,
+    "mismatch": 0
+  },
+  "confidence_notes": [
+    "⚠ entry-only 对照：entry 命中 4 个方法级未承接",
+    "call-chain 已 target-fresh——本轮不重抽（后段新鲜度复核仍已执行）"
+  ],
+  "generated_at": "2026-12-15T10:11:25.185Z",
+  "markdown_path": "sdlc/resync/last-report.md",
+  "json_path": "sdlc/resync/last-report.json",
+  "changed_files_inventory": [
+    {
+      "path": "src/main/java/com/mathquestion/generator/Exporter.java",
+      "category": "backend"
+    },
+    {
+      "path": "src/main/java/com/mathquestion/generator/QuestionGenerator.java",
+      "category": "backend"
+    },
+    {
+      "path": "src/main/java/com/mathquestion/model/QuestionType.java",
+      "category": "backend"
+    },
+    {
+      "path": "src/main/java/com/mathquestion/ui/MainView.java",
+      "category": "backend"
+    }
+  ],
+  "requirement_trace": {
+    "status": "ok",
+    "entries": [],
+    "unreferenced_commits": [
+      "8a73fc37fdcf07b33c9907ef4db0213d7454ab5c",
+      "94e38c3a558ac20096a2ffc9cbd0b34dc1e29a76",
+      "990fd97a7eb0e3991294319e44b713f99b61fe13",
+      "c3b99950d1686a5cc4370e4f5c1f4a43189efd5f"
+    ]
+  },
+  "landing_inventory": {
+    "specs": {
+      "updated": [
+        "sdlc/specs/features/paper-export/contracts.md",
+        "sdlc/specs/features/question-generation/contracts.md"
+      ],
+      "added": []
+    },
+    "ontology": {
+      "updated": [],
+      "added": []
+    }
+  },
+  "submodule_bump": null,
+  "unresolved_backend_paths": [],
+  "drift_verdict": {
+    "baseline_sha": "72bcfa88faeca7e51d483c3e27d3a7db06925364",
+    "target_sha": "c3b99950d1686a5cc4370e4f5c1f4a43189efd5f",
+    "affected_count": 3,
+    "unresolved_count": 0,
+    "no_drift": false,
+    "trust": {
+      "trustworthy": true,
+      "distrust_reasons": [],
+      "inputs_missing": []
+    }
+  },
+  "round_scope": {
+    "status": "fresh",
+    "foreign_products": []
+  },
+  "inputs_missing": [],
+  "rebuild_outlets": [],
+  "unreadable_products": []
+}

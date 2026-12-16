@@ -4,6 +4,7 @@ slug: fix-spec-semantic-drift
 status: ready
 priority: P1
 feature_type: cross-feature
+release_branch: main
 related_features:
   - question-generation
   - paper-export

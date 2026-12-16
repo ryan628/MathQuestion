@@ -1,0 +1,50 @@
+{
+  "baseline_sha": "72bcfa88faeca7e51d483c3e27d3a7db06925364",
+  "target_sha": "c3b99950d1686a5cc4370e4f5c1f4a43189efd5f",
+  "affected_trigger_count": 3,
+  "closed_count": 3,
+  "pending_count": 0,
+  "landed_count": 3,
+  "triggers": [
+    {
+      "trigger_id": "sdk-Exporter-main",
+      "feature": "paper-export",
+      "disposition": "spec_updated",
+      "evidence": [
+        "sdlc/specs/features/paper-export/contracts.md"
+      ],
+      "valid": true,
+      "reason": ""
+    },
+    {
+      "trigger_id": "sdk-QuestionGenerator-generateBatch",
+      "feature": "question-generation",
+      "disposition": "spec_updated",
+      "evidence": [
+        "sdlc/specs/features/question-generation/contracts.md"
+      ],
+      "valid": true,
+      "reason": ""
+    },
+    {
+      "trigger_id": "sdk-QuestionGenerator-generateSingle",
+      "feature": "question-generation",
+      "disposition": "spec_updated",
+      "evidence": [
+        "sdlc/specs/features/question-generation/contracts.md"
+      ],
+      "valid": true,
+      "reason": ""
+    }
+  ],
+  "invalid": [],
+  "_round": {
+    "schema_version": "1.0",
+    "baseline_sha": "72bcfa88faeca7e51d483c3e27d3a7db06925364",
+    "target_sha": "c3b99950d1686a5cc4370e4f5c1f4a43189efd5f",
+    "run_id": "c3b99950d168-1797329485",
+    "generated_at": "2026-12-15T10:11:27.849Z",
+    "producer": "driver-wiring@1.0",
+    "content_hash": "93187c00a1b5ec581e97130cb886235586a69683e5d31e1e78d896ffae0da23a"
+  }
+}

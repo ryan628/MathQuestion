@@ -1,0 +1,133 @@
+{
+  "gate": "g1",
+  "slug": "fix-spec-semantic-drift",
+  "layers_run": [
+    "L1",
+    "L2"
+  ],
+  "lenses_run": [
+    "feasibility",
+    "adversarial-security",
+    "consistency",
+    "completeness"
+  ],
+  "stop_reason": "lens-exhausted",
+  "dimension_set": [
+    {
+      "name": "problem-statement",
+      "criterion": "问题陈述清晰：现状、痛点、成功标准均有描述",
+      "verifiable": "auto",
+      "taxonomy": [
+        "stage-purpose"
+      ]
+    },
+    {
+      "name": "dod-checklist",
+      "criterion": "ready_checklist 各项有明确的检查标准",
+      "verifiable": "auto",
+      "taxonomy": [
+        "stage-purpose"
+      ]
+    },
+    {
+      "name": "impact-analysis",
+      "criterion": "impact_analysis 包含影响文件、依赖关系、估算",
+      "verifiable": "auto",
+      "taxonomy": [
+        "stage-purpose"
+      ]
+    },
+    {
+      "name": "criterion-adequacy",
+      "criterion": "构造一个能通过当前 stories/DoD、却违反阶段目标（值不值得做 / 范围是否对）的具体可执行反例；构造不出才 pass（仅列场景不算）。对照问题陈述与成功标准。",
+      "verifiable": "manual",
+      "taxonomy": [
+        "criterion-adequacy"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "minor",
+      "lens": "consistency",
+      "artifact_pointer": "sdlc/backlog/fix-spec-semantic-drift/_index.md",
+      "counterexample": "**产品承诺**：specs 各层（brief / concepts / architecture / nfr / 3 个 Feature 的 behaviors·contracts·storylines / ui views）中受 3 项漂移影响的内容全部对齐代码现状，且各类计数自洽（题型合计 133）。",
+      "message": "产品承诺写「受 3 项漂移影响」，但条目标题与漂移证据列 4 项（第 4 项为 macOS 打包脚本 package-mac.sh / app.icns），口径不一致，可能让 Define 误判打包说明是否在范围内",
+      "disposition": "fixed-mechanical"
+    }
+  ],
+  "residual": [],
+  "validation_probe": [
+    {
+      "probe": "L2 发现（feasibility）：AC 引用不存在的 `src/main/resources/icons/app.icns`，实际 app.icns 在仓库根由 package-mac.sh 从 app.png 生成",
+      "target": "sdlc/backlog/fix-spec-semantic-drift/stories.md",
+      "verdict": "not-violates",
+      "rationale": "已修订：stories.md AC-3 与两份信源清单改为「仓库根 app.icns + package-mac.sh 用 sips/iconutil 从 src/main/resources/icons/app.png 生成」；_index.md 漂移证据第 4 项同步。原反例不再成立"
+    },
+    {
+      "probe": "L2 发现（criterion-adequacy）：只改阿拉伯数字 130 不改编「一百三十」（grade-term-catalog BH-03 / generate-question-by-type BH-10 / algorithms.md covers）即可通过 AC-4 grep",
+      "target": "sdlc/backlog/fix-spec-semantic-drift/stories.md",
+      "verdict": "not-violates",
+      "rationale": "已修订：US-01 AC-4 显式要求中文数字「一百三十」改为「一百三十三」并把检出文件列入；AC-4 核验同时检索 130 与 一百三十（排除 一百三十三）。原反例不再成立"
+    },
+    {
+      "probe": "L2 发现（completeness）：US-02 AC-2 清单遗漏 desktop-ui/storylines/desktop-paper-flow.md（第 71 行默认目录）与 paper-export/_index.md、architecture/_index.md(ADR-005)",
+      "target": "sdlc/backlog/fix-spec-semantic-drift/stories.md",
+      "verdict": "not-violates",
+      "rationale": "已修订：US-02 AC-2 补入 desktop-ui/storylines/desktop-paper-flow.md；_index.md 漂移证据与 Triage 段按 grep 实测列出全部文件/行号（含 paper-export/_index.md:67、architecture/_index.md:21）。原反例不再成立"
+    },
+    {
+      "probe": "L2 发现（completeness）：AC 只要求 behaviors 索引计数同步，feature 级索引（question-generation 8 Rules,59 Scenarios / BH-50~54；desktop-ui 7 Rules,47 Scenarios / BH-21~29）遗漏",
+      "target": "sdlc/backlog/fix-spec-semantic-drift/stories.md",
+      "verdict": "not-violates",
+      "rationale": "已修订：US-01 AC-3 与 US-03 AC-1 分别补入 feature 级索引计数与 coverage 行同步要求（59→62、47→48 及对应编号区间）。原反例不再成立"
+    },
+    {
+      "probe": "L2 发现（impact-analysis）：影响分析未列具体影响文件，且漂移证据误列无 130 残留的 nfr-baseline.md、MainView 行号写 724-732",
+      "target": "sdlc/backlog/fix-spec-semantic-drift/_index.md",
+      "verdict": "not-violates",
+      "rationale": "已修订：影响分析新增「影响文件」段（全局层 9 + question-generation 7 + paper-export 3 + desktop-ui 7 = 26 个 specs 文件）；漂移证据按 grep 实测重列 130/一百三十、默认目录、macOS 分支清单，nfr-baseline.md 归入默认目录残留，行号统一 724-737。原反例不再成立"
+    },
+    {
+      "probe": "L2 发现（completeness）：US-03 AC-4 指向无 openFileInDesktop 内容的 desktop-ui/contracts.md，遗漏 architecture/system.md:126（仅写 java.awt.Desktop.open）与异常 catch 提示路径",
+      "target": "sdlc/backlog/fix-spec-semantic-drift/stories.md",
+      "verdict": "not-violates",
+      "rationale": "已修订：AC-4 改为要求架构 system.md 外部依赖行补 macOS ProcessBuilder(\"open\", path) 分支与统一 catch 提示，并核对 desktop-ui/contracts.md 打开失败提示文案（「打开失败: {原因}\\n请手动访问: {路径}」）；_index.md 漂移证据第 3 项同步列出 system.md:126 与 pc-result.md:78-79。原反例不再成立"
+    },
+    {
+      "probe": "criterion-adequacy 反例尝试：只补 macOS happy-path 场景，不限定原 Desktop API 分支为非 macOS、不同步 pc-result.md/desktop-ui 索引",
+      "target": "sdlc/backlog/fix-spec-semantic-drift/stories.md",
+      "verdict": "not-violates",
+      "rationale": "不成立：US-03 AC-1 明文要求原 Desktop API 分支限定非 macOS（BH-26 仅非 macOS 可触发）并同步 feature 级索引，AC-2 要求 pc-result.md 同步；只补场景直接违反 AC"
+    },
+    {
+      "probe": "criterion-adequacy 反例尝试：只把题型总数改为 133，保留错误的各学期分布（G7T2 仍 6、G8T1/G8T2 仍 5）",
+      "target": "sdlc/backlog/fix-spec-semantic-drift/stories.md",
+      "verdict": "not-violates",
+      "rationale": "不成立：US-01 AC-2 写死 G7T2 6→7、G8T1 5→6、G8T2 5→6 与总计 133 求和式，AC-1 要求各层计数统一，保留错误分布违反 AC-2"
+    },
+    {
+      "probe": "feasibility 镜头核验：133 题型、3 个新增综合练习题型、Exporter 按 OS 解析默认目录、MainView macOS open 分支是否与仓内代码一致、有无未就位依赖",
+      "target": "sdlc/backlog/fix-spec-semantic-drift/_index.md",
+      "verdict": "not-violates",
+      "rationale": "不成立：QuestionType 常量为 133（G7T2_7/G8T1_6/G8T2_6 存在），QuestionGenerator.generateSingle switch 含对应分支；Exporter.java:17-25 与 MainView.java:724-737 行为与描述一致；本条目只改 specs 文档、无代码/外部依赖"
+    },
+    {
+      "probe": "adversarial-security 镜头核验：macOS open 分支的命令注入/越权路径（文件名含 shell 元字符、目录穿越、伪造 os.name）",
+      "target": "sdlc/backlog/fix-spec-semantic-drift/stories.md",
+      "verdict": "not-violates",
+      "rationale": "不成立：本条目不改产品代码；ProcessBuilder 采用参数列表直接执行 open，不经 shell 解析；文件来自本机 File/DirectoryChooser，单机桌面无鉴权/网络入口"
+    }
+  ],
+  "gaps": [
+    "G1 为 hard 门：本 dossier 由 L1/L2 自审产出（无 L3 跨家族外部校准；当前宿主单模型会话）"
+  ],
+  "dossier_audit_trail": [
+    {
+      "reason_for_reaudit": "G1 审查放行后写入 G1 Review Q&A 段并更新 updated_at，重审刷新指纹"
+    }
+  ],
+  "produced_by": "dc-qualify-audit",
+  "derived_from_artifact_hash": "89134c458cc03d3ee0a24eea7f988a1ea581a2605ac0ffbc9ad523afb207cfdd"
+}

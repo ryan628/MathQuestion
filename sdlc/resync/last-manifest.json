@@ -1,0 +1,24 @@
+{
+  "run_id": "c3b99950d168-1797329485",
+  "source_sha": "c3b99950d1686a5cc4370e4f5c1f4a43189efd5f",
+  "entries": [
+    {
+      "path": "sdlc/specs/features/paper-export/contracts.md",
+      "content_hash": "f5f3f8500a09a2a7947998f0449c4f85c8a8c90df16d97f13a2a5a295a54ea7e",
+      "kind": "contracts"
+    },
+    {
+      "path": "sdlc/specs/features/question-generation/contracts.md",
+      "content_hash": "2955913bdd9b65be4f30d0f8589d50767db30d2216b4b1fdf73c96f6e27faafc",
+      "kind": "contracts"
+    },
+    {
+      "path": "sdlc/specs/features/desktop-ui/contracts.md",
+      "content_hash": "b59ace1ea5c34a6295b8aa521c157bf338ce797a01559003d550c124d816bae5",
+      "kind": "contracts"
+    }
+  ],
+  "counts": {
+    "contracts": 3
+  }
+}
