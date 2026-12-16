@@ -70,7 +70,7 @@ blockers: []
 <!-- change-ledger:begin -->
 ## 本交付变更清单
 
-> `7e6fbe0...0db2b3a` @ 2026-12-16 · 机械派生，手工编辑会被覆盖
+> `7e6fbe0...7109062` @ 2026-12-16 · 机械派生，手工编辑会被覆盖
 
 **specs 变更**：
 
@@ -108,10 +108,15 @@ blockers: []
 
 | 变更 | 文件 |
 |------|------|
+| 新增 | [attest-execution.jsonl](attest-execution.jsonl) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/attest-execution.jsonl --> |
+| 新增 | [audit-dossier.json](audit-dossier.json) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/audit-dossier.json --> |
 | 新增 | [design-digest.md](design-digest.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/design-digest.md --> |
+| 新增 | [gate-audit-record.json](gate-audit-record.json) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate-audit-record.json --> |
+| 新增 | [gate-review-g2.md](gate/gate-review-g2.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/gate-review-g2.md --> |
+| 新增 | [questions-g2.json](gate/questions-g2.json) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/questions-g2.json --> |
 | 新增 | [ops-checklist.md](ops-checklist.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/ops-checklist.md --> |
-| 新增 | [scope.md](scope.md)（未提交） <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/scope.md --> |
-| 新增 | [sources-audit.md](sources-audit.md)（未提交） <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/sources-audit.md --> |
+| 新增 | [scope.md](scope.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/scope.md --> |
+| 新增 | [sources-audit.md](sources-audit.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/sources-audit.md --> |
 
 <!-- change-ledger:end -->
 
