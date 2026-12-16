@@ -1,6 +1,6 @@
 # 口算题生成（question-generation） — 行为规格索引
 
-> 按苏教版 1-9 年级的学期与 130 种题型随机生成口算/代数速算题目（算式 + 答案）
+> 按苏教版 1-9 年级的学期与 133 种题型随机生成口算/代数速算题目（算式 + 答案）
 
 ## Rule 索引
 
@@ -12,10 +12,10 @@
 | [grade1-random-variants.gherkin](grade1-random-variants.gherkin) | 一年级口算随机变式 | 7 | 无 | stable |
 | [grade2-random-variants.gherkin](grade2-random-variants.gherkin) | 二年级乘除与整百加减随机变式 | 8 | 无 | stable |
 | [grade3-6-random-variants.gherkin](grade3-6-random-variants.gherkin) | 小学中高段分数小数运算随机变式 | 10 | 无 | stable |
-| [junior-high-random-variants.gherkin](junior-high-random-variants.gherkin) | 初中代数运算随机变式 | 5 | 无 | stable |
+| [junior-high-random-variants.gherkin](junior-high-random-variants.gherkin) | 初中代数运算随机变式 | 8 | 无 | stable |
 | [superscript-symbols.gherkin](superscript-symbols.gherkin) | 数学上标符号规范 | 5 | 无（单测 testNoCaretInExponentsAndSuperscriptFormat） | stable |
 
-**总计**: 8 Rules, 59 Scenarios
+**总计**: 8 Rules, 62 Scenarios
 
 字段说明：
 - **守护机制**: 该 Rule 由哪个 hook/guard 实施（便于实现时定位，无则留空）

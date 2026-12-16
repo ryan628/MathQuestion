@@ -7,7 +7,7 @@ actors:
   - user
   - system
 created_at: 2026-12-15
-updated_at: 2026-12-15
+updated_at: 2026-12-16
 ---
 
 # Storyline · 桌面出卷流程
@@ -30,7 +30,7 @@ updated_at: 2026-12-15
 ### 2. 选择题型
 - actor: user
 - behavior: desktop-ui/select-question-type#BH-05, desktop-ui/select-question-type#BH-06
-- 描述：题型选择页按三列列出该学期全部题型（130 题型按学期分组），用户点击其中一个题型。
+- 描述：题型选择页按三列列出该学期全部题型（133 题型按学期分组），用户点击其中一个题型。
 
 ### 3. 设置题量、页数与保存目录
 - actor: user
@@ -54,7 +54,7 @@ updated_at: 2026-12-15
 
 ### 7. 打开试卷文档
 - actor: user → system
-- behavior: desktop-ui/generate-result-page#BH-25, desktop-ui/generate-result-page#BH-27
+- behavior: desktop-ui/generate-result-page#BH-25, desktop-ui/generate-result-page#BH-27, desktop-ui/generate-result-page#SC-48
 - 描述：用户点击「在 Word 中打开试卷」或「打开文件所在文件夹」，系统通过默认程序打开 `口算题.docx` 或其所在目录。
 
 ## Alternative / Exception Flow
@@ -68,7 +68,7 @@ updated_at: 2026-12-15
 
 - 题量取值范围 1~200，页数取值范围 1~50（越界阻止生成）。
 - 导出统一为单文件 `口算题.docx`；答案不落盘，仅在预览弹窗「参考答案」页签展示。
-- 导出目录默认 `C:\口算题`，用户更改后经 `java.util.prefs.Preferences`（key `custom_output_dir`）跨会话保留。
+- 导出目录默认按 OS 解析（Windows `C:\口算题`，其他 `${user.home}/口算题`），用户更改后经 `java.util.prefs.Preferences`（key `custom_output_dir`）跨会话保留。
 - 预览中分数以分子在上、分母在下的上下结构呈现；答案文字深红 `#C00000`。
 
 ---

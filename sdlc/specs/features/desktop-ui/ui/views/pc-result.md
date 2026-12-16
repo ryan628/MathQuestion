@@ -2,7 +2,7 @@
 
 > 单页页面规格（JavaFX 桌面视图，非 Web 路由）。索引入口在 [_index.md](_index.md)；端到端业务主线在 [../../storylines/desktop-paper-flow.md](../../storylines/desktop-paper-flow.md)。
 
-<!-- covers: BH-21 确定后按页生成题目并导出文档, BH-22 结果页显示选择摘要与出题规格, BH-23 结果页显示导出文件路径, BH-24 导出失败时弹窗提示错误, BH-25 点击在 Word 中打开试卷, BH-26 系统不支持自动打开时提示手动访问, BH-27 点击打开所在文件夹, BH-28 点击再出一组题重新生成, BH-29 点击返回主菜单回到首页 -->
+<!-- covers: BH-21 确定后按页生成题目并导出文档, BH-22 结果页显示选择摘要与出题规格, BH-23 结果页显示导出文件路径, BH-24 导出失败时弹窗提示错误, BH-25 点击在 Word 中打开试卷, BH-26 系统不支持自动打开时提示手动访问, BH-27 点击打开所在文件夹, BH-28 点击再出一组题重新生成, BH-29 点击返回主菜单回到首页, SC-48 macOS 下点击在 Word 中打开试卷 -->
 
 - **路由**【必填】: 无 URL 路由 — JavaFX 视图方法 `MainView.showResultPage()`
 - **描述**【必填】: 生成并导出完成后，展示选择摘要、导出文件卡片与打开/预览/重生成等操作
@@ -75,7 +75,7 @@
 
 | 按钮 | 前置条件 | 状态变更 | 成功反馈 | 失败反馈 |
 |------|---------|---------|---------|---------|
-| 在 Word 中打开试卷 | Desktop.isDesktopSupported() 为真 | 无状态变更；`Desktop.getDesktop().open(file)` 委托系统默认程序 | 系统打开文档 | 不支持 → Alert「系统不支持自动打开，请手动访问: {路径}」；异常 → Alert「打开失败: {原因}」
+| 在 Word 中打开试卷 | macOS 或（非 macOS 且 Desktop.isDesktopSupported() 为真） | 无状态变更；macOS 用 `ProcessBuilder("open", file 绝对路径)`，非 macOS 用 `Desktop.getDesktop().open(file)` 委托系统默认程序 | 系统打开文档 | 非 macOS 且不支持 Desktop → Alert「系统不支持自动打开，请手动访问: {路径}」；异常（含 macOS `open` 失败）→ Alert「打开失败: {原因}\n请手动访问: {路径}」 |
 | 打开文件所在文件夹 | 同上 | 同上 | 打开目录 | 同上 |
 | 实时预览题目 | lastGeneratedPages 非空（否则直接返回） | 无 | 弹出预览对话框 | — |
 | 再出一组题 | — | lastGeneratedPages / lastExportResult 重新生成 | 停留在结果页并刷新数据 | 导出异常 → Alert「导出文件失败: {原因}」 |

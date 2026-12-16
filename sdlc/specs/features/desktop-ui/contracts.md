@@ -58,7 +58,7 @@
 | selectedType | QuestionType | null | 题型选择页选中的题型 |
 | questionsPerPage | integer | 100 | 每页题目数（1~200 校验） |
 | pageCount | integer | 1 | 出题页数（1~50 校验） |
-| outputDirectory | File | `loadSavedOutputDirectory()` | 当前保存目录（默认 `C:\口算题` 或偏好值） |
+| outputDirectory | File | `loadSavedOutputDirectory()` | 当前保存目录（默认按 OS 解析：Windows `C:\口算题`，其他 `${user.home}/口算题`；或偏好值） |
 | lastGeneratedPages | List<List<Question>> | null | 最近一次按页生成的题目（预览弹窗复用） |
 | lastExportResult | Exporter.ExportResult | null | 最近一次导出结果 |
 
@@ -72,7 +72,7 @@
 | 预设题量芯片 | 20 / 50 / 80 / 100 题 |
 | 预设页数芯片 | 1 / 2 / 3 / 5 / 10 页 |
 | 校验提示 | 每页题目数请输入 1 到 200 之间的正整数！ / 出题页数请输入 1 到 50 之间的正整数！ / 请输入合法的数字！ / 导出文件失败: {原因} |
-| 打开失败提示 | 系统不支持自动打开，请手动访问: {路径} / 打开失败: {原因}\n请手动访问: {路径} |
+| 打开失败提示 | 系统不支持自动打开，请手动访问: {路径}（仅非 macOS 且不支持 Desktop 时） / 打开失败: {原因}\n请手动访问: {路径}（含 macOS `open` 失败与其他异常） |
 | 预览弹窗 | 标题 `题目与答案实时预览 - {题型名}`；页签「试卷题目」「参考答案」；答案文字深红 #C00000 |
 
 ### 引用其他 Feature 的公共数据结构

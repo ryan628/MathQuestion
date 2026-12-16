@@ -26,7 +26,7 @@
 | api | `Exporter.export(File targetDir, Grade grade, QuestionType type, List<Question> questions)` | paper-export | 返回 `ExportResult`；questions 作为单页题目 | throws IOException；等价于 exportPages 单页列表；covers: BH-01 |
 | api | `Exporter.exportPages(File targetDir, Grade grade, QuestionType type, List<List<Question>> pages)` | paper-export | 返回 `ExportResult(questionDocx, totalPages=pages.size(), totalQuestions=各页题数之和)` | throws IOException；targetDir 不存在时尝试 mkdirs，失败抛 "无法创建输出目录: " + 绝对路径；唯一输出文件 `口算题.docx`；covers: BH-02 ~ BH-06 |
 | api | `Exporter.ExportResult(File questionDocx, int totalPages, int totalQuestions)` | paper-export | record 三字段 | 不可变结果记录；covers: BH-01, BH-02 |
-| api | `Exporter.DEFAULT_EXPORT_DIR` | paper-export | 常量值 `C:\口算题` | 静态常量（public static final String）；covers: BH-06 |
+| api | `Exporter.DEFAULT_EXPORT_DIR` | paper-export | 按 `os.name` 解析：Windows → `C:\口算题`；其他系统 → `${user.home}/口算题` | 静态常量（public static final String，类加载时解析）；covers: BH-06, SC-22 |
 | api | `DocxGenerator.generateQuestionDocx(File outputFile, Grade grade, QuestionType type, List<Question> questions)` | paper-export | 单页题目卷 DOCX | throws IOException；委托 generateQuestionDocxPages 单页封装；covers: BH-07, BH-08 |
 | api | `DocxGenerator.generateQuestionDocxPages(File outputFile, Grade grade, QuestionType type, List<List<Question>> pages)` | paper-export | 多页题目卷 DOCX | 主标题 = `{grade.titleName}口算题`，副标题 = `{type.name}`，学生信息栏 = 班级/学号/姓名/成绩；covers: BH-07 ~ BH-16 |
 | api | `DocxGenerator.generateAnswerDocx(File outputFile, Grade grade, QuestionType type, List<Question> questions)` / `generateAnswerDocxPages(...)` | paper-export | 答案卷 DOCX | 主标题 = `{grade.titleName}口算题答案`；不显示学生信息栏；isAnswer=true；covers: BH-16, BH-20, BH-21 |

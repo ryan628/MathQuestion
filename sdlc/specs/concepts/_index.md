@@ -6,7 +6,7 @@
 年级学期 (Grade, 18 个)
    │ 1:N
    ▼
-题型 (QuestionType, 130 个)
+题型 (QuestionType, 133 个)
    │ 1:N （每个题型一种生成算法）
    ▼
 题目 (Question: expression + answer)
@@ -49,6 +49,6 @@
 | 概念 | 一句话定义 |
 |------|-----------|
 | [年级学期（Grade）](grade-term.md) | 苏教版 1-9 年级上下册共 18 个学期及四学段分组 |
-| [题型（QuestionType）](question-type.md) | 按学期归类的 130 种口算/速算题型业务字典 |
+| [题型（QuestionType）](question-type.md) | 按学期归类的 133 种口算/速算题型业务字典 |
 | [题目（Question）](question.md) | 算式 + 答案组成的不可变值对象 |
 | [口算试卷（Paper）](paper.md) | `口算题.docx` 试卷文档（标题/学生信息栏/四列题目表格） |

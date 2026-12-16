@@ -16,7 +16,7 @@ Feature: 桌面出卷界面 — 输出目录偏好记忆
     Scenario: BH-39 无已保存目录时使用默认目录
       Given 用户偏好中未保存输出目录
       When 用户启动应用
-      Then 输出目录为默认目录 C:\口算题
+      Then 输出目录为按操作系统的默认目录（Windows 为 C:\口算题，其他系统为用户主目录下的口算题目录）
     # covers: BR-MainView-loadSavedOutputDirectory--51
 
     Scenario: BH-40 已保存目录不存在时自动创建

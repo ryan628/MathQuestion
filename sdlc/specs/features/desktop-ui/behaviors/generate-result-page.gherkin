@@ -30,16 +30,21 @@ Feature: 桌面出卷界面 — 生成并展示结果页
       Then 弹窗提示导出文件失败及原因
 
     Scenario: BH-25 点击在 Word 中打开试卷
-      Given 当前系统支持桌面打开能力
+      Given 当前系统为非 macOS 且支持桌面打开能力
       When 用户点击在 Word 中打开试卷按钮
       Then 调用系统默认程序打开口算题文档
     # covers: BR-MainView-openFileInDesktop--726
 
     Scenario: BH-26 系统不支持自动打开时提示手动访问
-      Given 当前系统不支持桌面打开能力
+      Given 当前系统为非 macOS 且不支持桌面打开能力
       When 用户点击在 Word 中打开试卷按钮
       Then 弹窗提示系统不支持并给出文件路径
     # covers: BR-MainView-openFileInDesktop--726
+
+    Scenario: SC-48 macOS 下点击在 Word 中打开试卷
+      Given 当前系统为 macOS
+      When 用户点击在 Word 中打开试卷按钮
+      Then 通过 open 命令调用系统默认程序打开口算题文档
 
     Scenario: BH-27 点击打开所在文件夹
       Given 用户位于结果页
