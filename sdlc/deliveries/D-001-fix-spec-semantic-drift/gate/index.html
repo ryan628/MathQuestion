@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>门禁评审索引</title>
+<style>
+body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:#f6f7f9;color:#1a1f26;max-width:760px;margin:0 auto;padding:32px 20px;line-height:1.6}
+@media(prefers-color-scheme:dark){body{background:#0e1116;color:#e7ebf0}}
+h1{font-size:22px}.sub{color:#69737f;font-size:13px;margin-bottom:22px}
+a.card{display:block;text-decoration:none;color:inherit;border:1px solid #e0e5ea;border-radius:10px;padding:14px 18px;margin:10px 0;transition:.15s}
+@media(prefers-color-scheme:dark){a.card{border-color:#262d36}}
+a.card:hover{border-color:#0f7a8b;transform:translateX(3px)}
+.gate{font-weight:700;font-size:15px}.gate .g{color:#0f7a8b}.said{color:#69737f;font-size:12.5px;margin-top:4px}
+</style></head><body>
+<h1>门禁评审索引</h1>
+<div class="sub">门禁评审导航入口 · 每卡链接对应 gate-review-{gate}.html（自包含，file:// 双击即看）</div>
+<a class="card" href="gate-review-g2.html"><div class="gate"><span class="g">G2</span> · 门禁评审</div><div class="said">这次只是把规格文档对齐到已经合并的代码（题型数量、默认导出目录、macOS 打开文件、macOS 打包说明），不改任何产品代码；需要确认的是更新后的行为契约是否完整、准确，可以当作后续任务与验收的依据。</div></a>
+<a class="card" href="gate-review-g3.html"><div class="gate"><span class="g">G3</span> · 门禁评审</div><div class="said">这次交付只改规格文档、不改代码。方案关键就三件事：历史场景编号不重排只续编新 SC 编号、因为无运行时测试面所以不写自动化脚本而用静态核对 + `mvn test` 回归基线验收、任务只有核验两步。要确认的是这套做法和验收安排是否靠谱，能否作为实施蓝图。</div></a>
+<a class="card" href="gate-review-g4.html"><div class="gate"><span class="g">G4</span> · 门禁评审</div><div class="said">这次交付只改规格文档、没改产品代码。验证做了两件事：用脚本逐文件核对 27 个规格文档是否真的和已合并代码一致（题型 133、默认导出目录按操作系统、macOS 打开分支与失败提示、打包说明），以及重跑既有 8 个单元测试确认没破坏。没有线上环境也没有界面自动化测试可跑（本地 UI 已由你选择跳过）。要确认的是这些验证结果是否足以放行进入交付。</div></a>
+<a class="card" href="gate-review-g5.html"><div class="gate"><span class="g">G5</span> · 门禁评审</div><div class="said">这次交付只改规格文档、不改产品代码，合入后不会影响程序运行，只让 `sdlc/specs/` 重新和代码对上（题型 133、默认导出目录按系统、macOS 打开分支与失败提示、macOS 打包说明）。验证已在 G4 通过；这里要确认是否同意把它合入 main（G5 通过即执行合入），以及是否接受没有灰度发布（纯文档无部署物）。</div></a>
+</body></html>

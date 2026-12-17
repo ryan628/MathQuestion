@@ -6,11 +6,11 @@
 
 | 文件 | Rule | Scenario 数 | 守护机制 | 状态 |
 |------|------|-------------|---------|------|
-| [export-paper-docx.gherkin](export-paper-docx.gherkin) | 导出试卷文档 | 6 | 无（单测 QuestionGeneratorTest.testExporter / testMultiPageExporterMiddleSchool） | stable |
+| [export-paper-docx.gherkin](export-paper-docx.gherkin) | 导出试卷文档 | 7 | 无（单测 QuestionGeneratorTest.testExporter / testMultiPageExporterMiddleSchool） | stable |
 | [docx-layout-and-pagination.gherkin](docx-layout-and-pagination.gherkin) | 试卷排版与分页 | 10 | 无（单测 AllFeaturesVerificationTest.testDocxSinglePageStrictConstraint） | stable |
 | [docx-math-rendering.gherkin](docx-math-rendering.gherkin) | 分数的数学排版与答案着色 | 5 | 无 | stable |
 
-**总计**: 3 Rules, 21 Scenarios
+**总计**: 3 Rules, 22 Scenarios
 
 字段说明：
 - **守护机制**: 该 Rule 由哪个 hook/guard 实施（便于实现时定位，无则留空）

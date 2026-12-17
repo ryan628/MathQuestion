@@ -23,13 +23,13 @@ artifacts:
 
 ## 概述
 
-让用户能够按苏教版 1-9 年级的学期与 130 种题型随机生成口算/代数速算题目（算式 + 答案），以便为出卷提供题源。核心能力包括：18 学期 + 130 题型业务字典、按题型随机生成单题/批量题目、Unicode 数学上标符号转换。不包括：试卷 DOCX 排版与导出（见 paper-export）、JavaFX 桌面界面（见 desktop-ui）。
+让用户能够按苏教版 1-9 年级的学期与 133 种题型随机生成口算/代数速算题目（算式 + 答案），以便为出卷提供题源。核心能力包括：18 学期 + 133 题型业务字典、按题型随机生成单题/批量题目、Unicode 数学上标符号转换。不包括：试卷 DOCX 排版与导出（见 paper-export）、JavaFX 桌面界面（见 desktop-ui）。
 
 ## Spec 地图
 
 | 文件 | 摘要 |
 |------|------|
-| [behaviors/_index.md](behaviors/_index.md) | 8 Rules, 59 Scenarios（学期与题型字典 / 按题型生成 / 混合题型随机变式 / 一至九年级随机变式 / 上标符号规范） |
+| [behaviors/_index.md](behaviors/_index.md) | 8 Rules, 62 Scenarios（学期与题型字典 / 按题型生成 / 混合题型随机变式 / 一至九年级随机变式 / 上标符号规范） |
 | [contracts.md](contracts.md) | 7 条进程内公开 API 契约 + 3 个公共数据结构（Question / QuestionType / Grade） |
 | [algorithms.md](algorithms.md) | 2 算法: 题型分发生成（ALG-001）、数学上标字符转换（ALG-002） |
 | [ui/views/_index.md](ui/views/_index.md) | 本 Feature 无独立前端页面（占位声明） |
@@ -45,6 +45,7 @@ artifacts:
 | BH-32 ~ BH-39 二年级乘除与整百加减随机变式（8） | `algorithms.md#ALG-001`（`QuestionGenerator.java:559-761` 对应生成方法） |
 | BH-40 ~ BH-49 小学中高段分数小数运算随机变式（10） | `algorithms.md#ALG-001`（`QuestionGenerator.java:801-1295` 对应生成方法） |
 | BH-50 ~ BH-54 初中代数运算随机变式（5） | `algorithms.md#ALG-001`（`QuestionGenerator.java:1300-1520` 对应生成方法） |
+| SC-60 ~ SC-62 初中综合练习随机抽子题型（3） | `algorithms.md#ALG-001`（`QuestionGenerator.java:1394,1469,1547` 对应生成方法） |
 | BH-55 ~ BH-59 数学上标符号规范（5） | `algorithms.md#ALG-002` + `contracts.md#上标字符映射` |
 
 ## 不变量
@@ -52,9 +53,9 @@ artifacts:
 | ID | 规则 | 来源 | 说明 |
 |----|------|------|------|
 | INV-001 | 题面与答案使用规范 Unicode 数学符号，不出现程序员字符 `^` | technical | `toSuperscript` 滤除 `^`；单测 `testNoCaretInExponentsAndSuperscriptFormat` 守护 |
-| INV-002 | 题型字典共 130 个常量、名称互不重复，每学期 ≥ 3 种题型 | business | `QuestionType` 枚举；单测 `testEveryGradeHasQuestionTypes` 守护 |
+| INV-002 | 题型字典共 133 个常量、名称互不重复，每学期 ≥ 3 种题型 | business | `QuestionType` 枚举；单测 `testEveryGradeHasQuestionTypes` 守护 |
 | INV-003 | 一、二年级口算题答案均为非负整数 | business | 单测 `testOriginalGrade1And2TypesAnswerNonNegative` 守护 |
-| INV-004 | 题型枚举与生成分发一一对应（130 个 switch 分支覆盖全部枚举值） | technical | `generateSingle` switch 表达式覆盖全部 130 常量（无 default 分支） |
+| INV-004 | 题型枚举与生成分发一一对应（133 个 switch 分支覆盖全部枚举值） | technical | `generateSingle` switch 表达式覆盖全部 133 常量（无 default 分支） |
 | INV-005 | `Question` 不可变；`getFullEquation` = expression + answer 直接拼接 | technical | `Question.java` final 字段 |
 
 ## 依赖的其他功能
@@ -68,7 +69,7 @@ artifacts:
 | 类别 | 资源 | 业务概念 | 说明 |
 |------|------|---------|------|
 | 模型 | `Grade`（18 学期枚举） | 学期（年级 + 上下册 + 学段） | `com.mathquestion.model.Grade` |
-| 模型 | `QuestionType`（130 题型枚举） | 题型（按学期分组） | `com.mathquestion.model.QuestionType` |
+| 模型 | `QuestionType`（133 题型枚举） | 题型（按学期分组） | `com.mathquestion.model.QuestionType` |
 | 模型 | `Question`（算式 + 答案） | 题目 | `com.mathquestion.model.Question` |
 | API | `QuestionGenerator.generateBatch` / `generateSingle` / `toSuperscript` | 按题型出题 / 上标转换 | 进程内公开方法，契约见 contracts.md |
 

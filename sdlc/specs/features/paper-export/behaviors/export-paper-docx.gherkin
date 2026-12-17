@@ -37,7 +37,12 @@ Feature: 试卷导出 — 导出试卷文档
       Then 仅生成口算题文档
       And 不生成旧版文档或答案文件
 
-    Scenario: BH-06 默认导出目录为 C:\口算题
-      Given 用户未更改保存目录
+    Scenario: BH-06 Windows 系统默认导出目录为 C:\口算题
+      Given 用户未更改保存目录且系统为 Windows
       When 用户查看默认导出目录
-      Then 默认导出目录固定为 C:\口算题
+      Then 默认导出目录为 C:\口算题
+
+    Scenario: SC-22 非 Windows 系统默认导出目录为用户主目录下的口算题目录
+      Given 用户未更改保存目录且系统非 Windows
+      When 用户查看默认导出目录
+      Then 默认导出目录为用户主目录下的口算题目录

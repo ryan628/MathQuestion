@@ -1,0 +1,22 @@
+[
+  {
+    "key": "g5_release",
+    "text": "是否确认将交付分支 D-001-fix-spec-semantic-drift 以 --no-ff 合入 main 并完成交付（G5 通过 = 执行合入）？本次仅变更 sdlc/specs/** 27 个规格文档与交付记录，src/ 零改动、无数据库/配置/部署物变更、不需要灰度；G4 已验证通过（T1 逐文件断言 PASS、mvn test 8/8、L2 冷审 F-001/F-002 已修复）；回滚为 revert 收尾提交（如有）+ revert 合并提交，耗时 < 10 分钟、无数据影响。",
+    "recommend": "通过（推荐）：变更与 G4 已验收内容一致、无未审变更夹带、风险低且回滚路径可执行；接受后执行合入 main、收尾账本并归档 backlog，交付完成。",
+    "multiSelect": false,
+    "options": [
+      {
+        "label": "通过（推荐）",
+        "description": "确认上线决策并合入 main：执行 --no-ff 合入与推送，记录 deploy_commit，manifest/backlog 收尾归档。收益：规格真相与代码保持一致；代价：后续若发现规格语义错误需按回滚步骤 revert 或新开缺陷条目。"
+      },
+      {
+        "label": "退回修改",
+        "description": "指出发布计划需调整之处；保持 G5 pending 不执行 merge，需修改 release-plan 后重新提交 G5 审核。"
+      },
+      {
+        "label": "否决 / 暂不上线",
+        "description": "G5 置 rejected，停止不执行 merge；交付分支保留不合并，等待后续重新决策或放弃。"
+      }
+    ]
+  }
+]

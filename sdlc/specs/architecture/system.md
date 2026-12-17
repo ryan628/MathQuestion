@@ -9,14 +9,14 @@
 | 数据库 | 无（单机应用；仅 java.util.prefs.Preferences 存用户导出目录偏好） | — |
 | 缓存 | 无 | — |
 | 消息队列 | 无 | — |
-| 基础设施 | Maven 3.8+ / maven-shade-plugin（fat JAR，主类 com.mathquestion.Launcher）/ maven-surefire-plugin | 3.5.1 / 3.2.2 |
+| 基础设施 | Maven 3.8+ / maven-shade-plugin（fat JAR，主类 com.mathquestion.Launcher）/ maven-surefire-plugin；macOS 打包脚本 `package-mac.sh`（jpackage 构建 `.app`/`.dmg`；缺 `app.icns` 时由 `sips`/`iconutil` 从 `src/main/resources/icons/app.png` 生成仓库根 `app.icns`） | 3.5.1 / 3.2.2 |
 
 ### 核心设计原则
 
 <!-- 约束所有 Feature 设计的顶层原则，前置于细节之前 -->
 
 1. 单机桌面单进程：UI 与出题/导出逻辑同进程直接方法调用，不依赖网络、数据库与外部服务
-2. 题型字典驱动：`QuestionType` 枚举是题型—学期—显示名的单一字典（130 题型 × 18 学期）；`QuestionGenerator.generateSingle` 以单个 switch 按枚举值分发到对应生成方法
+2. 题型字典驱动：`QuestionType` 枚举是题型—学期—显示名的单一字典（133 题型 × 18 学期）；`QuestionGenerator.generateSingle` 以单个 switch 按枚举值分发到对应生成方法
 3. 原生 OpenXML 生成：`DocxGenerator` 手写 ECMA-376 包（`[Content_Types].xml`、`_rels/.rels`、`word/document.xml` 等），不依赖第三方 DOCX 库
 4. 规范数学符号：题面/答案以 Unicode 数学字符表达（上标 `²`、根号 `√`、`±`、`∛`、`π`、`°` 等），严禁程序员字符 `^`（`QuestionGenerator.toSuperscript` 统一转换，单测守护）
 5. 用户偏好本地持久化：导出目录通过 `java.util.prefs.Preferences`（key=`custom_output_dir`）保存，读取失败时回退默认目录
@@ -33,7 +33,7 @@
 │            ui.MainView (BorderPane 单文件 4 页面 + 预览弹窗)     │
 │                  │                                           │
 │                  ▼                                           │
-│            generator.QuestionGenerator (130 题型随机生成)       │
+│            generator.QuestionGenerator (133 题型随机生成)       │
 │                  │ 产出 List<Question>                        │
 │                  ▼                                           │
 │            generator.Exporter ──→ generator.DocxGenerator     │
@@ -42,7 +42,7 @@
 │            文件系统 (输出目录/口算题.docx)                        │
 │            java.util.prefs.Preferences (导出目录偏好)          │
 │                                                              │
-│  model: Grade(18学期) / QuestionType(130题型) / Question       │
+│  model: Grade(18学期) / QuestionType(133题型) / Question       │
 │  util.IconConverter (一次性开发工具，main 入口，不属运行路径)      │
 └──────────────────────────────────────────────────────────────┘
 ```
@@ -64,7 +64,7 @@
 | `com.mathquestion.generator.QuestionGenerator` | 公开方法 3（generateBatch / generateSingle / toSuperscript；另带 seed 构造器） | 同进程 UI / 测试 | 按题型批量或单题生成 `Question`、数字转 Unicode 上标 |
 | `com.mathquestion.generator.Exporter` | 公开方法 2（export / exportPages；另含 record ExportResult 与 main） | 同进程 UI / 测试 | 将分页题目列表导出为 `口算题.docx` 并返回 `ExportResult` |
 | `com.mathquestion.generator.DocxGenerator` | 静态公开方法 6（generateQuestionDocx / generateAnswerDocx / generateQuestionDocxPages / generateAnswerDocxPages / buildMultiPageDocumentXml / buildCellMathXml） | 同进程 Exporter / 测试 | 原生 OpenXML 文档 XML 构建与 DOCX ZIP 写入 |
-| `com.mathquestion.model.*` | Grade（18 枚举值 + 查询）、QuestionType（130 枚举值 + 按学期查询）、Question（不可变值对象） | 全模块 | 业务字典与题目模型 |
+| `com.mathquestion.model.*` | Grade（18 枚举值 + 查询）、QuestionType（133 枚举值 + 按学期查询）、Question（不可变值对象） | 全模块 | 业务字典与题目模型 |
 
 **设计要点**：无跨进程/网络接口；上述公开类方法即本产品全部对外可复用能力（Q8 确认「仅进程内公开 API」）。
 
@@ -115,7 +115,7 @@
 |------------|------|---------|
 | 无数据库 | — | — |
 | `java.util.prefs.Preferences`（用户节点 `MainView` 包） | 持久化用户自定义导出目录（key = `custom_output_dir`） | `MainView.loadSavedOutputDirectory` / `saveOutputDirectory` |
-| 本地文件系统 | 导出产物 `口算题.docx`（默认目录 `Exporter.DEFAULT_EXPORT_DIR = C:\口算题`，首次运行可被用户更改） | `Exporter` / `DocxGenerator` |
+| 本地文件系统 | 导出产物 `口算题.docx`（默认目录 `Exporter.DEFAULT_EXPORT_DIR` 按 OS 解析：Windows `C:\口算题`，其他 `${user.home}/口算题`，首次运行可被用户更改） | `Exporter` / `DocxGenerator` |
 
 无缓存。
 
@@ -123,4 +123,4 @@
 
 | 服务 | 用途 | 接入方式 |
 |------|------|---------|
-| 无 | — | 无网络/外部服务依赖；`java.awt.Desktop.open` 仅委托本机系统默认程序打开文件 |
+| 无 | — | 无网络/外部服务依赖；打开文件：macOS 走 `ProcessBuilder("open", path)`，非 macOS 走 `java.awt.Desktop.open` 委托本机系统默认程序；打开调用抛异常时统一 catch → Alert「打开失败: {原因}（换行）请手动访问: {路径}」 |

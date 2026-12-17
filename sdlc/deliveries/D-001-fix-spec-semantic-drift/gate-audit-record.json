@@ -1,0 +1,91 @@
+{
+  "g2": {
+    "accepted_residuals": [],
+    "validation_probe_verdicts": [
+      { "probe": "L2 冷审 4 条发现（SC-49 异常分支场景 / system.md 统一异常提示 / 措辞过度声明 / scope 逐 AC 映射）已修订回写", "verdict": "not-violates" },
+      { "probe": "F-005：SC-49 未挂入 desktop-paper-flow 步骤 7 behavior 引用 → 已补挂并复验 fixed-attested", "verdict": "not-violates" },
+      { "probe": "criterion-adequacy：中文数字一百三十 / 只补 happy path 不限定非 macOS", "verdict": "not-violates" },
+      { "probe": "feasibility / consistency / adversarial-security 镜头核验", "verdict": "not-violates" }
+    ],
+    "gap_dispositions": [
+      {
+        "gap": "G2 为 hard 门：本 dossier 由 L1/L2 自审产出（无 L3 跨家族外部校准；当前宿主单模型会话）",
+        "disposition": "排除：当前宿主为单模型会话，无跨家族外部模型可做 L3 校准；已执行 L1 机械检查（0 命中）+ L2 独立只读冷审（4 镜头），4 条发现已修订回写、F-005 复验 fixed-attested；该缺口将随 Inline Digest 呈现供 Human 决策"
+      }
+    ],
+    "stop_reason": "lens-exhausted",
+    "passed_as": "normal",
+    "dossier_audit_trail": [
+      { "reason_for_reaudit": "首次产 G2 dossier（含 F-005 有效发现）" },
+      { "reason_for_reaudit": "修复 F-005（SC-49 补挂 desktop-paper-flow 步骤 7 behavior 引用）后重审刷新指纹" }
+    ],
+    "accepted_via": "inline-digest"
+  },
+  "g3": {
+    "accepted_residuals": [],
+    "validation_probe_verdicts": [
+      { "probe": "L2 冷审 4 条发现（T1 验证力度 / src 未改核验 / 26→27 文件数 / T1 落点依据不全）已修订回写", "verdict": "not-violates" },
+      { "probe": "F-001：tasks.md 覆盖场景未说明历史场景差集豁免 → 已补充并复验 fixed-attested", "verdict": "not-violates" },
+      { "probe": "criterion-adequacy：反转学期分布 / 篡改 src 两反例均已由 T1 6 条机械断言拦截", "verdict": "not-violates" },
+      { "probe": "feasibility / consistency / adversarial-security 镜头核验", "verdict": "not-violates" }
+    ],
+    "gap_dispositions": [
+      {
+        "gap": "G3 为 hard 门：本 dossier 由 L1/L2 自审产出（无 L3 跨家族外部校准；当前宿主单模型会话）",
+        "disposition": "排除：当前宿主为单模型会话，无跨家族外部模型可做 L3 校准；已执行 L1 机械检查（0 命中）+ L2 独立只读冷审（4 镜头），4 条发现已修订回写、F-001 复验 fixed-attested；该缺口将随 Inline Digest 呈现供 Human 决策"
+      }
+    ],
+    "stop_reason": "lens-exhausted",
+    "passed_as": "normal",
+    "dossier_audit_trail": [
+      { "reason_for_reaudit": "首次产 G3 dossier（含 F-001 有效发现）" },
+      { "reason_for_reaudit": "修复 F-001（补覆盖场景差集说明）后重审刷新指纹" },
+      { "reason_for_reaudit": "同步设计摘要（T1 6 条机械断言表述）后重审刷新指纹" }
+    ],
+    "accepted_via": "inline-digest"
+  },
+  "g4": {
+    "accepted_residuals": [],
+    "validation_probe_verdicts": [
+      { "probe": "L2 冷审 4 维度：test-coverage / regression-risk / upstream-traceability 均 pass；criterion-adequacy 发现 F-001（T1 断言为存在性/字面量检查，局部语义回退可通过但违反交付目标）", "verdict": "violates" },
+      { "probe": "F-001：T1 强化为逐文件断言（11 个 OS 默认目录承载文档逐一断言 + 全树 C:\\口算题 承载文件白名单闭合；6 个 macOS 打开分支/异常提示承载文档逐文件断言；16 个计数类文档逐文件含新计数；打包说明断言）并归档 t1-static-verify.js → 修复后复跑 T1 PASS、复验 fixed-attested 收敛", "verdict": "not-violates" },
+      { "probe": "旧计数残留反例（130 / 一百三十）：全树 grep 0 违规", "verdict": "not-violates" },
+      { "probe": "feasibility / consistency / adversarial-security 镜头核验", "verdict": "not-violates" }
+    ],
+    "gap_dispositions": [
+      {
+        "gap": "G4 为 hard 门：本 dossier 由 L1/L2 自审产出（无 L3 跨家族外部校准；当前宿主单模型会话）",
+        "disposition": "排除：当前宿主为单模型会话，无跨家族外部模型可做 L3 校准；已执行 L1 机械检查（0 命中）+ L2 独立只读冷审（4 维度），F-001 已修复为逐文件断言并归档脚本、复验 fixed-attested；该缺口将随 Inline Digest 呈现供 Human 决策"
+      }
+    ],
+    "stop_reason": "lens-exhausted",
+    "passed_as": "normal",
+    "dossier_audit_trail": [
+      { "reason_for_reaudit": "首次产 G4 dossier（含 L2 冷审 F-001 有效发现）" },
+      { "reason_for_reaudit": "修复 F-001（T1 强化为逐文件断言 + 归档脚本 + 同步 validation-report/design-digest/tasks）后重审刷新指纹" }
+    ],
+    "accepted_via": "inline-digest"
+  },
+  "g5": {
+    "accepted_residuals": [],
+    "validation_probe_verdicts": [
+      { "probe": "L2 冷审 4 维度：change-summary / upstream-traceability pass；rollback-plan 与 criterion-adequacy 发现 F-001（回滚命令与发布步骤 2/3 的账本收尾冲突）与 F-002（缺灰度策略说明）", "verdict": "violates" },
+      { "probe": "F-001：发布步骤 2/3 明确为 main 上独立提交；回滚步骤改为先 revert 收尾提交（若已执行步骤 2/3）再 revert 合并提交，耗时改 < 10 分钟并纠正状态描述 → 已修复复验 fixed-attested", "verdict": "not-violates" },
+      { "probe": "F-002：新增「灰度策略」段说明纯文档交付无部署物/无运行时变更、不需要灰度策略 → 已修复复验 fixed-attested", "verdict": "not-violates" },
+      { "probe": "feasibility / consistency / adversarial-security 镜头核验", "verdict": "not-violates" }
+    ],
+    "gap_dispositions": [
+      {
+        "gap": "G5 为 hard 门：本 dossier 由 L1/L2 自审产出（无 L3 跨家族外部校准；当前宿主单模型会话）",
+        "disposition": "排除：当前宿主为单模型会话，无跨家族外部模型可做 L3 校准；已执行 L1 机械检查（0 命中）+ L2 独立只读冷审（4 维度），F-001/F-002 已修复复验 fixed-attested；该缺口将随 Inline Digest 呈现供 Human 决策"
+      }
+    ],
+    "stop_reason": "lens-exhausted",
+    "passed_as": "normal",
+    "dossier_audit_trail": [
+      { "reason_for_reaudit": "首次产 G5 dossier（含 L2 冷审 F-001 / F-002 有效发现）" },
+      { "reason_for_reaudit": "修复 F-001 / F-002 并同步 design-digest 后重审刷新指纹" }
+    ],
+    "accepted_via": "inline-digest"
+  }
+}

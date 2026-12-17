@@ -29,7 +29,7 @@ artifacts:
 
 | 文件 | 摘要 |
 |------|------|
-| [behaviors/_index.md](behaviors/_index.md) | 3 Rules, 21 Scenarios（导出试卷文档 / 试卷排版与分页 / 分数的数学排版与答案着色） |
+| [behaviors/_index.md](behaviors/_index.md) | 3 Rules, 22 Scenarios（导出试卷文档 / 试卷排版与分页 / 分数的数学排版与答案着色） |
 | [contracts.md](contracts.md) | 8 条契约索引项（Exporter / DocxGenerator 进程内公开 API）+ 公共数据结构 `ExportResult` + 版式常量 |
 | [algorithms.md](algorithms.md) | 2 算法: 多页 DOCX 文档 XML 构建（ALG-001）、单元格数学内容渲染（ALG-002） |
 | [ui/views/_index.md](ui/views/_index.md) | 本 Feature 无独立前端页面（占位声明） |
@@ -38,7 +38,7 @@ artifacts:
 
 | Scenario（behaviors.gherkin） | 实现位置 |
 |------------------------------|---------|
-| BH-01 ~ BH-06 导出试卷文档（6） | `contracts.md#数据传递契约`（Exporter.export / exportPages / DEFAULT_EXPORT_DIR）+ `generator/Exporter.java` |
+| BH-01 ~ BH-06 导出试卷文档（6） + SC-22 非 Windows 默认导出目录（1） | `contracts.md#数据传递契约`（Exporter.export / exportPages / DEFAULT_EXPORT_DIR）+ `generator/Exporter.java` |
 | BH-07 ~ BH-16 试卷排版与分页（10） | `contracts.md#DOCX-固定文本与版式常量` + `algorithms.md#ALG-001` + `generator/DocxGenerator.java` |
 | BH-17 ~ BH-21 分数的数学排版与答案着色（5） | `contracts.md#DOCX-固定文本与版式常量` + `algorithms.md#ALG-002` + `generator/DocxGenerator.java` |
 
@@ -64,7 +64,7 @@ artifacts:
 |------|------|---------|------|
 | API | `Exporter.export` / `exportPages` / `DEFAULT_EXPORT_DIR` | 试卷导出 | 进程内公开入口 |
 | API | `DocxGenerator.generateQuestionDocx*` / `generateAnswerDocx*` / `buildMultiPageDocumentXml` / `buildCellMathXml` | DOCX 生成 | 进程内公开方法 |
-| 文件产物 | `口算题.docx` | 口算题试卷文档 | 导出到目标目录（默认 `C:\口算题`） |
+| 文件产物 | `口算题.docx` | 口算题试卷文档 | 导出到目标目录（默认目录按 OS 解析：Windows `C:\口算题`，其他 `${user.home}/口算题`） |
 
 ### uses（本功能依赖的资源）
 

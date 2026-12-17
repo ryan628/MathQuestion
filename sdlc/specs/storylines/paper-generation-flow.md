@@ -9,19 +9,19 @@ actors:
   - user
   - system
 created_at: 2026-12-15
-updated_at: 2026-12-15
+updated_at: 2026-12-16
 ---
 
 # Storyline · 中小学口算试卷出卷与导出主线
 
 ## 概述
 
-教师/家长在 MathQuestion 桌面应用中，从 1-9 年级 18 个学期中选择一个学期与 130 种题型之一，设置每页题量、页数与保存目录，由出题引擎随机生成题目、导出为规范排版的 `口算题.docx`，并在界面预览题目与参考答案后打开 Word 文档。
+教师/家长在 MathQuestion 桌面应用中，从 1-9 年级 18 个学期中选择一个学期与 133 种题型之一，设置每页题量、页数与保存目录，由出题引擎随机生成题目、导出为规范排版的 `口算题.docx`，并在界面预览题目与参考答案后打开 Word 文档。
 
 ## Context（可选）
 
 - 用户已启动 MathQuestion 桌面应用（JavaFX 单机应用，无网络与账号）
-- 系统内置苏教版 18 学期 / 130 题型字典
+- 系统内置苏教版 18 学期 / 133 题型字典
 
 ## Trigger（可选）
 
@@ -37,7 +37,7 @@ updated_at: 2026-12-15
 ### 2. 选择题型
 - actor: user
 - behavior: question-generation/grade-term-catalog#BH-04, desktop-ui/select-question-type#BH-05, desktop-ui/select-question-type#BH-06
-- 描述：题型选择页按三列列出该学期的全部题型（130 题型按学期分组）；用户点击某个题型进入参数输入页。
+- 描述：题型选择页按三列列出该学期的全部题型（133 题型按学期分组）；用户点击某个题型进入参数输入页。
 
 ### 3. 设置题量、页数与保存目录
 - actor: user

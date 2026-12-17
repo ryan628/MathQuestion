@@ -7,7 +7,7 @@
 | 类型 | 名称 | 描述 |
 |------|------|------|
 | api | QuestionGenerator.generateBatch | 按题型批量生成指定数量题目 |
-| api | QuestionGenerator.generateSingle | 按题型生成单道题目（130 题型分发） |
+| api | QuestionGenerator.generateSingle | 按题型生成单道题目（133 题型分发） |
 | api | QuestionGenerator.toSuperscript | 数字/文本转规范数学上标字符 |
 | api | QuestionGenerator 构造器 | 默认随机源或指定随机种子 |
 | api | QuestionType.getByGrade | 按学期查询题型列表 |
@@ -23,7 +23,7 @@
 | 类型 | 名称 | 拥有者 | 字段 | 备注 |
 |------|------|-------|------|------|
 | api | `QuestionGenerator.generateBatch(QuestionType type, int count)` | question-generation | 入参 type=题型、count=数量；返回 `List<Question>`（长度 = count） | count=0 返回空列表；无 count 上限校验（调用方负责）；covers: BH-08, BH-10, BH-16 |
-| api | `QuestionGenerator.generateSingle(QuestionType type)` | question-generation | 入参 type=题型；返回 `Question`（算式 + 答案） | 130 题型经 switch 分发生成；type 为 null 时抛 NullPointerException（代码未判空）；covers: BH-09, BH-11 ~ BH-54 |
+| api | `QuestionGenerator.generateSingle(QuestionType type)` | question-generation | 入参 type=题型；返回 `Question`（算式 + 答案） | 133 题型经 switch 分发生成；type 为 null 时抛 NullPointerException（代码未判空）；covers: BH-09, BH-11 ~ BH-54, SC-60 ~ SC-62 |
 | api | `QuestionGenerator.toSuperscript(int n)` / `toSuperscript(String s)` | question-generation | 入参数字或文本；返回上标字符串 | null→空串；`^` 被滤除；其余未映射字符原样保留；covers: BH-55 ~ BH-58 |
 | api | `QuestionGenerator()` / `QuestionGenerator(long seed)` | question-generation | 构造器：默认随机源 / 指定种子 | 相同 seed 的两次批量生成结果逐题一致；covers: BH-14 |
 | api | `QuestionType.getByGrade(Grade grade)` | question-generation | 入参学期；返回 `List<QuestionType>`（不可变列表，仅含该学期题型） | covers: BH-04, BH-05 |
@@ -63,18 +63,18 @@
 | getFullEquation() | string | 返回 `expression + answer` 直接拼接 |
 | toString() | string | 同 getFullEquation() |
 
-### QuestionType（enum，130 个常量）
+### QuestionType（enum，133 个常量）
 
 | 字段 | 类型 | 说明 |
 |------|------|------|
 | grade | Grade | 所属学期（18 学期之一） |
-| name | string | 题型显示名称（130 个常量名称互不相同） |
+| name | string | 题型显示名称（133 个常量名称互不相同） |
 | getGrade() / getName() | — | 读取属性 |
 | getByGrade(Grade) | List<QuestionType> | 返回该学期的不可变题型列表 |
 | toString() | string | 返回 name |
 
-各学期题型数量（130 题型 = 17+15+12+7+7+6+6+6+7+6+6+5+6+6+5+5+4+4）：
-一年级上册 17、一年级下册 15、二年级上册 12、二年级下册 7、三年级上册 7、三年级下册 6、四年级上册 6、四年级下册 6、五年级上册 7、五年级下册 6、六年级上册 6、六年级下册 5、七年级上册 6、七年级下册 6、八年级上册 5、八年级下册 5、九年级上册 4、九年级下册 4。
+各学期题型数量（133 题型 = 17+15+12+7+7+6+6+6+7+6+6+5+6+7+6+6+4+4）：
+一年级上册 17、一年级下册 15、二年级上册 12、二年级下册 7、三年级上册 7、三年级下册 6、四年级上册 6、四年级下册 6、五年级上册 7、五年级下册 6、六年级上册 6、六年级下册 5、七年级上册 6、七年级下册 7、八年级上册 6、八年级下册 6、九年级上册 4、九年级下册 4。
 
 ### Grade（enum，18 个常量）
 
