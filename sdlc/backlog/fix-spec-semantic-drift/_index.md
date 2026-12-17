@@ -5,6 +5,11 @@ status: ready
 priority: P1
 feature_type: cross-feature
 release_branch: main
+fusion_inquiry:
+  who: "Human（verify Step 1.6 初期问询）"
+  at: "2026-12-17"
+  conclusion: "非 fusion 下发"
+  source: "verify Step 1.6 问询回答"
 related_features:
   - question-generation
   - paper-export
