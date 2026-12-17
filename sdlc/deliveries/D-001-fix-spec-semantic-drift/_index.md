@@ -25,7 +25,7 @@ phases:
 gates:
   g1: { type: "hard", status: "passed", decided_at: "2026-12-16" }
   g2: { type: "hard", status: "passed", decided_at: "2026-12-16", pinned_commit: "c0a90705b92d1191f7e5853b7a14787478e9ad7b" }
-  g3: { type: "hard", status: "pending", decided_at: null }
+  g3: { type: "hard", status: "passed", decided_at: "2026-12-17", pinned_commit: "31f7180dea5398e0d08e827d411ca07f90b89b2e" }
   g4: { type: "hard", status: "pending", decided_at: null }
   g5: { type: "soft", status: "pending", decided_at: null }
   storylines_touched: [specs/features/desktop-ui/storylines/desktop-paper-flow.md, specs/storylines/paper-generation-flow.md]
@@ -173,7 +173,7 @@ blockers: []
 **Q2**: 逐条人审（2 个任务 T1/T2 + 3 条 ADR-01/02/03，相对基准 7b0fe6b）：确认已阅读整组且无疑义？
 **A**: 确认阅读整组，无疑义（human_review: confirmed=true, objections=[]）。
 
-**review_id**: b9aba4295d0265e722835d335cc7d88889a3516ea7bd4203ca596704b63209c0
-**reviewed_commit**: 1be677319aca156b0175c26dd07ceb31d00d37c5
+**review_id**: fe2d00aa7f96b0cdf0f90d8efc85c199394a520d9e15165f2d13cfbd7f3bd062
+**reviewed_commit**: 31f7180dea5398e0d08e827d411ca07f90b89b2e
 
 **Decision**: passed — 2026-12-17 09:10
