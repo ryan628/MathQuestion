@@ -1,5 +1,5 @@
 {
-  "gate": "g4",
+  "gate": "g5",
   "slug": "D-001-fix-spec-semantic-drift",
   "layers_run": [
     "L1",
@@ -14,13 +14,13 @@
   "stop_reason": "lens-exhausted",
   "dimension_set": [
     {
-      "name": "test-coverage",
+      "name": "change-summary",
       "taxonomy": [
         "stage-purpose"
       ]
     },
     {
-      "name": "regression-risk",
+      "name": "rollback-plan",
       "taxonomy": [
         "stage-purpose"
       ]
@@ -30,7 +30,8 @@
       "taxonomy": [
         "carry-from:G1",
         "carry-from:G2",
-        "carry-from:G3"
+        "carry-from:G3",
+        "carry-from:G4"
       ]
     },
     {
@@ -43,58 +44,58 @@
   "findings": [
     {
       "id": "F-001",
+      "severity": "major",
+      "lens": "completeness",
+      "artifact_pointer": "sdlc/deliveries/D-001-fix-spec-semantic-drift/release-plan.md",
+      "counterexample": "在 main 执行 `git revert -m 1 <merge-commit>`（恢复合并前的规格文档状态）。",
+      "message": "回滚命令与发布步骤 2/3 冲突：步骤 2 在合并后修改合并新增的交付 _index.md（lifecycle done / deploy_commit），步骤 3 会 git mv 归档 backlog；此后按回滚步骤 1 字面执行 git revert -m 1 <merge-commit> 会对已修改的新增文件产生 modify/delete 冲突，且步骤 2/3 的账本与 backlog 状态不在 revert 范围，回滚后留下 specs 已回退但账本 done/backlog 已归档的不一致状态，与「无数据/状态需要恢复」「< 5 分钟」不符",
+      "disposition": "pending-fix"
+    },
+    {
+      "id": "F-002",
       "severity": "minor",
       "lens": "completeness",
-      "artifact_pointer": "sdlc/deliveries/D-001-fix-spec-semantic-drift/validation-report-df-20261217-1013.md",
-      "counterexample": "- 关键规格词齐全：`${user.home}/口算题`、`ProcessBuilder(\"open\", path)`、`打开失败: {原因}`、`package-mac.sh`（`kwOk=true`）",
-      "message": "T1 断言 6 只检查四个关键规格词在 sdlc/specs 全树存在性、断言 4 只 grep 字面量旧计数、断言 5 只核场景总数，未对承载新规则的各文档逐文件断言：对已改动文件做局部语义回退（如把 concepts/paper.md 默认导出目录改回固定 C:\\口算题、删改 macOS 打开分支文字）仍可通过 T1 6/6 与 T2 8/8，验收存在局部语义变异缺口；且 T1 脚本未随交付归档",
-      "disposition": "fixed-mechanical"
+      "artifact_pointer": "sdlc/deliveries/D-001-fix-spec-semantic-drift/release-plan.md",
+      "counterexample": "本交付无部署物，不调用部署 skill、不执行线上部署（部署由 CI/CD 接管；无前后端改动）。",
+      "message": "缺少显式的灰度发布策略或「为何不需要灰度」说明（checkpoint rollback-plan 维度要求）；当前仅在部署相关句中隐含无部署物/无运行时变更，未正面回应灰度策略",
+      "disposition": "pending-fix"
     }
   ],
   "residual": [],
   "validation_probe": [
     {
-      "probe": "L2 冷审 test-coverage：src/src-test 相对 7b0fe6b 零 diff、specs 27 文件、QuestionType 133 枚举逐学期分布一致、场景计数 62/22/49、surefire 8/8 均独立复算属实",
-      "target": "sdlc/deliveries/D-001-fix-spec-semantic-drift/validation-report-df-20261217-1013.md",
+      "probe": "L2 冷审 change-summary：Summary 具备变更摘要/风险等级/预计影响/回滚方案；4 项变更与 scope US-01~US-03 逐项对应；27 文件与 T1/T2 数字和 validation-report 一致",
+      "target": "sdlc/deliveries/D-001-fix-spec-semantic-drift/release-plan.md",
       "verdict": "not-violates",
-      "rationale": "T1/T2 实测数字与仓库事实一致，test_surface:none 豁免语义与 ADR-02 一致"
+      "rationale": "变更内容与已验收交付一致，无矛盾"
     },
     {
-      "probe": "L2 冷审 regression-risk：跨 Feature 回归以全量 mvn test 8/8 共享基线替代，src 零改动；8 用例未覆盖 MainView 但本交付不触碰产品代码",
-      "target": "sdlc/deliveries/D-001-fix-spec-semantic-drift/validation-report-df-20261217-1013.md",
-      "verdict": "not-violates",
-      "rationale": "回归覆盖缺口不构成本次交付的回归风险，报告已透明说明共享基线"
-    },
-    {
-      "probe": "L2 冷审 upstream-traceability：scope AC 映射的行为类 AC 均落地 gherkin/contracts/index，27 个文件与 AC 点名路径逐一吻合；CLAUDE.md 旧计数为显式不包含项",
-      "target": "sdlc/deliveries/D-001-fix-spec-semantic-drift/validation-report-df-20261217-1013.md",
-      "verdict": "not-violates",
-      "rationale": "无静默漏验；SC-49 计数变化已在 scope.md 与 ADR-03 显式说明"
-    },
-    {
-      "probe": "L2 冷审 criterion-adequacy 反例：局部语义回退（concepts/paper.md 默认目录改回固定 C:\\口算题 / 删改 macOS 打开分支文字）可通过旧版 T1 全部断言但违反 US-02 AC-3、US-03 AC-1",
-      "target": "sdlc/deliveries/D-001-fix-spec-semantic-drift/validation-report-df-20261217-1013.md",
+      "probe": "L2 冷审 rollback-plan / criterion-adequacy 反例：发布后步骤 2 修改合并新增的交付 _index.md、步骤 3 归档 backlog，随后按回滚步骤字面 git revert -m 1 <merge-commit> 触发 modify/delete 冲突且账本/backlog 回退不一致",
+      "target": "sdlc/deliveries/D-001-fix-spec-semantic-drift/release-plan.md",
       "verdict": "violates",
-      "rationale": "有效发现 F-001，已修复：T1 强化为逐文件断言（11 个 OS 默认目录承载文档逐一断言且全树 C:\\口算题 承载文件白名单闭合；6 个 macOS 打开分支/异常提示承载文档逐文件断言；16 个计数类文档逐文件含新计数；打包说明断言），并归档脚本 t1-static-verify.js；修复后复跑 T1 PASS（failed=0），上述反例将被断言⑤/⑥拦截"
+      "rationale": "有效发现 F-001：需明确收尾提交为独立可 revert 提交并按「先 revert 收尾提交（如已执行）再 revert 合并提交」顺序回滚，修正耗时常数与状态描述"
     },
     {
-      "probe": "旧计数残留反例：只改 130 而遗漏中文「一百三十」或引入旧计数",
-      "target": "sdlc/specs/features/question-generation/behaviors/grade-term-catalog.gherkin",
+      "probe": "L2 冷审 rollback-plan：缺少显式灰度发布策略或为何不需要的说明",
+      "target": "sdlc/deliveries/D-001-fix-spec-semantic-drift/release-plan.md",
+      "verdict": "violates",
+      "rationale": "有效发现 F-002：需新增「灰度策略」段明确说明纯文档交付无部署物/无运行时变更，不需要灰度策略"
+    },
+    {
+      "probe": "L2 冷审 upstream-traceability：G1 scope / G2 behaviors / G3 contracts / G4 validation 均反映；合并范围仅交付分支 --no-ff 合入 main，src 与 src/test 零 diff，无未审变更夹带",
+      "target": "sdlc/deliveries/D-001-fix-spec-semantic-drift/release-plan.md",
       "verdict": "not-violates",
-      "rationale": "T1 已 grep 全树「130」与「一百三十」非「一百三十三」形态，0 违规"
+      "rationale": "发布物与全链已验收成果一致"
     }
   ],
   "gaps": [
-    "G4 为 hard 门：本 dossier 由 L1/L2 自审产出（无 L3 跨家族外部校准；当前宿主单模型会话）"
+    "G5 为 hard 门：本 dossier 由 L1/L2 自审产出（无 L3 跨家族外部校准；当前宿主单模型会话）"
   ],
   "dossier_audit_trail": [
     {
-      "reason_for_reaudit": "首次产 G4 dossier（含 L2 冷审 F-001 有效发现）"
-    },
-    {
-      "reason_for_reaudit": "修复 F-001（T1 强化为逐文件断言 + 归档脚本 t1-static-verify.js + 同步 validation-report/design-digest/tasks）后重审刷新指纹"
+      "reason_for_reaudit": "首次产 G5 dossier（含 L2 冷审 F-001 / F-002 有效发现）"
     }
   ],
   "produced_by": "dc-qualify-audit",
-  "derived_from_artifact_hash": "ce3f96e7caeb655eee6d995c850b54417471923bf619565cfb4806940ae1d5f1"
+  "derived_from_artifact_hash": "114b033fade2b4827987ca558220b3aa824b3db0e35694ac88a1a3b4681f1252"
 }

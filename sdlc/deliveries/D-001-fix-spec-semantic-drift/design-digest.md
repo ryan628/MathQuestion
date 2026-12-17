@@ -68,7 +68,19 @@
 ## 8. 发布要点 `[deliver]`
 <!-- review-section: release -->
 
-<!-- placeholder:deliver — 发布什么、谁受影响、先满足哪些条件、失败后怎样恢复及恢复的代价，派生自 release-plan；未满足条件保持可见 -->
+**发布什么**：仅 `sdlc/specs/**` 27 个规格文档追平已合并代码（题型 133、默认导出目录按 OS 解析、macOS 打开分支与异常提示、macOS 打包说明），不改产品代码（`src/` 零 diff），运行时零影响。
+
+**谁受影响**：无运行时用户影响；后续读 `sdlc/specs/` 做交付/验收的维护者与 AI 协作者获得与代码一致的规格真相。
+
+**先满足哪些条件**：
+- 已完成：G4 通过（验证报告 `validation-report-df-20261217-1013.md`；T1 6 组逐文件断言 PASS、T2 `mvn test` 8/8 PASS；L2 冷审 F-001 已修复）；ops-checklist 收口 `has_ops_actions: false`（无运维侧上线动作）；无数据库/配置变更；无部署物。
+- 待确认：G5 Human 确认合入 main（本页决策）。
+
+**失败后怎样恢复及代价**：合并后发现规格语义错误 → 若已执行收尾账本/backlog 提交，先 `git revert` 收尾提交，再 `git revert -m 1 <merge-commit>` 撤销合并并推送 main；无数据库/线上状态需恢复，耗时 < 10 分钟；若需修正而非回滚，按正常 SDLC 新开缺陷条目处理。
+
+**灰度发布**：不需要——纯规格文档变更（`src/` 零 diff、无部署物、无运行时行为变更），无分批放量对象，合并推送即更新文档真相层。
+
+**发布方式**：G5 通过后 feature branch `D-001-fix-spec-semantic-drift` `--no-ff` 合入 `main` 并推送；收尾账本、backlog 归档作为 main 上独立提交；不调用部署 skill、不执行线上部署（部署由 CI/CD 接管，本交付无部署物）。
 
 ---
 
