@@ -1,12 +1,15 @@
 ---
 slug: feat-grade-mixed-quiz
-status: collected
+status: triaged
 priority: P2
 feature_type: functional
 created_at: 2026-12-17
 updated_at: 2026-12-17
 intake_skipped: true
 knowledge_capture_backlog: null
+impact_analysis:
+  features: [question-generation, desktop-ui]
+  complexity: 小 Feature
 ---
 
 # 新增年级综合出题
