@@ -27,7 +27,7 @@
 </style>
 </head>
 <body>
-<div class="tip">proposal = 本次交付改后效果（红框 = 改动点）。MOD-1 年级标签如实为「七年级综合」并去掉题型标签；MOD-2 新增「关闭年级综合」开关（位置待 G2 确认）；MOD-3 结果页标签同步如实；MOD-4 文件名/文档标题如实。点「关闭年级综合」可看关闭后的回落。</div>
+<div class="tip">proposal = 本次交付改后效果（红框 = 改动点）。MOD-1 年级标签如实为「七年级综合」并去掉题型标签；MOD-2 新增「关闭年级综合」开关（标签正下方，G2 已确认）；MOD-3 结果页标签同步如实；MOD-4 文件名/文档标题如实；MOD-5 综合模式下「返 回」/ESC 回首页并关闭综合模式（G2 已确认）。点「关闭年级综合」或「返 回」可看回落。</div>
 <div class="tabs"><button class="on" onclick="go('s1',this)">综合模式·输入页</button><button onclick="go('s2',this)">综合模式·结果页</button><button onclick="go('s3',this)">点关闭后·首页</button></div>
 
 <div id="s1" class="win scr on">
@@ -47,7 +47,7 @@
       <div style="margin-top:10px"><label style="display:inline"><input type="checkbox" checked> 同时导出答案</label></div>
     </div>
   </div>
-  <div class="btns"><button class="p">确  定</button><button>返  回</button></div>
+  <div class="btns"><button class="p">确  定</button><button class="mod" data-mod="MOD-5" onclick="go('s3',document.querySelectorAll('.tabs button')[2])">返  回</button></div>
 </div>
 
 <div id="s2" class="win scr">

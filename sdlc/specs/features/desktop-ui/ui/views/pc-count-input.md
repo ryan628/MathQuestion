@@ -84,12 +84,12 @@
 | 按钮 | 触发 | data-testid | 确认弹窗 | 显示条件 | 禁用条件 |
 |------|------|-------------|---------|---------|---------|
 | 确 定 | 校验后 executeGenerate() → 导出 → showResultPage() | `-` | 否（失败时 Alert） | 始终 | 无 |
-| 返 回 | showTypeSelectionPage() | `-` | 否 | 始终 | 无 |
+| 返 回 | 单学期：showTypeSelectionPage()；综合模式：`gradeMixedMode=false` → showHomePage()（covers: SC-56） | `-` | 否 | 始终 | 无 |
 | 关闭年级综合 | gradeMixedMode=false → 返回学期选择页（首页） | `-` | 否 | 仅 `gradeMixedMode=true` | 无 |
 | 更改目录... | DirectoryChooser → saveOutputDirectory() | `-` | 否 | 始终 | 无 |
 | 预设题量/页数芯片 | 写入对应输入框 | `-` | 否 | 始终 | 无 |
 | 键盘 ENTER | 触发「确 定」 | `-` | 否 | 始终 | 无 |
-| 键盘 ESC | 触发「返 回」 | `-` | 否 | 始终 | 无 |
+| 键盘 ESC | 触发「返 回」（综合模式同样关闭综合模式并回首页） | `-` | 否 | 始终 | 无 |
 
 **操作语义**:
 
