@@ -12,7 +12,7 @@ extensions: []
 
 | 条目 | 状态 | 优先级 | 描述 |
 |------|------|--------|------|
-| [feat-answer-docx/](feat-answer-docx/) | triaged | P2 | 新增答案.docx |
+| [feat-answer-docx/](feat-answer-docx/) | ready | P2 | 新增答案.docx（含按年级命名） |
 | [feat-grade-mixed-quiz/](feat-grade-mixed-quiz/) | triaged | P2 | 新增年级综合出题 |
 
 ## Archive
