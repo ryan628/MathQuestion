@@ -40,6 +40,7 @@ public class MainView extends BorderPane {
     private QuestionType selectedType;
     private int questionsPerPage = 100; // 默认 100 题
     private int pageCount = 1;          // 默认 1 页
+    private boolean exportAnswer = false;
     private File outputDirectory = loadSavedOutputDirectory();
     private List<List<Question>> lastGeneratedPages;
     private Exporter.ExportResult lastExportResult;
@@ -375,10 +376,15 @@ public class MainView extends BorderPane {
         HBox dirBox = new HBox(10, dirLabel, changeDirBtn);
         dirBox.setAlignment(Pos.CENTER_LEFT);
 
+        CheckBox exportAnswerCheck = new CheckBox("同时导出答案");
+        exportAnswerCheck.setSelected(exportAnswer);
+        exportAnswerCheck.setStyle("-fx-font-size: 13px; -fx-text-fill: #2D3748;");
+        exportAnswerCheck.selectedProperty().addListener((obs, oldV, newV) -> exportAnswer = newV);
+
         rightInput.getChildren().addAll(
                 inputPrompt, countField, chipsBox,
                 pagePrompt, pageField, pageChipsBox,
-                summaryLabel, dirBox
+                summaryLabel, dirBox, exportAnswerCheck
         );
 
         mainContent.getChildren().addAll(leftInfo, rightInput);
@@ -448,7 +454,7 @@ public class MainView extends BorderPane {
                 this.lastGeneratedPages.add(pageQs);
             }
 
-            this.lastExportResult = Exporter.exportPages(outputDirectory, selectedGrade, selectedType, lastGeneratedPages);
+            this.lastExportResult = Exporter.exportPages(outputDirectory, selectedGrade, selectedType, lastGeneratedPages, exportAnswer);
             showResultPage();
         } catch (Exception ex) {
             showAlert("导出文件失败: " + ex.getMessage());
@@ -504,7 +510,7 @@ public class MainView extends BorderPane {
         VBox fileCard = new VBox(8);
         fileCard.setStyle("-fx-background-color: #F8F9FA; -fx-padding: 12 16; -fx-border-color: #CBD5E0; -fx-border-radius: 6;");
 
-        Label fDocx = new Label("📘 口算题.docx (标准 Word 试卷排版)");
+        Label fDocx = new Label("📘 " + lastExportResult.questionDocx().getName() + " (标准 Word 试卷排版)");
         fDocx.setStyle("-fx-font-size: 14px; -fx-text-fill: #1A365D; -fx-font-weight: bold;");
 
         Label fPath = new Label("保存路径: " + lastExportResult.questionDocx().getAbsolutePath());
@@ -512,6 +518,15 @@ public class MainView extends BorderPane {
         fPath.setWrapText(true);
 
         fileCard.getChildren().addAll(fDocx, fPath);
+
+        if (lastExportResult.answerDocx() != null) {
+            Label aDocx = new Label("📗 " + lastExportResult.answerDocx().getName() + " (配套参考答案)");
+            aDocx.setStyle("-fx-font-size: 14px; -fx-text-fill: #22543D; -fx-font-weight: bold; -fx-padding: 6 0 0 0;");
+            Label aPath = new Label("保存路径: " + lastExportResult.answerDocx().getAbsolutePath());
+            aPath.setStyle("-fx-font-size: 11px; -fx-text-fill: #718096;");
+            aPath.setWrapText(true);
+            fileCard.getChildren().addAll(aDocx, aPath);
+        }
 
         // Word 核心打开按钮 (大号醒目，文字完整)
         Button openDocxBtn = new Button("📄 在 Word 中打开试卷 (DOCX)");
@@ -530,7 +545,17 @@ public class MainView extends BorderPane {
         openFolderBtn.setPrefHeight(38);
         openFolderBtn.setOnAction(e -> openFileInDesktop(outputDirectory));
 
-        rightBox.getChildren().addAll(fileHeader, fileCard, openDocxBtn, openFolderBtn);
+        rightBox.getChildren().addAll(fileHeader, fileCard, openDocxBtn);
+        if (lastExportResult.answerDocx() != null) {
+            Button openAnswerBtn = new Button("📗 在 Word 中打开答案 (DOCX)");
+            openAnswerBtn.getStyleClass().add("button-classic");
+            openAnswerBtn.setPrefWidth(320);
+            openAnswerBtn.setMinWidth(300);
+            openAnswerBtn.setPrefHeight(38);
+            openAnswerBtn.setOnAction(e -> openFileInDesktop(lastExportResult.answerDocx()));
+            rightBox.getChildren().add(openAnswerBtn);
+        }
+        rightBox.getChildren().add(openFolderBtn);
 
         mainContent.getChildren().addAll(leftInfo, rightBox);
 
