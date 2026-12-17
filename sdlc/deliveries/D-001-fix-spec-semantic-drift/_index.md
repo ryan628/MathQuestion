@@ -27,7 +27,7 @@ gates:
   g2: { type: "hard", status: "passed", decided_at: "2026-12-16", pinned_commit: "c0a90705b92d1191f7e5853b7a14787478e9ad7b" }
   g3: { type: "hard", status: "passed", decided_at: "2026-12-17", pinned_commit: "31f7180dea5398e0d08e827d411ca07f90b89b2e" }
   g4: { type: "hard", status: "passed", decided_at: "2026-12-17", pinned_commit: "5e29e1dd2a90f56839942c8cab2df37e6419d227", review_doc: validation-report-df-20261217-1013.md }
-  g5: { type: "soft", status: "pending", decided_at: null }
+  g5: { type: "soft", status: "passed", decided_at: "2026-12-17", pinned_commit: "ee4732e42945ed610f30998aac9bfdbf5b4420fa", review_doc: release-plan.md }
   storylines_touched: [specs/features/desktop-ui/storylines/desktop-paper-flow.md, specs/storylines/paper-generation-flow.md]
 test_surface: none
 test_surface_reason: "纯规格文档追平交付（仅编辑 sdlc/specs/** 文档），无产品源码/API/UI 运行时实现变更"
@@ -179,7 +179,7 @@ blockers: []
 <!-- change-ledger:begin -->
 ## 本交付变更清单
 
-> `046321d...9212272` @ 2026-12-17 · 机械派生，手工编辑会被覆盖
+> `046321d...ee4732e` @ 2026-12-17 · 机械派生，手工编辑会被覆盖
 
 **specs 变更**：
 
@@ -217,30 +217,31 @@ blockers: []
 
 | 变更 | 文件 |
 |------|------|
-| 新增 | [attest-execution.jsonl](attest-execution.jsonl)（未提交） <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/attest-execution.jsonl --> |
-| 新增 | [audit-dossier.json](audit-dossier.json)（未提交） <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/audit-dossier.json --> |
+| 新增 | [attest-execution.jsonl](attest-execution.jsonl) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/attest-execution.jsonl --> |
+| 新增 | [audit-dossier.json](audit-dossier.json) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/audit-dossier.json --> |
 | 新增 | [code-review-report.md](code-review-report.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/code-review-report.md --> |
 | 新增 | [contracts.md](contracts.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/contracts.md --> |
 | 新增 | [decisions.md](decisions.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/decisions.md --> |
 | 新增 | [design-digest.md](design-digest.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/design-digest.md --> |
-| 新增 | [gate-audit-record.json](gate-audit-record.json)（未提交） <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate-audit-record.json --> |
-| 新增 | [gate-events.md](gate-events.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate-events.md --> |
+| 新增 | [gate-audit-record.json](gate-audit-record.json) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate-audit-record.json --> |
+| 新增 | [gate-events.md](gate-events.md)（未提交） <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate-events.md --> |
 | 新增 | [gate-review-g2.html](gate/gate-review-g2.html) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/gate-review-g2.html --> |
 | 新增 | [gate-review-g2.md](gate/gate-review-g2.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/gate-review-g2.md --> |
 | 新增 | [gate-review-g3.html](gate/gate-review-g3.html) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/gate-review-g3.html --> |
 | 新增 | [gate-review-g3.md](gate/gate-review-g3.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/gate-review-g3.md --> |
 | 新增 | [gate-review-g4.html](gate/gate-review-g4.html) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/gate-review-g4.html --> |
 | 新增 | [gate-review-g4.md](gate/gate-review-g4.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/gate-review-g4.md --> |
-| 新增 | [gate-review-g5.md](gate/gate-review-g5.md)（未提交） <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/gate-review-g5.md --> |
+| 新增 | [gate-review-g5.html](gate/gate-review-g5.html)（未提交） <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/gate-review-g5.html --> |
+| 新增 | [gate-review-g5.md](gate/gate-review-g5.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/gate-review-g5.md --> |
 | 新增 | [index.html](gate/index.html) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/index.html --> |
 | 新增 | [questions-g2.json](gate/questions-g2.json) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/questions-g2.json --> |
 | 新增 | [questions-g3.json](gate/questions-g3.json) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/questions-g3.json --> |
 | 新增 | [questions-g4.json](gate/questions-g4.json) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/questions-g4.json --> |
-| 新增 | [questions-g5.json](gate/questions-g5.json)（未提交） <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/questions-g5.json --> |
+| 新增 | [questions-g5.json](gate/questions-g5.json) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/questions-g5.json --> |
 | 新增 | [ops-checklist.md](ops-checklist.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/ops-checklist.md --> |
 | 新增 | [release-plan.md](release-plan.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/release-plan.md --> |
 | 新增 | [scope.md](scope.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/scope.md --> |
-| 新增 | [sources-audit.md](sources-audit.md)（未提交） <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/sources-audit.md --> |
+| 新增 | [sources-audit.md](sources-audit.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/sources-audit.md --> |
 | 新增 | [t1-static-verify.js](t1-static-verify.js) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/t1-static-verify.js --> |
 | 新增 | [tasks.md](tasks.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/tasks.md --> |
 | 新增 | [validation-report-df-20261217-1013.md](validation-report-df-20261217-1013.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/validation-report-df-20261217-1013.md --> |
@@ -291,12 +292,12 @@ blockers: []
 
 **Decision**: passed — 2026-12-17 11:11
 
-### G5 Review — 2026-12-17 13:41
+### G5 Review — 2026-12-17 13:50
 
-**Q1**: 是否确认将交付分支 D-001-fix-spec-semantic-drift 以 --no-ff 合入 main 并完成交付（G5 通过 = 执行合入）？本次仅变更 sdlc/specs/** 27 个规格文档与交付记录，src/ 零改动、无数据库/配置/部署物变更、不需要灰度；G4 已验证通过（T1 逐文件断言 PASS、mvn test 8/8、L2 冷审 F-001/F-002 已修复）；回滚为 revert 收尾提交（如有）+ revert 合并提交，耗时 < 10 分钟、无数据影响。
-**A**: 通过（推荐）—— 变更与 G4 已验收内容一致、无未审变更夹带、风险低且回滚路径可执行。
+**Q1**: 修订版确认（目标提交 ee4732e）：是否确认将交付分支 D-001-fix-spec-semantic-drift 以 --no-ff 合入 main 并完成交付（G5 通过 = 执行合入）？相较首次审核（13:41 已答通过，因 `g5-ddl-reconcile` 拦截后补登 `algorithms.md` DDL 信号「误报否决」留痕并重新渲染）仅新增 `ops-checklist.md` 误报否决登记与发布前条件说明，其余内容与风险不变（仅 27 个规格文档 + 交付记录，src/ 零 diff、无部署物、不需要灰度、回滚 < 10 分钟）。
+**A**: 通过（推荐）—— 变更与 G4 已验收内容一致、DDL 信号已误报否决留痕、无未审变更夹带、风险低且回滚路径可执行。
 
-**review_id**: 111e8d337912acd592465b0a2c391103b3a8ff46f3cee5fdb118264504441aab
-**reviewed_commit**: 563673261589ed3dc4f3e0437f06badce4d61ea9
+**review_id**: 5f6a594d483c0249912800133b6b6825b9854f34615c65404dcedd65848df96b
+**reviewed_commit**: ee4732e42945ed610f30998aac9bfdbf5b4420fa
 
-**Decision**: passed — 2026-12-17 13:41
+**Decision**: passed — 2026-12-17 13:50
