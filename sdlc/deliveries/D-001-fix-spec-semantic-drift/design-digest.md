@@ -54,7 +54,16 @@
 ## 7. 验证结论 `[verify]`
 <!-- review-section: verification -->
 
-<!-- placeholder:verify — 对照约定写实际结果、实测环境与证据链接、失败项及未验证范围会影响什么，派生自 validation-report；历史结果不算本轮执行 -->
+**结论**：通过（df 本机验证，无 TC 分母；`test_surface: none` 纯规格文档交付）。详细证据见 `validation-report-df-20261217-1013.md`。
+
+| 验证项 | 实测环境/命令 | 结果 | 证据锚点 |
+|---|---|---|---|
+| T1 静态一致性核验 | 2026-12-17 10:13 本机 node 脚本（git diff / 枚举计数 / specs grep / behaviors 计数 / 关键字） | 6/6 断言 PASS，退出码 0 | `validation-report-df-20261217-1013.md`「当前 Feature 验证」§1 |
+| T2 回归基线 | 2026-12-17 10:13 本机 `mvn test` | `Tests run: 8, Failures: 0, Errors: 0` / `BUILD SUCCESS` | `validation-report-df-20261217-1013.md`「当前 Feature 验证」§2 |
+
+- 失败项：无（loop_count=0，Flaky 0）。
+- 反向追溯：轴一无多余实现（`src/` + `src/test/` 相对 `7b0fe6b` 零 diff）；轴二判定单元 0 条（本交付无产品源码改动，改动全在 `sdlc/specs/**` 规格层）。
+- 未验证范围及影响：无部署环境与 API/UI 运行时测试面（纯文档交付）；Step 3.7 本地 UI 已询问 Human 并选择跳过，以 T1 静态核对 + Human G4 规格差异审查替代。无遗留缺口；`CLAUDE.md` 等仓库说明旧计数仍不在本次范围（见 §5）。
 
 ## 8. 发布要点 `[deliver]`
 <!-- review-section: release -->

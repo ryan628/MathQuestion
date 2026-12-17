@@ -15,8 +15,8 @@ lifecycle: "in_progress"
 phases:
   define: done
   design: done
-  implement: pending
-  verify: pending
+  implement: done
+  verify: done
   deliver: pending
   define_summary:
     behaviors_generated: ["BH-08","BH-09","BH-10","BH-11","BH-12","BH-13","BH-14","BH-15","BH-16","BH-01","BH-02","BH-03","BH-04","BH-05","BH-06","BH-07","BH-25","BH-26","BH-27","BH-28","BH-29","BH-30","BH-31","BH-32","BH-33","BH-34","BH-35","BH-36","BH-37","BH-38","BH-39","BH-40","BH-41","BH-42","BH-43","BH-44","BH-45","BH-46","BH-47","BH-48","BH-49","BH-50","BH-51","BH-52","BH-53","BH-54","SC-60","SC-61","SC-62","BH-17","BH-18","BH-19","BH-20","BH-21","BH-22","BH-23","BH-24","BH-55","BH-56","BH-57","BH-58","BH-59","BH-07","BH-08","BH-09","BH-10","BH-11","BH-12","BH-13","BH-14","BH-15","BH-16","BH-17","BH-18","BH-19","BH-20","BH-21","BH-01","BH-02","BH-03","BH-04","BH-05","BH-06","SC-22","BH-43","BH-44","BH-45","BH-46","BH-47","BH-21","BH-22","BH-23","BH-24","BH-25","BH-26","SC-48","SC-49","BH-27","BH-28","BH-29","BH-09","BH-10","BH-11","BH-12","BH-13","BH-14","BH-15","BH-16","BH-17","BH-18","BH-19","BH-20","BH-38","BH-39","BH-40","BH-41","BH-42","BH-30","BH-31","BH-32","BH-33","BH-34","BH-35","BH-36","BH-37","BH-01","BH-02","BH-03","BH-04","BH-05","BH-06","BH-07","BH-08"]
@@ -53,7 +53,7 @@ artifacts:
     path: tasks.md
     role: 任务计划（Design 阶段尾声）
   validation_report:
-    path: validation-report.md
+    path: validation-report-df-20261217-1013.md
     role: 验收报告（Verify 阶段，G4 前固化）
   release_plan:
     path: release-plan.md
@@ -71,6 +71,43 @@ implementation:
     traps: "5/5"
     critical: 0
     report_path: code-review-report.md
+verification:
+  loop_count: 0
+  loop_history: []
+  flaky: []
+  traceability:
+    behaviors_total: 133
+    behaviors_covered: 133
+    extension_tc_total: 0
+    extension_tc_run: 0
+    excess_code: false
+    spec_sync:
+      status: complete
+      units_total: 0
+      synced: 0
+      drift: 0
+      no_sync: 0
+      spec_missing: 0
+      closed: true
+      base_ref: "7b0fe6b"
+      note: "本交付仅改 sdlc/specs/** 27 个文档，src/ 与 src/test/ 零 diff，无产品源码改动判定单元"
+  stages:
+    - stage: 1
+      env: df
+      api_pass_rate: "N/A"
+      ui_pass_rate: "N/A"
+      regression_pass_rate: "N/A"
+      released: true
+      release_reason: "test_surface: none 纯规格文档交付；T1 静态一致性核验 6/6 + T2 mvn test 8/8 承担验收"
+      report: validation-report-df-20261217-1013.md
+    - stage: 2
+      env: tf
+      api_pass_rate: "N/A"
+      ui_pass_rate: "N/A"
+      regression_pass_rate: "N/A"
+      released: true
+      release_reason: "无部署环境的纯规格文档交付；系统验收即 Human G4 对 validation-report 与规格差异的审查"
+      report: validation-report-df-20261217-1013.md
 checkpoint:
   current_task: "done"
   current_phase: "done"
@@ -98,7 +135,7 @@ blockers: []
 - [scope.md](scope.md) — 交付范围（G1 审查）
 - [decisions.md](decisions.md) — 技术决策（G3 审查）
 - [tasks.md](tasks.md) — 任务计划
-- [validation-report.md](validation-report.md) — 验收报告（G4 审查）
+- [validation-report-df-20261217-1013.md](validation-report-df-20261217-1013.md) — 验收报告（G4 审查）
 - [release-plan.md](release-plan.md) — 发布计划（G5 审查）
 
 ---
