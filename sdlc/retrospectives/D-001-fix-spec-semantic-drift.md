@@ -1,12 +1,12 @@
 ---
 delivery: "D-001-fix-spec-semantic-drift"
 created_at: "2026-12-16"
-phases_appended: [define, design, implement, verify]
+phases_appended: [define, design, implement, verify, deliver]
 dimensions:
   verify_safety_net: N/A
   spec_gap_test_value: 已填
   flow_blockage: N/A
-  experience: 待累积
+  experience: 已填
 ---
 
 # 正向防护网复盘：D-001-fix-spec-semantic-drift
@@ -60,4 +60,7 @@ dimensions:
 <!-- 来源阶段：deliver 收口。frontmatter 键：experience -->
 <!-- 本 Delivery 对话中产生的可复用经验 / 教训，直接落此处（不分流 sdlc/lessons/）。确无新经验须显式声明。-->
 
-**待累积**
+[deliver] 本 Delivery 沉淀的 2 条可复用经验：
+- **规格追平类交付的机械核验要“逐文件断言 + 脚本归档”**：只检查关键词在整棵规格树里“存在”、或只 grep 旧字面量，会放过单文档局部语义回退（G4 冷审 F-001 构造的反例：把 `concepts/paper.md` 默认目录改回固定路径仍能通过旧 T1）。教训：把承载同一规则的文档列成白名单，逐文件断言新表述并做“白名单闭合”（全树出现旧线索的文件都必须在白名单内），脚本归档进交付目录可复跑。
+- **旧值清理要覆盖中文数字与代码行号片段**：grep「130」会命中行号 `1300-1520` 这类非语义片段，中文计数「一百三十」也可能与「一百三十三」混在一起；断言要精确排除这两类噪声，避免误报与漏报。
+- （流程经验）G4/G5 类门禁审核前先确认 gate-review 正文不链接 `_index.md`（否则 `_index.md` 被冻结为 evidence，随后写 Q&A/状态会自破哈希被拦）；子 agent 派发尽量明确范围并要求尽快收束，避免长耗时搜索。
