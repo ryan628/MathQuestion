@@ -14,7 +14,7 @@ features_affected:
 lifecycle: "in_progress"
 phases:
   define: done
-  design: pending
+  design: done
   implement: pending
   verify: pending
   deliver: pending
@@ -164,3 +164,16 @@ blockers: []
 **reviewed_commit**: c0a90705b92d1191f7e5853b7a14787478e9ad7b
 
 **Decision**: passed — 2026-12-16 15:40
+
+### G3 Review — 2026-12-17 09:10
+
+**Q1**: 纯规格文档追平的 Design 方案（历史 BH 编号不重排 + 新场景续编 SC 编号；test_surface: none 以静态核对 + mvn test 回归验收；G2 冷审补充 SC-49）是否可行、可作为 Implement 蓝图？
+**A**: 通过（推荐）。
+
+**Q2**: 逐条人审（2 个任务 T1/T2 + 3 条 ADR-01/02/03，相对基准 7b0fe6b）：确认已阅读整组且无疑义？
+**A**: 确认阅读整组，无疑义（human_review: confirmed=true, objections=[]）。
+
+**review_id**: b9aba4295d0265e722835d335cc7d88889a3516ea7bd4203ca596704b63209c0
+**reviewed_commit**: 1be677319aca156b0175c26dd07ceb31d00d37c5
+
+**Decision**: passed — 2026-12-17 09:10

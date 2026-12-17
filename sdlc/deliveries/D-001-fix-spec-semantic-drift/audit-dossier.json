@@ -112,9 +112,9 @@
   ],
   "dossier_audit_trail": [
     {
-      "reason_for_reaudit": "同步设计摘要（T1 6 条机械断言表述）后重审刷新指纹"
+      "reason_for_reaudit": "修订 scope.md「AC 映射说明」补需求原文锚点并同步 design-digest 后重审刷新指纹"
     }
   ],
   "produced_by": "dc-qualify-audit",
-  "derived_from_artifact_hash": "a7289fa2d5075640b622a8f57d6b69998d75c86a575d0b7fd431037e24befc1f"
+  "derived_from_artifact_hash": "1f5b5658ba22c3ba91fb945107c29792b5fc71c4ea5992cf004b17ce59162f94"
 }

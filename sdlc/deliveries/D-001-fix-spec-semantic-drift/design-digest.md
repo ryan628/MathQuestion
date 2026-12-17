@@ -29,7 +29,7 @@
 ## 3. 核心改法 `[design]`
 <!-- review-section: approach -->
 
-采用「规格文档追平 + 静态核对」方案，不触碰产品代码与测试：以已合并代码为唯一事实来源（`QuestionType` 133 常量 / `Exporter.resolveDefaultExportDir` / `MainView.openFileInDesktop` / `package-mac.sh`），在 Delivery 分支内完成 27 个 specs 文档修订（行为契约已在 Define 完成并 G2 锁定）。编号策略：历史 BH 编号保持不动，新增场景按 Feature 最大序号续编并使用 SC 前缀（SC-60~SC-62 / SC-22 / SC-48 / SC-49）。验收由 `test_surface: none` 豁免四件套：T1 静态一致性核验（6 条机械断言：src 未改 / 27 文件 / 逐学期计数 / grep 旧值 / 索引计数 / 关键字）+ T2 `mvn test` 回归基线（8 用例）。代价：无自动化脚本守护规格文本，内容正确性依赖 L2 冷审、spec-reviewer 与本交付静态核对及人工 G2/G3 审查。
+采用「规格文档追平 + 静态核对」方案，不触碰产品代码与测试：以已合并代码为唯一事实来源（`QuestionType` 133 常量 / `Exporter.resolveDefaultExportDir` / `MainView.openFileInDesktop` / `package-mac.sh`），在 Delivery 分支内完成 27 个 specs 文档修订（行为契约已在 Define 完成并 G2 锁定）。编号策略：历史 BH 编号保持不动，新增场景按 Feature 最大序号续编并使用 SC 前缀（SC-60~SC-62 / SC-22 / SC-48 / SC-49）。验收由 `test_surface: none` 豁免四件套：T1 静态一致性核验（6 条机械断言：src 未改 / 27 文件 / 逐学期计数 / grep 旧值 / 索引计数 / 关键字）+ T2 `mvn test` 回归基线（8 用例）。代价：无自动化脚本守护规格文本，内容正确性依赖 L2 冷审、spec-reviewer 与本交付静态核对及人工 G2/G3 审查。文档类 AC 的原文出处见 `scope.md`「AC 映射说明」。
 
 ## 4. 修改位置与任务 `[design]`
 <!-- review-section: implementation -->
