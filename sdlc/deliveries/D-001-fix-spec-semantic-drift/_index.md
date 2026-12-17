@@ -26,7 +26,7 @@ gates:
   g1: { type: "hard", status: "passed", decided_at: "2026-12-16" }
   g2: { type: "hard", status: "passed", decided_at: "2026-12-16", pinned_commit: "c0a90705b92d1191f7e5853b7a14787478e9ad7b" }
   g3: { type: "hard", status: "passed", decided_at: "2026-12-17", pinned_commit: "31f7180dea5398e0d08e827d411ca07f90b89b2e" }
-  g4: { type: "hard", status: "pending", decided_at: null, review_doc: validation-report-df-20261217-1013.md }
+  g4: { type: "hard", status: "passed", decided_at: "2026-12-17", pinned_commit: "5e29e1dd2a90f56839942c8cab2df37e6419d227", review_doc: validation-report-df-20261217-1013.md }
   g5: { type: "soft", status: "pending", decided_at: null }
   storylines_touched: [specs/features/desktop-ui/storylines/desktop-paper-flow.md, specs/storylines/paper-generation-flow.md]
 test_surface: none
@@ -276,3 +276,13 @@ blockers: []
 **reviewed_commit**: 31f7180dea5398e0d08e827d411ca07f90b89b2e
 
 **Decision**: passed — 2026-12-17 09:10
+
+### G4 Review — 2026-12-17 11:11
+
+**Q1**: 本次纯规格文档追平交付的验证结果：T1 静态一致性核验 6 组逐文件机械断言全 PASS（含 11 个 OS 默认目录承载文档、6 个 macOS 打开分支/异常提示承载文档、16 个计数类文档逐文件断言与脚本归档）、T2 `mvn test` 8/8 PASS；无 API/UI 运行时测试面（test_surface: none），本地 UI 已由你选择跳过；无失败、无 Flaky、loop_count=0；L2 冷审 F-001 已修复并复验。是否满足 G4 放行条件？
+**A**: 通过（推荐）—— 实测证据与仓库事实一致，test_surface: none 豁免理由成立，无未修复缺陷。
+
+**review_id**: f2091bb4bf975c070f3d217735ea10ab95bb5b057116ec242f347dbf793440b7
+**reviewed_commit**: 5e29e1dd2a90f56839942c8cab2df37e6419d227
+
+**Decision**: passed — 2026-12-17 11:11
