@@ -130,4 +130,20 @@ public class QuestionGeneratorTest {
         assertFalse(new File(dir, "口算题.htm").exists());
         assertFalse(new File(dir, "口算题.doc").exists());
     }
+
+    @Test
+    public void testGenerateGradeMixedBatch() {
+        for (int grade = 1; grade <= 9; grade++) {
+            List<Question> questions = generator.generateGradeMixedBatch(grade, 30);
+            assertEquals(30, questions.size(), grade + "年级综合应生成30道题");
+            for (Question q : questions) {
+                assertNotNull(q.getExpression());
+                assertNotNull(q.getAnswer());
+                assertFalse(q.getExpression().trim().isEmpty());
+                assertFalse(q.getAnswer().trim().isEmpty());
+            }
+        }
+        assertThrows(IllegalArgumentException.class, () -> generator.generateGradeMixedBatch(0, 10));
+        assertThrows(IllegalArgumentException.class, () -> generator.generateGradeMixedBatch(10, 10));
+    }
 }
