@@ -60,6 +60,26 @@ artifacts:
     role: 发布计划（Deliver 阶段，G5 前固化）
 deploy_commit: null
 reverted: false
+implementation:
+  unit_tests: { total: 8, passed: 8, failed: 0 }
+  coverage: "N/A（test_surface: none；回归基线 mvn test 8/8）"
+  files_changed: 27
+  behaviors_covered: ["SC-60", "SC-61", "SC-62", "SC-22", "SC-48", "SC-49", "BH-03", "BH-06", "BH-10", "BH-25", "BH-26", "BH-39"]
+  code_review:
+    antipatterns: "10/10"
+    dimensions: "8/8"
+    traps: "5/5"
+    critical: 0
+    report_path: code-review-report.md
+checkpoint:
+  current_task: "done"
+  current_phase: "done"
+  completed_tasks: ["T1", "T2"]
+  blocked_tasks: []
+  file_targets: []
+  test_command: "mvn test"
+  env_info: "JDK 17 + Maven; mvn test 8/8 PASS"
+  last_updated: "2026-12-17 09:35"
 knowledge_capture_seeded: true
 verify_code_changes: []
 blockers: []
