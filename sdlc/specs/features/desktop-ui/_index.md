@@ -32,7 +32,7 @@ artifacts:
 
 | 文件 | 摘要 |
 |------|------|
-| [behaviors/_index.md](behaviors/_index.md) | 7 Rules, 49 Scenarios（学期选择 / 题型选择 / 题量页数目录输入 / 生成结果页 / 预览弹窗 / 输出目录偏好 / 应用启动） |
+| [behaviors/_index.md](behaviors/_index.md) | 8 Rules, 55 Scenarios（学期选择 / 题型选择 / 题量页数目录输入 / 生成结果页 / 预览弹窗 / 输出目录偏好 / 应用启动 / 年级综合模式界面） |
 | [contracts.md](contracts.md) | 6 条契约索引项 + 界面状态字段 + 文案常量 + 跨模块调用（QuestionGenerator / Exporter / Preferences / 启动参数） |
 | [ui/views/_index.md](ui/views/_index.md) | 5 视图（首页 / 题型选择页 / 参数输入页 / 生成结果页 / 预览弹窗）+ 跳转关系图 |
 | [storylines/_index.md](storylines/_index.md) | 1 业务主线: desktop-paper-flow（7 步） |
@@ -49,6 +49,7 @@ artifacts:
 | BH-30 ~ BH-37 预览题目与参考答案（8） | `ui/views/pc-preview-dialog.md` + `algorithms.md#ALG-001` + `ui/MainView.java`（showPreviewDialog / buildMathPreviewNode） |
 | BH-38 ~ BH-42 输出目录偏好记忆（5） | `contracts.md#数据传递契约`（Preferences key `custom_output_dir`）+ `ui/MainView.java`（loadSavedOutputDirectory / saveOutputDirectory） |
 | BH-43 ~ BH-47 应用启动与窗口初始化（5） | `contracts.md#数据传递契约`（App.start / 启动参数）+ `App.java`、`Launcher.java` |
+| SC-50 ~ SC-55 年级综合模式界面（6） | `ui/views/pc-home.md` / `pc-count-input.md` / `pc-result.md` + `ui/MainView.java`（showHomePage / showCountInputPage / showResultPage） |
 
 ## 不变量
 

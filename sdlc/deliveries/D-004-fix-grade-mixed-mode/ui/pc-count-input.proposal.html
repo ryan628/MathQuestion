@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>proposal（改后）：综合模式 参数输入页 / 结果页 / 关闭后</title>
+<style>
+  body{font-family:"Microsoft YaHei",sans-serif;background:#f4f6f9;margin:0;padding:16px;color:#333}
+  .tip{background:#F0FFF4;border:1px solid #9AE6B4;color:#22543D;padding:8px 12px;border-radius:6px;margin-bottom:12px;font-size:13px}
+  .tabs button{padding:6px 16px;border:1px solid #CBD5E0;background:#fff;cursor:pointer;border-radius:4px 4px 0 0}
+  .tabs button.on{background:#2B6CB0;color:#fff;border-color:#2B6CB0}
+  .win{background:#fff;border:1px solid #CBD5E0;border-radius:6px;padding:24px;max-width:760px}
+  .row{display:flex;gap:40px}
+  .left{min-width:220px}.left .k{font-weight:bold;font-size:16px;margin-bottom:8px}
+  .v{color:#2F855A;font-weight:bold;font-size:18px;margin:6px 0}
+  .right{flex:1}.right label{display:block;font-weight:bold;margin:10px 0 4px}
+  input[type=text]{padding:6px;width:160px}
+  .chip{display:inline-block;border:1px solid #CBD5E0;border-radius:12px;padding:2px 10px;margin:4px 4px 0 0;font-size:12px;background:#fff}
+  .sum{background:#EBF8FF;border:1px solid #BEE3F8;color:#2B6CB0;font-weight:bold;padding:4px 8px;border-radius:4px;display:inline-block;margin-top:10px;font-size:13px}
+  .btns{text-align:center;margin-top:20px}.btns button{padding:8px 28px;margin:0 14px;border-radius:4px;border:1px solid #A0AEC0;background:#fff;cursor:pointer}
+  .btns .p{background:#2B6CB0;color:#fff;border-color:#2B6CB0}
+  .scr{display:none}.scr.on{display:block}
+  .card{border:1px solid #E2E8F0;border-radius:6px;padding:12px;background:#F7FAFC;margin-top:10px;font-size:13px}
+  .mod{outline:2px solid #E53E3E;outline-offset:2px;position:relative}
+  .mod::after{content:attr(data-mod);position:absolute;top:-10px;right:-6px;background:#E53E3E;color:#fff;font-size:11px;border-radius:9px;padding:0 6px}
+  .close{margin-top:14px;padding:5px 12px;font-size:13px;border:1px solid #C05621;background:#FFFAF0;color:#C05621;border-radius:4px;cursor:pointer}
+  .toast{margin-top:10px;font-size:12px;color:#718096}
+</style>
+</head>
+<body>
+<div class="tip">proposal = 本次交付改后效果（红框 = 改动点）。MOD-1 年级标签如实为「七年级综合」并去掉题型标签；MOD-2 新增「关闭年级综合」开关（位置待 G2 确认）；MOD-3 结果页标签同步如实；MOD-4 文件名/文档标题如实。点「关闭年级综合」可看关闭后的回落。</div>
+<div class="tabs"><button class="on" onclick="go('s1',this)">综合模式·输入页</button><button onclick="go('s2',this)">综合模式·结果页</button><button onclick="go('s3',this)">点关闭后·首页</button></div>
+
+<div id="s1" class="win scr on">
+  <div class="row">
+    <div class="left">
+      <div class="k">您选择的是:</div>
+      <div class="v mod" data-mod="MOD-1">七年级综合</div>
+      <button class="close mod" data-mod="MOD-2" onclick="go('s3',document.querySelectorAll('.tabs button')[2])">✕ 关闭年级综合</button>
+    </div>
+    <div class="right">
+      <label>输入题目数 (每页):</label><input type="text" value="100">
+      <div><span class="chip">20 题</span><span class="chip">50 题</span><span class="chip">80 题</span><span class="chip">100 题</span></div>
+      <label>出多少页:</label><input type="text" value="1">
+      <div><span class="chip">1 页</span><span class="chip">2 页</span><span class="chip">3 页</span><span class="chip">5 页</span><span class="chip">10 页</span></div>
+      <div class="sum">📊 共计: 100 道题（共 1 页，每页 100 题）</div>
+      <div class="card">保存路径: C:\口算题 <button>更改目录...</button></div>
+      <div style="margin-top:10px"><label style="display:inline"><input type="checkbox" checked> 同时导出答案</label></div>
+    </div>
+  </div>
+  <div class="btns"><button class="p">确  定</button><button>返  回</button></div>
+</div>
+
+<div id="s2" class="win scr">
+  <div class="row">
+    <div class="left"><div class="k">您选择的是:</div><div class="v mod" data-mod="MOD-3">七年级综合</div>
+      <div class="k" style="margin-top:12px">出题规格:</div><div style="color:#2B6CB0;font-weight:bold">每页 100 题 × 共 1 页</div>
+      <div style="color:#22543D;font-weight:bold;margin-top:6px">共计: 100 道题目</div></div>
+    <div class="right">
+      <div class="card mod" data-mod="MOD-4">📘 七年级综合_口算题.docx (标准 Word 试卷排版)<br>📗 七年级综合_答案.docx<br>保存路径: C:\口算题\七年级综合_口算题.docx</div>
+      <div class="card">文档内：主标题「七年级综合口算题」· 副标题「全册综合」</div>
+      <div class="btns" style="text-align:left"><button class="p">📄 在 Word 中打开试卷 (DOCX)</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="s3" class="win scr">
+  <div class="k" style="font-weight:bold;font-size:16px">首页（学期选择）</div>
+  <div class="card">七年级 (N 种题型)　<button>上 册</button> <button>下 册</button> <button>年级综合</button></div>
+  <div class="toast">已退出综合模式（gradeMixedMode=false）。再点「上 册/下 册」按单学期单题型选择与出题；界面标签恢复显示「七年级第一学期」与所选题型名。</div>
+</div>
+<script>function go(id,b){document.querySelectorAll('.scr').forEach(e=>e.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.tabs button').forEach(e=>e.classList.remove('on'));b.classList.add('on')}</script>
+</body>
+</html>

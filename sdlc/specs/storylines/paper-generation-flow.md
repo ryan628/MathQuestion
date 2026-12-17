@@ -69,10 +69,11 @@ updated_at: 2026-12-16
 - **校验失败**：题量超出 1~200 / 页数超出 1~50 / 非数字 → 弹窗提示并停留在输入页，不生成（desktop-ui/input-count-pages-and-dir#BH-14, #BH-15, #BH-16）。
 - **导出失败**：目录无法创建或 IO 异常 → 弹窗「导出文件失败: {原因}」（paper-export/export-paper-docx#BH-04；desktop-ui/generate-result-page#BH-24）。
 - **反悔/重来**：结果页点击「再出一组题」重新生成；点击「返回主菜单」回首页；各页可返回/ESC 上一级。
+- **年级综合模式变体**：首页点击某年级「年级综合」按钮（desktop-ui/grade-mixed-mode#SC-50）跳过步骤 2 题型选择直接进入参数输入页；输入页与结果页摘要显示「X年级综合」且不显示单题型名（desktop-ui/grade-mixed-mode#SC-51, #SC-52）；导出文档元信息按综合命名（paper-export/answer-export#SC-25 ~ SC-27）；点击「关闭年级综合」开关退出综合模式并恢复单学期单题型选择（desktop-ui/grade-mixed-mode#SC-53, #SC-54）。
 
 ## Business Rules
 
-- **跨 Feature 约束**：题面与答案使用规范 Unicode 数学符号，不含 `^`（CI-002）；试卷主标题取学期 `titleName`、副标题取题型名（CI-003）；一、二年级答案非负整数（CI-004）；含分数的算式在试卷与预览中均以上下真分式呈现（CI-005）。
+- **跨 Feature 约束**：题面与答案使用规范 Unicode 数学符号，不含 `^`（CI-002）；试卷主标题取学期 `titleName`、副标题取题型名（CI-003；年级综合模式：主标题「{X}年级综合口算题」、副标题「全册综合」）；一、二年级答案非负整数（CI-004）；含分数的算式在试卷与预览中均以上下真分式呈现（CI-005）。
 - **导出产物唯一**：仅生成 `口算题.docx`；答案不落盘，仅在预览弹窗展示。
 
 ---

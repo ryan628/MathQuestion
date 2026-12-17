@@ -6,10 +6,11 @@
 
 - **路由**【必填】: 无 URL 路由 — JavaFX 视图方法 `MainView.showHomePage()`（`contentStack` 切换）
 - **描述**【必填】: 首页按学段展示 9 张年级卡片，点击上册/下册按钮进入对应学期的题型选择页
-- **功能点**【必填】（3 个）:
+- **功能点**【必填】（4 个）:
   1. 展示学期卡片: 页面加载 → `showHomePage()` 构建小学阶段 6 张（一~六年级）+ 初中阶段 3 张（七~九年级）卡片
   2. 显示题型数量: 卡片构建 → `QuestionType.getByGrade(term1).size()` + `getByGrade(term2).size()` 合并显示为「(N 种题型)」
-  3. 进入题型选择: 点击「上 册」/「下 册」按钮 → 设置 `selectedGrade` → `showTypeSelectionPage()`
+  3. 进入题型选择: 点击「上 册」/「下 册」按钮 → `gradeMixedMode=false` + 设置 `selectedGrade` → `showTypeSelectionPage()`
+  4. 进入年级综合: 点击卡片「年级综合」按钮 → `gradeMixedMode=true` + `selectedGrade`=该年级上册 → 直接进入参数输入页（跳过题型选择）；covers: SC-50
 - **权限**【必填】: public（单机桌面应用，无权限体系）
 - **组件文件**【必填】: `src/main/java/com/mathquestion/ui/MainView.java`
 - **入口**【必填】（本页从哪些页面跳来；无入口时填「无入口（顶层路由 / 单独可访问）」）:

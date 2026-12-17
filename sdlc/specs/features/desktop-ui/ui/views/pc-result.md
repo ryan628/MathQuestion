@@ -7,7 +7,7 @@
 - **路由**【必填】: 无 URL 路由 — JavaFX 视图方法 `MainView.showResultPage()`
 - **描述**【必填】: 生成并导出完成后，展示选择摘要、导出文件卡片与打开/预览/重生成等操作
 - **功能点**【必填】（5 个）:
-  1. 展示摘要: 页面加载 → 左侧显示学期/题型/出题规格/共 N 道题
+  1. 展示摘要: 页面加载 → 左侧显示学期/题型/出题规格/共 N 道题；**综合模式只显示「X年级综合」，不显示题型名**；covers: SC-52, SC-55
   2. 展示文件: 文件卡片显示「口算题.docx (标准 Word 试卷排版)」与保存路径
   3. 打开试卷: 点击「📄 在 Word 中打开试卷 (DOCX)」→ `openFileInDesktop(questionDocx)`
   4. 打开文件夹: 点击「📂 打开文件所在文件夹」→ `openFileInDesktop(outputDirectory)`

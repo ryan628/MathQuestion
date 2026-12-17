@@ -38,7 +38,7 @@
 |----|--------|---------|---------|------|
 | CI-001 | 题型的学期归属与「按学期查询题型」结果一致（题型只属于其 grade 对应学期） | 年级学期 · 题型 | `QuestionType.getByGrade` 过滤 + 枚举构造绑定 | [question-generation](../features/question-generation/) INV-002 |
 | CI-002 | 题面与答案以规范 Unicode 数学符号表达，不含 `^`（贯穿生成、试卷排版与预览） | 题目 · 口算试卷 | `toSuperscript` 滤除 `^` + 单测 `testNoCaretInExponentsAndSuperscriptFormat` | [question-generation](../features/question-generation/) INV-001 |
-| CI-003 | 试卷主标题取学期 titleName、副标题取题型 name | 年级学期 · 题型 · 口算试卷 | `DocxGenerator.generateQuestionDocxPages` 组装标题 | [paper-export](../features/paper-export/) INV-004 |
+| CI-003 | 试卷主标题取学期 titleName、副标题取题型 name（年级综合模式：主标题「{X}年级综合口算题」、副标题「全册综合」） | 年级学期 · 题型 · 口算试卷 | `DocxGenerator.generateQuestionDocxPages` 组装标题 | [paper-export](../features/paper-export/) INV-004 |
 | CI-004 | 一、二年级口算题答案均为非负整数 | 年级学期 · 题目 | `QuestionGenerator` 生成范围约束 + 单测 `testOriginalGrade1And2TypesAnswerNonNegative` | [question-generation](../features/question-generation/) INV-003 |
 | CI-005 | 含分数的算式在试卷（OMML 真分式）与预览（上下分数块）均以上下真分式呈现 | 题目 · 口算试卷 | `buildCellMathXml`（OMML）+ `buildMathPreviewNode`（JavaFX 分数块） | [paper-export](../features/paper-export/) INV-002 / [desktop-ui](../features/desktop-ui/) INV-004 |
 

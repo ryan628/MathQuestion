@@ -14,8 +14,9 @@
 | [grade3-6-random-variants.gherkin](grade3-6-random-variants.gherkin) | 小学中高段分数小数运算随机变式 | 10 | 无 | stable |
 | [junior-high-random-variants.gherkin](junior-high-random-variants.gherkin) | 初中代数运算随机变式 | 8 | 无 | stable |
 | [superscript-symbols.gherkin](superscript-symbols.gherkin) | 数学上标符号规范 | 5 | 无（单测 testNoCaretInExponentsAndSuperscriptFormat） | stable |
+| [grade-mixed-quiz.gherkin](grade-mixed-quiz.gherkin) | 年级综合出题 | 2 | 无（单测 QuestionGeneratorTest） | stable |
 
-**总计**: 8 Rules, 62 Scenarios
+**总计**: 9 Rules, 64 Scenarios
 
 字段说明：
 - **守护机制**: 该 Rule 由哪个 hook/guard 实施（便于实现时定位，无则留空）

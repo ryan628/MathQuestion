@@ -29,7 +29,7 @@ artifacts:
 
 | 文件 | 摘要 |
 |------|------|
-| [behaviors/_index.md](behaviors/_index.md) | 8 Rules, 62 Scenarios（学期与题型字典 / 按题型生成 / 混合题型随机变式 / 一至九年级随机变式 / 上标符号规范） |
+| [behaviors/_index.md](behaviors/_index.md) | 9 Rules, 64 Scenarios（学期与题型字典 / 按题型生成 / 混合题型随机变式 / 一至九年级随机变式 / 上标符号规范 / 年级综合出题） |
 | [contracts.md](contracts.md) | 7 条进程内公开 API 契约 + 3 个公共数据结构（Question / QuestionType / Grade） |
 | [algorithms.md](algorithms.md) | 2 算法: 题型分发生成（ALG-001）、数学上标字符转换（ALG-002） |
 | [ui/views/_index.md](ui/views/_index.md) | 本 Feature 无独立前端页面（占位声明） |
@@ -47,6 +47,7 @@ artifacts:
 | BH-50 ~ BH-54 初中代数运算随机变式（5） | `algorithms.md#ALG-001`（`QuestionGenerator.java:1300-1520` 对应生成方法） |
 | SC-60 ~ SC-62 初中综合练习随机抽子题型（3） | `algorithms.md#ALG-001`（`QuestionGenerator.java:1394,1469,1547` 对应生成方法） |
 | BH-55 ~ BH-59 数学上标符号规范（5） | `algorithms.md#ALG-002` + `contracts.md#上标字符映射` |
+| SC-63 ~ SC-64 年级综合出题（2） | `generator/QuestionGenerator.java`（generateGradeMixedBatch） |
 
 ## 不变量
 

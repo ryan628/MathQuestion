@@ -6,8 +6,9 @@
 
 - **路由**【必填】: 无 URL 路由 — JavaFX 视图方法 `MainView.showCountInputPage()`
 - **描述**【必填】: 展示所选学期/题型，输入每页题量（默认 100）、页数（默认 1）与保存路径，校验后确认生成
-- **功能点**【必填】（6 个）:
-  1. 展示当前选择: 页面加载 → 左侧显示 `selectedGrade.getTitleName()` 与 `selectedType.getName()`
+- **功能点**【必填】（7 个）:
+  1. 展示当前选择: 页面加载 → 单学期模式左侧显示 `selectedGrade.getTitleName()` 与 `selectedType.getName()`；**综合模式（`gradeMixedMode=true`）只显示「X年级综合」（X 为中文年级名，如「七年级综合」），不显示题型标签**；covers: SC-51, SC-55
+  7. 关闭年级综合（仅综合模式显示）: 点击「关闭年级综合」→ `gradeMixedMode=false` → 退出综合模式并返回学期选择页，恢复单学期单题型选择状态；covers: SC-53, SC-54
   2. 题量输入: TextField（默认 100）+ 预设芯片 20/50/80/100 题 → 点击芯片写入输入框
   3. 页数输入: TextField（默认 1）+ 预设芯片 1/2/3/5/10 页 → 点击芯片写入输入框
   4. 汇总提示: 题量/页数变更 → 两者为正数显示「共计 N 道题」，否则提示有效数字 / 有效题目数与页数
@@ -84,6 +85,7 @@
 |------|------|-------------|---------|---------|---------|
 | 确 定 | 校验后 executeGenerate() → 导出 → showResultPage() | `-` | 否（失败时 Alert） | 始终 | 无 |
 | 返 回 | showTypeSelectionPage() | `-` | 否 | 始终 | 无 |
+| 关闭年级综合 | gradeMixedMode=false → 返回学期选择页（首页） | `-` | 否 | 仅 `gradeMixedMode=true` | 无 |
 | 更改目录... | DirectoryChooser → saveOutputDirectory() | `-` | 否 | 始终 | 无 |
 | 预设题量/页数芯片 | 写入对应输入框 | `-` | 否 | 始终 | 无 |
 | 键盘 ENTER | 触发「确 定」 | `-` | 否 | 始终 | 无 |
