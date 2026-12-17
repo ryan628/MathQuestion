@@ -37,6 +37,7 @@ public class MainView extends BorderPane {
 
     // 当前选中的状态
     private Grade selectedGrade;
+    private boolean gradeMixedMode = false;
     private QuestionType selectedType;
     private int questionsPerPage = 100; // 默认 100 题
     private int pageCount = 1;          // 默认 1 页
@@ -181,6 +182,7 @@ public class MainView extends BorderPane {
         btn1.setPrefWidth(112);
         btn1.setPrefHeight(32);
         btn1.setOnAction(e -> {
+            this.gradeMixedMode = false;
             this.selectedGrade = term1;
             showTypeSelectionPage();
         });
@@ -190,12 +192,25 @@ public class MainView extends BorderPane {
         btn2.setPrefWidth(112);
         btn2.setPrefHeight(32);
         btn2.setOnAction(e -> {
+            this.gradeMixedMode = false;
             this.selectedGrade = term2;
             showTypeSelectionPage();
         });
 
+        Button mixedBtn = new Button("年级综合");
+        mixedBtn.getStyleClass().addAll("button-classic", "button-secondary");
+        mixedBtn.setPrefWidth(232);
+        mixedBtn.setPrefHeight(30);
+        mixedBtn.setOnAction(e -> {
+            this.gradeMixedMode = true;
+            this.selectedGrade = term1;
+            List<QuestionType> t1Types = QuestionType.getByGrade(term1);
+            this.selectedType = t1Types.isEmpty() ? null : t1Types.get(0);
+            showCountInputPage();
+        });
+
         btnBox.getChildren().addAll(btn1, btn2);
-        card.getChildren().addAll(topBox, btnBox);
+        card.getChildren().addAll(topBox, btnBox, mixedBtn);
         return card;
     }
 
@@ -279,7 +294,9 @@ public class MainView extends BorderPane {
         Label chooseLabel = new Label("您选择的是:");
         chooseLabel.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #333333;");
 
-        Label gradeLabel = new Label(selectedGrade.getTitleName());
+        Label gradeLabel = new Label(gradeMixedMode
+                ? selectedGrade.getYear() + "年级综合"
+                : selectedGrade.getTitleName());
         gradeLabel.getStyleClass().add("label-green-value");
         gradeLabel.setStyle("-fx-font-size: 18px;");
 
@@ -450,7 +467,9 @@ public class MainView extends BorderPane {
         try {
             this.lastGeneratedPages = new ArrayList<>();
             for (int p = 0; p < pageCount; p++) {
-                List<Question> pageQs = generator.generateBatch(selectedType, questionsPerPage);
+                List<Question> pageQs = gradeMixedMode
+                        ? generator.generateGradeMixedBatch(selectedGrade.getYear(), questionsPerPage)
+                        : generator.generateBatch(selectedType, questionsPerPage);
                 this.lastGeneratedPages.add(pageQs);
             }
 
@@ -482,7 +501,9 @@ public class MainView extends BorderPane {
         Label chooseLabel = new Label("您选择的是:");
         chooseLabel.setStyle("-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #333333;");
 
-        Label gradeLabel = new Label(selectedGrade.getTitleName());
+        Label gradeLabel = new Label(gradeMixedMode
+                ? selectedGrade.getYear() + "年级综合"
+                : selectedGrade.getTitleName());
         gradeLabel.getStyleClass().add("label-green-value");
 
         Label typeLabel = new Label(selectedType.getName());

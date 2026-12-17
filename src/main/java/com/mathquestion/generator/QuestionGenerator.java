@@ -38,6 +38,32 @@ public class QuestionGenerator {
     }
 
     /**
+     * 批量生成指定年级（合并上下册全部题型）的综合口算题
+     *
+     * @param gradeNumber 年级编号 (1-9)
+     * @param count       题目数量
+     * @return 题目列表
+     */
+    public List<Question> generateGradeMixedBatch(int gradeNumber, int count) {
+        if (gradeNumber < 1 || gradeNumber > 9) {
+            throw new IllegalArgumentException("年级必须在 1-9 之间: " + gradeNumber);
+        }
+        if (count <= 0) {
+            return new ArrayList<>();
+        }
+        List<QuestionType> pool = new ArrayList<>();
+        for (com.mathquestion.model.Grade g : com.mathquestion.model.Grade.getByYear(gradeNumber)) {
+            pool.addAll(QuestionType.getByGrade(g));
+        }
+        List<Question> list = new ArrayList<>(count);
+        for (int i = 0; i < count; i++) {
+            QuestionType picked = pool.get(random.nextInt(pool.size()));
+            list.add(generateSingle(picked));
+        }
+        return list;
+    }
+
+    /**
      * 生成单道题目
      */
     public Question generateSingle(QuestionType type) {
