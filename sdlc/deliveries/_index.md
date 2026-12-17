@@ -11,5 +11,5 @@ extensions: []
 | Delivery | Feature | 类型 | lifecycle | feature_branch | updated |
 |----------|---------|------|-----------|----------------|---------|
 | D-001-fix-spec-semantic-drift | question-generation, paper-export, desktop-ui | fix | done | D-001-fix-spec-semantic-drift | 2026-12-17 |
-| D-002-feat-answer-docx | paper-export, desktop-ui | functional | in_progress | D-002-feat-answer-docx | 2026-12-17 |
-| D-003-feat-grade-mixed-quiz | question-generation, desktop-ui | functional | in_progress | D-003-feat-grade-mixed-quiz | 2026-12-17 |
+| D-002-feat-answer-docx | paper-export, desktop-ui | functional | done | D-002-feat-answer-docx | 2026-12-17 |
+| D-003-feat-grade-mixed-quiz | question-generation, desktop-ui | functional | done | D-003-feat-grade-mixed-quiz | 2026-12-17 |
