@@ -88,9 +88,37 @@ phases:
         verdict: consistent
         note: 'AllFeaturesVerificationTest.txt:4 为 Tests run: 2, Failures: 0, Errors: 0, Skipped: 0（6+2=8），两份报告写于 2026-12-17 10:13；@Test 计数 QuestionGeneratorTest 6 个（20/41/56/73/95/115 行）+ AllFeaturesVerificationTest 2 个（22/49 行）吻合'
   g5:
-    state: todo
-    audited_at: null
-    evidence: []
+    state: done
+    audited_at: "2026-12-17T11:55:30+08:00"
+    evidence:
+      - artifact: release-plan.md
+        assertion: '题型总数 130→133：规格补入 3 个综合练习题型（G7T2_7 / G8T1_6 / G8T2_6），question-generation 新增 SC-60~SC-62'
+        source_ref: src/main/java/com/mathquestion/model/QuestionType.java:179
+        excerpt: 'G7T2_7(Grade.GRADE7_TERM2, "七年级下学期综合练习"),'
+        verdict: consistent
+        note: '同文件 189 行 G8T1_6(Grade.GRADE8_TERM1, "八年级上学期综合练习")、199 行 G8T2_6(Grade.GRADE8_TERM2, "八年级下学期综合练习")；SC-60/SC-61/SC-62 在 sdlc/specs/features/question-generation/behaviors/junior-high-random-variants.gherkin:40/45/50；sdlc/specs/concepts/question-type.md:15 合计 133'
+      - artifact: release-plan.md
+        assertion: '默认导出目录按操作系统解析：Windows → `C:\口算题`，其他系统 → `${user.home}/口算题`'
+        source_ref: sdlc/specs/concepts/paper.md:16
+        excerpt: '目标目录（默认按 OS 解析：Windows `C:\口算题`，其他 `${user.home}/口算题`；用户可更改并经 Preferences 记忆）'
+        verdict: consistent
+        note: '实现侧 Exporter.java:17-25 resolveDefaultExportDir 与之一致（Windows 分支返回 C:\口算题，其余 user.home/口算题）'
+      - artifact: release-plan.md
+        assertion: 'desktop-ui 补 SC-48（macOS 用 open 命令调用系统默认程序打开文档）与 SC-49（打开异常提示打开失败）'
+        source_ref: sdlc/specs/features/desktop-ui/behaviors/generate-result-page.gherkin:50
+        excerpt: |-
+              Scenario: SC-48 macOS 下点击在 Word 中打开试卷
+                Given 当前系统为 macOS
+                When 用户点击在 Word 中打开试卷按钮
+                Then 通过 open 命令调用系统默认程序打开口算题文档
+
+              @exception
+              Scenario: SC-49 打开文件过程抛出异常时提示打开失败
+                Given 用户位于结果页
+                When 用户点击在 Word 中打开试卷按钮且打开过程抛出异常
+                Then 弹窗提示打开失败原因并给出手动访问路径
+        verdict: consistent
+        note: '摘录为 44-53 行，source_ref 锚定 SC-49 起始行 50；SC-48 表述为「通过 open 命令」，实现侧 MainView.java:724-737 为 ProcessBuilder("open", ...)，语义一致'
 override: null
 ---
 

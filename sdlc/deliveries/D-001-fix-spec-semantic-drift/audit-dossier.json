@@ -49,7 +49,7 @@
       "artifact_pointer": "sdlc/deliveries/D-001-fix-spec-semantic-drift/release-plan.md",
       "counterexample": "在 main 执行 `git revert -m 1 <merge-commit>`（恢复合并前的规格文档状态）。",
       "message": "回滚命令与发布步骤 2/3 冲突：步骤 2 在合并后修改合并新增的交付 _index.md（lifecycle done / deploy_commit），步骤 3 会 git mv 归档 backlog；此后按回滚步骤 1 字面执行 git revert -m 1 <merge-commit> 会对已修改的新增文件产生 modify/delete 冲突，且步骤 2/3 的账本与 backlog 状态不在 revert 范围，回滚后留下 specs 已回退但账本 done/backlog 已归档的不一致状态，与「无数据/状态需要恢复」「< 5 分钟」不符",
-      "disposition": "pending-fix"
+      "disposition": "fixed-mechanical"
     },
     {
       "id": "F-002",
@@ -58,7 +58,7 @@
       "artifact_pointer": "sdlc/deliveries/D-001-fix-spec-semantic-drift/release-plan.md",
       "counterexample": "本交付无部署物，不调用部署 skill、不执行线上部署（部署由 CI/CD 接管；无前后端改动）。",
       "message": "缺少显式的灰度发布策略或「为何不需要灰度」说明（checkpoint rollback-plan 维度要求）；当前仅在部署相关句中隐含无部署物/无运行时变更，未正面回应灰度策略",
-      "disposition": "pending-fix"
+      "disposition": "fixed-mechanical"
     }
   ],
   "residual": [],
@@ -73,13 +73,13 @@
       "probe": "L2 冷审 rollback-plan / criterion-adequacy 反例：发布后步骤 2 修改合并新增的交付 _index.md、步骤 3 归档 backlog，随后按回滚步骤字面 git revert -m 1 <merge-commit> 触发 modify/delete 冲突且账本/backlog 回退不一致",
       "target": "sdlc/deliveries/D-001-fix-spec-semantic-drift/release-plan.md",
       "verdict": "violates",
-      "rationale": "有效发现 F-001：需明确收尾提交为独立可 revert 提交并按「先 revert 收尾提交（如已执行）再 revert 合并提交」顺序回滚，修正耗时常数与状态描述"
+      "rationale": "有效发现 F-001，已修复：发布步骤 2/3 明确为 main 上独立提交；回滚步骤改为「若已执行步骤 2/3 先 git revert 收尾提交，再 git revert -m 1 <merge-commit>」，耗时改 < 10 分钟并纠正状态描述（无数据库/线上部署状态需恢复）"
     },
     {
       "probe": "L2 冷审 rollback-plan：缺少显式灰度发布策略或为何不需要的说明",
       "target": "sdlc/deliveries/D-001-fix-spec-semantic-drift/release-plan.md",
       "verdict": "violates",
-      "rationale": "有效发现 F-002：需新增「灰度策略」段明确说明纯文档交付无部署物/无运行时变更，不需要灰度策略"
+      "rationale": "有效发现 F-002，已修复：新增「灰度策略」段，明确纯规格文档交付无部署物/无运行时变更、不需要灰度策略，合并推送即更新文档真相层"
     },
     {
       "probe": "L2 冷审 upstream-traceability：G1 scope / G2 behaviors / G3 contracts / G4 validation 均反映；合并范围仅交付分支 --no-ff 合入 main，src 与 src/test 零 diff，无未审变更夹带",
@@ -94,8 +94,11 @@
   "dossier_audit_trail": [
     {
       "reason_for_reaudit": "首次产 G5 dossier（含 L2 冷审 F-001 / F-002 有效发现）"
+    },
+    {
+      "reason_for_reaudit": "修复 F-001（回滚步骤与发布步骤 2/3 独立性修正）与 F-002（新增灰度策略段），同步 design-digest 后重审刷新指纹"
     }
   ],
   "produced_by": "dc-qualify-audit",
-  "derived_from_artifact_hash": "114b033fade2b4827987ca558220b3aa824b3db0e35694ac88a1a3b4681f1252"
+  "derived_from_artifact_hash": "769d24fd03a92820aace85432b6cd74894c4df25b1cb79e7104843261177d67e"
 }

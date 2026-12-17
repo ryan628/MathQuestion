@@ -65,5 +65,27 @@
       { "reason_for_reaudit": "修复 F-001（T1 强化为逐文件断言 + 归档脚本 + 同步 validation-report/design-digest/tasks）后重审刷新指纹" }
     ],
     "accepted_via": "inline-digest"
+  },
+  "g5": {
+    "accepted_residuals": [],
+    "validation_probe_verdicts": [
+      { "probe": "L2 冷审 4 维度：change-summary / upstream-traceability pass；rollback-plan 与 criterion-adequacy 发现 F-001（回滚命令与发布步骤 2/3 的账本收尾冲突）与 F-002（缺灰度策略说明）", "verdict": "violates" },
+      { "probe": "F-001：发布步骤 2/3 明确为 main 上独立提交；回滚步骤改为先 revert 收尾提交（若已执行步骤 2/3）再 revert 合并提交，耗时改 < 10 分钟并纠正状态描述 → 已修复复验 fixed-attested", "verdict": "not-violates" },
+      { "probe": "F-002：新增「灰度策略」段说明纯文档交付无部署物/无运行时变更、不需要灰度策略 → 已修复复验 fixed-attested", "verdict": "not-violates" },
+      { "probe": "feasibility / consistency / adversarial-security 镜头核验", "verdict": "not-violates" }
+    ],
+    "gap_dispositions": [
+      {
+        "gap": "G5 为 hard 门：本 dossier 由 L1/L2 自审产出（无 L3 跨家族外部校准；当前宿主单模型会话）",
+        "disposition": "排除：当前宿主为单模型会话，无跨家族外部模型可做 L3 校准；已执行 L1 机械检查（0 命中）+ L2 独立只读冷审（4 维度），F-001/F-002 已修复复验 fixed-attested；该缺口将随 Inline Digest 呈现供 Human 决策"
+      }
+    ],
+    "stop_reason": "lens-exhausted",
+    "passed_as": "normal",
+    "dossier_audit_trail": [
+      { "reason_for_reaudit": "首次产 G5 dossier（含 L2 冷审 F-001 / F-002 有效发现）" },
+      { "reason_for_reaudit": "修复 F-001 / F-002 并同步 design-digest 后重审刷新指纹" }
+    ],
+    "accepted_via": "inline-digest"
   }
 }

@@ -179,7 +179,7 @@ blockers: []
 <!-- change-ledger:begin -->
 ## 本交付变更清单
 
-> `5fca9e1...f6c2468` @ 2026-12-17 · 机械派生，手工编辑会被覆盖
+> `046321d...9212272` @ 2026-12-17 · 机械派生，手工编辑会被覆盖
 
 **specs 变更**：
 
@@ -229,12 +229,16 @@ blockers: []
 | 新增 | [gate-review-g2.md](gate/gate-review-g2.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/gate-review-g2.md --> |
 | 新增 | [gate-review-g3.html](gate/gate-review-g3.html) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/gate-review-g3.html --> |
 | 新增 | [gate-review-g3.md](gate/gate-review-g3.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/gate-review-g3.md --> |
-| 新增 | [gate-review-g4.md](gate/gate-review-g4.md)（未提交） <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/gate-review-g4.md --> |
+| 新增 | [gate-review-g4.html](gate/gate-review-g4.html) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/gate-review-g4.html --> |
+| 新增 | [gate-review-g4.md](gate/gate-review-g4.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/gate-review-g4.md --> |
+| 新增 | [gate-review-g5.md](gate/gate-review-g5.md)（未提交） <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/gate-review-g5.md --> |
 | 新增 | [index.html](gate/index.html) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/index.html --> |
 | 新增 | [questions-g2.json](gate/questions-g2.json) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/questions-g2.json --> |
 | 新增 | [questions-g3.json](gate/questions-g3.json) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/questions-g3.json --> |
-| 新增 | [questions-g4.json](gate/questions-g4.json)（未提交） <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/questions-g4.json --> |
+| 新增 | [questions-g4.json](gate/questions-g4.json) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/questions-g4.json --> |
+| 新增 | [questions-g5.json](gate/questions-g5.json)（未提交） <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/questions-g5.json --> |
 | 新增 | [ops-checklist.md](ops-checklist.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/ops-checklist.md --> |
+| 新增 | [release-plan.md](release-plan.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/release-plan.md --> |
 | 新增 | [scope.md](scope.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/scope.md --> |
 | 新增 | [sources-audit.md](sources-audit.md)（未提交） <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/sources-audit.md --> |
 | 新增 | [t1-static-verify.js](t1-static-verify.js) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/t1-static-verify.js --> |
