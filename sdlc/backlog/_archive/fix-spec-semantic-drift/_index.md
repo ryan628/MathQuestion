@@ -1,7 +1,7 @@
 ---
 schema_version: 1
 slug: fix-spec-semantic-drift
-status: ready
+status: done
 priority: P1
 feature_type: cross-feature
 release_branch: main
@@ -15,10 +15,10 @@ related_features:
   - paper-export
   - desktop-ui
 created_at: 2026-12-15
-updated_at: 2026-12-16
+updated_at: 2026-12-17
 assigned_to: null
 notified_at: null
-delivery_ref: null
+delivery_ref: "D-001-fix-spec-semantic-drift"
 parent: null
 intake_skipped: false
 knowledge_capture_backlog: null
@@ -32,9 +32,9 @@ artifacts: {}
 **slug**：fix-spec-semantic-drift
 **优先级**：P1
 **类型**：fix（cross-feature）
-**状态**：ready
+**状态**：done
 **创建于**：2026-12-15
-**更新于**：2026-12-16
+**更新于**：2026-12-17
 
 ---
 

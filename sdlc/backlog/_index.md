@@ -12,7 +12,10 @@ extensions: []
 
 | 条目 | 状态 | 优先级 | 描述 |
 |------|------|--------|------|
-| [fix-spec-semantic-drift/](fix-spec-semantic-drift/) | ready | P1 | 追平 resync 未覆盖的规格语义漂移（题型 130→133 / 默认导出目录按 OS / macOS 打开分支 / 打包脚本） |
+
+## Archive
+
+已归档 1 条（`_archive/`）：fix-spec-semantic-drift（done，2026-12-17）。
 
 ## 快速导航
 

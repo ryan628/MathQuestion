@@ -8,7 +8,7 @@ fusion_tf_fallback_streak: 0           # fusion TF 人工兜底连续计数（�
 #   - "src/**"
 # exempt_patterns:                     # 文件级挖洞：test / 生成物 / lockfile / 文档
 #   - "src/**/*.test.*"
-updated: "2026-12-15"
+updated: "2026-12-17"
 resync:
   specs_baseline_commit: c3b99950d1686a5cc4370e4f5c1f4a43189efd5f
   specs_baseline_at: '2026-12-15T10:11:25.185Z'
@@ -27,7 +27,6 @@ resync:
 
 | slug | 标题 | 优先级 | 状态 |
 |------|------|--------|------|
-| fix-spec-semantic-drift | 追平 resync 未覆盖的规格语义漂移 | P1 | ready |
 
 ## 快速导航
 
