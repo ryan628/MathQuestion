@@ -1,11 +1,11 @@
 ---
 delivery: "D-001-fix-spec-semantic-drift"
 created_at: "2026-12-16"
-phases_appended: [define, design, implement]
+phases_appended: [define, design, implement, verify]
 dimensions:
-  verify_safety_net: 待累积
+  verify_safety_net: N/A
   spec_gap_test_value: 已填
-  flow_blockage: 待累积
+  flow_blockage: N/A
   experience: 待累积
 ---
 
@@ -26,7 +26,7 @@ dimensions:
 <!-- 记 verify 暴露的问题 + 正向防护网是否拦住：起作用 / 该拦未拦 / 误拦。内容独立完整，不依赖 validation-report 引用即可读懂。-->
 <!-- 无暴露问题则显式写"本 Delivery verify 无暴露问题"。-->
 
-**待累积**
+[verify] 本 Delivery verify 无暴露问题。重跑 T1 静态一致性核验 6/6 断言 PASS、T2 `mvn test` 8/8 PASS；无失败项、无 Flaky、loop_count=0。按流程完成 fusion 下发问询（答否，已回写 `fusion_inquiry`）与本地 UI 决策问询（答跳过，留痕于 validation-report），防护网未出现误拦或该拦未拦。
 
 ## 维度② specs 缺失的内容 + test-cases 是否提高 implement 质量
 
@@ -53,7 +53,7 @@ dimensions:
 <!-- 记哪里被阻塞 / 卡在哪个 Gate / 哪个阶段返工 + 原因；可标是否值得立 follow-up backlog。-->
 <!-- 无阻塞则显式写"本 Delivery 正向流程无阻塞"。-->
 
-**待累积**
+[verify] 本 Delivery 正向流程无阻塞。verify 阶段仅有两项流程必问（fusion 下发确认、本地 UI 是否执行），均当场得到 Human 回答并留痕；无返工回环、无 Gate 卡顿。
 
 ## 维度④ 经验沉淀（对话中需遗留在项目中的）
 
