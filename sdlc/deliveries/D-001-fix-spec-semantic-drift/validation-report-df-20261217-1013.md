@@ -16,7 +16,7 @@ flaky: []
 **执行环境**：df（本机验证；纯规格文档交付无部署环境）
 **回环轮次**：第 0 轮（首跑，loop_count=0）
 **切片范围**：全量（`test_surface: none` + `test_surface_reason`: 纯规格文档追平交付，仅编辑 `sdlc/specs/**` 文档，无产品源码/API/UI 运行时实现变更，无 TC 分母）
-**通过率**：T1 静态一致性核验 6/6 断言 PASS；T2 回归基线 `mvn test` 8/8 PASS（无 API/UI TC）
+**通过率**：T1 静态一致性核验 6 组断言（逐文件强化版）全 PASS；T2 回归基线 `mvn test` 8/8 PASS（无 API/UI TC）
 **Flaky quarantine**：0 个
 **回归**：跨 Feature 回归以 `mvn test` 全量 8/8 代替（无 tests/api、tests/browser 业务目录），全通过
 
@@ -44,13 +44,18 @@ flaky: []
 
 实际验证证据：
 
-1. **T1 静态一致性核验（6 条机械断言，2026-12-17 10:13 重跑，退出码 0，`T1 PASS=true`）**
-   - `src/` + `src/test/` 相对基准 `7b0fe6b` 零 diff（`true`）
-   - `sdlc/specs` 改动文件 27 个
-   - 逐学期题型计数与 `sdlc/specs/concepts/question-type.md` 分布行逐项一致，枚举合计 133（`distOk=true`）
-   - specs 文本 grep 旧计数「130」仅命中 `sdlc/specs/features/question-generation/_index.md:47`（命中为代码行号范围 `QuestionGenerator.java:1300-1520` 中的数字片段「130」，非题型计数，经核非漂移）；「一百三十」（未带三）零命中
-   - behaviors 场景总数：question-generation 62 / paper-export 22 / desktop-ui 49（`totalsOk=true`）
-   - 关键规格词齐全：`${user.home}/口算题`、`ProcessBuilder("open", path)`、`打开失败: {原因}`、`package-mac.sh`（`kwOk=true`）
+1. **T1 静态一致性核验（6 组机械断言，逐文件强化版；2026-12-17 10:51 重跑，退出码 0，`T1 PASS=true`）**
+   - 归档脚本：`sdlc/deliveries/D-001-fix-spec-semantic-drift/t1-static-verify.js`（复跑命令 `node sdlc/deliveries/D-001-fix-spec-semantic-drift/t1-static-verify.js`；输出 `pass=true`、`failed=0`）
+   - 断言① `1-src-unchanged`：`src/` + `src/test/` 相对基准 `7b0fe6b` 零 diff（`true`）
+   - 断言② `2-specs-count-27`：`sdlc/specs` 改动文件 27 个
+   - 断言③ `3-grade-distribution-133` / `3b-contracts-sum-line`：逐学期题型计数与 `sdlc/specs/concepts/question-type.md` 分布行、`question-generation/contracts.md` 合计算式（17+15+…+4）逐项一致，枚举合计 133
+   - 断言④ `4-no-old-count-130` / `4-no-old-count-cn`：specs 全树 grep「130」仅允许命中 `sdlc/specs/features/question-generation/_index.md:47` 的代码行号片段 `QuestionGenerator.java:1300-1520`（非题型计数，经核非漂移）；非「一百三十三」形态的「一百三十」零命中
+   - 断言⑤ 逐文件规则断言（非全文存在性）：
+     - `5-os-default`（11 个 OS 默认目录承载文档逐文件断言新表述：`architecture/_index.md`、`architecture/system.md`、`concepts/paper.md`、`desktop-ui/_index.md`、`desktop-ui/behaviors/output-directory-preference.gherkin`、`desktop-ui/contracts.md`、`desktop-ui/storylines/desktop-paper-flow.md`、`paper-export/_index.md`、`paper-export/behaviors/export-paper-docx.gherkin`（BH-06 + SC-22）、`paper-export/contracts.md`、`nfr-baseline.md`）全 PASS；`5b-os-carrier-closed=true`：全树含 `C:\口算题` 的文件全部闭合在该白名单内
+     - `5c-macos-open`（6 个 macOS 打开分支/异常提示承载文档逐文件断言：`architecture/system.md`、`desktop-ui/behaviors/generate-result-page.gherkin`（SC-48/SC-49）、`desktop-ui/contracts.md`、`desktop-ui/ui/views/pc-result.md`、`desktop-ui/storylines/desktop-paper-flow.md`、`desktop-ui/_index.md`）全 PASS
+     - `5d-packaging=true`：`architecture/system.md` 含 `package-mac.sh`、`app.icns`、`jpackage`
+     - `6-new-count`（16 个计数类文档逐文件含 `133` 或 `一百三十三`）全 PASS
+     - `6b-index-totals` / `6c-scenario-totals`：三 Feature `behaviors/_index.md` 总计行（8 Rules, 62 Scenarios / 3 Rules, 22 Scenarios / 7 Rules, 49 Scenarios）与场景实计一致（question-generation 62 / paper-export 22 / desktop-ui 49）
 2. **T2 回归基线（2026-12-17 10:13 重跑，退出码 0）**
    - 命令：`mvn test`
    - 结果：`Tests run: 8, Failures: 0, Errors: 0, Skipped: 0` / `BUILD SUCCESS`
@@ -119,7 +124,7 @@ N/A — 无 test-cases.md，无 Extension TC。
 
 | 路径 | 实测信源 | 退出码 | 关键输出 |
 |------|---------|--------|---------|
-| 静态一致性核验（T1） | node 脚本扫描 git diff / `QuestionType.java` 枚举 / specs 文本 / behaviors 计数（2026-12-17 10:13） | 0 | `{"srcOk":true,"specsCount":27,"distOk":true,"grepOk":true,"totals":{"qg":62,"pe":22,"du":49},"totalsOk":true,"kwOk":true}` / `T1 PASS=true` |
+| 静态一致性核验（T1） | `node sdlc/deliveries/D-001-fix-spec-semantic-drift/t1-static-verify.js`（2026-12-17 10:51） | 0 | `{"pass":true,"failed":0,"totals":{"questionGeneration":62,"paperExport":22,"desktopUi":49}}` / `T1 PASS=true`（6 组断言全 true，含 11 个 OS 默认目录承载文档、6 个 macOS 打开承载文档、16 个计数类文档逐文件断言） |
 | 回归基线（T2） | `mvn test`（2026-12-17 10:13） | 0 | `Tests run: 8, Failures: 0, Errors: 0, Skipped: 0` / `BUILD SUCCESS` |
 
 ---
@@ -189,7 +194,7 @@ N/A — 无失败 TC。
 
 ## 结论
 
-全通过 → 待 G4 审查（T1 静态一致性核验 6/6 PASS，T2 `mvn test` 8/8 PASS，无失败 TC，无 Flaky，loop_count=0）。
+全通过 → 待 G4 审查（T1 静态一致性核验 6 组断言逐文件强化版全 PASS，T2 `mvn test` 8/8 PASS，无失败 TC，无 Flaky，loop_count=0；L2 冷审 F-001 已修复并复验）。
 
 ---
 

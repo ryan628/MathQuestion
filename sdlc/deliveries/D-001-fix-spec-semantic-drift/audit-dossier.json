@@ -1,5 +1,5 @@
 {
-  "gate": "g3",
+  "gate": "g4",
   "slug": "D-001-fix-spec-semantic-drift",
   "layers_run": [
     "L1",
@@ -14,34 +14,29 @@
   "stop_reason": "lens-exhausted",
   "dimension_set": [
     {
-      "name": "adr-completeness",
+      "name": "test-coverage",
       "taxonomy": [
         "stage-purpose"
       ]
     },
     {
-      "name": "tasks-dag-validity",
+      "name": "regression-risk",
       "taxonomy": [
         "stage-purpose"
       ]
     },
     {
-      "name": "scope-tasks-consistency",
+      "name": "upstream-traceability",
       "taxonomy": [
-        "stage-purpose",
-        "carry-from:G1"
+        "carry-from:G1",
+        "carry-from:G2",
+        "carry-from:G3"
       ]
     },
     {
       "name": "criterion-adequacy",
       "taxonomy": [
         "criterion-adequacy"
-      ]
-    },
-    {
-      "name": "upstream-g2-traceability",
-      "taxonomy": [
-        "carry-from:G2"
       ]
     }
   ],
@@ -50,71 +45,53 @@
       "id": "F-001",
       "severity": "minor",
       "lens": "completeness",
-      "artifact_pointer": "sdlc/deliveries/D-001-fix-spec-semantic-drift/tasks.md",
-      "counterexample": "- **覆盖场景**：新增 SC-60, SC-61, SC-62, SC-22, SC-48, SC-49；修改 BH-03, BH-06, BH-10, BH-25, BH-26, BH-39（其余历史场景未改动）",
-      "message": "tasks.md「覆盖场景」只列本次变动场景，未按「扫描一：水平扫描」说明其余历史场景的处置/豁免（全文 133 个场景 ID 差集未闭合说明），人工核对时无法确认是否存在遗漏",
-      "disposition": "fixed-mechanical"
+      "artifact_pointer": "sdlc/deliveries/D-001-fix-spec-semantic-drift/validation-report-df-20261217-1013.md",
+      "counterexample": "- 关键规格词齐全：`${user.home}/口算题`、`ProcessBuilder(\"open\", path)`、`打开失败: {原因}`、`package-mac.sh`（`kwOk=true`）",
+      "message": "T1 断言 6 只检查四个关键规格词在 sdlc/specs 全树存在性、断言 4 只 grep 字面量旧计数、断言 5 只核场景总数，未对承载新规则的各文档逐文件断言：对已改动文件做局部语义回退（如把 concepts/paper.md 默认导出目录改回固定 C:\\口算题、删改 macOS 打开分支文字）仍可通过 T1 6/6 与 T2 8/8，验收存在局部语义变异缺口；且 T1 脚本未随交付归档",
+      "disposition": "pending-fix"
     }
   ],
   "residual": [],
   "validation_probe": [
     {
-      "probe": "L2 发现（major）：T1 验证对学期分布只求和 133，不逐学期核对 QuestionType，且 US-02/US-03 文档类 AC 无机械断言",
-      "target": "sdlc/deliveries/D-001-fix-spec-semantic-drift/tasks.md",
+      "probe": "L2 冷审 test-coverage：src/src-test 相对 7b0fe6b 零 diff、specs 27 文件、QuestionType 133 枚举逐学期分布一致、场景计数 62/22/49、surefire 8/8 均独立复算属实",
+      "target": "sdlc/deliveries/D-001-fix-spec-semantic-drift/validation-report-df-20261217-1013.md",
       "verdict": "not-violates",
-      "rationale": "已修订：T1 验证改为 6 条机械断言（git diff src/src/test 为空、specs 变更 27 文件、逐学期枚举计数逐项比对、grep 旧值/中文数字、索引计数 62/22/49 一致性、关键字检查）"
+      "rationale": "T1/T2 实测数字与仓库事实一致，test_surface:none 豁免语义与 ADR-02 一致"
     },
     {
-      "probe": "L2 发现（minor）：缺 src/** 与 src/test/** 未改动核验",
-      "target": "sdlc/deliveries/D-001-fix-spec-semantic-drift/tasks.md",
+      "probe": "L2 冷审 regression-risk：跨 Feature 回归以全量 mvn test 8/8 共享基线替代，src 零改动；8 用例未覆盖 MainView 但本交付不触碰产品代码",
+      "target": "sdlc/deliveries/D-001-fix-spec-semantic-drift/validation-report-df-20261217-1013.md",
       "verdict": "not-violates",
-      "rationale": "已修订：T1 变更点与验证 ① 明确 `git diff --name-only 7b0fe6b..HEAD -- src src/test` 输出为空"
+      "rationale": "回归覆盖缺口不构成本次交付的回归风险，报告已透明说明共享基线"
     },
     {
-      "probe": "L2 发现（minor）：decisions/design-digest 写 26 个 specs 文档，实际 git diff 为 27",
-      "target": "sdlc/deliveries/D-001-fix-spec-semantic-drift/decisions.md",
+      "probe": "L2 冷审 upstream-traceability：scope AC 映射的行为类 AC 均落地 gherkin/contracts/index，27 个文件与 AC 点名路径逐一吻合；CLAUDE.md 旧计数为显式不包含项",
+      "target": "sdlc/deliveries/D-001-fix-spec-semantic-drift/validation-report-df-20261217-1013.md",
       "verdict": "not-violates",
-      "rationale": "已修订：decisions.md 与 design-digest.md 均改为 27 个 specs 文档；T1 验证 ② 加入 git diff 27 文件断言"
+      "rationale": "无静默漏验；SC-49 计数变化已在 scope.md 与 ADR-03 显式说明"
     },
     {
-      "probe": "L2 发现（minor）：T1 落点依据缺 package-mac.sh / app.icns / system.md 等，定位方式未闭合 US-02 AC-2/3、US-03 AC-2/3/4",
-      "target": "sdlc/deliveries/D-001-fix-spec-semantic-drift/tasks.md",
-      "verdict": "not-violates",
-      "rationale": "已修订：T1 规格来源补 architecture/system.md 与 desktop-ui/contracts.md，代码落点补 package-mac.sh 与 app.icns，定位方式补全 US-02 AC-1~AC-3 / US-03 AC-1/AC-3/AC-4 链"
+      "probe": "L2 冷审 criterion-adequacy：构造局部语义变异反例（concepts/paper.md 默认目录改回固定 C:\\口算题）可通过当前 T1 全部断言但违反 US-02 AC-3",
+      "target": "sdlc/deliveries/D-001-fix-spec-semantic-drift/validation-report-df-20261217-1013.md",
+      "verdict": "violates",
+      "rationale": "有效发现：T1 断言 6 为全文存在性检查、脚本未归档；需加强为逐文件断言并归档脚本"
     },
     {
-      "probe": "旧计数残留反例：只改阿拉伯数字 130 而遗留中文「一百三十」",
+      "probe": "旧计数残留反例：只改 130 而遗漏中文「一百三十」或引入旧计数",
       "target": "sdlc/specs/features/question-generation/behaviors/grade-term-catalog.gherkin",
       "verdict": "not-violates",
-      "rationale": "不成立：sdlc/specs 检索「一百三十」仅命中「一百三十三」形态；检索 130 仅命中行号 1300-1520"
-    },
-    {
-      "probe": "mvn 测试数量反例：8 个 JUnit 5 用例是否属实",
-      "target": "src/test/java/com/mathquestion/generator/QuestionGeneratorTest.java",
-      "verdict": "not-violates",
-      "rationale": "不成立：QuestionGeneratorTest 6 个 @Test + AllFeaturesVerificationTest 2 个 @Test = 8；本机 mvn test 退出码 0"
-    },
-    {
-      "probe": "跨 Feature 契约增量遗漏反例：delivery contracts.md 未单列 openFileInDesktop 变化",
-      "target": "sdlc/deliveries/D-001-fix-spec-semantic-drift/contracts.md",
-      "verdict": "not-violates",
-      "rationale": "不成立：openFileInDesktop 无公开 API 签名变化，macOS 分支由 behaviors SC-48 / pc-result / system.md 承载；contracts.md 已覆盖三份 spec contracts 实际变更"
-    },
-    {
-      "probe": "SC 编号延续性反例：SC-60~62 / SC-22 / SC-48 / SC-49 是否符合编号约定",
-      "target": "sdlc/deliveries/D-001-fix-spec-semantic-drift/decisions.md",
-      "verdict": "not-violates",
-      "rationale": "不成立：各 SC 均延续对应 Feature 最大序号并使用 SC 前缀（历史 BH 双接受），ADR-01 已记录被否定方案"
+      "rationale": "T1 已 grep 全树「130」与「一百三十」非「一百三十三」形态，0 违规"
     }
   ],
   "gaps": [
-    "G3 为 hard 门：本 dossier 由 L1/L2 自审产出（无 L3 跨家族外部校准；当前宿主单模型会话）"
+    "G4 为 hard 门：本 dossier 由 L1/L2 自审产出（无 L3 跨家族外部校准；当前宿主单模型会话）"
   ],
   "dossier_audit_trail": [
     {
-      "reason_for_reaudit": "修订 scope.md「AC 映射说明」补需求原文锚点并同步 design-digest 后重审刷新指纹"
+      "reason_for_reaudit": "首次产 G4 dossier（含 L2 冷审 F-001 有效发现）"
     }
   ],
   "produced_by": "dc-qualify-audit",
-  "derived_from_artifact_hash": "1f5b5658ba22c3ba91fb945107c29792b5fc71c4ea5992cf004b17ce59162f94"
+  "derived_from_artifact_hash": "a73723fd5378a96dee87c161a3ef1b8bb93c576c6f4d40f270eafa4890a0e629"
 }

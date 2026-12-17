@@ -26,7 +26,7 @@ gates:
   g1: { type: "hard", status: "passed", decided_at: "2026-12-16" }
   g2: { type: "hard", status: "passed", decided_at: "2026-12-16", pinned_commit: "c0a90705b92d1191f7e5853b7a14787478e9ad7b" }
   g3: { type: "hard", status: "passed", decided_at: "2026-12-17", pinned_commit: "31f7180dea5398e0d08e827d411ca07f90b89b2e" }
-  g4: { type: "hard", status: "pending", decided_at: null }
+  g4: { type: "hard", status: "pending", decided_at: null, review_doc: validation-report-df-20261217-1013.md }
   g5: { type: "soft", status: "pending", decided_at: null }
   storylines_touched: [specs/features/desktop-ui/storylines/desktop-paper-flow.md, specs/storylines/paper-generation-flow.md]
 test_surface: none
@@ -72,9 +72,10 @@ implementation:
     critical: 0
     report_path: code-review-report.md
 verification:
-  loop_count: 0
-  loop_history: []
-  flaky: []
+  cross_feature_regression:
+    features_checked: 3
+    cases_run: 8
+    failed: 0
   traceability:
     behaviors_total: 133
     behaviors_covered: 133
@@ -82,31 +83,66 @@ verification:
     extension_tc_run: 0
     excess_code: false
     spec_sync:
-      status: complete
-      units_total: 0
-      synced: 0
-      drift: 0
-      no_sync: 0
-      spec_missing: 0
-      closed: true
+      status: ok
+      base_suspect: []
       base_ref: "7b0fe6b"
-      note: "本交付仅改 sdlc/specs/** 27 个文档，src/ 与 src/test/ 零 diff，无产品源码改动判定单元"
+      enumerated:
+        paths: []
+        total: 0
+        method: "git diff --name-only 7b0fe6b..HEAD -- src src/test（输出为空，无产品源码改动判定单元）"
+      unit_total: 0
+      counts:
+        synced: 0
+        drift: 0
+        no_sync: 0
+        spec_absent: 0
+      closed: true
+      coverage_closed: true
+      uncovered_paths: []
+      units: []
+      shared_anchors: []
+      suspects: []
+      degrade_reason: null
+      covered: []
+      uncovered_scope: null
+      suspect_evidence: []
+  loop_count: 0
+  loop_history: []
+  flaky: []
   stages:
     - stage: 1
       env: df
       api_pass_rate: "N/A"
       ui_pass_rate: "N/A"
+      cross_feature_pass: "N/A"
       regression_pass_rate: "N/A"
       released: true
       release_reason: "test_surface: none 纯规格文档交付；T1 静态一致性核验 6/6 + T2 mvn test 8/8 承担验收"
+      na_reasons:
+        api: "test_surface: none（无产品源码/API 运行时实现变更，项目无 tests/api 层）"
+        ui: "无 UI 运行时变更（仅规格文档），Step 3.7 本地 UI 由 Human 选择跳过"
+        cross_feature: "无 tests/api 业务目录；以 T2 全量 mvn test 8/8 作回归基线"
+      report_paths:
+        api: null
+        ui: null
+        cross_feature: null
       report: validation-report-df-20261217-1013.md
     - stage: 2
       env: tf
       api_pass_rate: "N/A"
       ui_pass_rate: "N/A"
+      cross_feature_pass: "N/A"
       regression_pass_rate: "N/A"
       released: true
       release_reason: "无部署环境的纯规格文档交付；系统验收即 Human G4 对 validation-report 与规格差异的审查"
+      na_reasons:
+        api: "纯规格文档交付无部署环境与 API 运行时验证面"
+        ui: "纯规格文档交付无 UI 运行时验证面"
+        cross_feature: "无 tests/api 业务目录；以 T2 全量 mvn test 8/8 作回归基线"
+      report_paths:
+        api: null
+        ui: null
+        cross_feature: null
       report: validation-report-df-20261217-1013.md
 checkpoint:
   current_task: "done"

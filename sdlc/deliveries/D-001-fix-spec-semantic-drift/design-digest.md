@@ -58,7 +58,7 @@
 
 | 验证项 | 实测环境/命令 | 结果 | 证据锚点 |
 |---|---|---|---|
-| T1 静态一致性核验 | 2026-12-17 10:13 本机 node 脚本（git diff / 枚举计数 / specs grep / behaviors 计数 / 关键字） | 6/6 断言 PASS，退出码 0 | `validation-report-df-20261217-1013.md`「当前 Feature 验证」§1 |
+| T1 静态一致性核验 | 2026-12-17 10:51 本机归档脚本 `t1-static-verify.js`（git diff / 枚举计数 / specs grep / 逐文件 OS 默认目录·macOS 打开·计数断言 / behaviors 计数） | 6 组断言全 PASS（`failed=0`），退出码 0 | `validation-report-df-20261217-1013.md`「当前 Feature 验证」§1 |
 | T2 回归基线 | 2026-12-17 10:13 本机 `mvn test` | `Tests run: 8, Failures: 0, Errors: 0` / `BUILD SUCCESS` | `validation-report-df-20261217-1013.md`「当前 Feature 验证」§2 |
 
 - 失败项：无（loop_count=0，Flaky 0）。
