@@ -1,7 +1,7 @@
 ---
 delivery: "D-001-fix-spec-semantic-drift"
 created_at: "2026-12-16"
-phases_appended: [define, design]
+phases_appended: [define, design, implement]
 dimensions:
   verify_safety_net: 待累积
   spec_gap_test_value: 已填
@@ -41,6 +41,8 @@ dimensions:
 - 根因：adopt 冻结基线后代码漂移，resync 语义层未覆盖真实行为变化
 
 [design] 复核：behaviors/contracts 与索引计数（62 / 22 / 49）与 G2 审查结论一致；design 阶段未发现新的 spec 缺口。流程无阻塞（Dimension③ 暂仍待累积）。
+
+[implement] 本交付 test_surface: none，无 test-cases 四件套；T1 静态一致性核验 6 条机械断言全部 PASS（src 未改 / specs 27 文件 / 逐学期计数 133 / grep 旧值 / 索引计数 62/22/49 / 关键字），T2 `mvn test` 8/8 PASS。T1 首次运行因核验脚本自身的键映射笔误误报（非规格缺陷），修正脚本后通过，未发现规格/实现缺陷。code-review 报告已落盘（无 CRITICAL/HIGH/MEDIUM issue）。
 
 **test-cases 质量贡献**（正面评价，不套格式）：
 - 待累积
