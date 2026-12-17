@@ -179,7 +179,7 @@ blockers: []
 <!-- change-ledger:begin -->
 ## 本交付变更清单
 
-> `232ecf1...8c2eec3` @ 2026-12-16 · 机械派生，手工编辑会被覆盖
+> `5fca9e1...f6c2468` @ 2026-12-17 · 机械派生，手工编辑会被覆盖
 
 **specs 变更**：
 
@@ -217,23 +217,29 @@ blockers: []
 
 | 变更 | 文件 |
 |------|------|
-| 新增 | [attest-execution.jsonl](attest-execution.jsonl) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/attest-execution.jsonl --> |
-| 新增 | [audit-dossier.json](audit-dossier.json) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/audit-dossier.json --> |
+| 新增 | [attest-execution.jsonl](attest-execution.jsonl)（未提交） <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/attest-execution.jsonl --> |
+| 新增 | [audit-dossier.json](audit-dossier.json)（未提交） <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/audit-dossier.json --> |
+| 新增 | [code-review-report.md](code-review-report.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/code-review-report.md --> |
 | 新增 | [contracts.md](contracts.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/contracts.md --> |
 | 新增 | [decisions.md](decisions.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/decisions.md --> |
 | 新增 | [design-digest.md](design-digest.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/design-digest.md --> |
-| 新增 | [gate-audit-record.json](gate-audit-record.json) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate-audit-record.json --> |
+| 新增 | [gate-audit-record.json](gate-audit-record.json)（未提交） <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate-audit-record.json --> |
 | 新增 | [gate-events.md](gate-events.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate-events.md --> |
 | 新增 | [gate-review-g2.html](gate/gate-review-g2.html) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/gate-review-g2.html --> |
 | 新增 | [gate-review-g2.md](gate/gate-review-g2.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/gate-review-g2.md --> |
+| 新增 | [gate-review-g3.html](gate/gate-review-g3.html) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/gate-review-g3.html --> |
 | 新增 | [gate-review-g3.md](gate/gate-review-g3.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/gate-review-g3.md --> |
+| 新增 | [gate-review-g4.md](gate/gate-review-g4.md)（未提交） <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/gate-review-g4.md --> |
 | 新增 | [index.html](gate/index.html) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/index.html --> |
 | 新增 | [questions-g2.json](gate/questions-g2.json) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/questions-g2.json --> |
 | 新增 | [questions-g3.json](gate/questions-g3.json) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/questions-g3.json --> |
+| 新增 | [questions-g4.json](gate/questions-g4.json)（未提交） <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/gate/questions-g4.json --> |
 | 新增 | [ops-checklist.md](ops-checklist.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/ops-checklist.md --> |
 | 新增 | [scope.md](scope.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/scope.md --> |
-| 新增 | [sources-audit.md](sources-audit.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/sources-audit.md --> |
+| 新增 | [sources-audit.md](sources-audit.md)（未提交） <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/sources-audit.md --> |
+| 新增 | [t1-static-verify.js](t1-static-verify.js) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/t1-static-verify.js --> |
 | 新增 | [tasks.md](tasks.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/tasks.md --> |
+| 新增 | [validation-report-df-20261217-1013.md](validation-report-df-20261217-1013.md) <!-- sdlc/deliveries/D-001-fix-spec-semantic-drift/validation-report-df-20261217-1013.md --> |
 
 <!-- change-ledger:end -->
 

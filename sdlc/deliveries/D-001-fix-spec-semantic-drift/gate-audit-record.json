@@ -43,5 +43,27 @@
       { "reason_for_reaudit": "同步设计摘要（T1 6 条机械断言表述）后重审刷新指纹" }
     ],
     "accepted_via": "inline-digest"
+  },
+  "g4": {
+    "accepted_residuals": [],
+    "validation_probe_verdicts": [
+      { "probe": "L2 冷审 4 维度：test-coverage / regression-risk / upstream-traceability 均 pass；criterion-adequacy 发现 F-001（T1 断言为存在性/字面量检查，局部语义回退可通过但违反交付目标）", "verdict": "violates" },
+      { "probe": "F-001：T1 强化为逐文件断言（11 个 OS 默认目录承载文档逐一断言 + 全树 C:\\口算题 承载文件白名单闭合；6 个 macOS 打开分支/异常提示承载文档逐文件断言；16 个计数类文档逐文件含新计数；打包说明断言）并归档 t1-static-verify.js → 修复后复跑 T1 PASS、复验 fixed-attested 收敛", "verdict": "not-violates" },
+      { "probe": "旧计数残留反例（130 / 一百三十）：全树 grep 0 违规", "verdict": "not-violates" },
+      { "probe": "feasibility / consistency / adversarial-security 镜头核验", "verdict": "not-violates" }
+    ],
+    "gap_dispositions": [
+      {
+        "gap": "G4 为 hard 门：本 dossier 由 L1/L2 自审产出（无 L3 跨家族外部校准；当前宿主单模型会话）",
+        "disposition": "排除：当前宿主为单模型会话，无跨家族外部模型可做 L3 校准；已执行 L1 机械检查（0 命中）+ L2 独立只读冷审（4 维度），F-001 已修复为逐文件断言并归档脚本、复验 fixed-attested；该缺口将随 Inline Digest 呈现供 Human 决策"
+      }
+    ],
+    "stop_reason": "lens-exhausted",
+    "passed_as": "normal",
+    "dossier_audit_trail": [
+      { "reason_for_reaudit": "首次产 G4 dossier（含 L2 冷审 F-001 有效发现）" },
+      { "reason_for_reaudit": "修复 F-001（T1 强化为逐文件断言 + 归档脚本 + 同步 validation-report/design-digest/tasks）后重审刷新指纹" }
+    ],
+    "accepted_via": "inline-digest"
   }
 }

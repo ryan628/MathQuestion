@@ -66,9 +66,27 @@ phases:
         verdict: consistent
         note: 'QuestionGeneratorTest 含 6 个 @Test（20/41/56/73/95/115 行），AllFeaturesVerificationTest 含 2 个 @Test（22/49 行），合计 8 个 JUnit 5 用例'
   g4:
-    state: todo
-    audited_at: null
-    evidence: []
+    state: done
+    audited_at: "2026-12-17T11:00:33+08:00"
+    evidence:
+      - artifact: validation-report-df-20261217-1013.md
+        assertion: 'T1 断言③：逐学期题型计数与 sdlc/specs/concepts/question-type.md 分布行逐项一致，枚举合计 133'
+        source_ref: sdlc/specs/concepts/question-type.md:15
+        excerpt: '各学期题型数量：一年级上册 17、一年级下册 15、二年级上册 12、二年级下册 7、三年级上册 7、三年级下册 6、四年级上册 6、四年级下册 6、五年级上册 7、五年级下册 6、六年级上册 6、六年级下册 5、七年级上册 6、七年级下册 7、八年级上册 6、八年级下册 6、九年级上册 4、九年级下册 4（合计 133）。'
+        verdict: consistent
+        note: 'QuestionType.java 枚举 Grade.GRADE* 常量按学期实计 17/15/12/7/7/6/6/6/7/6/6/5/6/7/6/6/4/4，合计 133，与分布行逐项一致；三个新增综合练习题型在 179/189/199 行'
+      - artifact: validation-report-df-20261217-1013.md
+        assertion: 'T1 断言⑤ 5-os-default：OS 默认导出目录新表述（Windows `C:\口算题`，其他 `${user.home}/口算题`）已落入规格承载文档且 T1 全 PASS'
+        source_ref: sdlc/specs/concepts/paper.md:16
+        excerpt: '目标目录（默认按 OS 解析：Windows `C:\口算题`，其他 `${user.home}/口算题`；用户可更改并经 Preferences 记忆）'
+        verdict: consistent
+        note: '实现侧 Exporter.java:17-25 resolveDefaultExportDir 与规格表述一致（Windows 分支返回 C:\口算题，其余 user.home/口算题）'
+      - artifact: validation-report-df-20261217-1013.md
+        assertion: 'T2 回归基线 mvn test 8/8 PASS（Tests run: 8, Failures: 0, Errors: 0, Skipped: 0）'
+        source_ref: target/surefire-reports/com.mathquestion.generator.QuestionGeneratorTest.txt:4
+        excerpt: 'Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.479 s -- in com.mathquestion.generator.QuestionGeneratorTest'
+        verdict: consistent
+        note: 'AllFeaturesVerificationTest.txt:4 为 Tests run: 2, Failures: 0, Errors: 0, Skipped: 0（6+2=8），两份报告写于 2026-12-17 10:13；@Test 计数 QuestionGeneratorTest 6 个（20/41/56/73/95/115 行）+ AllFeaturesVerificationTest 2 个（22/49 行）吻合'
   g5:
     state: todo
     audited_at: null

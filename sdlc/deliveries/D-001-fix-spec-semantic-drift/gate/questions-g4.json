@@ -1,0 +1,22 @@
+[
+  {
+    "key": "g4_validation",
+    "text": "本次纯规格文档追平交付的验证结果：T1 静态一致性核验 6 组逐文件机械断言全 PASS（含 11 个 OS 默认目录承载文档、6 个 macOS 打开分支/异常提示承载文档、16 个计数类文档逐文件断言与脚本归档）、T2 `mvn test` 8/8 PASS；无 API/UI 运行时测试面（test_surface: none），本地 UI 已由你选择跳过；无失败、无 Flaky、loop_count=0；L2 冷审 F-001 已修复并复验。是否满足 G4 放行条件？",
+    "recommend": "通过（推荐）：实测证据与仓库事实一致，test_surface: none 豁免理由成立，无未修复缺陷；接受后进入 Deliver 准备合入 main。",
+    "multiSelect": false,
+    "options": [
+      {
+        "label": "通过（推荐）",
+        "description": "确认验证有效并放行 G4；进入 Deliver 编写发布计划、G5 审核后合入 main。代价是后续若发现规格语义错误需新开缺陷条目修复。"
+      },
+      {
+        "label": "退回修改",
+        "description": "指出验证缺口或规格差异需要调整之处；保持 G4 pending / 回退验证或补强断言，代价是需重新验证、重审并重跑 G4。"
+      },
+      {
+        "label": "暂缓",
+        "description": "保持 G4 pending 不进入 Deliver；适用于还需补充验证证据或人工复核规格差异的情况。"
+      }
+    ]
+  }
+]
