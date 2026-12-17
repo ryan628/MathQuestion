@@ -10,4 +10,4 @@ extensions: []
 
 | Delivery | Feature | 类型 | lifecycle | feature_branch | updated |
 |----------|---------|------|-----------|----------------|---------|
-| D-001-fix-spec-semantic-drift | question-generation, paper-export, desktop-ui | fix | in_progress | D-001-fix-spec-semantic-drift | 2026-12-16 |
+| D-001-fix-spec-semantic-drift | question-generation, paper-export, desktop-ui | fix | done | D-001-fix-spec-semantic-drift | 2026-12-17 |

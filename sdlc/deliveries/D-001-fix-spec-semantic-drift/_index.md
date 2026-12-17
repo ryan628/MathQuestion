@@ -11,13 +11,13 @@ features_affected:
   - "question-generation"
   - "paper-export"
   - "desktop-ui"
-lifecycle: "in_progress"
+lifecycle: "done"
 phases:
   define: done
   design: done
   implement: done
   verify: done
-  deliver: pending
+  deliver: done
   define_summary:
     behaviors_generated: ["BH-08","BH-09","BH-10","BH-11","BH-12","BH-13","BH-14","BH-15","BH-16","BH-01","BH-02","BH-03","BH-04","BH-05","BH-06","BH-07","BH-25","BH-26","BH-27","BH-28","BH-29","BH-30","BH-31","BH-32","BH-33","BH-34","BH-35","BH-36","BH-37","BH-38","BH-39","BH-40","BH-41","BH-42","BH-43","BH-44","BH-45","BH-46","BH-47","BH-48","BH-49","BH-50","BH-51","BH-52","BH-53","BH-54","SC-60","SC-61","SC-62","BH-17","BH-18","BH-19","BH-20","BH-21","BH-22","BH-23","BH-24","BH-55","BH-56","BH-57","BH-58","BH-59","BH-07","BH-08","BH-09","BH-10","BH-11","BH-12","BH-13","BH-14","BH-15","BH-16","BH-17","BH-18","BH-19","BH-20","BH-21","BH-01","BH-02","BH-03","BH-04","BH-05","BH-06","SC-22","BH-43","BH-44","BH-45","BH-46","BH-47","BH-21","BH-22","BH-23","BH-24","BH-25","BH-26","SC-48","SC-49","BH-27","BH-28","BH-29","BH-09","BH-10","BH-11","BH-12","BH-13","BH-14","BH-15","BH-16","BH-17","BH-18","BH-19","BH-20","BH-38","BH-39","BH-40","BH-41","BH-42","BH-30","BH-31","BH-32","BH-33","BH-34","BH-35","BH-36","BH-37","BH-01","BH-02","BH-03","BH-04","BH-05","BH-06","BH-07","BH-08"]
     behaviors_count: 133
@@ -58,7 +58,7 @@ artifacts:
   release_plan:
     path: release-plan.md
     role: 发布计划（Deliver 阶段，G5 前固化）
-deploy_commit: null
+deploy_commit: "ef01c2b53940df05d0ea64323462d12e4d95b1a3"
 reverted: false
 implementation:
   unit_tests: { total: 8, passed: 8, failed: 0 }
@@ -301,3 +301,13 @@ blockers: []
 **reviewed_commit**: ee4732e42945ed610f30998aac9bfdbf5b4420fa
 
 **Decision**: passed — 2026-12-17 13:50
+
+---
+
+## 知识复合回馈（Deliver）
+
+- **新需求发现**：无新增（本次为存量规格追平；resync 自动语义层仅落模板注记的缺陷已在本条目 scope 中声明不解决，若后续需要可另立 backlog）。
+- **技术债务**：无新增（`g5-ddl-reconcile` 对 `algorithms.md` 的 catalog hybrid 误判已在 `ops-checklist.md` 登记「误报否决」留痕）。
+- **验收差距**：无。
+- **度量数据**：G1–G5 全通过，verify loop_count=0，Flaky 0，无回环。
+- **本次无新增 backlog 回馈条目**；可复用经验已沉淀于 `sdlc/retrospectives/D-001-fix-spec-semantic-drift.md`。
