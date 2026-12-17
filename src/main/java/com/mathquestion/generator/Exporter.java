@@ -25,34 +25,50 @@ public class Exporter {
     }
 
     /**
-     * 导出结果集封装 (仅保留口算题.docx)
+     * 导出结果集封装
      */
     public record ExportResult(
             File questionDocx,
+            File answerDocx,
             int totalPages,
             int totalQuestions
     ) {}
 
     /**
-     * 单页题目导出便捷重载
+     * 单页题目导出便捷重载（默认不导出答案）
      */
     public static ExportResult export(File targetDir, Grade grade, QuestionType type, List<Question> questions) throws IOException {
-        List<List<Question>> pages = new ArrayList<>();
-        pages.add(questions);
-        return exportPages(targetDir, grade, type, pages);
+        return export(targetDir, grade, type, questions, false);
     }
 
     /**
-     * 多页题目导出核心方法 (仅生成 口算题.docx)
+     * 单页题目导出便捷重载
+     */
+    public static ExportResult export(File targetDir, Grade grade, QuestionType type, List<Question> questions, boolean exportAnswer) throws IOException {
+        List<List<Question>> pages = new ArrayList<>();
+        pages.add(questions);
+        return exportPages(targetDir, grade, type, pages, exportAnswer);
+    }
+
+    /**
+     * 多页题目导出核心方法（默认不导出答案）
+     */
+    public static ExportResult exportPages(File targetDir, Grade grade, QuestionType type, List<List<Question>> pages) throws IOException {
+        return exportPages(targetDir, grade, type, pages, false);
+    }
+
+    /**
+     * 多页题目导出核心方法
      *
-     * @param targetDir 目标目录
-     * @param grade     学期
-     * @param type      题型
-     * @param pages     按页组织的题目列表集合
+     * @param targetDir    目标目录
+     * @param grade        学期
+     * @param type         题型
+     * @param pages        按页组织的题目列表集合
+     * @param exportAnswer 是否同时导出答案文档
      * @return 导出的文件路径与统计数据
      * @throws IOException 文件写入异常
      */
-    public static ExportResult exportPages(File targetDir, Grade grade, QuestionType type, List<List<Question>> pages) throws IOException {
+    public static ExportResult exportPages(File targetDir, Grade grade, QuestionType type, List<List<Question>> pages, boolean exportAnswer) throws IOException {
         if (!targetDir.exists()) {
             boolean created = targetDir.mkdirs();
             if (!created && !targetDir.exists()) {
@@ -60,17 +76,24 @@ public class Exporter {
             }
         }
 
-        File questionDocx = new File(targetDir, "口算题.docx");
-
-        // 唯一生成文件：原生 OpenXML 口算题.docx (标准 Word 试卷排版，支持多页分页)
+        String prefix = (grade != null && grade.getDisplayName() != null && !grade.getDisplayName().isEmpty())
+                ? grade.getDisplayName() + "_"
+                : "";
+        File questionDocx = new File(targetDir, prefix + "口算题.docx");
         DocxGenerator.generateQuestionDocxPages(questionDocx, grade, type, pages);
+
+        File answerDocx = null;
+        if (exportAnswer) {
+            answerDocx = new File(targetDir, prefix + "答案.docx");
+            DocxGenerator.generateAnswerDocxPages(answerDocx, grade, type, pages);
+        }
 
         int totalCount = 0;
         for (List<Question> page : pages) {
             totalCount += page.size();
         }
 
-        return new ExportResult(questionDocx, pages.size(), totalCount);
+        return new ExportResult(questionDocx, answerDocx, pages.size(), totalCount);
     }
 
     public static void main(String[] args) {
