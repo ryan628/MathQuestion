@@ -1,6 +1,6 @@
 ---
 slug: feat-answer-docx
-status: triaged
+status: ready
 priority: P2
 feature_type: functional
 created_at: 2026-12-17
@@ -10,6 +10,12 @@ knowledge_capture_backlog: null
 impact_analysis:
   features: [paper-export, desktop-ui]
   complexity: 小 Feature
+ready_checklist:
+  clear_goal: true
+  business_value: true
+  priority_set: true
+  impact_analyzed: true
+  no_conflict: true
 ---
 
 # 新增答案.docx
@@ -56,3 +62,13 @@ impact_analysis:
 | 无候选 | none | 当前 Active Backlog 为空 | 新建独立 |
 
 **结论**：无候选，新建独立条目。
+
+---
+
+## Gate Review Q&A
+
+### G1 (Supply → Delivery) — 2026-12-17
+- **Decision**: passed
+- **Q1**: 是否批准 `feat-answer-docx` 进入 `ready` 状态？
+  - **A**: 通过。
+

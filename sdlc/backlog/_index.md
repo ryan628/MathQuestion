@@ -12,6 +12,7 @@ extensions: []
 
 | 条目 | 状态 | 优先级 | 描述 |
 |------|------|--------|------|
+| [fix-grade-mixed-mode/](fix-grade-mixed-mode/) | ready | P1 | 综合模式文档命名误导 + 缺关闭开关 |
 | [feat-answer-docx/](feat-answer-docx/) | done | P2 | 新增答案.docx（含按年级命名） |
 | [feat-grade-mixed-quiz/](feat-grade-mixed-quiz/) | done | P2 | 新增年级综合出题 |
 
