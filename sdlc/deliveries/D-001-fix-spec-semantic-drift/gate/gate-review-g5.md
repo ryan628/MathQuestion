@@ -14,7 +14,7 @@
 ## 尚未确认的问题
 
 - **发布内容与影响**：仅影响后续读取 `sdlc/specs/` 的维护者与 AI 协作者（得到与代码一致的规格真相）；对程序运行时使用者无影响，无调用方需要改造。
-- **发布前条件**：G4 已通过（`validation-report-df-20261217-1013.md`：T1 6 组逐文件断言全 PASS、T2 `mvn test` 8/8 PASS；L2 冷审 F-001 已修复并复验）；`ops-checklist.md` 已收口 `has_ops_actions: false`（本交付无运维侧上线动作）；无 DDL/配置/权限等上线前置。**待确认**：你本次 G5 合入确认（未确认则不合入）。
+- **发布前条件**：G4 已通过（`validation-report-df-20261217-1013.md`：T1 6 组逐文件断言全 PASS、T2 `mvn test` 8/8 PASS；L2 冷审 F-001 已修复并复验）；`ops-checklist.md` 已收口 `has_ops_actions: false`（本交付无运维侧上线动作；diff 信号对账命中的 `sdlc/specs/features/question-generation/algorithms.md` 为 catalog hybrid 误报，已在清单登记「误报否决」留痕）；无真实 DDL/配置/权限等上线前置。**待确认**：你本次 G5 合入确认（未确认则不合入）。
 - **实际环境与依据核对**：本交付不触碰 CLI/IPC/外部依赖产品代码路径，实测信源为 T1 归档脚本 `t1-static-verify.js` 与 `mvn test`（见发布计划 Real-world 段与验收报告）；应读材料机械校验 0 项差集；抽查 `release-plan.md` 3 条断言（见 `sources-audit.md` g5 evidence）。
 - **恢复办法**：合并后发现规格语义错误 → 若已执行收尾账本/backlog 提交，先在 main `git revert <收尾提交>`，再 `git revert -m 1 <merge-commit>` 撤销合并并推送 main；无数据库/线上部署状态需恢复，耗时 < 10 分钟；若需修正而非回滚，按正常 SDLC 新开缺陷条目处理。
 - **没有灰度策略**：本交付 `src/` 零 diff、无部署物、无运行时行为变更，不存在可分批放量的发布对象，因此不需要灰度发布策略——合并推送即更新文档真相层。

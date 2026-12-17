@@ -290,3 +290,13 @@ blockers: []
 **reviewed_commit**: 5e29e1dd2a90f56839942c8cab2df37e6419d227
 
 **Decision**: passed — 2026-12-17 11:11
+
+### G5 Review — 2026-12-17 13:41
+
+**Q1**: 是否确认将交付分支 D-001-fix-spec-semantic-drift 以 --no-ff 合入 main 并完成交付（G5 通过 = 执行合入）？本次仅变更 sdlc/specs/** 27 个规格文档与交付记录，src/ 零改动、无数据库/配置/部署物变更、不需要灰度；G4 已验证通过（T1 逐文件断言 PASS、mvn test 8/8、L2 冷审 F-001/F-002 已修复）；回滚为 revert 收尾提交（如有）+ revert 合并提交，耗时 < 10 分钟、无数据影响。
+**A**: 通过（推荐）—— 变更与 G4 已验收内容一致、无未审变更夹带、风险低且回滚路径可执行。
+
+**review_id**: 111e8d337912acd592465b0a2c391103b3a8ff46f3cee5fdb118264504441aab
+**reviewed_commit**: 563673261589ed3dc4f3e0437f06badce4d61ea9
+
+**Decision**: passed — 2026-12-17 13:41

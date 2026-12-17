@@ -15,4 +15,5 @@ a.card:hover{border-color:#0f7a8b;transform:translateX(3px)}
 <a class="card" href="gate-review-g2.html"><div class="gate"><span class="g">G2</span> · 门禁评审</div><div class="said">这次只是把规格文档对齐到已经合并的代码（题型数量、默认导出目录、macOS 打开文件、macOS 打包说明），不改任何产品代码；需要确认的是更新后的行为契约是否完整、准确，可以当作后续任务与验收的依据。</div></a>
 <a class="card" href="gate-review-g3.html"><div class="gate"><span class="g">G3</span> · 门禁评审</div><div class="said">这次交付只改规格文档、不改代码。方案关键就三件事：历史场景编号不重排只续编新 SC 编号、因为无运行时测试面所以不写自动化脚本而用静态核对 + `mvn test` 回归基线验收、任务只有核验两步。要确认的是这套做法和验收安排是否靠谱，能否作为实施蓝图。</div></a>
 <a class="card" href="gate-review-g4.html"><div class="gate"><span class="g">G4</span> · 门禁评审</div><div class="said">这次交付只改规格文档、没改产品代码。验证做了两件事：用脚本逐文件核对 27 个规格文档是否真的和已合并代码一致（题型 133、默认导出目录按操作系统、macOS 打开分支与失败提示、打包说明），以及重跑既有 8 个单元测试确认没破坏。没有线上环境也没有界面自动化测试可跑（本地 UI 已由你选择跳过）。要确认的是这些验证结果是否足以放行进入交付。</div></a>
+<a class="card" href="gate-review-g5.html"><div class="gate"><span class="g">G5</span> · 门禁评审</div><div class="said">这次交付只改规格文档、不改产品代码，合入后不会影响程序运行，只让 `sdlc/specs/` 重新和代码对上（题型 133、默认导出目录按系统、macOS 打开分支与失败提示、macOS 打包说明）。验证已在 G4 通过；这里要确认是否同意把它合入 main（G5 通过即执行合入），以及是否接受没有灰度发布（纯文档无部署物）。</div></a>
 </body></html>
