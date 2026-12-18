@@ -432,7 +432,7 @@ test_id_version: v2
 | 维度 | 新增/修改数 | 当前主表合计（不含 Extension） | 状态 |
 |------|------------|------------------------------|------|
 | `form=api` ≥ 分片端点数 | 0（无 HTTP 端点，分片头部无 `# 端点:` 注释） | 13 | 13 ≥ 0 通过 |
-| `form=ui` ≥ max(分片页面数, ui_facing BH 数) | max(0, 6) = 6（paper-export 无独立页面；SC-23 ~ SC-28 的 Given / When 均含界面选择、勾选、点击导出） | 6 | 6 ≥ 6 通过 |
+| `form=ui` ≥ max(分片页面数, ui_facing BH 数) | 6（分片页面数 0，ui_facing 场景数 6，取较大值；paper-export 无独立页面，SC-23 ~ SC-28 的 Given / When 均含界面选择、勾选、点击导出） | 6 | 通过（6 ≥ 6） |
 | （多租户场景）`focus=security` × `form=api` ≥ 3 | 不触发（无 `isMultiTenant: true`） | 0 | 不适用 |
 
 ### SC-NN 覆盖率
