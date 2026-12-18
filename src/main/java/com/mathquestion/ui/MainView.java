@@ -295,16 +295,19 @@ public class MainView extends BorderPane {
         chooseLabel.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #333333;");
 
         Label gradeLabel = new Label(gradeMixedMode
-                ? selectedGrade.getYear() + "年级综合"
+                ? selectedGrade.getMixedName()
                 : selectedGrade.getTitleName());
         gradeLabel.getStyleClass().add("label-green-value");
         gradeLabel.setStyle("-fx-font-size: 18px;");
 
-        Label typeLabel = new Label(selectedType.getName());
-        typeLabel.getStyleClass().add("label-green-value");
-        typeLabel.setStyle("-fx-font-size: 18px;");
-
-        leftInfo.getChildren().addAll(chooseLabel, gradeLabel, typeLabel);
+        leftInfo.getChildren().addAll(chooseLabel, gradeLabel);
+        // 综合模式不显示题型名（综合出题不按单个题型）
+        if (!gradeMixedMode) {
+            Label typeLabel = new Label(selectedType.getName());
+            typeLabel.getStyleClass().add("label-green-value");
+            typeLabel.setStyle("-fx-font-size: 18px;");
+            leftInfo.getChildren().add(typeLabel);
+        }
 
         // 右侧卡片：输入题目数、页数与目录设置
         VBox rightInput = new VBox(12);
@@ -502,12 +505,9 @@ public class MainView extends BorderPane {
         chooseLabel.setStyle("-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #333333;");
 
         Label gradeLabel = new Label(gradeMixedMode
-                ? selectedGrade.getYear() + "年级综合"
+                ? selectedGrade.getMixedName()
                 : selectedGrade.getTitleName());
         gradeLabel.getStyleClass().add("label-green-value");
-
-        Label typeLabel = new Label(selectedType.getName());
-        typeLabel.getStyleClass().add("label-green-value");
 
         Label countInfo = new Label("出题规格:");
         countInfo.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #333333; -fx-padding: 8 0 0 0;");
@@ -518,7 +518,14 @@ public class MainView extends BorderPane {
         Label totalLabel = new Label("共计: " + lastExportResult.totalQuestions() + " 道题目");
         totalLabel.setStyle("-fx-font-size: 16px; -fx-text-fill: #22543D; -fx-font-weight: bold;");
 
-        leftInfo.getChildren().addAll(chooseLabel, gradeLabel, typeLabel, countInfo, specLabel, totalLabel);
+        leftInfo.getChildren().addAll(chooseLabel, gradeLabel);
+        // 综合模式不显示题型名（综合出题不按单个题型）
+        if (!gradeMixedMode) {
+            Label typeLabel = new Label(selectedType.getName());
+            typeLabel.getStyleClass().add("label-green-value");
+            leftInfo.getChildren().add(typeLabel);
+        }
+        leftInfo.getChildren().addAll(countInfo, specLabel, totalLabel);
 
         // 右侧文件状态与核心操作按钮 (仅保留 口算题.docx)
         VBox rightBox = new VBox(14);

@@ -3,14 +3,17 @@ package com.mathquestion.ui;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.function.BooleanSupplier;
 import java.util.prefs.Preferences;
+import java.util.stream.Collectors;
 
 import javafx.geometry.Bounds;
 import javafx.scene.Node;
@@ -28,12 +31,15 @@ import org.testfx.api.FxRobot;
 import org.testfx.framework.junit5.ApplicationExtension;
 import org.testfx.framework.junit5.Start;
 
+import com.mathquestion.model.Grade;
+import com.mathquestion.model.QuestionType;
+
 /**
  * 年级综合模式界面自动化测试（TestFX）。
  * <p>
  * 导出目录取自偏好设置键 custom_output_dir，只能靠原生文件选择框改，测试点不了；
  * 所以每个用例启动界面前先把该偏好设置指向临时目录，用例结束后恢复原值（ADR-04）。
- * covers: SC-50（首页入口）；后续任务往本类追加 SC-51 ~ SC-57 的用例。
+ * covers: SC-50（首页入口）、SC-51 / SC-52 / SC-55（综合标签）；后续任务往本类追加其余界面场景的用例。
  */
 @ExtendWith(ApplicationExtension.class)
 class MainViewMixedModeUiTest {
@@ -68,7 +74,13 @@ class MainViewMixedModeUiTest {
             scene.getStylesheets().add(cssUrl.toExternalForm());
         }
         stage.setScene(scene);
+        // 显式定位并置顶：首次显示时窗口坐标可能和系统实际位置不一致，会导致鼠标点偏
+        stage.setX(20);
+        stage.setY(20);
+        stage.setAlwaysOnTop(true);
         stage.show();
+        stage.toFront();
+        stage.requestFocus();
     }
 
     @AfterEach
@@ -131,10 +143,39 @@ class MainViewMixedModeUiTest {
         return set.stream().filter(l -> text.equals(l.getText())).collect(Collectors.toList());
     }
 
+    /** 当前屏幕上的标签与按钮文字清单，断言失败时附在信息里，便于看清停在哪一页 */
+    private static String describeScreen(FxRobot robot) {
+        String labels = robot.lookup(".label").queryAllAs(Label.class).stream()
+                .map(Label::getText).filter(t -> t != null && !t.isEmpty()).collect(Collectors.joining(" | "));
+        String buttons = allButtons(robot).stream()
+                .map(Button::getText).filter(t -> t != null && !t.isEmpty()).collect(Collectors.joining(" | "));
+        return "\n  当前标签: " + labels + "\n  当前按钮: " + buttons;
+    }
+
+    /** 当前页面里是否存在文字等于 text 的标签 */
+    private static boolean hasLabel(FxRobot robot, String text) {
+        return !labelsWithText(robot, text).isEmpty();
+    }
+
+    /** 轮询等待条件成立（每轮先冲刷界面线程事件），超时返回 false */
+    private static boolean waitUntil(FxRobot robot, BooleanSupplier cond, long timeoutMs) {
+        long end = System.currentTimeMillis() + timeoutMs;
+        while (System.currentTimeMillis() < end) {
+            robot.interact(() -> { });
+            try {
+                if (cond.getAsBoolean()) return true;
+            } catch (Exception ignored) {
+                // 页面切换瞬间查询可能失败，下一轮再试
+            }
+            robot.sleep(100);
+        }
+        return false;
+    }
+
     /** 找到某个年级卡片（如「七年级」）里文字为 btnText 的按钮，按卡片限定范围，避免 9 个同名按钮混淆 */
     private static Button cardButton(FxRobot robot, String gradeName, String btnText) {
         List<Label> names = labelsWithText(robot, gradeName);
-        assertEquals(1, names.size(), "首页上应恰好有一个「" + gradeName + "」卡片标题");
+        assertEquals(1, names.size(), "首页上应恰好有一个「" + gradeName + "」卡片标题" + describeScreen(robot));
         // 标题标签在 topBox 里，topBox 在卡片 VBox 里
         Node card = names.get(0).getParent().getParent();
         Set<Button> inCard = robot.from(card).lookup(".button").queryAllAs(Button.class);
@@ -143,32 +184,66 @@ class MainViewMixedModeUiTest {
         return found.get(0);
     }
 
-    /** 首页内容在 ScrollPane 里，七至九年级卡片靠下；点击前先把目标节点滚进可视区 */
-    private static void scrollIntoView(FxRobot robot, Node target) {
-        robot.interact(() -> {
-            Node n = target.getParent();
-            while (n != null && !(n instanceof ScrollPane)) {
-                n = n.getParent();
-            }
-            if (n == null) return;
-            ScrollPane sp = (ScrollPane) n;
-            Node content = sp.getContent();
-            Bounds contentBounds = content.getLayoutBounds();
-            Bounds targetInContent = content.sceneToLocal(target.localToScene(target.getBoundsInLocal()));
-            double extra = contentBounds.getHeight() - sp.getViewportBounds().getHeight();
-            if (extra > 0 && targetInContent != null) {
-                double v = (targetInContent.getMinY() - sp.getViewportBounds().getHeight() / 2) / extra;
-                sp.setVvalue(Math.max(0, Math.min(1, v)));
-            }
-        });
-        robot.interact(() -> { /* 等一次布局 */ });
+    /**
+     * 在界面线程里调整 ScrollPane，让目标节点进入可视区；
+     * 返回 true 表示目标当前已完全在可视区内（或根本不在滚动容器里）。
+     */
+    private static boolean adjustScroll(Node target) {
+        Node n = target.getParent();
+        while (n != null && !(n instanceof ScrollPane)) {
+            n = n.getParent();
+        }
+        if (n == null) return true;
+        ScrollPane sp = (ScrollPane) n;
+        Bounds viewScene = sp.localToScene(sp.getBoundsInLocal());
+        Bounds targetScene = target.localToScene(target.getBoundsInLocal());
+        if (viewScene == null || targetScene == null) return false;
+        if (targetScene.getMinY() >= viewScene.getMinY() && targetScene.getMaxY() <= viewScene.getMaxY()) {
+            return true;
+        }
+        Node content = sp.getContent();
+        double extra = content.getLayoutBounds().getHeight() - sp.getViewportBounds().getHeight();
+        if (extra <= 0) return false; // 布局还没完成，等下一轮
+        Bounds targetInContent = content.sceneToLocal(targetScene);
+        double v = (targetInContent.getMinY() - sp.getViewportBounds().getHeight() / 2) / extra;
+        sp.setVvalue(Math.max(0, Math.min(1, v)));
+        return false;
     }
 
-    /** 点击某个年级卡片里的按钮：先滚入可视区，再真点击 */
+    /** 首页内容在 ScrollPane 里，七至九年级卡片靠下；点击前先把目标节点滚进可视区并确认 */
+    private static void scrollIntoView(FxRobot robot, Node target) {
+        boolean ok = waitUntil(robot, () -> {
+            AtomicBoolean visible = new AtomicBoolean(false);
+            robot.interact(() -> visible.set(adjustScroll(target)));
+            return visible.get();
+        }, 5000);
+        if (!ok) {
+            fail("目标按钮始终没能滚进可视区" + describeScreen(robot));
+        }
+    }
+
+    /**
+     * 点击某个年级卡片里的按钮：先滚入可视区，再真点击；
+     * 点击后等页面切走（卡片标题消失），没切走就重点，最多 3 次——
+     * 只用于吸收窗口刚激活时第一下点击被吞的情况，3 次都没切走会明确报错。
+     */
     private static void clickCardButton(FxRobot robot, String gradeName, String btnText) {
-        Button b = cardButton(robot, gradeName, btnText);
-        scrollIntoView(robot, b);
-        robot.clickOn(b);
+        for (int attempt = 1; attempt <= 3; attempt++) {
+            Button b = cardButton(robot, gradeName, btnText);
+            scrollIntoView(robot, b);
+            robot.clickOn(b);
+            if (waitUntil(robot, () -> labelsWithText(robot, gradeName).isEmpty(), 3000)) {
+                return;
+            }
+        }
+        fail("点击「" + gradeName + "」卡片的「" + btnText + "」3 次后页面仍没有切换" + describeScreen(robot));
+    }
+
+    /** 点击当前页上文字为 text 的唯一按钮（每次按当前页重新查找） */
+    private static void clickButton(FxRobot robot, String text) {
+        List<Button> found = buttonsWithText(robot, text);
+        assertEquals(1, found.size(), "当前页应恰好有一个「" + text + "」按钮，实际 " + found.size() + describeScreen(robot));
+        robot.clickOn(found.get(0));
         robot.interact(() -> { });
     }
 
@@ -185,9 +260,34 @@ class MainViewMixedModeUiTest {
         List<Label> pathLabels = robot.lookup(".label").queryAllAs(Label.class).stream()
                 .filter(l -> l.getText() != null && l.getText().startsWith("保存路径: "))
                 .collect(Collectors.toList());
-        assertEquals(1, pathLabels.size(), "进入输入页后应有一个保存路径标签");
+        assertEquals(1, pathLabels.size(), "进入输入页后应有一个保存路径标签" + describeScreen(robot));
         assertNotNull(tempDir);
         assertTrue(pathLabels.get(0).getText().contains(tempDir.toString()),
                 "保存路径应指向临时目录（隔离生效），实际: " + pathLabels.get(0).getText());
+    }
+
+    /** covers: SC-51, SC-52, SC-55：综合模式只显示「七年级综合」，不出现题型名；单学期摘要不变 */
+    @Test
+    void testMixedLabels(FxRobot robot) {
+        String firstType = QuestionType.getByGrade(Grade.GRADE7_TERM1).get(0).getName();
+
+        // ① 综合模式：输入页
+        clickCardButton(robot, "七年级", "年级综合");
+        assertTrue(hasLabel(robot, "七年级综合"), "输入页年级标签应为「七年级综合」" + describeScreen(robot));
+        assertTrue(!hasLabel(robot, firstType), "综合模式输入页不应出现题型名「" + firstType + "」" + describeScreen(robot));
+
+        // ① 综合模式：结果页
+        clickButton(robot, "确  定");
+        assertTrue(waitUntil(robot, () -> !buttonsWithText(robot, "🏠 返回主菜单").isEmpty(), 10000),
+                "点「确  定」后应进入结果页" + describeScreen(robot));
+        assertTrue(hasLabel(robot, "七年级综合"), "结果页年级标签应为「七年级综合」" + describeScreen(robot));
+        assertTrue(!hasLabel(robot, firstType), "综合模式结果页不应出现题型名「" + firstType + "」" + describeScreen(robot));
+
+        // ② 单学期：三年级上册 + 整十整百数乘一位数，摘要不变
+        clickButton(robot, "🏠 返回主菜单");
+        clickCardButton(robot, "三年级", "上 册");
+        clickButton(robot, "整十整百数乘一位数");
+        assertTrue(hasLabel(robot, "三年级第一学期"), "单学期输入页年级标签应为「三年级第一学期」" + describeScreen(robot));
+        assertTrue(hasLabel(robot, "整十整百数乘一位数"), "单学期输入页应显示题型标签" + describeScreen(robot));
     }
 }
