@@ -38,7 +38,7 @@ quality_checkpoint:
       units:
         -
           unit_id: "bh:sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin"
-          subject_fingerprint: "sha256:af387c4460d4"
+          subject_fingerprint: "sha256:ef1f508140db"
           state: "satisfied"
           source_ref:
             path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin"
@@ -94,7 +94,7 @@ quality_checkpoint:
             runtime: "claude-code"
         -
           unit_id: "bh:sdlc/specs/features/paper-export/behaviors/answer-export.gherkin"
-          subject_fingerprint: "sha256:546902fa49b0"
+          subject_fingerprint: "sha256:45b955c7290b"
           state: "satisfied"
           source_ref:
             path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin"
@@ -150,7 +150,7 @@ quality_checkpoint:
             runtime: "claude-code"
         -
           unit_id: "bh:sdlc/specs/features/question-generation/behaviors/grade-mixed-quiz.gherkin"
-          subject_fingerprint: "sha256:db354272fa3a"
+          subject_fingerprint: "sha256:8b1782ce4bf5"
           state: "satisfied"
           source_ref:
             path: "sdlc/specs/features/question-generation/behaviors/grade-mixed-quiz.gherkin"
@@ -206,7 +206,7 @@ quality_checkpoint:
             runtime: "claude-code"
         -
           unit_id: "ui:sdlc/specs/features/desktop-ui/ui/views/pc-count-input.md"
-          subject_fingerprint: "sha256:769d9476c81d"
+          subject_fingerprint: "sha256:679d94540125"
           state: "satisfied"
           source_ref:
             path: "sdlc/specs/features/desktop-ui/ui/views/pc-count-input.md"
@@ -277,7 +277,7 @@ quality_checkpoint:
             runtime: "claude-code"
         -
           unit_id: "ui:sdlc/specs/features/desktop-ui/ui/views/pc-home.md"
-          subject_fingerprint: "sha256:46b8b3d2f7f0"
+          subject_fingerprint: "sha256:dc0520c3e8d8"
           state: "satisfied"
           source_ref:
             path: "sdlc/specs/features/desktop-ui/ui/views/pc-home.md"
@@ -339,7 +339,7 @@ quality_checkpoint:
             runtime: "claude-code"
         -
           unit_id: "ui:sdlc/specs/features/desktop-ui/ui/views/pc-result.md"
-          subject_fingerprint: "sha256:245058f4153d"
+          subject_fingerprint: "sha256:a0ea2e690374"
           state: "satisfied"
           source_ref:
             path: "sdlc/specs/features/desktop-ui/ui/views/pc-result.md"
@@ -408,7 +408,7 @@ quality_checkpoint:
       node_closure:
         state: "satisfied"
         round: 3
-        subject_fingerprint: "sha256:1bcc72c1ea1d"
+        subject_fingerprint: "sha256:a0836375c804"
         evidence:
           mechanical: "define-checks 单元级六个单元通过；节点级无零覆盖 US、无缺页 view"
           semantic: "fresh reviewer 第 3 轮节点复核：无 blocking/material，仅 advisory"
@@ -467,7 +467,7 @@ artifacts:
 <!-- change-ledger:begin -->
 ## 本交付变更清单
 
-> `020c682...898b820` @ 2026-12-18 · 机械派生，手工编辑会被覆盖
+> `020c682...a0182fb` @ 2026-12-18 · 机械派生，手工编辑会被覆盖
 
 **specs 变更**：
 
@@ -478,7 +478,7 @@ artifacts:
 | 修改 | [paper.md](../../specs/concepts/paper.md) <!-- sdlc/specs/concepts/paper.md --> |
 | 修改 | [_index.md](../../specs/features/desktop-ui/_index.md) <!-- sdlc/specs/features/desktop-ui/_index.md --> |
 | 修改 | [_index.md](../../specs/features/desktop-ui/behaviors/_index.md) <!-- sdlc/specs/features/desktop-ui/behaviors/_index.md --> |
-| 新增 | [grade-mixed-mode.gherkin](../../specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin) <!-- sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin --> |
+| 新增 | [grade-mixed-mode.gherkin](../../specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin)（未提交） <!-- sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin --> |
 | 新增 | [scene-registry.md](../../specs/features/desktop-ui/ui/scene-registry.md) <!-- sdlc/specs/features/desktop-ui/ui/scene-registry.md --> |
 | 修改 | [_index.md](../../specs/features/desktop-ui/ui/views/_index.md) <!-- sdlc/specs/features/desktop-ui/ui/views/_index.md --> |
 | 修改 | [pc-count-input.md](../../specs/features/desktop-ui/ui/views/pc-count-input.md) <!-- sdlc/specs/features/desktop-ui/ui/views/pc-count-input.md --> |
@@ -487,11 +487,11 @@ artifacts:
 | 修改 | [pc-result.md](../../specs/features/desktop-ui/ui/views/pc-result.md) <!-- sdlc/specs/features/desktop-ui/ui/views/pc-result.md --> |
 | 修改 | [_index.md](../../specs/features/paper-export/_index.md) <!-- sdlc/specs/features/paper-export/_index.md --> |
 | 修改 | [_index.md](../../specs/features/paper-export/behaviors/_index.md) <!-- sdlc/specs/features/paper-export/behaviors/_index.md --> |
-| 修改 | [answer-export.gherkin](../../specs/features/paper-export/behaviors/answer-export.gherkin) <!-- sdlc/specs/features/paper-export/behaviors/answer-export.gherkin --> |
+| 修改 | [answer-export.gherkin](../../specs/features/paper-export/behaviors/answer-export.gherkin)（未提交） <!-- sdlc/specs/features/paper-export/behaviors/answer-export.gherkin --> |
 | 修改 | [contracts.md](../../specs/features/paper-export/contracts.md) <!-- sdlc/specs/features/paper-export/contracts.md --> |
 | 修改 | [_index.md](../../specs/features/question-generation/_index.md) <!-- sdlc/specs/features/question-generation/_index.md --> |
 | 修改 | [_index.md](../../specs/features/question-generation/behaviors/_index.md) <!-- sdlc/specs/features/question-generation/behaviors/_index.md --> |
-| 修改 | [grade-mixed-quiz.gherkin](../../specs/features/question-generation/behaviors/grade-mixed-quiz.gherkin) <!-- sdlc/specs/features/question-generation/behaviors/grade-mixed-quiz.gherkin --> |
+| 修改 | [grade-mixed-quiz.gherkin](../../specs/features/question-generation/behaviors/grade-mixed-quiz.gherkin)（未提交） <!-- sdlc/specs/features/question-generation/behaviors/grade-mixed-quiz.gherkin --> |
 | 修改 | [paper-generation-flow.md](../../specs/storylines/paper-generation-flow.md) <!-- sdlc/specs/storylines/paper-generation-flow.md --> |
 
 **本 delivery 产物**：
@@ -501,13 +501,13 @@ artifacts:
 | 新增 | [attest-execution.jsonl](attest-execution.jsonl) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/attest-execution.jsonl --> |
 | 新增 | [audit-dossier.json](audit-dossier.json) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/audit-dossier.json --> |
 | 新增 | [design-digest.md](design-digest.md) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/design-digest.md --> |
-| 新增 | [gate-review-g2.html](gate/gate-review-g2.html) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/gate-review-g2.html --> |
+| 新增 | [gate-review-g2.html](gate/gate-review-g2.html)（未提交） <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/gate-review-g2.html --> |
 | 新增 | [gate-review-g2.md](gate/gate-review-g2.md) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/gate-review-g2.md --> |
-| 新增 | [index.html](gate/index.html) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/index.html --> |
+| 新增 | [index.html](gate/index.html)（未提交） <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/index.html --> |
 | 新增 | [questions-g2.json](gate/questions-g2.json) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/questions-g2.json --> |
 | 新增 | [ops-checklist.md](ops-checklist.md) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/ops-checklist.md --> |
 | 新增 | [scope.md](scope.md) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/scope.md --> |
-| 新增 | [sources-audit.md](sources-audit.md)（未提交） <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/sources-audit.md --> |
+| 新增 | [sources-audit.md](sources-audit.md) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/sources-audit.md --> |
 | 新增 | [pc-count-input.proposal.html](ui/pc-count-input.proposal.html) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/ui/pc-count-input.proposal.html --> |
 
 <!-- change-ledger:end -->
