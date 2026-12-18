@@ -10,6 +10,9 @@ has_ops_actions: null
 
 （define 种骨架，待 implement 回填 / deliver 收口定 has_ops_actions：本项目为单机桌面应用修复，无服务器部署/配置类运维动作，待收口确认。）
 
+> implement 阶段回填：8 个任务逐个按「机械特征 + 语义兜底」判定，均没有代码部署带不到、需人工执行的动作，未新增清单项。
+> 唯一的环境事项：新增 `test` 范围依赖 TestFX 4.0.18，全新环境首次构建需联网拉取一次；这是开发环境事项，不属上线动作，不进清单。`has_ops_actions` 仍由 deliver 收口裁定。
+
 ---
 
 ## 信源清单

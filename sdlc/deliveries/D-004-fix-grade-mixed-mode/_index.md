@@ -12,7 +12,7 @@ ledger_generation: 2
 feature_branch: D-004-fix-grade-mixed-mode
 release_branch: main
 created_at: 2026-12-17
-updated_at: 2026-12-17
+updated_at: 2026-12-18
 phases:
   define: done
   define_summary:
@@ -36,9 +36,56 @@ phases:
     behaviors_count: 16
     has_ui: true
   design: done
-  implement: pending
+  implement: done
   verify: pending
   deliver: pending
+implementation:
+  unit_tests: { total: 19, passed: 19, failed: 0 }
+  coverage: "未配置覆盖率工具"
+  files_changed: 8
+  # SC-63、SC-64 按 decisions.md「覆盖豁免」不在本交付代码覆盖范围（SC-64 由 Verify 人工抽查生成的题目）
+  behaviors_covered:
+    - "SC-23"
+    - "SC-24"
+    - "SC-25"
+    - "SC-26"
+    - "SC-27"
+    - "SC-28"
+    - "SC-50"
+    - "SC-51"
+    - "SC-52"
+    - "SC-53"
+    - "SC-54"
+    - "SC-55"
+    - "SC-56"
+    - "SC-57"
+  code_review:
+    antipatterns: "10/10"
+    dimensions: "8/8"
+    traps: "5/5"
+    critical: 0
+    report_path: code-review-report.md
+  # 本项目是 JavaFX 桌面应用，没有 HTTP 接口也没有网页界面：apitest（tests/api）与 playwright（tests/browser）两条 QA 脚本线不适用，
+  # 界面验收改由 TestFX 自动化承担（G3 已确认），故 test_lines 为空、不做 per-gherkin / per-storyline fan-out
+  qa_fanout: not_applicable
+checkpoint:
+  current_task: "mainview-preview-title"
+  current_phase: "done"
+  completed_tasks:
+    - "add-grade-mixed-name"
+    - "docx-mixed-titles"
+    - "export-mixed-file-name"
+    - "ui-test-infra"
+    - "mainview-mixed-labels"
+    - "mainview-close-switch"
+    - "wire-mixed-export"
+    - "mainview-preview-title"
+  blocked_tasks: []
+  test_command: "mvn -q -o test"
+  env_info: "java 17, maven, javafx 17.0.2, testfx-junit5 4.0.18（界面用例需要交互式桌面会话）"
+  test_lines: []
+  last_ontology_sync: "n/a（项目无 sdlc/ontology）"
+  last_updated: "2026-12-19 00:00"
 gates:
   g1:
     status: passed
@@ -57,7 +104,7 @@ gates:
     commit: "ec3e779090cf104c1339c84cc3e7275141afebd8"
     subject_fingerprint: "sha256:826897ff970e"
     review_doc: gate/gate-review-g3.md
-    storylines_touched: [paper-generation-flow]
+    storylines_touched: [sdlc/specs/storylines/test/paper-generation-flow.md]
   g4:
     status: pending
   g5:
