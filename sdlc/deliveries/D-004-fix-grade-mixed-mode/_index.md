@@ -12,7 +12,7 @@ release_branch: main
 created_at: 2026-12-17
 updated_at: 2026-12-17
 phases:
-  define: in_progress
+  define: done
   design: pending
   implement: pending
   verify: pending
@@ -22,7 +22,11 @@ gates:
     status: passed
     decided_at: 2026-12-17
   g2:
-    status: pending
+    status: passed
+    decided_at: "2026-12-18T07:57:04.670Z"
+    pinned_commit: "f3e97ce12161e2f09969a604a19a888d9586dfb9"
+    commit: "f3e97ce12161e2f09969a604a19a888d9586dfb9"
+    subject_fingerprint: "sha256:d6224df0583f"
     review_doc: gate/gate-review-g2.md
   g3:
     status: pending
@@ -428,6 +432,9 @@ quality_checkpoint:
       settlements: {}
 blockers: []
 artifacts:
+  gate_events:
+    path: gate-events.md
+    role: 统一 gate 事件账本（正向行机械追加 + 回退向先记账；纯 append-only，行序即时间序）
   scope:
     path: scope.md
     role: 交付范围定义
@@ -449,6 +456,8 @@ artifacts:
   sources_audit:
     path: sources-audit.md
     role: 信源校验审计（G2 抽查证据）
+  gate_receipts:
+    path: gate/receipts/
 ---
 
 # D-004-fix-grade-mixed-mode
@@ -511,3 +520,17 @@ artifacts:
 | 新增 | [pc-count-input.proposal.html](ui/pc-count-input.proposal.html) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/ui/pc-count-input.proposal.html --> |
 
 <!-- change-ledger:end -->
+<!-- sdlc:gate-receipt gate=g2 review_id=9f2c8f9494e6c713e2030c7e4b5518e55e4be87a9cd277e54ae0edf177ffd2a4 -->
+### G2 Review — 2026-12-18T07:54:02.261Z
+**Q1**: "本项目是 JavaFX 桌面应用，框架自带的界面原型工具要求填写 Vue 页面文件、T 码等 Web 专属字段，这些没法如实填，校验钩子因此留有 1 条「原型元信息缺失」警告（不是错误）。我手画了一份 HTML 示意图（改前 / 改后，红框标出 4 处改动），用来给你看界面改成什么样。示意图要不要作为本次 G2 的界面依据？"
+**A**: "接受手画示意图，保留元信息警告（推荐）"
+**Q2**: "「关闭年级综合」开关放在哪里？示意图里放在左侧信息区、「七年级综合」标签的正下方，仅综合模式显示。"
+**A**: "标签正下方（推荐）"
+**Q3**: "综合模式下点「返 回」或按 ESC，现状是跳到上册的题型选择页，而且综合模式标志没有清除，之后随便选一个题型仍会按综合出题，界面标签也对不上。关闭开关做完后，这个按钮应该怎样？"
+**A**: "返回首页并关闭综合模式（推荐）"
+**Q4**: "综合模式的行为规格（桌面界面 SC-50 ~ SC-56、导出命名 SC-25 ~ SC-28、综合出题与关闭 SC-63 / SC-64）是否完整、准确，可作为 Design / Implement 与验收的依据？上面三个问题你已拍板，答案已补进规格；独立复核已完成，没有阻断项，只剩几条建议级问题（见审核页「尚未确认的问题」）。"
+**A**: "通过（推荐）"
+**review_id**: 9f2c8f9494e6c713e2030c7e4b5518e55e4be87a9cd277e54ae0edf177ffd2a4
+**reviewed_commit**: f3e97ce12161e2f09969a604a19a888d9586dfb9
+**Decision**: passed — 2026-12-18T07:57:04.670Z
+<!-- /sdlc:gate-receipt -->
