@@ -5,6 +5,8 @@ backlog_slug: fix-grade-mixed-mode
 features: [question-generation, paper-export, desktop-ui]
 features_affected: [question-generation, paper-export, desktop-ui]
 feature_type: cross-feature
+flow_diagrams_waived: true
+flow_diagrams_waive_reason: "单进程桌面应用，无跨服务调用；改动只是综合与单学期两处文案和一个开关的分支，没有多步骤编排或失败分叉，不产流程图"
 lifecycle: in_progress
 ledger_generation: 2
 feature_branch: D-004-fix-grade-mixed-mode
@@ -50,6 +52,7 @@ gates:
     review_doc: gate/gate-review-g2.md
   g3:
     status: pending
+    storylines_touched: [paper-generation-flow]
   g4:
     status: pending
   g5:
@@ -496,6 +499,769 @@ quality_checkpoint:
           mechanical: "define-checks 单元级七个单元通过；节点级无零覆盖 US、无缺页 view（含新增预览弹窗标题场景）"
           semantic: "fresh reviewer 对变更的两个单元窄复核：无 blocking/material"
           behavioral: "n/a"
+        evaluation_provenance:
+          reviewer_mode: "fresh-subagent"
+          fallback: "none"
+          runtime: "claude-code"
+    g3:
+      contract_ref: "design-g3-contract"
+      units:
+        -
+          unit_id: "adr:sdlc/deliveries/D-004-fix-grade-mixed-mode/decisions.md#ADR-01"
+          subject_fingerprint: "sha256:b4bda24e98ad"
+          state: "satisfied"
+          source_ref:
+            path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/decisions.md"
+            selector: "ADR-01"
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            -
+              path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/_index.md"
+              selector: "features_affected"
+            -
+              path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/scope.md"
+              selector: ""
+          trigger_trace:
+            signals:
+              - 1
+            decision: "evaluate"
+            signal_trace:
+              -
+                signal: 1
+                hit: true
+                reason: "对象完成态跃迁：该小节落盘即触发（机械下限）"
+              -
+                signal: 2
+                hit: false
+                reason: "未变更其他对象的上游锚"
+              -
+                signal: 3
+                hit: false
+                reason: "无跨文件契约冲突线索"
+              -
+                signal: 4
+                hit: false
+                reason: "无新增外部依赖断言"
+              -
+                signal: 5
+                hit: false
+                reason: "无算法或数值口径变更"
+              -
+                signal: 6
+                hit: false
+                reason: "无上游 backlog 意图变动"
+          loop_control:
+            round: 2
+            prev_digest:
+              count: 0
+              max_severity: "advisory"
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance:
+            reviewer_mode: "fresh-subagent"
+            fallback: "none"
+            runtime: "claude-code"
+        -
+          unit_id: "adr:sdlc/deliveries/D-004-fix-grade-mixed-mode/decisions.md#ADR-02"
+          subject_fingerprint: "sha256:d9835d4686fc"
+          state: "satisfied"
+          source_ref:
+            path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/decisions.md"
+            selector: "ADR-02"
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            -
+              path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/_index.md"
+              selector: "features_affected"
+            -
+              path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/scope.md"
+              selector: ""
+          trigger_trace:
+            signals:
+              - 1
+            decision: "evaluate"
+            signal_trace:
+              -
+                signal: 1
+                hit: true
+                reason: "对象完成态跃迁：该小节落盘即触发（机械下限）"
+              -
+                signal: 2
+                hit: false
+                reason: "未变更其他对象的上游锚"
+              -
+                signal: 3
+                hit: false
+                reason: "无跨文件契约冲突线索"
+              -
+                signal: 4
+                hit: false
+                reason: "无新增外部依赖断言"
+              -
+                signal: 5
+                hit: false
+                reason: "无算法或数值口径变更"
+              -
+                signal: 6
+                hit: false
+                reason: "无上游 backlog 意图变动"
+          loop_control:
+            round: 2
+            prev_digest:
+              count: 0
+              max_severity: "advisory"
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance:
+            reviewer_mode: "fresh-subagent"
+            fallback: "none"
+            runtime: "claude-code"
+        -
+          unit_id: "adr:sdlc/deliveries/D-004-fix-grade-mixed-mode/decisions.md#ADR-03"
+          subject_fingerprint: "sha256:54651c1a8217"
+          state: "satisfied"
+          source_ref:
+            path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/decisions.md"
+            selector: "ADR-03"
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            -
+              path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/_index.md"
+              selector: "features_affected"
+            -
+              path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/scope.md"
+              selector: ""
+          trigger_trace:
+            signals:
+              - 1
+            decision: "evaluate"
+            signal_trace:
+              -
+                signal: 1
+                hit: true
+                reason: "对象完成态跃迁：该小节落盘即触发（机械下限）"
+              -
+                signal: 2
+                hit: false
+                reason: "未变更其他对象的上游锚"
+              -
+                signal: 3
+                hit: false
+                reason: "无跨文件契约冲突线索"
+              -
+                signal: 4
+                hit: false
+                reason: "无新增外部依赖断言"
+              -
+                signal: 5
+                hit: false
+                reason: "无算法或数值口径变更"
+              -
+                signal: 6
+                hit: false
+                reason: "无上游 backlog 意图变动"
+          loop_control:
+            round: 2
+            prev_digest:
+              count: 0
+              max_severity: "advisory"
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance:
+            reviewer_mode: "fresh-subagent"
+            fallback: "none"
+            runtime: "claude-code"
+        -
+          unit_id: "adr:sdlc/deliveries/D-004-fix-grade-mixed-mode/decisions.md#ADR-04"
+          subject_fingerprint: "sha256:47a6758d984a"
+          state: "satisfied"
+          source_ref:
+            path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/decisions.md"
+            selector: "ADR-04"
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            -
+              path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/_index.md"
+              selector: "features_affected"
+            -
+              path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/scope.md"
+              selector: ""
+          trigger_trace:
+            signals:
+              - 1
+            decision: "evaluate"
+            signal_trace:
+              -
+                signal: 1
+                hit: true
+                reason: "对象完成态跃迁：该小节落盘即触发（机械下限）"
+              -
+                signal: 2
+                hit: false
+                reason: "未变更其他对象的上游锚"
+              -
+                signal: 3
+                hit: false
+                reason: "无跨文件契约冲突线索"
+              -
+                signal: 4
+                hit: false
+                reason: "无新增外部依赖断言"
+              -
+                signal: 5
+                hit: false
+                reason: "无算法或数值口径变更"
+              -
+                signal: 6
+                hit: false
+                reason: "无上游 backlog 意图变动"
+          loop_control:
+            round: 2
+            prev_digest:
+              count: 0
+              max_severity: "advisory"
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance:
+            reviewer_mode: "fresh-subagent"
+            fallback: "none"
+            runtime: "claude-code"
+        -
+          unit_id: "task:sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md#add-grade-mixed-name"
+          subject_fingerprint: "sha256:ffc129011087"
+          state: "satisfied"
+          source_ref:
+            path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md"
+            selector: "add-grade-mixed-name"
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            -
+              path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/_index.md"
+              selector: "features_affected"
+            -
+              path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/scope.md"
+              selector: ""
+            -
+              path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin"
+              selector: "SC-23"
+            -
+              path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin"
+              selector: "SC-24"
+            -
+              path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin"
+              selector: "SC-25"
+            -
+              path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin"
+              selector: "SC-26"
+            -
+              path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin"
+              selector: "SC-27"
+            -
+              path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin"
+              selector: "SC-28"
+            -
+              path: "sdlc/specs/features/paper-export/contracts.md"
+              selector: "DOCX"
+          trigger_trace:
+            signals:
+              - 1
+            decision: "evaluate"
+            signal_trace:
+              -
+                signal: 1
+                hit: true
+                reason: "对象完成态跃迁：该小节落盘即触发（机械下限）"
+              -
+                signal: 2
+                hit: false
+                reason: "未变更其他对象的上游锚"
+              -
+                signal: 3
+                hit: false
+                reason: "无跨文件契约冲突线索"
+              -
+                signal: 4
+                hit: false
+                reason: "无新增外部依赖断言"
+              -
+                signal: 5
+                hit: false
+                reason: "无算法或数值口径变更"
+              -
+                signal: 6
+                hit: false
+                reason: "无上游 backlog 意图变动"
+          loop_control:
+            round: 2
+            prev_digest:
+              count: 0
+              max_severity: "advisory"
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance:
+            reviewer_mode: "fresh-subagent"
+            fallback: "none"
+            runtime: "claude-code"
+        -
+          unit_id: "task:sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md#docx-mixed-titles"
+          subject_fingerprint: "sha256:809e97a62e02"
+          state: "satisfied"
+          source_ref:
+            path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md"
+            selector: "docx-mixed-titles"
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            -
+              path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/_index.md"
+              selector: "features_affected"
+            -
+              path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/scope.md"
+              selector: ""
+            -
+              path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin"
+              selector: "SC-23"
+            -
+              path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin"
+              selector: "SC-24"
+            -
+              path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin"
+              selector: "SC-25"
+            -
+              path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin"
+              selector: "SC-26"
+            -
+              path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin"
+              selector: "SC-27"
+            -
+              path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin"
+              selector: "SC-28"
+            -
+              path: "sdlc/specs/features/paper-export/contracts.md"
+              selector: "DOCX"
+          trigger_trace:
+            signals:
+              - 1
+            decision: "evaluate"
+            signal_trace:
+              -
+                signal: 1
+                hit: true
+                reason: "对象完成态跃迁：该小节落盘即触发（机械下限）"
+              -
+                signal: 2
+                hit: false
+                reason: "未变更其他对象的上游锚"
+              -
+                signal: 3
+                hit: false
+                reason: "无跨文件契约冲突线索"
+              -
+                signal: 4
+                hit: false
+                reason: "无新增外部依赖断言"
+              -
+                signal: 5
+                hit: false
+                reason: "无算法或数值口径变更"
+              -
+                signal: 6
+                hit: false
+                reason: "无上游 backlog 意图变动"
+          loop_control:
+            round: 2
+            prev_digest:
+              count: 0
+              max_severity: "advisory"
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance:
+            reviewer_mode: "fresh-subagent"
+            fallback: "none"
+            runtime: "claude-code"
+        -
+          unit_id: "task:sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md#export-mixed-file-name"
+          subject_fingerprint: "sha256:e27d56d36048"
+          state: "satisfied"
+          source_ref:
+            path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md"
+            selector: "export-mixed-file-name"
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            -
+              path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/_index.md"
+              selector: "features_affected"
+            -
+              path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/scope.md"
+              selector: ""
+            -
+              path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin"
+              selector: "SC-23"
+            -
+              path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin"
+              selector: "SC-24"
+            -
+              path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin"
+              selector: "SC-25"
+            -
+              path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin"
+              selector: "SC-26"
+            -
+              path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin"
+              selector: "SC-27"
+            -
+              path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin"
+              selector: "SC-28"
+            -
+              path: "sdlc/specs/features/paper-export/contracts.md"
+              selector: "DOCX"
+          trigger_trace:
+            signals:
+              - 1
+            decision: "evaluate"
+            signal_trace:
+              -
+                signal: 1
+                hit: true
+                reason: "对象完成态跃迁：该小节落盘即触发（机械下限）"
+              -
+                signal: 2
+                hit: false
+                reason: "未变更其他对象的上游锚"
+              -
+                signal: 3
+                hit: false
+                reason: "无跨文件契约冲突线索"
+              -
+                signal: 4
+                hit: false
+                reason: "无新增外部依赖断言"
+              -
+                signal: 5
+                hit: false
+                reason: "无算法或数值口径变更"
+              -
+                signal: 6
+                hit: false
+                reason: "无上游 backlog 意图变动"
+          loop_control:
+            round: 2
+            prev_digest:
+              count: 0
+              max_severity: "advisory"
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance:
+            reviewer_mode: "fresh-subagent"
+            fallback: "none"
+            runtime: "claude-code"
+        -
+          unit_id: "task:sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md#mainview-mixed-labels"
+          subject_fingerprint: "sha256:e622e05aacd4"
+          state: "satisfied"
+          source_ref:
+            path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md"
+            selector: "mainview-mixed-labels"
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            -
+              path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/_index.md"
+              selector: "features_affected"
+            -
+              path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/scope.md"
+              selector: ""
+            -
+              path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/ui/pc-count-input.proposal.html"
+              selector: ""
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin"
+              selector: "SC-50"
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin"
+              selector: "SC-51"
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin"
+              selector: "SC-52"
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin"
+              selector: "SC-53"
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin"
+              selector: "SC-54"
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin"
+              selector: "SC-55"
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin"
+              selector: "SC-56"
+            -
+              path: "sdlc/specs/features/desktop-ui/ui/views/pc-count-input.md"
+              selector: ""
+          trigger_trace:
+            signals:
+              - 1
+            decision: "evaluate"
+            signal_trace:
+              -
+                signal: 1
+                hit: true
+                reason: "对象完成态跃迁：该小节落盘即触发（机械下限）"
+              -
+                signal: 2
+                hit: false
+                reason: "未变更其他对象的上游锚"
+              -
+                signal: 3
+                hit: false
+                reason: "无跨文件契约冲突线索"
+              -
+                signal: 4
+                hit: false
+                reason: "无新增外部依赖断言"
+              -
+                signal: 5
+                hit: false
+                reason: "无算法或数值口径变更"
+              -
+                signal: 6
+                hit: false
+                reason: "无上游 backlog 意图变动"
+          loop_control:
+            round: 2
+            prev_digest:
+              count: 0
+              max_severity: "advisory"
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance:
+            reviewer_mode: "fresh-subagent"
+            fallback: "none"
+            runtime: "claude-code"
+        -
+          unit_id: "task:sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md#mainview-close-switch"
+          subject_fingerprint: "sha256:29719531545e"
+          state: "satisfied"
+          source_ref:
+            path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md"
+            selector: "mainview-close-switch"
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            -
+              path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/_index.md"
+              selector: "features_affected"
+            -
+              path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/scope.md"
+              selector: ""
+            -
+              path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/ui/pc-count-input.proposal.html"
+              selector: ""
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin"
+              selector: "SC-51"
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin"
+              selector: "SC-53"
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin"
+              selector: "SC-54"
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin"
+              selector: "SC-55"
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin"
+              selector: "SC-56"
+            -
+              path: "sdlc/specs/features/desktop-ui/ui/views/pc-count-input.md"
+              selector: ""
+            -
+              path: "sdlc/specs/features/question-generation/behaviors/grade-mixed-quiz.gherkin"
+              selector: "SC-64"
+          trigger_trace:
+            signals:
+              - 1
+            decision: "evaluate"
+            signal_trace:
+              -
+                signal: 1
+                hit: true
+                reason: "对象完成态跃迁：该小节落盘即触发（机械下限）"
+              -
+                signal: 2
+                hit: false
+                reason: "未变更其他对象的上游锚"
+              -
+                signal: 3
+                hit: false
+                reason: "无跨文件契约冲突线索"
+              -
+                signal: 4
+                hit: false
+                reason: "无新增外部依赖断言"
+              -
+                signal: 5
+                hit: false
+                reason: "无算法或数值口径变更"
+              -
+                signal: 6
+                hit: false
+                reason: "无上游 backlog 意图变动"
+          loop_control:
+            round: 2
+            prev_digest:
+              count: 0
+              max_severity: "advisory"
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance:
+            reviewer_mode: "fresh-subagent"
+            fallback: "none"
+            runtime: "claude-code"
+        -
+          unit_id: "task:sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md#wire-mixed-export"
+          subject_fingerprint: "sha256:6d53dfa825bc"
+          state: "satisfied"
+          source_ref:
+            path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md"
+            selector: "wire-mixed-export"
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            -
+              path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/_index.md"
+              selector: "features_affected"
+            -
+              path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/decisions.md"
+              selector: ""
+            -
+              path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/scope.md"
+              selector: ""
+            -
+              path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin"
+              selector: "SC-25"
+            -
+              path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin"
+              selector: "SC-27"
+          trigger_trace:
+            signals:
+              - 1
+            decision: "evaluate"
+            signal_trace:
+              -
+                signal: 1
+                hit: true
+                reason: "对象完成态跃迁：该小节落盘即触发（机械下限）"
+              -
+                signal: 2
+                hit: false
+                reason: "未变更其他对象的上游锚"
+              -
+                signal: 3
+                hit: false
+                reason: "无跨文件契约冲突线索"
+              -
+                signal: 4
+                hit: false
+                reason: "无新增外部依赖断言"
+              -
+                signal: 5
+                hit: false
+                reason: "无算法或数值口径变更"
+              -
+                signal: 6
+                hit: false
+                reason: "无上游 backlog 意图变动"
+          loop_control:
+            round: 2
+            prev_digest:
+              count: 0
+              max_severity: "advisory"
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance:
+            reviewer_mode: "fresh-subagent"
+            fallback: "none"
+            runtime: "claude-code"
+        -
+          unit_id: "task:sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md#mainview-preview-title"
+          subject_fingerprint: "sha256:950fc9484a05"
+          state: "satisfied"
+          source_ref:
+            path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md"
+            selector: "mainview-preview-title"
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            -
+              path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/_index.md"
+              selector: "features_affected"
+            -
+              path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/scope.md"
+              selector: ""
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin"
+              selector: "SC-55"
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin"
+              selector: "SC-57"
+            -
+              path: "sdlc/specs/features/desktop-ui/ui/views/pc-preview-dialog.md"
+              selector: ""
+          trigger_trace:
+            signals:
+              - 1
+            decision: "evaluate"
+            signal_trace:
+              -
+                signal: 1
+                hit: true
+                reason: "对象完成态跃迁：该小节落盘即触发（机械下限）"
+              -
+                signal: 2
+                hit: false
+                reason: "未变更其他对象的上游锚"
+              -
+                signal: 3
+                hit: false
+                reason: "无跨文件契约冲突线索"
+              -
+                signal: 4
+                hit: false
+                reason: "无新增外部依赖断言"
+              -
+                signal: 5
+                hit: false
+                reason: "无算法或数值口径变更"
+              -
+                signal: 6
+                hit: false
+                reason: "无上游 backlog 意图变动"
+          loop_control:
+            round: 2
+            prev_digest:
+              count: 0
+              max_severity: "advisory"
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance:
+            reviewer_mode: "fresh-subagent"
+            fallback: "none"
+            runtime: "claude-code"
+      node_closure:
+        state: "satisfied"
+        round: 1
+        subject_fingerprint: "sha256:0df2efdd8695"
+        evidence:
+          mechanical: "design-checks 单元级 11 个单元通过；节点级 DAG 无环无断裂、covers 闭合（含豁免）、测试设计四件套存在"
+          semantic: "fresh reviewer 分两组评审 4 个 ADR 与 7 个任务：无 blocking，材料级问题已改"
+          behavioral: "presence-only"
         evaluation_provenance:
           reviewer_mode: "fresh-subagent"
           fallback: "none"

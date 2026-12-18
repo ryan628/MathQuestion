@@ -32,20 +32,31 @@
 ## 3. 核心改法 `[design]`
 <!-- review-section: approach -->
 
-<!-- placeholder:design — 按用户操作或执行步骤讲做法、理由、谁得到收益和谁承担代价、依赖是否可用及怎样验证，派生自 decisions.md + tasks.md。必要的 SQL/API/字段名说明与本次选择的关系；具体待选项只在 Gate 题集中维护 -->
+用户在综合模式点「确 定」生成时，界面把「当前是综合模式」这个标志一并交给导出层：导出层据此把文件名前缀、试卷与答案的主标题、副标题改成「七年级综合」「七年级综合口算题」「全册综合」，单学期走原来的写法，所以旧调用和旧测试不用改。中文年级名只在 `Grade` 里定义一处（`getMixedName()`），输入页、结果页、预览弹窗标题、文件名、主标题都用它，不会各拼各的。
+
+综合模式输入页在年级标签下方多一个「关闭年级综合」按钮；点它、点「返 回」或按 ESC 都是退出综合模式并回首页，不保存也不恢复之前的选择，回到首页后用户本来就要重新选学期和题型。
+
+谁受益：选「年级综合」的教师和家长，文件名、标题、界面和预览都不再误导。谁承担代价：导出方法多了几个带布尔参数的重载，且两个相邻布尔参数要靠测试防传反。验证方式：命名与标题用 JUnit 解包 docx 断言（可重复）；界面行为（SC-50~57 与界面传参）没有界面自动化框架，由 Verify 阶段实机走查，本机起不来界面时记 blocker 并用截图作替代证据。依赖都在本仓，旧签名保留，已实际读过代码确认。
 
 ## 4. 修改位置与任务 `[design]`
 <!-- review-section: implementation -->
 
-<!-- placeholder:design — 仅在详情阅读。填写涉及部分 / 文件 / 修改内容 / 对应任务；派生自 tasks.md。文件和任务用具名链接，默认核心改法须已说清步骤和影响，不让审核人靠表格拼出方案 -->
-
 | 涉及部分 | 文件 | 修改内容 | 对应任务 |
 |---|---|---|---|
+| 模型 | [Grade.java](../../../src/main/java/com/mathquestion/model/Grade.java)（待改）、GradeTest.java（新建） | 新增「X年级综合」名称访问器，越界兜底并记日志；新建测试逐学期断言 | [add-grade-mixed-name](tasks.md) |
+| 文档标题 | [DocxGenerator.java](../../../src/main/java/com/mathquestion/generator/DocxGenerator.java)（待改） | 试卷与答案生成各加带综合标志的重载，综合时主标题、副标题改写 | [docx-mixed-titles](tasks.md) |
+| 导出命名 | [Exporter.java](../../../src/main/java/com/mathquestion/generator/Exporter.java)（待改） | 导出方法加带综合标志的重载，综合时前缀改为「X年级综合」 | [export-mixed-file-name](tasks.md) |
+| 界面标签 | [MainView.java](../../../src/main/java/com/mathquestion/ui/MainView.java)（待改） | 输入页、结果页年级标签用新名称，综合时不显示题型标签 | [mainview-mixed-labels](tasks.md) |
+| 关闭开关 | MainView.java（待改） | 输入页加「关闭年级综合」按钮，综合模式下「返 回」/ESC 同样回首页并关闭 | [mainview-close-switch](tasks.md) |
+| 生成传参 | MainView.java（待改） | 生成时把综合标志传给导出 | [wire-mixed-export](tasks.md) |
+| 预览标题 | MainView.java（待改） | 综合模式预览弹窗标题用新名称 | [mainview-preview-title](tasks.md) |
 
 ## 5. 实施前需确认的事 `[design]`
 <!-- review-section: open-items -->
 
-<!-- placeholder:design — 还缺什么证据、可能影响什么、谁如何补齐；影响当前决定的项同时写入 Gate 正文的可见风险段，不藏在详情 -->
+- 界面类验收只能人工走查：项目没有界面自动化框架，本机能否启动 JavaFX 界面尚未验证；起不来时记 blocker、以截图作替代证据，G4 如实写明。已列入 G3 题集请你确认接受。
+- 「恢复原有选择状态」按「回首页重新选择」实现：这是对 G2 已通过文字的解读，已列入 G3 题集请你确认。
+- 综合入口会把所选学期置为上册、题型置为上册第一个题型，这两个值在综合模式下仍存在但不再显示；实现时需保证标签、标题和文件名都不读取它们。
 
 ## 6. 本次不做 `[define 初版 → design 定稿]`
 <!-- review-section: scope -->
