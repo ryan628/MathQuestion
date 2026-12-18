@@ -247,6 +247,30 @@ class MainViewMixedModeUiTest {
         robot.interact(() -> { });
     }
 
+    /** 当前是否在首页（九个年级卡片的标题都在） */
+    private static boolean onHomePage(FxRobot robot) {
+        return hasLabel(robot, "七年级") && buttonsWithText(robot, "年级综合").size() == 9;
+    }
+
+    /**
+     * 断言「已退出综合模式」：从首页走一遍单学期（七年级上册 + 上册首个题型），
+     * 输入页应是单学期标签、没有「关闭年级综合」按钮；再用单学期的「返  回」逐级退回首页（同时验证单学期返回不变）。
+     */
+    private static void assertExitedMixedMode(FxRobot robot) {
+        assertTrue(waitUntil(robot, () -> onHomePage(robot), 5000), "应已回到首页" + describeScreen(robot));
+        String firstType = QuestionType.getByGrade(Grade.GRADE7_TERM1).get(0).getName();
+        clickCardButton(robot, "七年级", "上 册");
+        clickButton(robot, firstType);
+        assertTrue(hasLabel(robot, "七年级第一学期"), "退出综合后输入页应为单学期标签" + describeScreen(robot));
+        assertTrue(!hasLabel(robot, "七年级综合"), "退出综合后不应再显示综合标签" + describeScreen(robot));
+        assertTrue(buttonsWithText(robot, "关闭年级综合").isEmpty(), "单学期输入页不应有「关闭年级综合」按钮");
+        clickButton(robot, "返  回");
+        assertTrue(waitUntil(robot, () -> hasLabel(robot, "请选择题型 — 七年级上册"), 5000),
+                "单学期输入页「返  回」应回到题型页" + describeScreen(robot));
+        clickButton(robot, "返  回");
+        assertTrue(waitUntil(robot, () -> onHomePage(robot), 5000), "题型页「返  回」应回到首页" + describeScreen(robot));
+    }
+
     // ---------- 用例 ----------
 
     /** covers: SC-50；同时验证底座：偏好设置隔离生效、卡片可点 */
@@ -289,5 +313,48 @@ class MainViewMixedModeUiTest {
         clickButton(robot, "整十整百数乘一位数");
         assertTrue(hasLabel(robot, "三年级第一学期"), "单学期输入页年级标签应为「三年级第一学期」" + describeScreen(robot));
         assertTrue(hasLabel(robot, "整十整百数乘一位数"), "单学期输入页应显示题型标签" + describeScreen(robot));
+    }
+
+    /**
+     * covers: SC-53, SC-54, SC-56, SC-64（SC-64 出题行为本交付不改，见 decisions.md 豁免，由 Verify 人工抽查）
+     * 关闭开关、「返  回」、ESC 三种方式都回首页并退出综合模式；单学期不显示开关且返回逐级不变。
+     */
+    @Test
+    void testCloseSwitchAndBack(FxRobot robot) {
+        // ① 点「关闭年级综合」：按钮在年级标签正下方
+        clickCardButton(robot, "七年级", "年级综合");
+        List<Label> gradeLabels = labelsWithText(robot, "七年级综合");
+        assertEquals(1, gradeLabels.size(), "综合输入页应有年级标签「七年级综合」" + describeScreen(robot));
+        List<Button> closeBtns = buttonsWithText(robot, "关闭年级综合");
+        assertEquals(1, closeBtns.size(), "综合输入页应有一个「关闭年级综合」按钮" + describeScreen(robot));
+        var siblings = gradeLabels.get(0).getParent().getChildrenUnmodifiable();
+        assertEquals(siblings.indexOf(gradeLabels.get(0)) + 1, siblings.indexOf(closeBtns.get(0)),
+                "「关闭年级综合」应紧贴在年级标签正下方");
+        clickButton(robot, "关闭年级综合");
+        assertExitedMixedMode(robot);
+
+        // ② 再进综合，点「返  回」回首页
+        clickCardButton(robot, "七年级", "年级综合");
+        clickButton(robot, "返  回");
+        assertExitedMixedMode(robot);
+
+        // ③ 再进综合，先点预设「20 题」按钮拿到焦点（文本框可能先消费 ESC），再按 ESC
+        clickCardButton(robot, "七年级", "年级综合");
+        clickButton(robot, "20 题");
+        robot.type(javafx.scene.input.KeyCode.ESCAPE);
+        assertExitedMixedMode(robot);
+
+        // ⑤ 关闭后重选三年级上册 + 整十整百数乘一位数，输入页与结果页都是单学期标签（SC-54）
+        clickCardButton(robot, "七年级", "年级综合");
+        clickButton(robot, "关闭年级综合");
+        assertTrue(waitUntil(robot, () -> onHomePage(robot), 5000), "关闭后应回到首页" + describeScreen(robot));
+        clickCardButton(robot, "三年级", "上 册");
+        clickButton(robot, "整十整百数乘一位数");
+        assertTrue(hasLabel(robot, "三年级第一学期"), "输入页应为单学期标签" + describeScreen(robot));
+        clickButton(robot, "确  定");
+        assertTrue(waitUntil(robot, () -> !buttonsWithText(robot, "🏠 返回主菜单").isEmpty(), 10000),
+                "应进入结果页" + describeScreen(robot));
+        assertTrue(hasLabel(robot, "三年级第一学期"), "结果页应为单学期标签" + describeScreen(robot));
+        assertTrue(hasLabel(robot, "整十整百数乘一位数"), "结果页应显示题型标签" + describeScreen(robot));
     }
 }

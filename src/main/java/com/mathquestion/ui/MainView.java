@@ -301,8 +301,14 @@ public class MainView extends BorderPane {
         gradeLabel.setStyle("-fx-font-size: 18px;");
 
         leftInfo.getChildren().addAll(chooseLabel, gradeLabel);
-        // 综合模式不显示题型名（综合出题不按单个题型）
-        if (!gradeMixedMode) {
+        // 综合模式不显示题型名（综合出题不按单个题型），改为在年级标签正下方提供「关闭年级综合」开关
+        if (gradeMixedMode) {
+            Button closeMixedBtn = new Button("关闭年级综合");
+            closeMixedBtn.setStyle("-fx-font-size: 13px; -fx-padding: 5 12 5 12; -fx-text-fill: #C05621; "
+                    + "-fx-background-color: #FFFAF0; -fx-border-color: #C05621; -fx-border-radius: 4; -fx-background-radius: 4;");
+            closeMixedBtn.setOnAction(e -> closeGradeMixedMode());
+            leftInfo.getChildren().add(closeMixedBtn);
+        } else {
             Label typeLabel = new Label(selectedType.getName());
             typeLabel.getStyleClass().add("label-green-value");
             typeLabel.setStyle("-fx-font-size: 18px;");
@@ -444,7 +450,14 @@ public class MainView extends BorderPane {
         backBtn.getStyleClass().add("button-classic");
         backBtn.setPrefWidth(120);
         backBtn.setPrefHeight(36);
-        backBtn.setOnAction(e -> showTypeSelectionPage());
+        // 综合模式下没有题型页可回，「返 回」与 ESC 同「关闭年级综合」：退出综合模式并回首页
+        backBtn.setOnAction(e -> {
+            if (gradeMixedMode) {
+                closeGradeMixedMode();
+            } else {
+                showTypeSelectionPage();
+            }
+        });
 
         buttonBox.getChildren().addAll(confirmBtn, backBtn);
 
@@ -461,6 +474,14 @@ public class MainView extends BorderPane {
                 backBtn.fire();
             }
         });
+    }
+
+    /**
+     * 退出年级综合模式并回到首页（不保存、不恢复进入前的选择，用户回首页后重新选学期与题型）
+     */
+    private void closeGradeMixedMode() {
+        this.gradeMixedMode = false;
+        showHomePage();
     }
 
     // ==========================================
