@@ -35,7 +35,7 @@ phases:
       - sdlc/specs/features/question-generation/behaviors/grade-mixed-quiz.gherkin#SC-64
     behaviors_count: 16
     has_ui: true
-  design: pending
+  design: done
   implement: pending
   verify: pending
   deliver: pending
@@ -51,7 +51,11 @@ gates:
     subject_fingerprint: "sha256:4e1b90737cff"
     review_doc: gate/gate-review-g2.md
   g3:
-    status: pending
+    status: passed
+    decided_at: "2026-12-18T14:36:38.598Z"
+    pinned_commit: "ec3e779090cf104c1339c84cc3e7275141afebd8"
+    commit: "ec3e779090cf104c1339c84cc3e7275141afebd8"
+    subject_fingerprint: "sha256:826897ff970e"
     review_doc: gate/gate-review-g3.md
     storylines_touched: [paper-generation-flow]
   g4:
@@ -1513,4 +1517,22 @@ artifacts:
 **review_id**: 57e69fe29417410293a6efea75b092b195fcb5b7ec42353a0ac2a9d6b2ae2720
 **reviewed_commit**: 12d9583f4ae28de9f4a1c463645fd1c3bfc641b0
 **Decision**: passed — 2026-12-18T09:10:03.620Z
+<!-- /sdlc:gate-receipt -->
+<!-- sdlc:gate-receipt gate=g3 review_id=89528b4c80233fb844c028c8a6852343cc08c1540ef32740083d6c1a66c52288 -->
+### G3 Review — 2026-12-18T14:35:28.562Z
+**Q1**: "ADR-01：导出方法和文档生成方法各加一个带「是否综合」开关的新写法，旧写法转调新写法，已有调用不用改；综合时不再看题型。ADR-02：给年级加一个取「七年级综合」这类名字的方法，18 个学期各自对应，取不到时退回「7年级综合」并记日志。ADR-03：见下面「返回行为」一题。ADR-04：按你的要求，界面行为也用 TestFX 自动化，命名与标题仍用自动测试。请看一遍有没有你不认可的。"
+**A**: "认可（推荐）"
+**Q2**: "G2 通过的规格 SC-53 写的是关闭综合后「恢复原有选择状态」，SC-56 写的是返回首页。设计把它理解为：点「关闭年级综合」、综合模式下点「返 回」或按 ESC，都只是关掉综合标志并回到首页，由用户重新选学期和题型，不去记住进入综合前选的是什么。关闭按钮只出现在输入页；结果页继续用现有的「返回主菜单」。这是对已通过文字的一种解读，不是原文。"
+**A**: "认可（推荐）"
+**Q3**: "你在审查中选了「要补界面自动化」，设计据此改为引入 TestFX（只在测试范围，版本 4.0.18），并在本机用临时工程实测通过。范围按你选的「覆盖全部界面场景」：SC-50~57 的界面场景（标签、关闭开关、返回/ESC、预览标题、生成传参）各有自动用例，新增一个测试底座任务；Verify 阶段仍补一次实机截图核对观感。代价：新增测试依赖、任务从 7 个变成 8 个，界面测试按文字找控件，改文案要同步改用例。"
+**A**: "TestFX 覆盖全部界面场景（推荐）"
+**Q4**: "界面自动化测试走到结果页会真的把 docx 写进导出目录（Windows 默认 C:\\口算题），而这个目录只能通过原生文件选择框修改，测试点不了。需要选一个隔离办法。"
+**A**: "测试前写偏好设置（推荐）"
+**Q5**: "新增测试：年级名称测试类（GradeTest）和导出测试类里新增的几个用例。你的全局习惯是「单元测试验证通过后删除，不留在代码库」，但这个项目的基线是已有的 JUnit 测试保留在仓库，验收证据也要求可重复运行。两条规则在这里冲突。"
+**A**: "保留（推荐）"
+**Q6**: "本次共 4 条技术决策、8 个实现任务（测试底座 1、年级名称 1、文档标题 1、导出命名 1、界面 4）；规格 SC-50 ~ SC-57 与导出场景 SC-23 ~ SC-28 都有任务承接，SC-63 / SC-64 出题行为不改，已在决策里写明豁免，SC-64 在 Verify 人工抽查生成的题目。测试设计 4 份已由你确认（审查后按「界面自动化」同步了验证口径）；信源抽查 6 条全部与原文一致。「结果页没有打开答案文档按钮」的待办经核实结果页已有该按钮，已结算，无需代码改动。需要如实告知：界面自动化改动后的复核最后一轮提出的修订已落实，但落实后没有再单独复核一次。是否通过 G3？"
+**A**: "通过（推荐）"
+**review_id**: 89528b4c80233fb844c028c8a6852343cc08c1540ef32740083d6c1a66c52288
+**reviewed_commit**: ec3e779090cf104c1339c84cc3e7275141afebd8
+**Decision**: passed — 2026-12-18T14:36:38.598Z
 <!-- /sdlc:gate-receipt -->
