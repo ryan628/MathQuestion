@@ -90,7 +90,9 @@
 | 答案着色 | 答案卷文字颜色 `B22222`（深红） |
 | DOCX 包条目 | `[Content_Types].xml`、`_rels/.rels`、`word/_rels/document.xml.rels`、`word/styles.xml`、`word/settings.xml`、`word/document.xml` |
 
-> 年级综合模式如何经由 `Exporter` / `DocxGenerator` 的入参或重载传入（签名形态）及「X」中文年级名的取值来源，属 Design 决策 `[待 Design 确定]`；本契约只约束产出文件名与标题文本。
+> 年级综合模式的传入方式：`Exporter.exportPages` 与 `DocxGenerator.generateQuestionDocxPages` / `generateAnswerDocxPages` 各提供一个多 `boolean gradeMixed` 末位参数的重载，原签名等价于 `gradeMixed=false`；`gradeMixed=true` 时 `type` 参数不参与命名与标题。「X年级综合」中的中文年级名来自 `Grade.getMixedName()`（返回如「七年级综合」，上下册相同），界面标签、文件名前缀、主标题共用该值。本契约约束产出文件名与标题文本，不改变上方各行的字段与 covers。
+
+- **covers**: sdlc/specs/features/paper-export/behaviors/answer-export.gherkin#SC-23, sdlc/specs/features/paper-export/behaviors/answer-export.gherkin#SC-24, sdlc/specs/features/paper-export/behaviors/answer-export.gherkin#SC-25, sdlc/specs/features/paper-export/behaviors/answer-export.gherkin#SC-26, sdlc/specs/features/paper-export/behaviors/answer-export.gherkin#SC-27, sdlc/specs/features/paper-export/behaviors/answer-export.gherkin#SC-28
 
 ## 错误码
 
