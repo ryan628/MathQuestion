@@ -1366,7 +1366,7 @@ artifacts:
 <!-- change-ledger:begin -->
 ## 本交付变更清单
 
-> `020c682...277ee8b` @ 2026-12-18 · 机械派生，手工编辑会被覆盖
+> `020c682...7c11511` @ 2026-12-18 · 机械派生，手工编辑会被覆盖
 
 **specs 变更**：
 
@@ -1422,15 +1422,15 @@ artifacts:
 | 新增 | [gate-events.md](gate-events.md) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/gate-events.md --> |
 | 新增 | [gate-review-g2.html](gate/gate-review-g2.html) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/gate-review-g2.html --> |
 | 新增 | [gate-review-g2.md](gate/gate-review-g2.md) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/gate-review-g2.md --> |
-| 新增 | [gate-review-g3.md](gate/gate-review-g3.md)（未提交） <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/gate-review-g3.md --> |
+| 新增 | [gate-review-g3.md](gate/gate-review-g3.md) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/gate-review-g3.md --> |
 | 新增 | [index.html](gate/index.html) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/index.html --> |
 | 新增 | [questions-g2.json](gate/questions-g2.json) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/questions-g2.json --> |
-| 新增 | [questions-g3.json](gate/questions-g3.json)（未提交） <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/questions-g3.json --> |
+| 新增 | [questions-g3.json](gate/questions-g3.json) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/questions-g3.json --> |
 | 新增 | [D-004-fix-grade-mixed-mode-g2.json](gate/receipts/D-004-fix-grade-mixed-mode-g2.json) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/receipts/D-004-fix-grade-mixed-mode-g2.json --> |
 | 新增 | [D-004-fix-grade-mixed-mode-g2b.json](gate/receipts/D-004-fix-grade-mixed-mode-g2b.json) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/receipts/D-004-fix-grade-mixed-mode-g2b.json --> |
 | 新增 | [ops-checklist.md](ops-checklist.md) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/ops-checklist.md --> |
 | 新增 | [scope.md](scope.md) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/scope.md --> |
-| 新增 | [sources-audit.md](sources-audit.md) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/sources-audit.md --> |
+| 新增 | [sources-audit.md](sources-audit.md)（未提交） <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/sources-audit.md --> |
 | 新增 | [tasks.md](tasks.md) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md --> |
 | 新增 | [pc-count-input.proposal.html](ui/pc-count-input.proposal.html) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/ui/pc-count-input.proposal.html --> |
 

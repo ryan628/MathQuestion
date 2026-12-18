@@ -21,31 +21,31 @@ phases:
         note: null
       - artifact: decisions.md
         assertion: "首页每个入口按钮本来就会重新设置 gradeMixedMode 与 selectedGrade（MainView.java:185,195,205）"
-        source_ref: src/main/java/com/mathquestion/ui/MainView.java:185,195,205
+        source_ref: src/main/java/com/mathquestion/ui/MainView.java:185-205
         excerpt: "185: this.gradeMixedMode = false; 195: this.gradeMixedMode = false; 205: this.gradeMixedMode = true;（紧随其后各有 selectedGrade = term1/term2/term1）"
         verdict: consistent
         note: "该行号 185/195 不在 decisions.md 信源清单的 MainView 行号列表内（清单只列 204-208 等），但内容属实；建议清单补登，不影响判定"
       - artifact: decisions.md
         assertion: "旧签名的调用点直接调用 6 处；DocxGenerator 旧签名内部委托在 :39/:48，Exporter 在 :50/:57（tasks.md 同口径）"
-        source_ref: src/test/java/com/mathquestion/generator/AllFeaturesVerificationTest.java:69,75；ExporterTest.java:22,43；QuestionGeneratorTest.java:78,123
+        source_ref: src/test/java/com/mathquestion/generator/ExporterTest.java:22-43
         excerpt: "测试中对 generateQuestionDocx / generateAnswerDocx / Exporter.export / Exporter.exportPages 的调用恰为 6 处（2+2+2）；DocxGenerator.java:39 generateQuestionDocxPages(...)、:48 generateAnswerDocxPages(...)；Exporter.java:50 return exportPages(...)、:57 return exportPages(..., false)"
         verdict: consistent
         note: null
       - artifact: tasks.md
         assertion: "Grade.java:42-48 构造只存 year/term/displayName/titleName/stageName，无「七年级」；year 字段在 Grade.java:36"
-        source_ref: src/main/java/com/mathquestion/model/Grade.java:36,42-48
+        source_ref: src/main/java/com/mathquestion/model/Grade.java:36-48
         excerpt: "36: private final int year;  42: Grade(int year, int term, String displayName, String titleName, String stageName) { ... this.stageName = stageName; }（枚举常量显示名均为「一年级上册」「七年级第一学期」形式，无「七年级综合」类访问器）"
         verdict: consistent
         note: null
       - artifact: tasks.md
         assertion: "全仓检索 Exporter.exportPages 在 src/main 仅 MainView.executeGenerate（MainView.java:476）一处调用；Exporter.java:79-81 为前缀拼装、:83/:88 为两次生成调用"
-        source_ref: src/main/java/com/mathquestion/ui/MainView.java:476；src/main/java/com/mathquestion/generator/Exporter.java:79-88
+        source_ref: src/main/java/com/mathquestion/generator/Exporter.java:79-88
         excerpt: "MainView.java:476 this.lastExportResult = Exporter.exportPages(outputDirectory, selectedGrade, selectedType, lastGeneratedPages, exportAnswer);  src/main 内其余 exportPages 出现处均为 Exporter.java 自身（:50、:56、:57、:71）；Exporter.java:79-81 String prefix = ... grade.getDisplayName() + \"_\"；:83 generateQuestionDocxPages；:88 generateAnswerDocxPages"
         verdict: consistent
         note: null
       - artifact: tasks.md
         assertion: "复用锚点：多页时在副标题后追加「（第 X 页 / 共 N 页）」的现有逻辑（DocxGenerator.java#L143-L145）；mainTitle/baseSubTitle 在 :61-62、答案卷 :79-82"
-        source_ref: src/main/java/com/mathquestion/generator/DocxGenerator.java:61-62,79-82,143-145
+        source_ref: src/main/java/com/mathquestion/generator/DocxGenerator.java:61-82
         excerpt: "143: String subTitle = baseSubTitle; 144: if (totalPages > 1) { 145: subTitle = baseSubTitle + \"（第 \" + (pIdx + 1) + \" 页 / 共 \" + totalPages + \" 页）\"; }；61: mainTitle = grade.getTitleName() + \"口算题\"; 62: baseSubTitle = type.getName();"
         verdict: consistent
         note: null
