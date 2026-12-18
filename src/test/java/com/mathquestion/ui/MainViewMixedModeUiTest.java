@@ -271,6 +271,40 @@ class MainViewMixedModeUiTest {
         assertTrue(waitUntil(robot, () -> onHomePage(robot), 5000), "题型页「返  回」应回到首页" + describeScreen(robot));
     }
 
+    /** 清空导出临时目录里的文件（每步生成前调用，保证只看到本步产出） */
+    private void clearExportDir() {
+        File[] files = tempDir.toFile().listFiles();
+        if (files != null) {
+            for (File f : files) {
+                assertTrue(f.delete(), "清理导出目录失败: " + f);
+            }
+        }
+    }
+
+    /** 导出目录里现有的文件名清单（排序），断言失败时附上 */
+    private String exportDirListing() {
+        String[] names = tempDir.toFile().list();
+        if (names == null) return "[]";
+        java.util.Arrays.sort(names);
+        return java.util.Arrays.toString(names);
+    }
+
+    /** 找「同时导出答案」勾选框 */
+    private static javafx.scene.control.CheckBox exportAnswerCheck(FxRobot robot) {
+        List<javafx.scene.control.CheckBox> found = robot.lookup(".check-box")
+                .queryAllAs(javafx.scene.control.CheckBox.class).stream()
+                .filter(c -> "同时导出答案".equals(c.getText())).collect(Collectors.toList());
+        assertEquals(1, found.size(), "输入页应有一个「同时导出答案」勾选框" + describeScreen(robot));
+        return found.get(0);
+    }
+
+    /** 点「确  定」生成并等结果页出现 */
+    private static void generateAndWaitResult(FxRobot robot) {
+        clickButton(robot, "确  定");
+        assertTrue(waitUntil(robot, () -> !buttonsWithText(robot, "🏠 返回主菜单").isEmpty(), 10000),
+                "点「确  定」后应进入结果页" + describeScreen(robot));
+    }
+
     // ---------- 用例 ----------
 
     /** covers: SC-50；同时验证底座：偏好设置隔离生效、卡片可点 */
@@ -356,5 +390,50 @@ class MainViewMixedModeUiTest {
                 "应进入结果页" + describeScreen(robot));
         assertTrue(hasLabel(robot, "三年级第一学期"), "结果页应为单学期标签" + describeScreen(robot));
         assertTrue(hasLabel(robot, "整十整百数乘一位数"), "结果页应显示题型标签" + describeScreen(robot));
+    }
+
+    /**
+     * covers: SC-25, SC-27（docx 内标题与副标题由 ExporterTest.testMixedModeDocxTitles 覆盖）
+     * 综合模式点「确  定」生成后，磁盘上的文件名是「七年级综合」，不再是「七年级上册」；单学期文件名不变。
+     */
+    @Test
+    void testGenerateUsesMixedName(FxRobot robot) {
+        // ① 综合模式勾选「同时导出答案」生成：口算题与答案两个文件
+        clearExportDir();
+        clickCardButton(robot, "七年级", "年级综合");
+        assertTrue(!exportAnswerCheck(robot).isSelected(), "默认不勾选「同时导出答案」");
+        robot.clickOn(exportAnswerCheck(robot));
+        robot.interact(() -> { });
+        assertTrue(exportAnswerCheck(robot).isSelected(), "点击后应勾选");
+        generateAndWaitResult(robot);
+        assertTrue(new File(tempDir.toFile(), "七年级综合_口算题.docx").exists(),
+                "应生成「七年级综合_口算题.docx」，实际目录: " + exportDirListing());
+        assertTrue(new File(tempDir.toFile(), "七年级综合_答案.docx").exists(),
+                "应生成「七年级综合_答案.docx」，实际目录: " + exportDirListing());
+        assertTrue(!new File(tempDir.toFile(), "七年级上册_口算题.docx").exists(), "不应再出现单学期文件名");
+
+        // ② 返回后重进综合，取消勾选再生成：只有口算题
+        clickButton(robot, "🏠 返回主菜单");
+        clearExportDir();
+        clickCardButton(robot, "七年级", "年级综合");
+        assertTrue(exportAnswerCheck(robot).isSelected(), "勾选状态应沿用上次");
+        robot.clickOn(exportAnswerCheck(robot));
+        robot.interact(() -> { });
+        assertTrue(!exportAnswerCheck(robot).isSelected(), "再点一次应取消勾选");
+        generateAndWaitResult(robot);
+        assertTrue(new File(tempDir.toFile(), "七年级综合_口算题.docx").exists(),
+                "应生成「七年级综合_口算题.docx」，实际目录: " + exportDirListing());
+        assertTrue(!new File(tempDir.toFile(), "七年级综合_答案.docx").exists(),
+                "未勾选答案时不应生成答案文件，实际目录: " + exportDirListing());
+
+        // ③ 回首页走单学期（此时不再勾选答案）：文件名不变
+        clickButton(robot, "🏠 返回主菜单");
+        clearExportDir();
+        clickCardButton(robot, "三年级", "上 册");
+        clickButton(robot, "整十整百数乘一位数");
+        assertTrue(!exportAnswerCheck(robot).isSelected(), "单学期输入页应沿用「不勾选」");
+        generateAndWaitResult(robot);
+        assertTrue(new File(tempDir.toFile(), "三年级上册_口算题.docx").exists(),
+                "单学期应生成「三年级上册_口算题.docx」，实际目录: " + exportDirListing());
     }
 }

@@ -497,7 +497,7 @@ public class MainView extends BorderPane {
                 this.lastGeneratedPages.add(pageQs);
             }
 
-            this.lastExportResult = Exporter.exportPages(outputDirectory, selectedGrade, selectedType, lastGeneratedPages, exportAnswer);
+            this.lastExportResult = Exporter.exportPages(outputDirectory, selectedGrade, selectedType, lastGeneratedPages, exportAnswer, gradeMixedMode);
             showResultPage();
         } catch (Exception ex) {
             showAlert("导出文件失败: " + ex.getMessage());
