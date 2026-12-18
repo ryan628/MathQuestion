@@ -42,7 +42,11 @@ gates:
     status: passed
     decided_at: 2026-12-17
   g2:
-    status: pending
+    status: passed
+    decided_at: "2026-12-18T09:10:03.620Z"
+    pinned_commit: "12d9583f4ae28de9f4a1c463645fd1c3bfc641b0"
+    commit: "12d9583f4ae28de9f4a1c463645fd1c3bfc641b0"
+    subject_fingerprint: "sha256:4e1b90737cff"
     review_doc: gate/gate-review-g2.md
   g3:
     status: pending
@@ -615,4 +619,12 @@ artifacts:
 **review_id**: 9f2c8f9494e6c713e2030c7e4b5518e55e4be87a9cd277e54ae0edf177ffd2a4
 **reviewed_commit**: f3e97ce12161e2f09969a604a19a888d9586dfb9
 **Decision**: passed — 2026-12-18T07:57:04.670Z
+<!-- /sdlc:gate-receipt -->
+<!-- sdlc:gate-receipt gate=g2 review_id=57e69fe29417410293a6efea75b092b195fcb5b7ec42353a0ac2a9d6b2ae2720 -->
+### G2 Review — 2026-12-18T09:09:12.538Z
+**Q1**: "上次 G2 你已通过（桌面界面 SC-50 ~ SC-56、导出命名 SC-25 ~ SC-28、综合出题与关闭 SC-63 / SC-64）。之后在设计阶段你确认「预览弹窗标题也一并改」，所以 G2 受控回退并补了一项：综合模式下预览弹窗标题显示「题目与答案实时预览 - 七年级综合」，不显示题型名（新增场景 SC-57，单学期弹窗标题回归并入 SC-55，页面规格与界面契约表同步，交付范围说明加了一条）。其余规格没动。新增内容已由独立复核员窄复核，无阻断项。是否确认现在的完整规格可以作为设计与验收依据？"
+**A**: "通过（推荐）"
+**review_id**: 57e69fe29417410293a6efea75b092b195fcb5b7ec42353a0ac2a9d6b2ae2720
+**reviewed_commit**: 12d9583f4ae28de9f4a1c463645fd1c3bfc641b0
+**Decision**: passed — 2026-12-18T09:10:03.620Z
 <!-- /sdlc:gate-receipt -->
