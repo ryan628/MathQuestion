@@ -9,14 +9,14 @@ actors:
   - user
   - system
 created_at: 2026-12-15
-updated_at: 2026-12-16
+updated_at: 2026-12-18
 ---
 
 # Storyline · 中小学口算试卷出卷与导出主线
 
 ## 概述
 
-教师/家长在 MathQuestion 桌面应用中，从 1-9 年级 18 个学期中选择一个学期与 133 种题型之一，设置每页题量、页数与保存目录，由出题引擎随机生成题目、导出为规范排版的 `口算题.docx`，并在界面预览题目与参考答案后打开 Word 文档。
+教师/家长在 MathQuestion 桌面应用中，从 1-9 年级 18 个学期中选择一个学期与 133 种题型之一，设置每页题量、页数与保存目录，由出题引擎随机生成题目、导出为规范排版的 `{前缀}_口算题.docx`，并在界面预览题目与参考答案后打开 Word 文档。
 
 ## Context（可选）
 
@@ -52,7 +52,7 @@ updated_at: 2026-12-16
 ### 5. 排版并导出试卷文档
 - actor: system
 - behavior: paper-export/export-paper-docx#BH-01, paper-export/docx-layout-and-pagination#BH-07, paper-export/docx-layout-and-pagination#BH-12, paper-export/docx-math-rendering#BH-18
-- 描述：系统把分页题目导出为 `口算题.docx`：主标题 `{学期 titleName}口算题`、副标题题型名（多页附页码）、学生信息栏、A4 四列无边框表格；含分数的算式渲染为 OMML 上下真分式。目标目录不存在时自动创建。
+- 描述：系统把分页题目导出为 `{前缀}_口算题.docx`（前缀：单学期为学期名，综合模式为「X年级综合」）：主标题 `{学期 titleName}口算题`、副标题题型名（年级综合模式：主标题「X年级综合口算题」、副标题「全册综合」；多页附页码）、学生信息栏、A4 四列无边框表格；含分数的算式渲染为 OMML 上下真分式。勾选「同时导出答案」时另生成 `{前缀}_答案.docx`。目标目录不存在时自动创建。
 
 ### 6. 展示结果与预览题目答案
 - actor: system → user
@@ -62,19 +62,19 @@ updated_at: 2026-12-16
 ### 7. 打开试卷文档
 - actor: user → system
 - behavior: desktop-ui/generate-result-page#BH-25
-- 描述：用户点击「在 Word 中打开试卷」或「打开文件所在文件夹」，系统通过默认程序打开 `口算题.docx` 或其所在目录。
+- 描述：用户点击「在 Word 中打开试卷」或「打开文件所在文件夹」，系统通过默认程序打开 `{前缀}_口算题.docx` 或其所在目录。
 
 ## Alternative / Exception Flow
 
 - **校验失败**：题量超出 1~200 / 页数超出 1~50 / 非数字 → 弹窗提示并停留在输入页，不生成（desktop-ui/input-count-pages-and-dir#BH-14, #BH-15, #BH-16）。
 - **导出失败**：目录无法创建或 IO 异常 → 弹窗「导出文件失败: {原因}」（paper-export/export-paper-docx#BH-04；desktop-ui/generate-result-page#BH-24）。
-- **反悔/重来**：结果页点击「再出一组题」重新生成；点击「返回主菜单」回首页；各页可返回/ESC 上一级。
-- **年级综合模式变体**：首页点击某年级「年级综合」按钮（desktop-ui/grade-mixed-mode#SC-50）跳过步骤 2 题型选择直接进入参数输入页；输入页与结果页摘要显示「X年级综合」且不显示单题型名（desktop-ui/grade-mixed-mode#SC-51, #SC-52）；导出文档元信息按综合命名（paper-export/answer-export#SC-25 ~ SC-27）；点击「关闭年级综合」开关退出综合模式并恢复单学期单题型选择（desktop-ui/grade-mixed-mode#SC-53, #SC-54）。
+- **反悔/重来**：结果页点击「再出一组题」重新生成；点击「返回主菜单」回首页；各页可返回/ESC 上一级（年级综合模式下输入页的返回/ESC 例外，见下方变体）。
+- **年级综合模式变体**：首页点击某年级「年级综合」按钮（desktop-ui/grade-mixed-mode#SC-50）跳过步骤 2 题型选择直接进入参数输入页；输入页与结果页摘要显示「X年级综合」且不显示单题型名（desktop-ui/grade-mixed-mode#SC-51, #SC-52）；导出文档元信息按综合命名（paper-export/answer-export#SC-25 ~ SC-27）；点击「关闭年级综合」开关退出综合模式并恢复单学期单题型选择（desktop-ui/grade-mixed-mode#SC-53, #SC-54；question-generation/grade-mixed-quiz#SC-64）；综合模式输入页点击「返 回」或按 ESC 返回首页并关闭综合模式（desktop-ui/grade-mixed-mode#SC-56）；单学期模式的标签与命名保持不变（desktop-ui/grade-mixed-mode#SC-55；paper-export/answer-export#SC-28）。
 
 ## Business Rules
 
 - **跨 Feature 约束**：题面与答案使用规范 Unicode 数学符号，不含 `^`（CI-002）；试卷主标题取学期 `titleName`、副标题取题型名（CI-003；年级综合模式：主标题「{X}年级综合口算题」、副标题「全册综合」）；一、二年级答案非负整数（CI-004）；含分数的算式在试卷与预览中均以上下真分式呈现（CI-005）。
-- **导出产物唯一**：仅生成 `口算题.docx`；答案不落盘，仅在预览弹窗展示。
+- **导出产物**：始终生成 `{前缀}_口算题.docx`；仅在勾选「同时导出答案」时另生成 `{前缀}_答案.docx`（paper-export/answer-export#SC-23, #SC-24, #SC-27）；预览弹窗中的参考答案不受此影响。
 
 ---
 

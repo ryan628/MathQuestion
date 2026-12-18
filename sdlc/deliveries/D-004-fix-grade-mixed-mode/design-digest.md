@@ -24,7 +24,7 @@
 |---|---|---|
 | 综合模式入口 | 点「年级综合」后把所选学期置为该年级上册、题型置为上册第一个题型，再进入参数输入页 | [MainView.java:204](../../../src/main/java/com/mathquestion/ui/MainView.java) |
 | 界面标签 | 输入页和结果页的年级标签用 `getYear()` 拼成「7年级综合」（数字而非中文），题型标签仍显示单题型名 | [MainView.java:297-305](../../../src/main/java/com/mathquestion/ui/MainView.java) |
-| 导出文件名与标题 | 文件名前缀和主/副标题都取所选学期与题型，没有综合模式分支 | [Exporter.java:82-84](../../../src/main/java/com/mathquestion/generator/Exporter.java)、[DocxGenerator.java:61-62](../../../src/main/java/com/mathquestion/generator/DocxGenerator.java) |
+| 导出文件名与标题 | 文件名前缀和主/副标题都取所选学期与题型，没有综合模式分支 | [Exporter.java:79-83](../../../src/main/java/com/mathquestion/generator/Exporter.java)、[DocxGenerator.java:61-62](../../../src/main/java/com/mathquestion/generator/DocxGenerator.java) |
 | 关闭开关 | 界面没有关闭综合模式的控件；「返 回」跳到上册题型选择页，且代码里没有清除综合模式标志 | [MainView.java:440-444](../../../src/main/java/com/mathquestion/ui/MainView.java) |
 | 中文年级名 | `Grade` 没有现成的「七年级」访问器，取值来源留 Design 决定 | [scope.md 约束](scope.md) |
 

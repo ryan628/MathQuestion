@@ -1,7 +1,8 @@
 # 年级综合模式界面
 #
-# 关联: # → grade-mixed-quiz.gherkin（出题逻辑） / answer-export.gherkin（导出命名）
+# 关联: grade-mixed-quiz.gherkin（出题逻辑） / answer-export.gherkin（导出命名）
 # 页面: pc-home, pc-count-input, pc-result
+# 需求追溯: US-02（SC-50 ~ SC-52、SC-55）/ US-03（SC-53、SC-54、SC-56）
 
 Feature: 桌面出卷界面 — 年级综合模式的入口、标签与关闭
 
@@ -48,4 +49,4 @@ Feature: 桌面出卷界面 — 年级综合模式的入口、标签与关闭
       When 用户点击「返 回」按钮或按 ESC 键
       Then 返回首页
       And 综合模式已关闭
-      And 之后用户选择任一学期题型生成时按所选单学期单题型出题
+      And 此后用户选择学期与题型进入输入页，年级标签显示所选学期名并显示所选题型名
