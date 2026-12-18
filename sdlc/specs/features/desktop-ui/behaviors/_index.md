@@ -13,9 +13,9 @@
 | [preview-questions.gherkin](preview-questions.gherkin) | 预览题目与参考答案 | 8 | 无 | stable |
 | [output-directory-preference.gherkin](output-directory-preference.gherkin) | 输出目录偏好记忆 | 5 | 无 | stable |
 | [app-startup.gherkin](app-startup.gherkin) | 应用启动与窗口初始化 | 5 | 无 | stable |
-| [grade-mixed-mode.gherkin](grade-mixed-mode.gherkin) | 年级综合模式界面 | 7 | 无 | stable |
+| [grade-mixed-mode.gherkin](grade-mixed-mode.gherkin) | 年级综合模式界面 | 8 | 无 | stable |
 
-**总计**: 8 Rules, 56 Scenarios
+**总计**: 8 Rules, 57 Scenarios
 
 字段说明：
 - **守护机制**: 该 Rule 由哪个 hook/guard 实施（便于实现时定位，无则留空）

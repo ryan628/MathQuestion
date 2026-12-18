@@ -7,10 +7,11 @@
 - **路由**【必填】: 无 URL 路由 — JavaFX 弹窗 `MainView.showPreviewDialog()`（`Dialog<Void>`）
 - **描述**【必填】: 预览弹窗：题目/参考答案两页签 + 多页页码选择器 + 分数上下真分数渲染
 - **功能点**【必填】（4 个）:
-  1. 打开弹窗: 结果显示页点击「实时预览题目」→ 构建 680×520 弹窗（标题「题目与答案实时预览 - {题型名}」）
+  1. 打开弹窗: 结果显示页点击「实时预览题目」→ 构建 680×520 弹窗（单学期标题「题目与答案实时预览 - {题型名}」；年级综合模式标题「题目与答案实时预览 - X年级综合」，X 为中文年级名，不显示题型名；covers: SC-57）
   2. 页签展示: TabPane 两个页签「试卷题目」「参考答案」（各自含 ScrollPane）
   3. 多页切换: 多页时显示 ComboBox 页码选择器（第 N 页 (共 M 题)）+ 总页数/总题数汇总；切换刷新两页签内容
   4. 题目渲染: 4 列网格（buildPreviewGrid）逐题渲染 buildMathPreviewNode（分数上下结构，答案深红）
+- **covers**: sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin#SC-57
 - **权限**【必填】: public（单机桌面应用，无权限体系）
 - **组件文件**【必填】: `src/main/java/com/mathquestion/ui/MainView.java`
 - **入口**【必填】:
@@ -23,6 +24,14 @@
 | API | 绑定到 | 刷新策略 |
 |-----|--------|---------|
 | 无（读取 `lastGeneratedPages` / `lastExportResult`） | 页签网格内容与汇总 | 弹窗打开时 / 切换页码事件触发 |
+
+## 路由与字段映射
+
+| 项 | 内容 |
+|----|------|
+| 路由 | 无 URL 路由；`MainView.showPreviewDialog()` |
+| 弹窗标题 ← | 单学期：「题目与答案实时预览 - 」+ `selectedType.getName()`；综合模式（`gradeMixedMode=true`）：「题目与答案实时预览 - 」+ `selectedGrade.getMixedName()`（与界面标签、文件名前缀、主标题同源，见 paper-export 契约；covers: SC-57）。`gradeMixedMode`、`selectedType` 读取自结果页，不是本页自有状态；本页无 HTTP 接口 |
+| 页签与网格 ← | `lastGeneratedPages` / `lastExportResult` |
 
 ## 内部状态
 

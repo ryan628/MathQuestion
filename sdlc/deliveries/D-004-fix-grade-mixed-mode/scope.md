@@ -19,7 +19,7 @@
 ## 包含（In Scope）
 
 - 综合模式文档元信息如实命名（文件前缀「X年级综合」、主标题「X年级综合口算题」、副标题「全册综合」；stories 把标题/副标题措辞留给 Define 定稿，「全册综合」为本交付提出的文案，待 G2 确认）— 原文出处：`backlog/fix-grade-mixed-mode/stories.md#US-01`
-- 综合模式界面标签如实（输入页/结果页显示「X年级综合」，不显示单题型名）— 原文出处：`backlog/fix-grade-mixed-mode/stories.md#US-02`
+- 综合模式界面标签如实（输入页/结果页显示「X年级综合」，不显示单题型名；结果页打开的预览弹窗标题同样显示「题目与答案实时预览 - X年级综合」，该项由 Human 在 Design 阶段对话确认纳入，归入 US-02 AC-2「结果页不显示误导性题型名」）— 原文出处：`backlog/fix-grade-mixed-mode/stories.md#US-02`
 - 综合模式可关闭（关闭开关 + 恢复单学期单题型选择与出题；「返 回」/ESC 同样退出综合模式并回首页，G2 已确认）— 原文出处：`backlog/fix-grade-mixed-mode/stories.md#US-03`
 
 ---
@@ -59,4 +59,6 @@
 - code：`src/main/java/com/mathquestion/generator/Exporter.java:79-83`（文件名前缀拼装）
 - code：`src/main/java/com/mathquestion/generator/DocxGenerator.java:61-62`（主标题拼装）
 - code：`src/main/java/com/mathquestion/generator/DocxGenerator.java:79-80`（副标题拼装）
+- code：`src/main/java/com/mathquestion/ui/MainView.java:622`（预览弹窗标题拼装，使用 `selectedType.getName()`）
+- specs：`sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin#SC-57`（预览弹窗标题；Human 于 Design 阶段对话确认纳入）
 <!-- sources-manifest:end -->
