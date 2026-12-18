@@ -52,6 +52,7 @@ gates:
     review_doc: gate/gate-review-g2.md
   g3:
     status: pending
+    review_doc: gate/gate-review-g3.md
     storylines_touched: [paper-generation-flow]
   g4:
     status: pending
@@ -1274,7 +1275,51 @@ quality_checkpoint:
       pointer: "sdlc/specs/features/desktop-ui/ui/views/pc-result.md"
       action: "ask_human"
       blocking: false
-      settlements: {}
+      settlements:
+        g3:
+          outcome: "done"
+          evidence: "已核实：结果页勾选同时导出答案时，已有打开答案文档的按钮（MainView.java 570-577 行），综合与单学期共用这段代码，本次不需新增入口；pc-result.md 页面规格未提及该按钮属规格遗漏，不影响本次交付行为。"
+          basis:
+            version: 1
+            assessed_commit: "277ee8b7d327859c7abc40f83e34ce7ca097f713"
+            definition_fingerprint: "sha256:d282d5cab00aca15c658436fa5fd2ef3d49b6570adb4b244807e325b5d87f87e"
+            subjects:
+              -
+                ref:
+                  path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin"
+                  selector: "SC-52"
+                operation: "unchanged"
+                fingerprint: "sha256:ea95328c8912"
+              -
+                ref:
+                  path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin"
+                  selector: "SC-55"
+                operation: "unchanged"
+                fingerprint: "sha256:4d5acf604dbd"
+              -
+                ref:
+                  path: "sdlc/specs/features/desktop-ui/ui/views/pc-result.md"
+                  selector: ""
+                operation: "unchanged"
+                fingerprint: "sha256:f970197be424"
+              -
+                ref:
+                  path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin"
+                  selector: "SC-25"
+                operation: "unchanged"
+                fingerprint: "sha256:ba0ce200c10a"
+              -
+                ref:
+                  path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin"
+                  selector: "SC-28"
+                operation: "unchanged"
+                fingerprint: "sha256:5b235c39e17d"
+            evidence_refs:
+              -
+                ref:
+                  path: "src/main/java/com/mathquestion/ui/MainView.java"
+                  selector: "L570-L577"
+                sha256: "460f2c2032ff06bb2681ff65bbbca5986adb68e1b7345dc18ae0f89f7646fdde"
 blockers: []
 artifacts:
   gate_events:
@@ -1321,7 +1366,7 @@ artifacts:
 <!-- change-ledger:begin -->
 ## 本交付变更清单
 
-> `020c682...7b14520` @ 2026-12-18 · 机械派生，手工编辑会被覆盖
+> `020c682...277ee8b` @ 2026-12-18 · 机械派生，手工编辑会被覆盖
 
 **specs 变更**：
 
@@ -1334,6 +1379,10 @@ artifacts:
 | 修改 | [_index.md](../../specs/features/desktop-ui/behaviors/_index.md) <!-- sdlc/specs/features/desktop-ui/behaviors/_index.md --> |
 | 新增 | [grade-mixed-mode.gherkin](../../specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin) <!-- sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin --> |
 | 修改 | [contracts.md](../../specs/features/desktop-ui/contracts.md) <!-- sdlc/specs/features/desktop-ui/contracts.md --> |
+| 新增 | [manual-cases.md](../../specs/features/desktop-ui/test/grade-mixed-mode/manual-cases.md) <!-- sdlc/specs/features/desktop-ui/test/grade-mixed-mode/manual-cases.md --> |
+| 新增 | [review-report.md](../../specs/features/desktop-ui/test/grade-mixed-mode/review-report.md) <!-- sdlc/specs/features/desktop-ui/test/grade-mixed-mode/review-report.md --> |
+| 新增 | [test-cases.md](../../specs/features/desktop-ui/test/grade-mixed-mode/test-cases.md) <!-- sdlc/specs/features/desktop-ui/test/grade-mixed-mode/test-cases.md --> |
+| 新增 | [test-points.md](../../specs/features/desktop-ui/test/grade-mixed-mode/test-points.md) <!-- sdlc/specs/features/desktop-ui/test/grade-mixed-mode/test-points.md --> |
 | 新增 | [scene-registry.md](../../specs/features/desktop-ui/ui/scene-registry.md) <!-- sdlc/specs/features/desktop-ui/ui/scene-registry.md --> |
 | 修改 | [_index.md](../../specs/features/desktop-ui/ui/views/_index.md) <!-- sdlc/specs/features/desktop-ui/ui/views/_index.md --> |
 | 修改 | [pc-count-input.md](../../specs/features/desktop-ui/ui/views/pc-count-input.md) <!-- sdlc/specs/features/desktop-ui/ui/views/pc-count-input.md --> |
@@ -1345,10 +1394,21 @@ artifacts:
 | 修改 | [_index.md](../../specs/features/paper-export/behaviors/_index.md) <!-- sdlc/specs/features/paper-export/behaviors/_index.md --> |
 | 修改 | [answer-export.gherkin](../../specs/features/paper-export/behaviors/answer-export.gherkin) <!-- sdlc/specs/features/paper-export/behaviors/answer-export.gherkin --> |
 | 修改 | [contracts.md](../../specs/features/paper-export/contracts.md) <!-- sdlc/specs/features/paper-export/contracts.md --> |
+| 新增 | [api-test-procedure.md](../../specs/features/paper-export/test/answer-export/api-test-procedure.md) <!-- sdlc/specs/features/paper-export/test/answer-export/api-test-procedure.md --> |
+| 新增 | [manual-cases.md](../../specs/features/paper-export/test/answer-export/manual-cases.md) <!-- sdlc/specs/features/paper-export/test/answer-export/manual-cases.md --> |
+| 新增 | [review-report.md](../../specs/features/paper-export/test/answer-export/review-report.md) <!-- sdlc/specs/features/paper-export/test/answer-export/review-report.md --> |
+| 新增 | [test-cases.md](../../specs/features/paper-export/test/answer-export/test-cases.md) <!-- sdlc/specs/features/paper-export/test/answer-export/test-cases.md --> |
+| 新增 | [test-points.md](../../specs/features/paper-export/test/answer-export/test-points.md) <!-- sdlc/specs/features/paper-export/test/answer-export/test-points.md --> |
 | 修改 | [_index.md](../../specs/features/question-generation/_index.md) <!-- sdlc/specs/features/question-generation/_index.md --> |
 | 修改 | [_index.md](../../specs/features/question-generation/behaviors/_index.md) <!-- sdlc/specs/features/question-generation/behaviors/_index.md --> |
 | 修改 | [grade-mixed-quiz.gherkin](../../specs/features/question-generation/behaviors/grade-mixed-quiz.gherkin) <!-- sdlc/specs/features/question-generation/behaviors/grade-mixed-quiz.gherkin --> |
+| 新增 | [api-test-procedure.md](../../specs/features/question-generation/test/grade-mixed-quiz/api-test-procedure.md) <!-- sdlc/specs/features/question-generation/test/grade-mixed-quiz/api-test-procedure.md --> |
+| 新增 | [manual-cases.md](../../specs/features/question-generation/test/grade-mixed-quiz/manual-cases.md) <!-- sdlc/specs/features/question-generation/test/grade-mixed-quiz/manual-cases.md --> |
+| 新增 | [review-report.md](../../specs/features/question-generation/test/grade-mixed-quiz/review-report.md) <!-- sdlc/specs/features/question-generation/test/grade-mixed-quiz/review-report.md --> |
+| 新增 | [test-cases.md](../../specs/features/question-generation/test/grade-mixed-quiz/test-cases.md) <!-- sdlc/specs/features/question-generation/test/grade-mixed-quiz/test-cases.md --> |
+| 新增 | [test-points.md](../../specs/features/question-generation/test/grade-mixed-quiz/test-points.md) <!-- sdlc/specs/features/question-generation/test/grade-mixed-quiz/test-points.md --> |
 | 修改 | [paper-generation-flow.md](../../specs/storylines/paper-generation-flow.md) <!-- sdlc/specs/storylines/paper-generation-flow.md --> |
+| 新增 | [paper-generation-flow.md](../../specs/storylines/test/paper-generation-flow.md) <!-- sdlc/specs/storylines/test/paper-generation-flow.md --> |
 
 **本 delivery 产物**：
 
@@ -1357,18 +1417,21 @@ artifacts:
 | 新增 | [.quality-lint-state.json](.quality-lint-state.json)（未提交） <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/.quality-lint-state.json --> |
 | 新增 | [attest-execution.jsonl](attest-execution.jsonl) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/attest-execution.jsonl --> |
 | 新增 | [audit-dossier.json](audit-dossier.json) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/audit-dossier.json --> |
-| 新增 | [decisions.md](decisions.md)（未提交） <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/decisions.md --> |
-| 新增 | [design-digest.md](design-digest.md)（未提交） <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/design-digest.md --> |
+| 新增 | [decisions.md](decisions.md) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/decisions.md --> |
+| 新增 | [design-digest.md](design-digest.md) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/design-digest.md --> |
 | 新增 | [gate-events.md](gate-events.md) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/gate-events.md --> |
-| 新增 | [gate-review-g2.html](gate/gate-review-g2.html)（未提交） <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/gate-review-g2.html --> |
+| 新增 | [gate-review-g2.html](gate/gate-review-g2.html) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/gate-review-g2.html --> |
 | 新增 | [gate-review-g2.md](gate/gate-review-g2.md) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/gate-review-g2.md --> |
+| 新增 | [gate-review-g3.md](gate/gate-review-g3.md)（未提交） <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/gate-review-g3.md --> |
 | 新增 | [index.html](gate/index.html) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/index.html --> |
 | 新增 | [questions-g2.json](gate/questions-g2.json) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/questions-g2.json --> |
+| 新增 | [questions-g3.json](gate/questions-g3.json)（未提交） <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/questions-g3.json --> |
 | 新增 | [D-004-fix-grade-mixed-mode-g2.json](gate/receipts/D-004-fix-grade-mixed-mode-g2.json) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/receipts/D-004-fix-grade-mixed-mode-g2.json --> |
+| 新增 | [D-004-fix-grade-mixed-mode-g2b.json](gate/receipts/D-004-fix-grade-mixed-mode-g2b.json) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/receipts/D-004-fix-grade-mixed-mode-g2b.json --> |
 | 新增 | [ops-checklist.md](ops-checklist.md) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/ops-checklist.md --> |
 | 新增 | [scope.md](scope.md) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/scope.md --> |
 | 新增 | [sources-audit.md](sources-audit.md) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/sources-audit.md --> |
-| 新增 | [tasks.md](tasks.md)（未提交） <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md --> |
+| 新增 | [tasks.md](tasks.md) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md --> |
 | 新增 | [pc-count-input.proposal.html](ui/pc-count-input.proposal.html) <!-- sdlc/deliveries/D-004-fix-grade-mixed-mode/ui/pc-count-input.proposal.html --> |
 
 <!-- change-ledger:end -->
