@@ -7,8 +7,12 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 import java.io.File;
+import java.io.InputStream;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
 import java.util.List;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipFile;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -60,5 +64,59 @@ class ExporterTest {
 
         assertEquals(1, result.totalPages());
         assertEquals(12, result.totalQuestions());
+    }
+
+    /** 读出 docx 里的 word/document.xml 文本 */
+    private static String readDocumentXml(File docx) throws Exception {
+        try (ZipFile zip = new ZipFile(docx)) {
+            ZipEntry entry = zip.getEntry("word/document.xml");
+            assertNotNull(entry, "docx 里没有 word/document.xml");
+            try (InputStream in = zip.getInputStream(entry)) {
+                return new String(in.readAllBytes(), StandardCharsets.UTF_8);
+            }
+        }
+    }
+
+    /**
+     * covers: SC-26, SC-27, SC-28
+     * 综合模式文档标题如实标注为「X年级综合」，单学期文档标题不变。
+     */
+    @Test
+    void testMixedModeDocxTitles(@TempDir Path tempDir) throws Exception {
+        QuestionGenerator gen = new QuestionGenerator();
+        List<List<Question>> pages = List.of(
+                gen.generateBatch(QuestionType.G7T1_1, 6),
+                gen.generateBatch(QuestionType.G7T1_1, 6));
+
+        // 综合模式：type 传 null 证明空值安全
+        File mixedQ = new File(tempDir.toFile(), "mixed_q.docx");
+        File mixedA = new File(tempDir.toFile(), "mixed_a.docx");
+        DocxGenerator.generateQuestionDocxPages(mixedQ, Grade.GRADE7_TERM1, null, pages, true);
+        DocxGenerator.generateAnswerDocxPages(mixedA, Grade.GRADE7_TERM1, null, pages, true);
+
+        String mixedQXml = readDocumentXml(mixedQ);
+        String mixedAXml = readDocumentXml(mixedA);
+        assertTrue(mixedQXml.contains("七年级综合口算题"), "试卷主标题应为七年级综合口算题");
+        assertTrue(mixedAXml.contains("七年级综合口算题答案"), "答案主标题应为七年级综合口算题答案");
+        for (String xml : List.of(mixedQXml, mixedAXml)) {
+            assertTrue(xml.contains("全册综合（第 1 页 / 共 2 页）"), "多页副标题应追加页码");
+            assertTrue(xml.contains("全册综合（第 2 页 / 共 2 页）"), "多页副标题应追加页码");
+            assertFalse(xml.contains("七年级第一学期"), "综合文档不应出现单学期名称");
+        }
+
+        // 单学期正向断言：既有测试不解包标题，这里证明单学期不变（SC-28）
+        List<List<Question>> g3pages = List.of(gen.generateBatch(QuestionType.G3T1_1, 6));
+        File singleQ = new File(tempDir.toFile(), "single_q.docx");
+        File singleA = new File(tempDir.toFile(), "single_a.docx");
+        DocxGenerator.generateQuestionDocxPages(singleQ, Grade.GRADE3_TERM1, QuestionType.G3T1_1, g3pages);
+        DocxGenerator.generateAnswerDocxPages(singleA, Grade.GRADE3_TERM1, QuestionType.G3T1_1, g3pages);
+        String singleQXml = readDocumentXml(singleQ);
+        String singleAXml = readDocumentXml(singleA);
+        assertTrue(singleQXml.contains("三年级第一学期口算题"));
+        assertTrue(singleAXml.contains("三年级第一学期口算题答案"));
+        assertTrue(singleQXml.contains(QuestionType.G3T1_1.getName()));
+        assertTrue(singleAXml.contains(QuestionType.G3T1_1.getName()));
+        assertFalse(singleQXml.contains("全册综合"));
+        assertFalse(singleAXml.contains("全册综合"));
     }
 }
