@@ -1,7 +1,7 @@
 ---
 delivery: "D-004-fix-grade-mixed-mode"
 created_at: "2026-12-17"
-phases_appended: [define, design]
+phases_appended: [define, design, implement]
 dimensions:
   verify_safety_net: 待累积
   spec_gap_test_value: 已填
@@ -54,9 +54,32 @@ dimensions:
 - 根因：综合出题随前批交付落地时只写了行为、没补契约。
 - 插件优化建议：无
 
+**[已修复] 任务文档里的偏好设置时机在 TestFX 下行不通 → Feature desktop-ui**
+- 现象：`[implement]` `tasks.md` 的 `ui-test-infra` 写「`@BeforeEach` 先改偏好设置，再构造 `MainView`」。实际 TestFX 的 `ApplicationExtension` 在 `@BeforeEach` 之前就已执行 `@Start`，按文档写会先构造界面、后改偏好，隔离失效。
+- 现状：实现改为在 `@Start` 里、构造 `MainView` 之前改偏好；`tasks.md` 属交付产物已冻结，文字未改。
+- 期望：设计阶段写测试底座步骤时，先确认测试框架的回调顺序。
+- 根因：G3 临时工程只验证了「能启动、能点击、能断言」，没验证偏好设置的时序。
+- 插件优化建议：无
+
+**[待确认] 原型按钮写「✕ 关闭年级综合」，规格与任务写「关闭年级综合」 → Feature desktop-ui**
+- 现象：`[implement]` `ui/pc-count-input.proposal.html` 的按钮文字带装饰符 ✕，而 G2 通过的行为规格、`pc-count-input.md`、任务验证都用「关闭年级综合」。
+- 现状：实现取规格文字，未加 ✕；需 Human 在 G4 看实机截图时确认是否接受。
+- 期望：原型与规格文字一致。
+- 根因：原型是手画示意图，装饰符没有同步进规格。
+- 插件优化建议：无
+
+**[待确认] 界面自动化用例需要交互式桌面，G3 代价清单未写 → Feature desktop-ui**
+- 现象：`[implement]` TestFX 用例靠真实鼠标点击，本机能跑；无桌面环境（服务器 CI）预期跑不了（未实测）。整套 `mvn test` 从十几秒变成 160 秒。
+- 现状：已记入 `code-review-report.md` CR-001，交 G4 由 Human 裁定。
+- 期望：选界面自动化时把「需要桌面」和「耗时」列进代价。
+- 根因：G3 评估代价时只看了依赖和任务数。
+- 插件优化建议：无
+
 **test-cases 质量贡献**：
 
-- （待 implement 阶段累积）
+- `[implement]` 测试设计里的「`exportAnswer × gradeMixed` 共 4 种组合」被采纳，写成 `testMixedModeFileNames`，直接防住两个相邻布尔参数传反；本次实现没有出现传反，价值是预防性的。
+- `[implement]` 界面用例 5 个红灯全部命中真实缺陷且原因与要修的问题一致：年级标签显示「7年级综合」、综合模式多出题型标签、缺「关闭年级综合」按钮、磁盘文件名仍是「七年级上册_…」、预览标题显示上册首个题型名。说明界面自动化能拦住这类名实不符的问题。
+- `[implement]` 本次没有任何一个用例拦住实现期才产生的缺陷（先写红、后实现，实现一次变绿），存疑点：综合模式下「返 回」的返回目标、ESC 在文本框聚焦时是否被吞，用例只覆盖了先点预设按钮再按 ESC 的路径。
 
 ## 维度③ 正向流程是否阻塞
 
