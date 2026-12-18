@@ -305,6 +305,35 @@ class MainViewMixedModeUiTest {
                 "点「确  定」后应进入结果页" + describeScreen(robot));
     }
 
+    /**
+     * 点「实时预览题目」，取出弹窗标题后关闭弹窗。
+     * 弹窗是 showAndWait 模态，必须在界面线程里 hide 掉，否则会阻塞后续操作；
+     * 标题经 listWindows 过滤出显示中且标题以「题目与答案实时预览」开头的窗口取得。
+     */
+    private static String openPreviewAndGetTitle(FxRobot robot) {
+        List<Button> found = allButtons(robot).stream()
+                .filter(b -> b.getText() != null && b.getText().contains("实时预览题目")).collect(Collectors.toList());
+        assertEquals(1, found.size(), "结果页应有一个「实时预览题目」按钮" + describeScreen(robot));
+        robot.clickOn(found.get(0));
+
+        java.util.concurrent.atomic.AtomicReference<javafx.stage.Window> dialogRef = new java.util.concurrent.atomic.AtomicReference<>();
+        boolean opened = waitUntil(robot, () -> {
+            for (javafx.stage.Window w : robot.listWindows()) {
+                if (w instanceof Stage s && s.isShowing() && s.getTitle() != null
+                        && s.getTitle().startsWith("题目与答案实时预览")) {
+                    dialogRef.set(s);
+                    return true;
+                }
+            }
+            return false;
+        }, 5000);
+        assertTrue(opened, "点击后应弹出预览窗口");
+        String title = ((Stage) dialogRef.get()).getTitle();
+        robot.interact(() -> dialogRef.get().hide());
+        assertTrue(waitUntil(robot, () -> !dialogRef.get().isShowing(), 3000), "预览窗口应已关闭");
+        return title;
+    }
+
     // ---------- 用例 ----------
 
     /** covers: SC-50；同时验证底座：偏好设置隔离生效、卡片可点 */
@@ -435,5 +464,26 @@ class MainViewMixedModeUiTest {
         generateAndWaitResult(robot);
         assertTrue(new File(tempDir.toFile(), "三年级上册_口算题.docx").exists(),
                 "单学期应生成「三年级上册_口算题.docx」，实际目录: " + exportDirListing());
+    }
+
+    /**
+     * covers: SC-55, SC-57
+     * 综合模式预览弹窗标题是「…实时预览 - 七年级综合」，不再显示上册第一个题型名；单学期仍显示所选题型名。
+     */
+    @Test
+    void testPreviewTitle(FxRobot robot) {
+        // ① 综合模式
+        clickCardButton(robot, "七年级", "年级综合");
+        generateAndWaitResult(robot);
+        assertEquals("题目与答案实时预览 - 七年级综合", openPreviewAndGetTitle(robot),
+                "综合模式预览弹窗标题不对" + describeScreen(robot));
+
+        // ② 回首页重走单学期生成：标题仍为所选题型名
+        clickButton(robot, "🏠 返回主菜单");
+        clickCardButton(robot, "三年级", "上 册");
+        clickButton(robot, "整十整百数乘一位数");
+        generateAndWaitResult(robot);
+        assertEquals("题目与答案实时预览 - 整十整百数乘一位数", openPreviewAndGetTitle(robot),
+                "单学期预览弹窗标题不对" + describeScreen(robot));
     }
 }

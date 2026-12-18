@@ -647,7 +647,7 @@ public class MainView extends BorderPane {
         if (lastGeneratedPages == null || lastGeneratedPages.isEmpty()) return;
 
         Dialog<Void> dialog = new Dialog<>();
-        dialog.setTitle("题目与答案实时预览 - " + selectedType.getName());
+        dialog.setTitle("题目与答案实时预览 - " + (gradeMixedMode ? selectedGrade.getMixedName() : selectedType.getName()));
         dialog.initOwner(primaryStage);
 
         VBox dialogBox = new VBox(10);
