@@ -66,6 +66,50 @@ class ExporterTest {
         assertEquals(12, result.totalQuestions());
     }
 
+    /**
+     * covers: SC-23, SC-24, SC-25, SC-27, SC-28
+     * 按 exportAnswer × gradeMixed 4 种组合逐一断言文件名，防两个相邻布尔参数传反（ADR-01）。
+     */
+    @Test
+    void testMixedModeFileNames(@TempDir Path tempDir) throws Exception {
+        QuestionGenerator gen = new QuestionGenerator();
+        List<List<Question>> g7pages = List.of(gen.generateBatch(QuestionType.G7T1_1, 6));
+        List<List<Question>> g3pages = List.of(gen.generateBatch(QuestionType.G3T1_1, 6));
+
+        // 综合 + 勾选答案：type 传 null 证明空值安全
+        File d1 = new File(tempDir.toFile(), "mixed_answer");
+        Exporter.ExportResult r1 = Exporter.exportPages(d1, Grade.GRADE7_TERM1, null, g7pages, true, true);
+        assertEquals("七年级综合_口算题.docx", r1.questionDocx().getName());
+        assertNotNull(r1.answerDocx());
+        assertEquals("七年级综合_答案.docx", r1.answerDocx().getName());
+        assertTrue(r1.questionDocx().exists());
+        assertTrue(r1.answerDocx().exists());
+
+        // 综合 + 不勾选答案
+        File d2 = new File(tempDir.toFile(), "mixed_noanswer");
+        Exporter.ExportResult r2 = Exporter.exportPages(d2, Grade.GRADE7_TERM2, null, g7pages, false, true);
+        assertEquals("七年级综合_口算题.docx", r2.questionDocx().getName());
+        assertNull(r2.answerDocx());
+
+        // 单学期 + 勾选答案
+        File d3 = new File(tempDir.toFile(), "single_answer");
+        Exporter.ExportResult r3 = Exporter.exportPages(d3, Grade.GRADE3_TERM1, QuestionType.G3T1_1, g3pages, true, false);
+        assertEquals("三年级上册_口算题.docx", r3.questionDocx().getName());
+        assertEquals("三年级上册_答案.docx", r3.answerDocx().getName());
+
+        // 单学期 + 不勾选答案
+        File d4 = new File(tempDir.toFile(), "single_noanswer");
+        Exporter.ExportResult r4 = Exporter.exportPages(d4, Grade.GRADE3_TERM1, QuestionType.G3T1_1, g3pages, false, false);
+        assertEquals("三年级上册_口算题.docx", r4.questionDocx().getName());
+        assertNull(r4.answerDocx());
+
+        // 旧签名对单学期行为不变
+        File d5 = new File(tempDir.toFile(), "legacy");
+        Exporter.ExportResult r5 = Exporter.exportPages(d5, Grade.GRADE3_TERM1, QuestionType.G3T1_1, g3pages);
+        assertEquals("三年级上册_口算题.docx", r5.questionDocx().getName());
+        assertNull(r5.answerDocx());
+    }
+
     /** 读出 docx 里的 word/document.xml 文本 */
     private static String readDocumentXml(File docx) throws Exception {
         try (ZipFile zip = new ZipFile(docx)) {

@@ -69,6 +69,15 @@ public class Exporter {
      * @throws IOException 文件写入异常
      */
     public static ExportResult exportPages(File targetDir, Grade grade, QuestionType type, List<List<Question>> pages, boolean exportAnswer) throws IOException {
+        return exportPages(targetDir, grade, type, pages, exportAnswer, false);
+    }
+
+    /**
+     * 多页题目导出核心方法（可指定年级综合模式）
+     *
+     * @param gradeMixed true 时文件名前缀与文档标题按「X年级综合」，不读取 type
+     */
+    public static ExportResult exportPages(File targetDir, Grade grade, QuestionType type, List<List<Question>> pages, boolean exportAnswer, boolean gradeMixed) throws IOException {
         if (!targetDir.exists()) {
             boolean created = targetDir.mkdirs();
             if (!created && !targetDir.exists()) {
@@ -76,16 +85,21 @@ public class Exporter {
             }
         }
 
-        String prefix = (grade != null && grade.getDisplayName() != null && !grade.getDisplayName().isEmpty())
-                ? grade.getDisplayName() + "_"
-                : "";
+        String prefix;
+        if (gradeMixed && grade != null) {
+            prefix = grade.getMixedName() + "_";
+        } else {
+            prefix = (grade != null && grade.getDisplayName() != null && !grade.getDisplayName().isEmpty())
+                    ? grade.getDisplayName() + "_"
+                    : "";
+        }
         File questionDocx = new File(targetDir, prefix + "口算题.docx");
-        DocxGenerator.generateQuestionDocxPages(questionDocx, grade, type, pages);
+        DocxGenerator.generateQuestionDocxPages(questionDocx, grade, type, pages, gradeMixed);
 
         File answerDocx = null;
         if (exportAnswer) {
             answerDocx = new File(targetDir, prefix + "答案.docx");
-            DocxGenerator.generateAnswerDocxPages(answerDocx, grade, type, pages);
+            DocxGenerator.generateAnswerDocxPages(answerDocx, grade, type, pages, gradeMixed);
         }
 
         int totalCount = 0;
