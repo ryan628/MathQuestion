@@ -16,7 +16,7 @@ derived_from_gherkin_hash: 65e81bca9945fa5f8a0235ffef2e615371622a7c38fe7f5d3604b
 
 > 编号格式 `TC-{FORM}-{FOCUS}-xxx`（FORM ∈ {api, ui}，FOCUS 闭集见 `knowledge/test/test-id-taxonomy.md`）。`covers (SC)` 列反指 gherkin 的 SC-NN；Extension TC 段填 `(EXT)`。不使用 `us:` 字段 / `US` 列。
 >
-> **验证方式（重要）**：本项目是桌面应用，没有 HTTP 端点，也没有 JavaFX 界面自动化框架（决策 ADR-04：不引入 TestFX）。因此本文件所有 `form=ui` 用例**没有自动化脚本**，由 Verify 阶段按 `manual-cases.md` 里对应的 MTC-UI 用例实机走查；每条 TC 的「Script Path」写明对应的 MTC 编号，不虚构脚本路径。
+> **验证方式（重要）**：本项目是桌面应用，没有 HTTP 端点。决策 ADR-04 已改为引入 TestFX：本文件 `form=ui` 用例由 TestFX 自动化用例 `MainViewMixedModeUiTest` 承接（每个界面任务一个测试方法，见 tasks.md），Verify 阶段再按 `manual-cases.md` 里对应的 MTC-UI 用例补一次实机截图核对；每条 TC 的「Script Path」写明测试类与对应 MTC 编号。
 
 ## 信源清单
 
@@ -147,7 +147,7 @@ derived_from_gherkin_hash: 65e81bca9945fa5f8a0235ffef2e615371622a7c38fe7f5d3604b
   - ✅ 「进入该年级的综合模式参数输入页」→ 界面显示参数输入页：有「输入题目数 (每页):」输入框（默认 100）、「出多少页:」输入框（默认 1）、「保存路径」、「确 定」「返 回」按钮
   - ✅ 隐含：不经过题型选择页 → 点击后直接出现输入页，中间没有出现题型按钮列表
   - ✅ 左侧年级标签文字等于「七年级综合」
-- **Script Path**: 无自动化脚本（ADR-04）；实机走查 `manual-cases.md` MTC-UI-001
+- **Script Path**: TestFX 自动化用例 MainViewMixedModeUiTest（ADR-04，对应任务见 tasks.md）；补充实机走查 `manual-cases.md` MTC-UI-001
 
 ### TC-UI-FUNCTIONAL-002
 
@@ -159,7 +159,7 @@ derived_from_gherkin_hash: 65e81bca9945fa5f8a0235ffef2e615371622a7c38fe7f5d3604b
 - **断言**（Then 逐条翻译）:
   - ✅ 「年级标签显示『七年级综合』」→ 年级标签文字严格等于「七年级综合」（不是「七年级第一学期」「七年级上册」「7年级综合」）
   - ✅ 「摘要不显示具体题型名」→ 摘要区没有题型标签；整个输入页没有任何题型名文字（如「整十整百数乘一位数」之类）
-- **Script Path**: 无自动化脚本（ADR-04）；实机走查 `manual-cases.md` MTC-UI-002
+- **Script Path**: TestFX 自动化用例 MainViewMixedModeUiTest（ADR-04，对应任务见 tasks.md）；补充实机走查 `manual-cases.md` MTC-UI-002
 
 ### TC-UI-FUNCTIONAL-003
 
@@ -172,7 +172,7 @@ derived_from_gherkin_hash: 65e81bca9945fa5f8a0235ffef2e615371622a7c38fe7f5d3604b
   - ✅ 「年级标签显示『七年级综合』」→ 年级标签文字严格等于「七年级综合」
   - ✅ 「摘要不显示具体题型名」→ 摘要区没有题型名
   - ✅ 摘要里其余项正常：显示「每页 100 题 × 共 1 页」与「共计: 100 道题目」（确认标签改动没有破坏摘要其他内容）
-- **Script Path**: 无自动化脚本（ADR-04）；实机走查 `manual-cases.md` MTC-UI-003
+- **Script Path**: TestFX 自动化用例 MainViewMixedModeUiTest（ADR-04，对应任务见 tasks.md）；补充实机走查 `manual-cases.md` MTC-UI-003
 
 ### TC-UI-FUNCTIONAL-004
 
@@ -185,7 +185,7 @@ derived_from_gherkin_hash: 65e81bca9945fa5f8a0235ffef2e615371622a7c38fe7f5d3604b
 - **断言**（Then 逐条翻译）:
   - ✅ 「退出综合模式并返回学期选择页」→ 点击后界面显示首页（9 张年级卡片），不是题型选择页
   - ✅ 「界面恢复原有的单学期与单题型选择状态」→ 按 ADR-03，回首页后用户必须重新选；第 2 步进入的输入页年级标签为「三年级第一学期」+ 所选题型名，没有「七年级综合」字样，也没有上一次综合模式残留的年级或题型
-- **Script Path**: 无自动化脚本（ADR-04）；实机走查 `manual-cases.md` MTC-UI-004
+- **Script Path**: TestFX 自动化用例 MainViewMixedModeUiTest（ADR-04，对应任务见 tasks.md）；补充实机走查 `manual-cases.md` MTC-UI-004
 
 ### TC-UI-FUNCTIONAL-005
 
@@ -199,7 +199,7 @@ derived_from_gherkin_hash: 65e81bca9945fa5f8a0235ffef2e615371622a7c38fe7f5d3604b
 - **断言**（Then 逐条翻译）:
   - ✅ 「出题按所选单学期单题型生成」→ 预览中的题目都属于「整十整百数乘一位数」这一类，不混入其他学期、其他题型的题目；结果页「保存路径」里文件名为「三年级上册_口算题.docx」（不是「…综合_口算题.docx」）
   - ✅ 「界面标签恢复显示『三年级第一学期』与所选题型名」→ 输入页与结果页年级标签均为「三年级第一学期」，题型标签均为「整十整百数乘一位数」
-- **Script Path**: 无自动化脚本（ADR-04）；实机走查 `manual-cases.md` MTC-UI-005
+- **Script Path**: TestFX 自动化用例 MainViewMixedModeUiTest（ADR-04，对应任务见 tasks.md）；补充实机走查 `manual-cases.md` MTC-UI-005
 
 ### TC-UI-FUNCTIONAL-006
 
@@ -214,7 +214,7 @@ derived_from_gherkin_hash: 65e81bca9945fa5f8a0235ffef2e615371622a7c38fe7f5d3604b
   - ✅ 「年级标签显示『三年级第一学期』」→ 输入页与结果页年级标签都等于「三年级第一学期」，不出现「三年级综合」
   - ✅ 「题型标签显示『整十整百数乘一位数』」→ 输入页与结果页题型标签都等于「整十整百数乘一位数」
   - ✅ 「弹窗标题显示『题目与答案实时预览 - 整十整百数乘一位数』」→ 预览弹窗标题严格等于该文字，不出现「三年级综合」
-- **Script Path**: 无自动化脚本（ADR-04）；实机走查 `manual-cases.md` MTC-UI-006
+- **Script Path**: TestFX 自动化用例 MainViewMixedModeUiTest（ADR-04，对应任务见 tasks.md）；补充实机走查 `manual-cases.md` MTC-UI-006
 
 ### TC-UI-FUNCTIONAL-007
 
@@ -228,7 +228,7 @@ derived_from_gherkin_hash: 65e81bca9945fa5f8a0235ffef2e615371622a7c38fe7f5d3604b
   - ✅ 「返回首页」→ 点击后显示首页，不是题型选择页
   - ✅ 「综合模式已关闭」→ 由第 2 步间接证实：新进入的输入页没有「关闭年级综合」按钮
   - ✅ 「年级标签显示所选学期名并显示所选题型名」→ 年级标签为「三年级第一学期」，题型标签为「整十整百数乘一位数」
-- **Script Path**: 无自动化脚本（ADR-04）；实机走查 `manual-cases.md` MTC-UI-007
+- **Script Path**: TestFX 自动化用例 MainViewMixedModeUiTest（ADR-04，对应任务见 tasks.md）；补充实机走查 `manual-cases.md` MTC-UI-007
 
 ### TC-UI-FUNCTIONAL-008
 
@@ -242,7 +242,7 @@ derived_from_gherkin_hash: 65e81bca9945fa5f8a0235ffef2e615371622a7c38fe7f5d3604b
   - ✅ 「返回首页」→ 按键后显示首页
   - ✅ 「综合模式已关闭」→ 新进入的输入页没有「关闭年级综合」按钮
   - ✅ 「年级标签显示所选学期名并显示所选题型名」→ 年级标签「三年级第一学期」，题型标签「整十整百数乘一位数」
-- **Script Path**: 无自动化脚本（ADR-04）；实机走查 `manual-cases.md` MTC-UI-008
+- **Script Path**: TestFX 自动化用例 MainViewMixedModeUiTest（ADR-04，对应任务见 tasks.md）；补充实机走查 `manual-cases.md` MTC-UI-008
 
 ### TC-UI-FUNCTIONAL-012
 
@@ -257,7 +257,7 @@ derived_from_gherkin_hash: 65e81bca9945fa5f8a0235ffef2e615371622a7c38fe7f5d3604b
   - ✅ 「预览弹窗标题显示『题目与答案实时预览 - 七年级综合』」→ 标题文字严格等于该文字（不是「…- 七年级第一学期」「…- 7年级综合」）
   - ✅ 「弹窗标题不包含上册第一个题型名」→ 标题中没有任何题型名（如上册首个题型名）
   - ✅ 两次打开标题一致
-- **Script Path**: 无自动化脚本（ADR-04）；实机走查 `manual-cases.md` MTC-UI-015
+- **Script Path**: TestFX 自动化用例 MainViewMixedModeUiTest（ADR-04，对应任务见 tasks.md）；补充实机走查 `manual-cases.md` MTC-UI-015
 
 ### TC-UI-BOUNDARY-001
 
@@ -271,7 +271,7 @@ derived_from_gherkin_hash: 65e81bca9945fa5f8a0235ffef2e615371622a7c38fe7f5d3604b
   - 一年级：输入页与结果页年级标签均等于「一年级综合」，无题型名
   - 九年级：输入页与结果页年级标签均等于「九年级综合」，无题型名
   - 两处标签都不出现「1年级综合」「9年级综合」等阿拉伯数字写法
-- **Script Path**: 无自动化脚本（ADR-04）；实机走查 `manual-cases.md` MTC-UI-009
+- **Script Path**: TestFX 自动化用例 MainViewMixedModeUiTest（ADR-04，对应任务见 tasks.md）；补充实机走查 `manual-cases.md` MTC-UI-009
 
 ### TC-UI-IDEMPOTENT-001
 
@@ -286,7 +286,7 @@ derived_from_gherkin_hash: 65e81bca9945fa5f8a0235ffef2e615371622a7c38fe7f5d3604b
   - 两次关闭都回到首页
   - 第二轮没有多出的残留控件、错位标签或需要额外点击
   - 题量页数回填上次值（Human 已决定，review-report 的 GAP-001）：第二次进入时题量框显示 50、页数框显示 2，不是默认的 100 / 1
-- **Script Path**: 无自动化脚本（ADR-04）；实机走查 `manual-cases.md` MTC-UI-010
+- **Script Path**: TestFX 自动化用例 MainViewMixedModeUiTest（ADR-04，对应任务见 tasks.md）；补充实机走查 `manual-cases.md` MTC-UI-010
 
 ---
 
@@ -316,7 +316,7 @@ derived_from_gherkin_hash: 65e81bca9945fa5f8a0235ffef2e615371622a7c38fe7f5d3604b
 - **断言**:
   - 输入页没有「关闭年级综合」按钮
   - 点「返 回」后显示题型选择页（不是首页），且仍在「三年级第一学期」的题型列表中
-- **Script Path**: 无自动化脚本（ADR-04）；实机走查 `manual-cases.md` MTC-UI-011
+- **Script Path**: TestFX 自动化用例 MainViewMixedModeUiTest（ADR-04，对应任务见 tasks.md）；补充实机走查 `manual-cases.md` MTC-UI-011
 
 #### TC-UI-FUNCTIONAL-010
 
@@ -330,7 +330,7 @@ derived_from_gherkin_hash: 65e81bca9945fa5f8a0235ffef2e615371622a7c38fe7f5d3604b
   - 仍停留结果页并刷新
   - 年级标签仍为「七年级综合」，无题型名
   - 「保存路径」中文件名仍以「七年级综合_」开头
-- **Script Path**: 无自动化脚本（ADR-04）；实机走查 `manual-cases.md` MTC-UI-012
+- **Script Path**: TestFX 自动化用例 MainViewMixedModeUiTest（ADR-04，对应任务见 tasks.md）；补充实机走查 `manual-cases.md` MTC-UI-012
 
 #### TC-UI-FUNCTIONAL-011
 
@@ -345,7 +345,7 @@ derived_from_gherkin_hash: 65e81bca9945fa5f8a0235ffef2e615371622a7c38fe7f5d3604b
   - 年级标签为「三年级第一学期」，题型标签为「整十整百数乘一位数」
   - 「保存路径」中文件名为「三年级上册_口算题.docx」
   - 页面任何位置都没有「七年级综合」字样
-- **Script Path**: 无自动化脚本（ADR-04）；实机走查 `manual-cases.md` MTC-UI-013
+- **Script Path**: TestFX 自动化用例 MainViewMixedModeUiTest（ADR-04，对应任务见 tasks.md）；补充实机走查 `manual-cases.md` MTC-UI-013
 
 #### TC-UI-EXCEPTION-001
 
@@ -359,7 +359,7 @@ derived_from_gherkin_hash: 65e81bca9945fa5f8a0235ffef2e615371622a7c38fe7f5d3604b
 - **断言**:
   - 每次都弹出错误提示（范围提示或「请输入合法的数字！」）
   - 每次关闭弹窗后仍在综合模式输入页：年级标签仍为「七年级综合」、无题型标签、「关闭年级综合」按钮仍显示
-- **Script Path**: 无自动化脚本（ADR-04）；实机走查 `manual-cases.md` MTC-UI-014
+- **Script Path**: TestFX 自动化用例 MainViewMixedModeUiTest（ADR-04，对应任务见 tasks.md）；补充实机走查 `manual-cases.md` MTC-UI-014
 
 ---
 

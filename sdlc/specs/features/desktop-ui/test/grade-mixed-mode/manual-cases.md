@@ -7,9 +7,9 @@ date: 2026-12-18
 
 # 手工测试用例
 
-> 供测试人员在 Verify 阶段实机走查。本分片无 HTTP 接口，全部是桌面界面操作，因此只有 MTC-UI 用例，没有 MTC-API。
+> 供测试人员在 Verify 阶段实机走查（补充核对，自动化主体见 TestFX 用例 `MainViewMixedModeUiTest`）。本分片无 HTTP 接口，全部是桌面界面操作，因此只有 MTC-UI 用例，没有 MTC-API。
 > 编号格式：`MTC-UI-{序号}`（三位数字，全文件递增）。与 `test-cases.md` 同源，均来自 `behaviors/grade-mixed-mode.gherkin` 的 SC-50 ~ SC-57（MTC-UI-015 为后加的 SC-57 用例，沿用原编号不重排）。
-> 界面无自动化框架（决策 ADR-04），这些走查结果就是本分片的验收依据；走查时请记录截图或文字结果。
+> 界面自动化由 TestFX 承担（决策 ADR-04），走查结果是观感与截图层面的补充证据；走查时请记录截图或文字结果。
 > 启动方式：在项目根目录先执行 `mvn clean package -DskipTests`，再执行 `java -jar target/math-question-1.0.0.jar`。
 > 建议：走查前把保存目录换成一个空目录，方便核对导出文件名。
 

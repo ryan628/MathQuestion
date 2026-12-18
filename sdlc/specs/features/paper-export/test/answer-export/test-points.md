@@ -12,7 +12,7 @@ Feature：paper-export（分片 answer-export，SC-23 ~ SC-28）
 >
 > `covers (SC)` 列反指 `behaviors/answer-export.gherkin` 的 SC-NN；Extension TP 段填 `(EXT)`。**不使用 `us:` 字段 / `US` 列**。
 >
-> 本项目为单机桌面应用，无 HTTP 端点：`form=api` 指**进程内公开 API 调用 + 解包 DOCX 断言**（JUnit 5 可重复自动化，不开界面）；`form=ui` 指**操作 JavaFX 桌面界面**（本项目无界面自动化框架，由 Verify 阶段实机走查承担）。
+> 本项目为单机桌面应用，无 HTTP 端点：`form=api` 指**进程内公开 API 调用 + 解包 DOCX 断言**（JUnit 5 可重复自动化，不开界面）；`form=ui` 指**操作 JavaFX 桌面界面**（由 TestFX 自动化用例承担，Verify 阶段补充实机走查）。
 
 ## 知识来源
 

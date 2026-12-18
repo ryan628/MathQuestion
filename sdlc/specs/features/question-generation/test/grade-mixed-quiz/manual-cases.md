@@ -7,10 +7,10 @@ date: 2026-12-18
 
 # 手工测试用例
 
-> 供测试人员手工执行（Verify 阶段实机走查）。
+> 供测试人员手工执行（Verify 阶段补充实机走查，自动化主体见 TestFX 用例）。
 > 编号格式：`MTC-{TYPE}-{序号}`（TYPE ∈ {API, UI}，序号三位数字全文件递增，API 和 UI 各自独立计数）。
 > 与自动化用例（`test-cases.md`）同源，均来自 `behaviors/grade-mixed-quiz.gherkin` 的 SC-NN。
-> 本项目是单机桌面应用，无 HTTP 接口，且无界面自动化框架（ADR-04），故 SC-63、SC-64 的界面行为全部用 MTC-UI 走查；出题层逻辑由 `test-cases.md` 的 TC-API（JUnit）自动化验证，因此本文件**不另设 MTC-API**。
+> 本项目是单机桌面应用，无 HTTP 接口，界面自动化由 TestFX 承担（ADR-04），MTC-UI 作 Verify 阶段补充走查；出题层逻辑由 `test-cases.md` 的 TC-API（JUnit）自动化验证，因此本文件**不另设 MTC-API**。
 
 ---
 

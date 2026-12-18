@@ -14,7 +14,7 @@ test_id_version: v2
 >
 > **本项目的两个事实**（决定 form 的落地方式）：
 > - **form=api** = 进程内公开方法调用（JUnit 5 直接调 `QuestionGenerator` 并断言返回值），不是 HTTP 请求；无 HTTP 端点（端点数 0）。可重复自动化。
-> - **form=ui** = JavaFX 桌面界面操作。项目无界面自动化框架（decisions ADR-04），**不设自动化脚本**；验收由 Verify 阶段按 `manual-cases.md` 的 MTC-UI 实机走查。下文 form=ui 的 `Script Path` 因此写「无自动化脚本」，不编造路径。
+> - **form=ui** = JavaFX 桌面界面操作。界面自动化由 TestFX 承担（decisions ADR-04）；form=ui 的 `Script Path` 写 TestFX 测试类名，Verify 阶段再按 `manual-cases.md` 的 MTC-UI 补充实机走查。
 > - SC-63 是既有行为、本交付不改动，其 api 层已有 `QuestionGeneratorTest.testGenerateGradeMixedBatch`（数量与非空）守护，本分片的 TC-API-FUNCTIONAL-001 是在它之上补「无 `^`」断言。
 
 ## 知识来源
@@ -23,7 +23,7 @@ test_id_version: v2
 > - `sdlc/specs/features/question-generation/contracts.md` → `generateBatch`、`QuestionGenerator(long seed)`、`Question` 字段；未列 `generateGradeMixedBatch`（存量缺口，见 review-report GAP-003）
 > - `sdlc/specs/features/question-generation/_index.md#不变量` → INV-001 题面与答案不含 `^`
 > - `sdlc/specs/features/desktop-ui/ui/views/pc-count-input.md` → 「关闭年级综合」按钮的显示条件、动作与页面标签
-> - `sdlc/deliveries/` 本交付 `decisions.md` → ADR-03（关闭 = 回首页，不快照）、ADR-04（无界面自动化框架）、覆盖豁免
+> - `sdlc/deliveries/` 本交付 `decisions.md` → ADR-03（关闭 = 回首页，不快照）、ADR-04（引入 TestFX 做界面自动化）、覆盖豁免
 > - `[知识库无对应记录，依赖需求文档]`：项目无独立领域知识库目录
 
 ## 信源清单
@@ -50,7 +50,7 @@ test_id_version: v2
 | BH-ID | form | 理由 |
 |-------|------|------|
 | SC-63 | api | 核心断言是出题层方法的返回值（数量、算式/答案有效、无 `^`），JUnit 可直接调用；界面侧「点年级综合进入并生成」另有 TC-UI-FUNCTIONAL-001 做冒烟，故同时存在 ui TC |
-| SC-64 | ui | 核心断言是界面状态（点「关闭年级综合」回首页、重选后标签与按钮显示），出题层仅有间接侧面（TC-API-FUNCTIONAL-002）；ui 自动化受 ADR-04 限制，改走手工走查 |
+| SC-64 | ui | 核心断言是界面状态（点「关闭年级综合」回首页、重选后标签与按钮显示），出题层仅有间接侧面（TC-API-FUNCTIONAL-002）；ui 自动化由 TestFX 承担（ADR-04），Verify 补充实机走查 |
 
 ## Step 1b 测试点对齐
 
@@ -158,7 +158,7 @@ test_id_version: v2
 
 ## form=ui 详细规格（`TC-UI-{focus}-{序号}`）
 
-> form=ui 在本项目是 JavaFX 桌面界面操作，**无自动化脚本**（ADR-04）。验收由 Verify 阶段按 `manual-cases.md` 对应 MTC-UI 实机走查；证据可重复性弱于自动化，G4 需如实写明。
+> form=ui 在本项目是 JavaFX 桌面界面操作，由 TestFX 自动化用例承接（ADR-04）；Verify 阶段再按 `manual-cases.md` 对应 MTC-UI 补充实机走查。
 
 ### TC-UI-FUNCTIONAL-001
 
@@ -173,7 +173,7 @@ test_id_version: v2
   - 步骤 1 后进入综合模式的参数输入页，左侧年级标签显示「三年级综合」，不显示题型标签
   - 步骤 2 后汇总提示为「共计 60 道题」
   - 步骤 3 后无错误弹窗，进入生成结果页
-- **Script Path**: 无自动化脚本（ADR-04）；手工用例 `manual-cases.md#MTC-UI-001`
+- **Script Path**: TestFX 自动化用例 MainViewMixedModeUiTest（ADR-04）；补充手工用例 `manual-cases.md#MTC-UI-001`
 
 ### TC-UI-FUNCTIONAL-002
 
@@ -187,7 +187,7 @@ test_id_version: v2
   - 步骤 1 后回到首页（学期选择页），综合模式已关闭
   - 步骤 1 后不保留进入综合前的学期与题型（ADR-03）
   - 步骤 2 的输入页左侧显示所选学期名与所选题型名，且不出现「关闭年级综合」按钮
-- **Script Path**: 无自动化脚本（ADR-04）；手工用例 `manual-cases.md#MTC-UI-002`
+- **Script Path**: TestFX 自动化用例 MainViewMixedModeUiTest（ADR-04）；补充手工用例 `manual-cases.md#MTC-UI-002`
 
 ### TC-UI-FUNCTIONAL-003
 
@@ -201,7 +201,7 @@ test_id_version: v2
 - **断言**:
   - 步骤 2：年级标签显示「三年级第一学期」，题型标签显示「整十整百数乘一位数」，无「关闭年级综合」按钮
   - 步骤 3：无错误弹窗，进入生成结果页
-- **Script Path**: 无自动化脚本（ADR-04）；手工用例 `manual-cases.md#MTC-UI-003`
+- **Script Path**: TestFX 自动化用例 MainViewMixedModeUiTest（ADR-04）；补充手工用例 `manual-cases.md#MTC-UI-003`
 
 ### TC-UI-FUNCTIONAL-004
 
@@ -212,7 +212,7 @@ test_id_version: v2
 - **断言**:
   - 抽检的每道题均为整十 / 整百数乘一位数的形态（如 `30×4＝`），不出现分数、小数、代数式
   - 说明：形态判据来自题型名称语义，spec 未给出该题型题面规则，待 GAP-002 确认
-- **Script Path**: 无自动化脚本（ADR-04）；手工用例 `manual-cases.md#MTC-UI-003`（抽检步骤并入）
+- **Script Path**: TestFX 自动化用例 MainViewMixedModeUiTest（ADR-04）；补充手工用例 `manual-cases.md#MTC-UI-003`（抽检步骤并入）
 
 ---
 

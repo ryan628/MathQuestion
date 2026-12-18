@@ -12,7 +12,7 @@ test_id_version: v2
 >
 > `covers (SC)` 列反指 `behaviors/answer-export.gherkin` 的 SC-NN；Extension TC 段填 `(EXT)`。**不使用 `us:` 字段 / `US` 列**。
 >
-> 本项目是单机桌面应用，无 HTTP 端点：`form=api` = 进程内公开 API 调用 + 解包 DOCX 断言，用 JUnit 5 实现，可重复自动化；`form=ui` = 操作 JavaFX 桌面界面，本项目无界面自动化框架（decisions.md ADR-04），由 Verify 阶段实机走查执行，不写自动化脚本。
+> 本项目是单机桌面应用，无 HTTP 端点：`form=api` = 进程内公开 API 调用 + 解包 DOCX 断言，用 JUnit 5 实现，可重复自动化；`form=ui` = 操作 JavaFX 桌面界面，由 TestFX 自动化用例 `MainViewMixedModeUiTest` 承接（decisions.md ADR-04），Verify 阶段再补一次实机走查。
 
 ## 知识来源
 
@@ -42,7 +42,7 @@ test_id_version: v2
 
 ## BH form 适用性声明
 
-> 声明轴 form 为单值闭集（api / ui / none）。本分片 6 个 SC 在进程内 API 与界面两个面都有可观察结果，下表取可重复自动化的 `api` 作主声明；界面面由 `TC-UI-*`（Verify 实机走查）承接，无任何 BH 声明 none。
+> 声明轴 form 为单值闭集（api / ui / none）。本分片 6 个 SC 在进程内 API 与界面两个面都有可观察结果，下表取可重复自动化的 `api` 作主声明；界面面由 `TC-UI-*`（TestFX 自动化 + Verify 补充实机走查）承接，无任何 BH 声明 none。
 
 | BH-ID | form | 理由 |
 |-------|------|------|
@@ -302,7 +302,7 @@ test_id_version: v2
 
 ## form=ui 详细规格（`TC-UI-{focus}-{序号}`）
 
-> 公共约定：本项目无界面自动化框架（decisions.md ADR-04），以下 TC 由 Verify 阶段在真机上按步骤走查，对应手工用例见同目录 `manual-cases.md`（MTC-UI-*）。**Script Path 统一为「无自动化脚本」**，不指向任何脚本文件。前置：已构建并能启动桌面应用；导出目录用应用默认目录或界面里选定的目录，每次走查前确认目录里没有同名旧文件。
+> 公共约定：界面自动化由 TestFX 承担（decisions.md ADR-04），以下 TC 对应 `MainViewMixedModeUiTest` 的用例，Verify 阶段在真机上按步骤补充走查，对应手工用例见同目录 `manual-cases.md`（MTC-UI-*）。**Script Path 统一写 TestFX 测试类名**。前置：已构建并能启动桌面应用；导出目录用应用默认目录或界面里选定的目录，每次走查前确认目录里没有同名旧文件。
 
 ### TC-UI-FUNCTIONAL-001
 
@@ -318,7 +318,7 @@ test_id_version: v2
   - 结果页「保存路径」显示的文件名为 `三年级上册_口算题.docx`
   - 文件夹内同时有 `三年级上册_口算题.docx` 与 `三年级上册_答案.docx`
   - 答案文档文字为深红色，页面顶部没有班级 / 学号 / 姓名 / 成绩栏
-- **Script Path**: 无自动化脚本（ADR-04），Verify 实机走查，对应 MTC-UI-*
+- **Script Path**: TestFX 自动化用例 MainViewMixedModeUiTest（ADR-04），Verify 补充实机走查，对应 MTC-UI-*
 
 ### TC-UI-FUNCTIONAL-002
 
@@ -332,7 +332,7 @@ test_id_version: v2
 - **断言**:
   - 保存路径文件名为 `三年级上册_口算题.docx`
   - 文件夹里没有 `三年级上册_答案.docx`
-- **Script Path**: 无自动化脚本（ADR-04），Verify 实机走查，对应 MTC-UI-*
+- **Script Path**: TestFX 自动化用例 MainViewMixedModeUiTest（ADR-04），Verify 补充实机走查，对应 MTC-UI-*
 
 ### TC-UI-FUNCTIONAL-003
 
@@ -346,7 +346,7 @@ test_id_version: v2
 - **断言**:
   - 保存路径文件名为 `七年级综合_口算题.docx`，不含「上册」
   - 左侧摘要显示「七年级综合」，不显示题型名
-- **Script Path**: 无自动化脚本（ADR-04），Verify 实机走查，对应 MTC-UI-*
+- **Script Path**: TestFX 自动化用例 MainViewMixedModeUiTest（ADR-04），Verify 补充实机走查，对应 MTC-UI-*
 
 ### TC-UI-FUNCTIONAL-004
 
@@ -358,7 +358,7 @@ test_id_version: v2
   - 主标题「七年级综合口算题」居中
   - 副标题「全册综合（第 1 页 / 共 2 页）」「全册综合（第 2 页 / 共 2 页）」
   - 文档里没有「七年级第一学期」
-- **Script Path**: 无自动化脚本（ADR-04），Verify 实机走查，对应 MTC-UI-*
+- **Script Path**: TestFX 自动化用例 MainViewMixedModeUiTest（ADR-04），Verify 补充实机走查，对应 MTC-UI-*
 
 ### TC-UI-FUNCTIONAL-005
 
@@ -372,7 +372,7 @@ test_id_version: v2
 - **断言**:
   - 文件夹内有 `七年级综合_口算题.docx` 与 `七年级综合_答案.docx`
   - 答案文档主标题「七年级综合口算题答案」，副标题「全册综合（第 1 页 / 共 2 页）」及第 2 页对应文字
-- **Script Path**: 无自动化脚本（ADR-04），Verify 实机走查，对应 MTC-UI-*
+- **Script Path**: TestFX 自动化用例 MainViewMixedModeUiTest（ADR-04），Verify 补充实机走查，对应 MTC-UI-*
 
 ### TC-UI-FUNCTIONAL-006
 
@@ -386,7 +386,7 @@ test_id_version: v2
   - 左侧年级标签「三年级第一学期」，并显示题型名「整十整百数乘一位数」
   - 保存路径文件名为 `三年级上册_口算题.docx`
   - Word 中主标题「三年级第一学期口算题」，副标题「整十整百数乘一位数」
-- **Script Path**: 无自动化脚本（ADR-04），Verify 实机走查，对应 MTC-UI-*
+- **Script Path**: TestFX 自动化用例 MainViewMixedModeUiTest（ADR-04），Verify 补充实机走查，对应 MTC-UI-*
 
 ---
 

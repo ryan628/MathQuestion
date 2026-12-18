@@ -8,7 +8,7 @@ source_storyline: sdlc/specs/storylines/paper-generation-flow.md
 
 > 生成自：`sdlc/specs/storylines/paper-generation-flow.md`
 > 规则 SSoT：`${PLUGIN_DIR}/knowledge/test/storyline-coverage-rules.md`（生成时由 Skill 读取，不生成消费仓相对链接）。三维闭集 / 编号 / 铁律 / 边界只看该规则。
-> STC 不带 form。本项目是 JavaFX 桌面单机应用，无 HTTP，无界面自动化框架（决策 ADR-04）：全部 STC 由 Verify 阶段在真机上按步骤走查，不写自动化脚本，也不产 api / ui 的 test-procedure 文件。
+> STC 不带 form。本项目是 JavaFX 桌面单机应用，无 HTTP，单个界面场景由 TestFX 承担（决策 ADR-04）：跨页主线的 STC 仍由 Verify 阶段在真机上按步骤走查（TestFX 只覆盖单个界面场景，不覆盖整条主线），不产 api / ui 的 test-procedure 文件。
 > 走查入口：项目根目录先 `mvn clean package -DskipTests`，再 `java -jar target/math-question-1.0.0.jar`；走查前把保存目录换成一个空目录，方便核对文件名。
 
 ## 知识来源
@@ -18,7 +18,7 @@ source_storyline: sdlc/specs/storylines/paper-generation-flow.md
 > - `sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin#SC-50 ~ SC-57` → 年级综合入口、标签、关闭开关、返回 / ESC、预览弹窗标题的可观察结果
 > - `sdlc/specs/features/paper-export/behaviors/answer-export.gherkin#SC-23 ~ SC-28` → 导出文件名、主副标题、答案文件的有无
 > - `sdlc/specs/features/question-generation/behaviors/grade-mixed-quiz.gherkin#SC-63、SC-64` → 综合出题对照、关闭后恢复单学期单题型出题
-> - 交付 fix-grade-mixed-mode 的 `decisions.md#ADR-03、ADR-04` → 关闭 / 返回只回首页不恢复旧选择；界面行为靠实机走查
+> - 交付 fix-grade-mixed-mode 的 `decisions.md#ADR-03、ADR-04` → 关闭 / 返回只回首页不恢复旧选择；界面单点行为由 TestFX 承担，主线靠实机走查
 > - 交付 fix-grade-mixed-mode 的 `tasks.md` → 综合模式相关改动点与验证方式
 > - 三个分片的 `test/` 目录 → 单点行为已覆盖的内容，本文件只测串起来才暴露的部分
 
@@ -237,7 +237,7 @@ source_storyline: sdlc/specs/storylines/paper-generation-flow.md
 - [x] 每条 STC 的 refs (BH) 全部解析到真实 Scenario（已逐条核对 BH-NN / SC-NN 标题；STC-RULE-003 的 CI-004 约束没有对应的单一 Scenario，已列待确认项）
 - [x] 预览弹窗标题分流：单学期带题型名（MAIN-001 S6、ALT-011，SC-55），综合为「X年级综合」且不含题型名（ALT-008 S6，SC-57）
 - [x] storyline-api-test-procedure：无 API 可验 step（桌面单机应用，无 HTTP），不产
-- [x] storyline-ui-test-procedure：无 BROWSER 可验 step（无浏览器、无界面自动化框架，ADR-04），不产；界面观察点由 Verify 实机走查承接
+- [x] storyline-ui-test-procedure：无 BROWSER 可验 step（无浏览器；界面单点由 TestFX 承担，ADR-04），不产；界面观察点由 Verify 实机走查承接
 
 ---
 

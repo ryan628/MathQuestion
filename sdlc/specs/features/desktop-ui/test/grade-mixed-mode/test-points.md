@@ -13,7 +13,7 @@ Feature：desktop-ui（桌面出卷界面）
 >
 > `covers (SC)` 列反指 `behaviors/grade-mixed-mode.gherkin` 的 SC-NN；Extension TP 段填 `(EXT)`。不使用 `us:` 字段 / `US` 列。
 >
-> 验证方式说明：本项目是 Java 17 + JavaFX 桌面应用，没有 HTTP 端点，也没有 JavaFX 界面自动化框架（决策 ADR-04 明确不引入 TestFX）。所以本分片的 `form=ui` 测试点由 Verify 阶段**实机走查**，不对应自动化脚本；这是已确认的决策，不是设计遗漏。
+> 验证方式说明：本项目是 Java 17 + JavaFX 桌面应用，没有 HTTP 端点。决策 ADR-04 已改为引入 TestFX：本分片的 `form=ui` 测试点由 TestFX 自动化用例 `MainViewMixedModeUiTest` 承接，Verify 阶段再补一次实机走查截图核对。
 
 ## 知识来源
 
