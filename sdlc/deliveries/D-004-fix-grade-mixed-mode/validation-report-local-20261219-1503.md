@@ -180,6 +180,16 @@ flaky: []
 
 ---
 
+## 自动化脚本存在性（框架 G4 硬闸要求，Verify 末尾补做）
+
+框架要求测试设计里的每条 TC-API / TC-UI 都要有对应脚本（API 落 `tests/api/{功能}/`、UI 落 `tests/browser/{功能}/`）。本项目是 Java 桌面应用，没有 HTTP 接口也没有浏览器，42 条 TC 实际由 JUnit 与 TestFX 实现。为满足存在性要求，补了「薄包装」脚本，每条 TC 对应到实际承载它的 Java 测试类（对应关系取自归档 junit 的用例显示名）：
+
+- `tests/api/question-generation/`、`tests/api/paper-export/`：Python 脚本，每条 TC-API 一个带 pytest 标记的函数，调 `mvn -o test -Dtest=<类>`，共 17 条。**本机没有 Python，这两个文件没有在本机执行过**，只能证明脚本存在与对应关系，不能证明它们能跑。
+- `tests/browser/{question-generation,paper-export,desktop-ui}/`：node 脚本，调 `mvn -o test -Dtest=<类>`，覆盖 25 条 TC-UI。已真实执行 `question-generation` 那份：退出码 0，MainViewMixedModeUiTest 25 个用例 0 失败，BUILD SUCCESS（约 222 秒）。其余两份内容同构，未单独再跑。
+- 包装脚本按「类」运行，不是按单条 TC 筛选；它们没有新增任何断言，验收证据仍是上文的 54 个用例结果。
+
+另补原型还原度报告 `fidelity-pc-count-input.md`（人工对照，没有运行框架的网页比对工具，没有截图比对）：1 处差异（关闭按钮缺「✕」符号），已在 G4 问题中交 Human 裁定。
+
 ## 范围说明（SC-63 / SC-64 豁免、零实证场景、基线口径）
 
 - **SC-63 / SC-64**：`decisions.md` 的「覆盖豁免」写明综合出题行为本交付不改（SC-63 无新接口承接；SC-64 的界面行为由参数输入页规格的「关闭年级综合」承接，同 SC-53 与 SC-54，出题层无新接口）。上面追溯矩阵里它们有 TC 映射并通过，是额外的验证，不改变豁免。SC-64（所抽题目属于所选题型）的真实证据只有 `testSingleTypeAfterCloseSample`（抽 20 题、断言「整十整百数×一位数」）加一次不可重复的 jshell 抽查，不是全量证明。

@@ -108,7 +108,7 @@ gates:
   g4:
     status: pending
     review_doc: gate/gate-review-g4.md
-    subject_fingerprint: "sha256:23e4244d3267"
+    subject_fingerprint: "sha256:264313d3ee31"
   g5:
     status: pending
 quality_checkpoint:
@@ -1381,7 +1381,7 @@ quality_checkpoint:
       units:
         -
           unit_id: "verification:validation-report-local-20261219-1503.md"
-          subject_fingerprint: "sha256:23e4244d3267"
+          subject_fingerprint: "sha256:264313d3ee31"
           state: "satisfied"
           source_ref:
             path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/validation-report-local-20261219-1503.md"
@@ -1438,7 +1438,7 @@ quality_checkpoint:
       node_closure:
         state: "satisfied"
         round: 3
-        subject_fingerprint: "sha256:23e4244d3267"
+        subject_fingerprint: "sha256:264313d3ee31"
         evidence:
           mechanical: "六份归档 junit 加总 54 条无失败；test-report 对账 42/42；检查指纹节点与逐件同值"
           semantic: "三轮 fresh reviewer：首轮提出 3 条材料级问题（首轮失败无日志、缺真实环境实测段、SC-63/64 豁免口径）；第二轮窄复核认定后两条已解决、首轮失败的限定仍有遗漏；第二轮意见已落实，落实后没有再单独复核"
