@@ -50,9 +50,27 @@ phases:
         verdict: consistent
         note: null
   g4:
-    state: todo
-    audited_at: null
-    evidence: []
+    state: done          # 3 条抽查全部 consistent
+    audited_at: "2026-12-19T16:20:00+08:00"
+    evidence:
+      - artifact: validation-report-local-20261219-1503.md
+        assertion: "42/42 条 TC 通过；全量 54 条用例通过（API 29 + UI 25）"
+        source_ref: sdlc/deliveries/D-004-fix-grade-mixed-mode/attachments/test-reports/TEST-com.mathquestion.ui.MainViewMixedModeUiTest.xml
+        excerpt: "六份 TEST-*.xml 的 tests 为 2/17/2/7/1/25，加总 54，failures/errors/skipped 均为 0；test-report.md:71 通过 42、失败 0、分母 42"
+        verdict: consistent
+        note: "只核了两个总数，未逐条核 42 个 TC 的映射"
+      - artifact: validation-report-local-20261219-1503.md
+        assertion: "SC-57 预览弹窗标题对应 TC-UI-FUNCTIONAL-012，PASS"
+        source_ref: src/main/java/com/mathquestion/ui/MainView.java:675
+        excerpt: "dialog.setTitle(\"题目与答案实时预览 - \" + (gradeMixedMode ? selectedGrade.getMixedName() : selectedType.getName())); testPreviewTitle 断言综合模式标题为「题目与答案实时预览 - 七年级综合」"
+        verdict: consistent
+        note: null
+      - artifact: validation-report-local-20261219-1503.md
+        assertion: "rememberCountAndPages 在关闭/返回/ESC 退出前保存合法题量(1-200)与页数(1-50)，不合法保持原值"
+        source_ref: src/main/java/com/mathquestion/ui/MainView.java:499-510
+        excerpt: "count >= 1 && count <= 200 && pages >= 1 && pages <= 50 才赋值，catch 内不弹窗；返回键与关闭键先调该方法再 closeGradeMixedMode()"
+        verdict: consistent
+        note: "题量与页数须同时合法才保存；首轮失败本身无归档日志，只确认了修复代码与规格一致"
   g5:
     state: todo
     audited_at: null
@@ -76,3 +94,35 @@ G3 信源抽查：decisions.md 3 条、tasks.md 3 条，共 6 条，全部 consi
 ---
 
 <!-- 模板版本：v1 -->
+
+## G4 抽查（2026-12-19）
+
+抽查对象：`validation-report-local-20261219-1503.md`，共 3 条，全部一致，不符 = 0。
+
+1. 通过数
+   - 断言（报告 :19、:36）：「42/42 条 TC 通过」「✅ 54/54」。
+   - 信源：`attachments/test-reports/TEST-*.xml` 六份，`<testsuite>` 的 tests / failures / errors / skipped 为 AllFeaturesVerificationTest 2/0/0/0、ExporterTest 17/0/0/0、GradeMixedQuizTest 2/0/0/0、QuestionGeneratorTest 7/0/0/0、GradeTest 1/0/0/0、MainViewMixedModeUiTest 25/0/0/0。加总 tests = 54，失败、错误、skip 均为 0。`test-report.md:71`：「通过 42 · 失败 0 · skip 0 · flaky 0 · 未执行 0（分母 42…）」。
+   - 结论：一致。54 是 JUnit 用例数，42 是 TC 数，两个口径报告里分开写了，没有混用。
+   - 限制：未逐条核 42 个 TC 与用例的映射，只核了两个总数。
+
+2. SC-57 预览弹窗标题
+   - 断言（报告 :81）：`SC-57 | TC-UI-FUNCTIONAL-012 | 预览弹窗标题 | PASS`。
+   - 信源：
+     - `MainView.java:675`：`dialog.setTitle("题目与答案实时预览 - " + (gradeMixedMode ? selectedGrade.getMixedName() : selectedType.getName()));`
+     - `Grade.java:62`：`return YEAR_CN_NAMES[year - 1] + "年级综合";`
+     - `MainViewMixedModeUiTest.java:474-488`：`testPreviewTitle` 断言综合模式标题为 "题目与答案实时预览 - 七年级综合"，单学期为 "…- 整十整百数乘一位数"。
+     - `MainViewMixedModeUiTest.java:789-791`：`@DisplayName("TC-UI-FUNCTIONAL-012 …")` 调用 `testPreviewTitle`。
+     - `grade-mixed-mode.gherkin:62-67`：SC-57 的 Then 为「预览弹窗标题显示 "题目与答案实时预览 - 七年级综合"」，且不含上册第一个题型名。
+   - 结论：一致。实现、测试、规格三处文案相同，TC 编号对应正确。
+
+3. 首轮失败 TC-UI-IDEMPOTENT-001 与修复点
+   - 断言（报告 :137）：`rememberCountAndPages` 在关闭年级综合、返回、ESC 退出前，保存合法题量（1–200）与页数（1–50），不合法保持原值，不弹提示。
+   - 信源：
+     - `MainView.java:499-510`：解析两个输入框，`count >= 1 && count <= 200 && pages >= 1 && pages <= 50` 才赋给 `questionsPerPage` 和 `pageCount`；`catch` 里什么都不做，不弹窗。
+     - `MainView.java:454-467`：返回按钮和「关闭年级综合」按钮都先调 `rememberCountAndPages` 再调 `closeGradeMixedMode()`。
+     - `MainView.java:481-482`：ESC 触发 `backBtn.fire()`。
+     - 回填要求：`review-report.md:77`「Human 已决定『保留上次填的值』」；`test-cases.md:288` 期望第二次进入题量框 50、页数框 2；`pc-count-input.md:51-52` 写 questionsPerPage、pageCount「原值回填」。
+   - 结论：一致。
+   - 观察一：题量与页数要同时合法才保存；只有一个合法时两个都不保存。报告写「不合法就保持原值」，没说这一点，不算不符。
+   - 观察二：`grade-mixed-mode.gherkin` 的 SC-50、SC-53 正文没写「回填」，回填要求只在 review-report、test-cases、test-points 和 pc-count-input 里。报告把它挂在 SC-50 / SC-53 下，追溯链靠 test-cases 衔接。
+   - 观察三：「首轮失败」这件事本身，`test-run-log.jsonl` 有 6 处 fail / IDEMPOTENT 关键词命中，未逐行核对首轮失败记录，该点只确认了修复代码和规格一致。
