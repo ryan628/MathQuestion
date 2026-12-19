@@ -1,11 +1,11 @@
 ---
 delivery: "D-004-fix-grade-mixed-mode"
 created_at: "2026-12-17"
-phases_appended: [define, design, implement]
+phases_appended: [define, design, implement, verify]
 dimensions:
-  verify_safety_net: 待累积
+  verify_safety_net: 已填
   spec_gap_test_value: 已填
-  flow_blockage: 待累积
+  flow_blockage: 已填
   experience: 待累积
 ---
 
@@ -13,7 +13,19 @@ dimensions:
 
 ## 维度① 执行 verify 遇到的问题（正向防护网）
 
-（待 verify 阶段累积）
+**[verify] 正向防护网表现**
+
+**起作用的**：
+- 对账脚本（`aggregate-test-report.js`）要求每条 TC 编号在 junit 里有一个对应用例名。首次对账把 42 条全判成「未执行」，逼着补齐了每条 TC 的单编号入口和 11 个缺口用例，使验收证据可逐条对账。该拦是真拦：测试方法名里没带 TC 编号的用例不算证据。
+- 首轮全量里 `TC-UI-IDEMPOTENT-001` 失败，暴露「关闭综合或返回时没保存题量页数」这个缺陷。Implement 阶段 19 条用例全绿时没发现，是 Verify 阶段补的幂等用例拦住的。
+
+**该拦未拦的**：
+- Implement 阶段的 `rememberCountAndPages` 缺口：G2 规格和 Human 决定 GAP-001 都写了「保留上次填的值」，G3 任务拆分里没有任何一个任务承接这条，所以 Implement 自检 14/14 场景覆盖也没发现。根因是任务只按 SC 编号找承接，没有按规格里的每句行为逐句找。
+- `generate-test-plan.js --help` 被当成帮助执行，脚本不识别该参数而直接落盘了 `test-plan.md`，早于 Human 确认 test-plan 预览。没有任何守卫拦它，已在验收报告「披露」里如实写明。
+
+**误拦的**：无。
+
+**其他**：误无参调用 EnterWorktree 建了一个临时 worktree，已清理，不影响交付。
 
 ## 维度② specs 缺失的内容 + test-cases 是否提高 implement 质量
 
@@ -83,7 +95,7 @@ dimensions:
 
 ## 维度③ 正向流程是否阻塞
 
-（待后续阶段累积）
+**[verify]** 有一次返工：首轮验证发现 1 个代码缺陷（关闭综合时没保存题量页数），Human 选「回 Implement 修代码」，修复后重跑全绿，共 1 轮回环。没有阻塞：测试环境是本机，没有等外部环境或凭据。
 
 ## 维度④ 经验沉淀（对话中需遗留在项目中的）
 
