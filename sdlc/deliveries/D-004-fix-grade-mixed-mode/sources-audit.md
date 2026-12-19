@@ -121,7 +121,7 @@ G3 信源抽查：decisions.md 3 条、tasks.md 3 条，共 6 条，全部 consi
      - `MainView.java:499-510`：解析两个输入框，`count >= 1 && count <= 200 && pages >= 1 && pages <= 50` 才赋给 `questionsPerPage` 和 `pageCount`；`catch` 里什么都不做，不弹窗。
      - `MainView.java:454-467`：返回按钮和「关闭年级综合」按钮都先调 `rememberCountAndPages` 再调 `closeGradeMixedMode()`。
      - `MainView.java:481-482`：ESC 触发 `backBtn.fire()`。
-     - 回填要求：`review-report.md:77`「Human 已决定『保留上次填的值』」；`test-cases.md:288` 期望第二次进入题量框 50、页数框 2；`pc-count-input.md:51-52` 写 questionsPerPage、pageCount「原值回填」。
+     - 回填要求：`sdlc/specs/features/desktop-ui/test/grade-mixed-mode/review-report.md:77`「Human 已决定『保留上次填的值』」；`sdlc/specs/features/desktop-ui/test/grade-mixed-mode/test-cases.md:288` 期望第二次进入题量框 50、页数框 2；`sdlc/specs/features/desktop-ui/ui/views/pc-count-input.md:51-52` 写 questionsPerPage、pageCount「原值回填」。
    - 结论：一致。
    - 观察一：题量与页数要同时合法才保存；只有一个合法时两个都不保存。报告写「不合法就保持原值」，没说这一点，不算不符。
    - 观察二：`grade-mixed-mode.gherkin` 的 SC-50、SC-53 正文没写「回填」，回填要求只在 review-report、test-cases、test-points 和 pc-count-input 里。报告把它挂在 SC-50 / SC-53 下，追溯链靠 test-cases 衔接。
