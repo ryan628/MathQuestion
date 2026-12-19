@@ -3,6 +3,7 @@ package com.mathquestion.generator;
 import com.mathquestion.model.Grade;
 import com.mathquestion.model.Question;
 import com.mathquestion.model.QuestionType;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
@@ -132,6 +133,7 @@ public class QuestionGeneratorTest {
     }
 
     @Test
+    @DisplayName("TC-API-BOUNDARY-001 年级综合出题数量有效且拒绝非法年级/question-generation/grade-mixed-quiz")
     public void testGenerateGradeMixedBatch() {
         for (int grade = 1; grade <= 9; grade++) {
             List<Question> questions = generator.generateGradeMixedBatch(grade, 30);

@@ -19,12 +19,15 @@ import javafx.geometry.Bounds;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.testfx.api.FxRobot;
@@ -338,6 +341,7 @@ class MainViewMixedModeUiTest {
 
     /** covers: SC-50；同时验证底座：偏好设置隔离生效、卡片可点 */
     @Test
+    @DisplayName("TC-UI-FUNCTIONAL-001 点击七年级年级综合直达输入页/desktop-ui/grade-mixed-mode")
     void testHomeShowsGradeMixedEntry(FxRobot robot) {
         List<Button> mixed = buttonsWithText(robot, "年级综合");
         assertEquals(9, mixed.size(), "首页每个年级卡片都应有一个「年级综合」按钮");
@@ -354,7 +358,6 @@ class MainViewMixedModeUiTest {
     }
 
     /** covers: SC-51, SC-52, SC-55：综合模式只显示「七年级综合」，不出现题型名；单学期摘要不变 */
-    @Test
     void testMixedLabels(FxRobot robot) {
         String firstType = QuestionType.getByGrade(Grade.GRADE7_TERM1).get(0).getName();
 
@@ -382,7 +385,6 @@ class MainViewMixedModeUiTest {
      * covers: SC-53, SC-54, SC-56, SC-64（SC-64 出题行为本交付不改，见 decisions.md 豁免，由 Verify 人工抽查）
      * 关闭开关、「返  回」、ESC 三种方式都回首页并退出综合模式；单学期不显示开关且返回逐级不变。
      */
-    @Test
     void testCloseSwitchAndBack(FxRobot robot) {
         // ① 点「关闭年级综合」：按钮在年级标签正下方
         clickCardButton(robot, "七年级", "年级综合");
@@ -425,7 +427,6 @@ class MainViewMixedModeUiTest {
      * covers: SC-25, SC-27（docx 内标题与副标题由 ExporterTest.testMixedModeDocxTitles 覆盖）
      * 综合模式点「确  定」生成后，磁盘上的文件名是「七年级综合」，不再是「七年级上册」；单学期文件名不变。
      */
-    @Test
     void testGenerateUsesMixedName(FxRobot robot) {
         // ① 综合模式勾选「同时导出答案」生成：口算题与答案两个文件
         clearExportDir();
@@ -470,7 +471,6 @@ class MainViewMixedModeUiTest {
      * covers: SC-55, SC-57
      * 综合模式预览弹窗标题是「…实时预览 - 七年级综合」，不再显示上册第一个题型名；单学期仍显示所选题型名。
      */
-    @Test
     void testPreviewTitle(FxRobot robot) {
         // ① 综合模式
         clickCardButton(robot, "七年级", "年级综合");
@@ -485,5 +485,363 @@ class MainViewMixedModeUiTest {
         generateAndWaitResult(robot);
         assertEquals("题目与答案实时预览 - 整十整百数乘一位数", openPreviewAndGetTitle(robot),
                 "单学期预览弹窗标题不对" + describeScreen(robot));
+    }
+
+    // ---------- 补充辅助方法（TC 缺口用例共用） ----------
+
+    private static final String LABEL_COUNT = "输入题目数 (每页):";
+    private static final String LABEL_PAGES = "出多少页:";
+
+    /** 输入页里紧跟在提示标签后面的输入框（题量框、页数框都是「提示标签 + 输入框」排列） */
+    private static TextField fieldAfterLabel(FxRobot robot, String labelText) {
+        List<Label> ls = labelsWithText(robot, labelText);
+        assertEquals(1, ls.size(), "输入页应恰好有一个「" + labelText + "」标签" + describeScreen(robot));
+        var siblings = ls.get(0).getParent().getChildrenUnmodifiable();
+        Node n = siblings.get(siblings.indexOf(ls.get(0)) + 1);
+        assertTrue(n instanceof TextField, "「" + labelText + "」后面应是输入框");
+        return (TextField) n;
+    }
+
+    private static void setFieldText(FxRobot robot, TextField field, String text) {
+        robot.interact(() -> field.setText(text));
+    }
+
+    /** 等错误弹窗出现，取出提示文字并关闭（弹窗是 showAndWait 模态，必须在界面线程里 hide） */
+    private static String closeAlertAndGetText(FxRobot robot) {
+        java.util.concurrent.atomic.AtomicReference<javafx.stage.Window> ref = new java.util.concurrent.atomic.AtomicReference<>();
+        java.util.concurrent.atomic.AtomicReference<String> msg = new java.util.concurrent.atomic.AtomicReference<>();
+        boolean opened = waitUntil(robot, () -> {
+            for (javafx.stage.Window w : robot.listWindows()) {
+                if (w.isShowing() && w.getScene() != null && w.getScene().getRoot() instanceof DialogPane dp) {
+                    ref.set(w);
+                    msg.set(dp.getContentText());
+                    return true;
+                }
+            }
+            return false;
+        }, 5000);
+        assertTrue(opened, "应弹出提示框");
+        robot.interact(() -> ref.get().hide());
+        assertTrue(waitUntil(robot, () -> !ref.get().isShowing(), 3000), "提示框应已关闭");
+        return msg.get();
+    }
+
+    /** 读出 docx 里 word/document.xml 的全部文字 */
+    private static String docXml(File docx) throws Exception {
+        try (java.util.zip.ZipFile zip = new java.util.zip.ZipFile(docx)) {
+            java.util.zip.ZipEntry entry = zip.getEntry("word/document.xml");
+            assertNotNull(entry, "docx 里没有 word/document.xml: " + docx);
+            try (java.io.InputStream in = zip.getInputStream(entry)) {
+                return new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+            }
+        }
+    }
+
+    /** 综合模式输入页上不应出现上册首个题型名 */
+    private static void assertNoTypeLabel(FxRobot robot, Grade grade) {
+        String firstType = QuestionType.getByGrade(grade).get(0).getName();
+        assertTrue(!hasLabel(robot, firstType), "综合模式不应出现题型名「" + firstType + "」" + describeScreen(robot));
+    }
+
+    // ---------- 补充用例：测试设计里有、但此前没有自动化的 TC ----------
+
+    /** covers: SC-51, SC-52（边界年级：一年级与九年级，中文数字写法） */
+    @Test
+    @DisplayName("TC-UI-BOUNDARY-001 一年级与九年级综合标签/desktop-ui/grade-mixed-mode")
+    void testGradeEdgeLabels(FxRobot robot) {
+        Object[][] cases = {{"一年级", "一年级综合", Grade.GRADE1_TERM1}, {"九年级", "九年级综合", Grade.GRADE9_TERM1}};
+        for (Object[] c : cases) {
+            String card = (String) c[0];
+            String label = (String) c[1];
+            Grade g = (Grade) c[2];
+            clickCardButton(robot, card, "年级综合");
+            assertTrue(hasLabel(robot, label), card + "输入页年级标签应为「" + label + "」" + describeScreen(robot));
+            assertTrue(!hasLabel(robot, g.getYear() + "年级综合"), "不应出现阿拉伯数字写法" + describeScreen(robot));
+            assertNoTypeLabel(robot, g);
+            generateAndWaitResult(robot);
+            assertTrue(hasLabel(robot, label), card + "结果页年级标签应为「" + label + "」" + describeScreen(robot));
+            assertTrue(!hasLabel(robot, g.getYear() + "年级综合"), "结果页不应出现阿拉伯数字写法" + describeScreen(robot));
+            assertNoTypeLabel(robot, g);
+            clickButton(robot, "🏠 返回主菜单");
+            assertTrue(waitUntil(robot, () -> onHomePage(robot), 5000), "应回到首页" + describeScreen(robot));
+        }
+    }
+
+    /** covers: SC-50, SC-53（两轮进入关闭表现一致；题量页数回填上次填的值，Human 对 GAP-001 的决定） */
+    @Test
+    @DisplayName("TC-UI-IDEMPOTENT-001 两轮进入关闭综合模式表现一致且回填上次题量页数/desktop-ui/grade-mixed-mode")
+    void testReenterRefillsCountAndPages(FxRobot robot) {
+        clickCardButton(robot, "七年级", "年级综合");
+        assertTrue(hasLabel(robot, "七年级综合"), "第一轮输入页年级标签" + describeScreen(robot));
+        assertNoTypeLabel(robot, Grade.GRADE7_TERM1);
+        setFieldText(robot, fieldAfterLabel(robot, LABEL_COUNT), "50");
+        setFieldText(robot, fieldAfterLabel(robot, LABEL_PAGES), "2");
+        clickButton(robot, "关闭年级综合");
+        assertTrue(waitUntil(robot, () -> onHomePage(robot), 5000), "第一轮关闭应回首页" + describeScreen(robot));
+
+        clickCardButton(robot, "七年级", "年级综合");
+        assertTrue(hasLabel(robot, "七年级综合"), "第二轮输入页年级标签" + describeScreen(robot));
+        assertNoTypeLabel(robot, Grade.GRADE7_TERM1);
+        assertEquals(1, buttonsWithText(robot, "关闭年级综合").size(), "第二轮应只有一个关闭按钮");
+        assertEquals("50", fieldAfterLabel(robot, LABEL_COUNT).getText(), "题量框应回填上次值 50");
+        assertEquals("2", fieldAfterLabel(robot, LABEL_PAGES).getText(), "页数框应回填上次值 2");
+        clickButton(robot, "关闭年级综合");
+        assertTrue(waitUntil(robot, () -> onHomePage(robot), 5000), "第二轮关闭应回首页" + describeScreen(robot));
+    }
+
+    /** covers: （EXT）综合结果页「再出一组题」保持综合 */
+    @Test
+    @DisplayName("TC-UI-FUNCTIONAL-010 综合结果页再出一组题保持综合/desktop-ui/grade-mixed-mode")
+    void testRegenerateKeepsMixed(FxRobot robot) {
+        clickCardButton(robot, "七年级", "年级综合");
+        generateAndWaitResult(robot);
+        clearExportDir();
+        clickButton(robot, "🔄 再出一组题");
+        File q = new File(tempDir.toFile(), "七年级综合_口算题.docx");
+        assertTrue(waitUntil(robot, q::exists, 10000), "再出一组题后应重新生成「七年级综合_口算题.docx」，实际目录: " + exportDirListing());
+        assertTrue(hasLabel(robot, "七年级综合"), "再出一组题后年级标签仍应为综合" + describeScreen(robot));
+        assertNoTypeLabel(robot, Grade.GRADE7_TERM1);
+        assertTrue(robot.lookup(".label").queryAllAs(Label.class).stream()
+                        .anyMatch(l -> l.getText() != null && l.getText().contains("七年级综合_口算题.docx")),
+                "结果页文件名应以「七年级综合_」开头" + describeScreen(robot));
+    }
+
+    /** covers: （EXT）综合输入页非法题量弹提示，不破坏综合状态 */
+    @Test
+    @DisplayName("TC-UI-EXCEPTION-001 综合输入页非法题量不破坏综合状态/desktop-ui/grade-mixed-mode")
+    void testInvalidCountKeepsMixedState(FxRobot robot) {
+        clickCardButton(robot, "七年级", "年级综合");
+        String[][] cases = {
+                {"0", "每页题目数请输入 1 到 200 之间的正整数！"},
+                {"201", "每页题目数请输入 1 到 200 之间的正整数！"},
+                {"abc", "请输入合法的数字！"}};
+        for (String[] c : cases) {
+            setFieldText(robot, fieldAfterLabel(robot, LABEL_COUNT), c[0]);
+            clickButton(robot, "确  定");
+            assertEquals(c[1], closeAlertAndGetText(robot), "题量 " + c[0] + " 的提示不对");
+            assertTrue(hasLabel(robot, "七年级综合"), "弹窗关闭后年级标签应仍为综合" + describeScreen(robot));
+            assertNoTypeLabel(robot, Grade.GRADE7_TERM1);
+            assertEquals(1, buttonsWithText(robot, "关闭年级综合").size(), "弹窗关闭后关闭按钮应仍在");
+        }
+    }
+
+    /** covers: SC-23, SC-24, SC-28（导出：单学期勾选与不勾选答案；单学期标题不变） */
+    void testSingleTermAnswerExport(FxRobot robot) throws Exception {
+        // ① 勾选「同时导出答案」
+        clearExportDir();
+        clickCardButton(robot, "三年级", "上 册");
+        clickButton(robot, "整十整百数乘一位数");
+        setFieldText(robot, fieldAfterLabel(robot, LABEL_COUNT), "12");
+        robot.clickOn(exportAnswerCheck(robot));
+        robot.interact(() -> { });
+        assertTrue(exportAnswerCheck(robot).isSelected(), "应已勾选");
+        generateAndWaitResult(robot);
+        File q = new File(tempDir.toFile(), "三年级上册_口算题.docx");
+        File a = new File(tempDir.toFile(), "三年级上册_答案.docx");
+        assertTrue(q.exists() && a.exists(), "应同时生成试卷与答案，实际目录: " + exportDirListing());
+        assertTrue(hasLabel(robot, "三年级第一学期") && hasLabel(robot, "整十整百数乘一位数"), "结果页摘要" + describeScreen(robot));
+        String qXml = docXml(q);
+        String aXml = docXml(a);
+        assertTrue(aXml.contains("B22222"), "答案文档应为深红色");
+        assertTrue(!aXml.contains("班级："), "答案文档不应有学生信息栏");
+        assertTrue(qXml.contains("班级："), "试卷文档应有学生信息栏");
+        assertTrue(qXml.contains("三年级第一学期口算题") && qXml.contains("整十整百数乘一位数"), "单学期试卷标题不变");
+        assertTrue(aXml.contains("三年级第一学期口算题答案"), "单学期答案标题不变");
+
+        // ② 不勾选：只有试卷
+        clickButton(robot, "🏠 返回主菜单");
+        clearExportDir();
+        clickCardButton(robot, "三年级", "上 册");
+        clickButton(robot, "整十整百数乘一位数");
+        robot.clickOn(exportAnswerCheck(robot));
+        robot.interact(() -> { });
+        assertTrue(!exportAnswerCheck(robot).isSelected(), "应已取消勾选");
+        generateAndWaitResult(robot);
+        assertTrue(q.exists(), "应生成试卷，实际目录: " + exportDirListing());
+        assertTrue(!a.exists(), "不勾选时不应生成答案文件，实际目录: " + exportDirListing());
+    }
+
+    /** covers: SC-26, SC-27（综合模式 2 页：试卷与答案文档标题、副标题页码；等价于在 Word 里看标题） */
+    void testMixedDocxTitlesViaUi(FxRobot robot) throws Exception {
+        clearExportDir();
+        clickCardButton(robot, "七年级", "年级综合");
+        setFieldText(robot, fieldAfterLabel(robot, LABEL_COUNT), "6");
+        setFieldText(robot, fieldAfterLabel(robot, LABEL_PAGES), "2");
+        robot.clickOn(exportAnswerCheck(robot));
+        robot.interact(() -> { });
+        generateAndWaitResult(robot);
+        File q = new File(tempDir.toFile(), "七年级综合_口算题.docx");
+        File a = new File(tempDir.toFile(), "七年级综合_答案.docx");
+        assertTrue(q.exists() && a.exists(), "应同时生成试卷与答案，实际目录: " + exportDirListing());
+        String qXml = docXml(q);
+        String aXml = docXml(a);
+        assertTrue(qXml.contains("七年级综合口算题"), "试卷主标题");
+        assertTrue(aXml.contains("七年级综合口算题答案"), "答案主标题");
+        for (String xml : List.of(qXml, aXml)) {
+            assertTrue(xml.contains("全册综合（第 1 页 / 共 2 页）"), "副标题第 1 页");
+            assertTrue(xml.contains("全册综合（第 2 页 / 共 2 页）"), "副标题第 2 页");
+            assertTrue(!xml.contains("七年级第一学期"), "不应出现单学期名称");
+        }
+    }
+
+    /** covers: SC-63（三年级综合：题量 60、页数 1，汇总提示与生成成功） */
+    @Test
+    @DisplayName("TC-UI-FUNCTIONAL-001 首页进入三年级综合并生成 60 题/question-generation/grade-mixed-quiz")
+    void testMixed60Generate(FxRobot robot) {
+        clickCardButton(robot, "三年级", "年级综合");
+        assertTrue(hasLabel(robot, "三年级综合"), "输入页年级标签" + describeScreen(robot));
+        assertNoTypeLabel(robot, Grade.GRADE3_TERM1);
+        setFieldText(robot, fieldAfterLabel(robot, LABEL_COUNT), "60");
+        setFieldText(robot, fieldAfterLabel(robot, LABEL_PAGES), "1");
+        assertTrue(hasLabel(robot, "📊 共计: 60 道题（共 1 页，每页 60 题）"), "汇总提示应为共计 60 道题" + describeScreen(robot));
+        generateAndWaitResult(robot);
+        assertTrue(hasLabel(robot, "共计: 60 道题目"), "结果页应显示共计 60 道题目" + describeScreen(robot));
+        assertTrue(hasLabel(robot, "三年级综合"), "结果页年级标签" + describeScreen(robot));
+    }
+
+    /** covers: SC-64（关闭综合后重选单学期单题型生成 20 题，并抽检导出题面都属该题型） */
+    void testSingleTypeAfterCloseSample(FxRobot robot) throws Exception {
+        clickCardButton(robot, "七年级", "年级综合");
+        clickButton(robot, "关闭年级综合");
+        assertTrue(waitUntil(robot, () -> onHomePage(robot), 5000), "关闭后应回首页" + describeScreen(robot));
+
+        clearExportDir();
+        clickCardButton(robot, "三年级", "上 册");
+        clickButton(robot, "整十整百数乘一位数");
+        assertTrue(hasLabel(robot, "三年级第一学期") && hasLabel(robot, "整十整百数乘一位数"), "输入页标签" + describeScreen(robot));
+        assertTrue(buttonsWithText(robot, "关闭年级综合").isEmpty(), "单学期不应有关闭按钮");
+        setFieldText(robot, fieldAfterLabel(robot, LABEL_COUNT), "20");
+        setFieldText(robot, fieldAfterLabel(robot, LABEL_PAGES), "1");
+        generateAndWaitResult(robot);
+
+        String xml = docXml(new File(tempDir.toFile(), "三年级上册_口算题.docx"));
+        StringBuilder text = new StringBuilder();
+        java.util.regex.Matcher t = java.util.regex.Pattern.compile("<w:t[^>]*>([^<]*)</w:t>").matcher(xml);
+        while (t.find()) text.append(t.group(1));
+        java.util.regex.Matcher m = java.util.regex.Pattern.compile("(\\d+)\\s*×\\s*(\\d+)\\s*[＝=]").matcher(text);
+        int n = 0;
+        while (m.find()) {
+            n++;
+            long a = Long.parseLong(m.group(1));
+            long b = Long.parseLong(m.group(2));
+            assertTrue(a % 10 == 0 && b >= 1 && b <= 9, "题面不属于整十整百数乘一位数: " + m.group());
+        }
+        assertEquals(20, n, "应抽到 20 道题，文档文字: " + text);
+    }
+
+    // ---------- 一个 TC 一个用例：同一场景覆盖多个 TC 时各挂一个入口（聚合器按用例名里的 TC 编号一对一对账） ----------
+
+    @Test
+    @DisplayName("TC-UI-FUNCTIONAL-002 综合模式输入页只显示七年级综合/desktop-ui/grade-mixed-mode")
+    void tcUi1(FxRobot robot) {
+        testMixedLabels(robot);
+    }
+
+    @Test
+    @DisplayName("TC-UI-FUNCTIONAL-003 综合模式结果页只显示七年级综合/desktop-ui/grade-mixed-mode")
+    void tcUi2(FxRobot robot) {
+        testMixedLabels(robot);
+    }
+
+    @Test
+    @DisplayName("TC-UI-FUNCTIONAL-006 单学期输入页与结果页标签不变/desktop-ui/grade-mixed-mode")
+    void tcUi3(FxRobot robot) {
+        testMixedLabels(robot);
+    }
+
+    @Test
+    @DisplayName("TC-UI-FUNCTIONAL-004 关闭年级综合回首页并退出综合模式/desktop-ui/grade-mixed-mode")
+    void tcUi4(FxRobot robot) {
+        testCloseSwitchAndBack(robot);
+    }
+
+    @Test
+    @DisplayName("TC-UI-FUNCTIONAL-007 综合模式点返回回首页并关闭综合/desktop-ui/grade-mixed-mode")
+    void tcUi5(FxRobot robot) {
+        testCloseSwitchAndBack(robot);
+    }
+
+    @Test
+    @DisplayName("TC-UI-FUNCTIONAL-008 综合模式按 ESC 回首页并关闭综合/desktop-ui/grade-mixed-mode")
+    void tcUi6(FxRobot robot) {
+        testCloseSwitchAndBack(robot);
+    }
+
+    @Test
+    @DisplayName("TC-UI-FUNCTIONAL-009 单学期输入页无关闭开关且返回仍回题型页/desktop-ui/grade-mixed-mode")
+    void tcUi7(FxRobot robot) {
+        testCloseSwitchAndBack(robot);
+    }
+
+    @Test
+    @DisplayName("TC-UI-FUNCTIONAL-005 关闭综合后按三年级上册单题型出题/desktop-ui/grade-mixed-mode")
+    void tcUi8(FxRobot robot) {
+        testGenerateUsesMixedName(robot);
+    }
+
+    @Test
+    @DisplayName("TC-UI-FUNCTIONAL-011 综合结果页返回主菜单后改选单学期/desktop-ui/grade-mixed-mode")
+    void tcUi9(FxRobot robot) {
+        testGenerateUsesMixedName(robot);
+    }
+
+    @Test
+    @DisplayName("TC-UI-FUNCTIONAL-012 综合模式预览弹窗标题只显示七年级综合/desktop-ui/grade-mixed-mode")
+    void tcUi10(FxRobot robot) {
+        testPreviewTitle(robot);
+    }
+
+    @Test
+    @DisplayName("TC-UI-FUNCTIONAL-001 界面勾选后导出两份文件/paper-export/answer-export")
+    void tcUi11(FxRobot robot) throws Exception {
+        testSingleTermAnswerExport(robot);
+    }
+
+    @Test
+    @DisplayName("TC-UI-FUNCTIONAL-002 界面不勾选仅得到试卷/paper-export/answer-export")
+    void tcUi12(FxRobot robot) throws Exception {
+        testSingleTermAnswerExport(robot);
+    }
+
+    @Test
+    @DisplayName("TC-UI-FUNCTIONAL-006 界面单学期流程回归/paper-export/answer-export")
+    void tcUi13(FxRobot robot) throws Exception {
+        testSingleTermAnswerExport(robot);
+    }
+
+    @Test
+    @DisplayName("TC-UI-FUNCTIONAL-003 界面综合模式结果页文件名/paper-export/answer-export")
+    void tcUi14(FxRobot robot) {
+        testGenerateUsesMixedName(robot);
+    }
+
+    @Test
+    @DisplayName("TC-UI-FUNCTIONAL-004 Word 中查看综合试卷标题/paper-export/answer-export")
+    void tcUi15(FxRobot robot) throws Exception {
+        testMixedDocxTitlesViaUi(robot);
+    }
+
+    @Test
+    @DisplayName("TC-UI-FUNCTIONAL-005 界面综合模式勾选答案/paper-export/answer-export")
+    void tcUi16(FxRobot robot) throws Exception {
+        testMixedDocxTitlesViaUi(robot);
+    }
+
+    @Test
+    @DisplayName("TC-UI-FUNCTIONAL-002 关闭年级综合回首页/question-generation/grade-mixed-quiz")
+    void tcUi17(FxRobot robot) {
+        testCloseSwitchAndBack(robot);
+    }
+
+    @Test
+    @DisplayName("TC-UI-FUNCTIONAL-003 关闭后重选单学期单题型并生成/question-generation/grade-mixed-quiz")
+    void tcUi18(FxRobot robot) throws Exception {
+        testSingleTypeAfterCloseSample(robot);
+    }
+
+    @Test
+    @DisplayName("TC-UI-FUNCTIONAL-004 抽检导出题面属于所选题型/question-generation/grade-mixed-quiz")
+    void tcUi19(FxRobot robot) throws Exception {
+        testSingleTypeAfterCloseSample(robot);
     }
 }

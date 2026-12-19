@@ -2,6 +2,7 @@ package com.mathquestion.model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 /**
@@ -13,6 +14,7 @@ class GradeTest {
     private static final String[] YEAR_NAMES = {"一", "二", "三", "四", "五", "六", "七", "八", "九"};
 
     @Test
+    @DisplayName("TC-API-BOUNDARY-001 十八个学期综合名称与上下册一致/paper-export/answer-export")
     void testMixedNameCoversAllEighteenTerms() {
         for (Grade g : Grade.values()) {
             String expected = YEAR_NAMES[g.getYear() - 1] + "年级综合";

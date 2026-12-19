@@ -302,11 +302,11 @@ public class MainView extends BorderPane {
 
         leftInfo.getChildren().addAll(chooseLabel, gradeLabel);
         // 综合模式不显示题型名（综合出题不按单个题型），改为在年级标签正下方提供「关闭年级综合」开关
+        Button closeMixedBtn = null; // 动作要等题量、页数输入框建好后再绑定
         if (gradeMixedMode) {
-            Button closeMixedBtn = new Button("关闭年级综合");
+            closeMixedBtn = new Button("关闭年级综合");
             closeMixedBtn.setStyle("-fx-font-size: 13px; -fx-padding: 5 12 5 12; -fx-text-fill: #C05621; "
                     + "-fx-background-color: #FFFAF0; -fx-border-color: #C05621; -fx-border-radius: 4; -fx-background-radius: 4;");
-            closeMixedBtn.setOnAction(e -> closeGradeMixedMode());
             leftInfo.getChildren().add(closeMixedBtn);
         } else {
             Label typeLabel = new Label(selectedType.getName());
@@ -453,11 +453,19 @@ public class MainView extends BorderPane {
         // 综合模式下没有题型页可回，「返 回」与 ESC 同「关闭年级综合」：退出综合模式并回首页
         backBtn.setOnAction(e -> {
             if (gradeMixedMode) {
+                rememberCountAndPages(countField, pageField);
                 closeGradeMixedMode();
             } else {
                 showTypeSelectionPage();
             }
         });
+        // 「关闭年级综合」与「返 回」一样，退出前记下输入框里合法的题量与页数，下次进入时回填
+        if (closeMixedBtn != null) {
+            closeMixedBtn.setOnAction(e -> {
+                rememberCountAndPages(countField, pageField);
+                closeGradeMixedMode();
+            });
+        }
 
         buttonBox.getChildren().addAll(confirmBtn, backBtn);
 
@@ -482,6 +490,23 @@ public class MainView extends BorderPane {
     private void closeGradeMixedMode() {
         this.gradeMixedMode = false;
         showHomePage();
+    }
+
+    /**
+     * 退出输入页前记下输入框里合法的题量与页数（题量 1~200、页数 1~50），下次进入输入页时回填；
+     * 输入不合法就保持原值，不弹提示、不影响退出。
+     */
+    private void rememberCountAndPages(TextField countField, TextField pageField) {
+        try {
+            int count = Integer.parseInt(countField.getText().trim());
+            int pages = Integer.parseInt(pageField.getText().trim());
+            if (count >= 1 && count <= 200 && pages >= 1 && pages <= 50) {
+                this.questionsPerPage = count;
+                this.pageCount = pages;
+            }
+        } catch (Exception ignored) {
+            // 输入不是数字：保持原值
+        }
     }
 
     // ==========================================
