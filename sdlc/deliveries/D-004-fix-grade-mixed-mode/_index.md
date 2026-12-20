@@ -1500,6 +1500,50 @@ quality_checkpoint:
                   path: "src/main/java/com/mathquestion/ui/MainView.java"
                   selector: "L570-L577"
                 sha256: "460f2c2032ff06bb2681ff65bbbca5986adb68e1b7345dc18ae0f89f7646fdde"
+        g4:
+          outcome: "done"
+          evidence: "已重新核实：结果页勾选同时导出答案时，已有「在 Word 中打开答案 (DOCX)」按钮（MainView.java 623-631 行），综合与单学期共用这段代码，本次没有新增或改动入口；pc-result.md 页面规格未提及该按钮属规格遗漏，不影响本次交付行为。G3 时的证据行号因实现阶段改代码已漂移，这里按当前代码重新绑定。"
+          basis:
+            version: 1
+            assessed_commit: "84f692e59106328507df892e60f16708ebd870a0"
+            definition_fingerprint: "sha256:d282d5cab00aca15c658436fa5fd2ef3d49b6570adb4b244807e325b5d87f87e"
+            subjects:
+              -
+                ref:
+                  path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin"
+                  selector: "SC-52"
+                operation: "unchanged"
+                fingerprint: "sha256:ea95328c8912"
+              -
+                ref:
+                  path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin"
+                  selector: "SC-55"
+                operation: "unchanged"
+                fingerprint: "sha256:4d5acf604dbd"
+              -
+                ref:
+                  path: "sdlc/specs/features/desktop-ui/ui/views/pc-result.md"
+                  selector: ""
+                operation: "unchanged"
+                fingerprint: "sha256:f970197be424"
+              -
+                ref:
+                  path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin"
+                  selector: "SC-25"
+                operation: "unchanged"
+                fingerprint: "sha256:ba0ce200c10a"
+              -
+                ref:
+                  path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin"
+                  selector: "SC-28"
+                operation: "unchanged"
+                fingerprint: "sha256:5b235c39e17d"
+            evidence_refs:
+              -
+                ref:
+                  path: "src/main/java/com/mathquestion/ui/MainView.java"
+                  selector: "L623-L631"
+                sha256: "711783fa5a6bbdb9ea240a5b0b87ce62e3869f328657c1277b75eff7e73680f8"
 verification:
   cross_feature_regression:
     features_checked: 3
