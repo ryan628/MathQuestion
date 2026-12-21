@@ -7,12 +7,13 @@ features_affected: [question-generation, paper-export, desktop-ui]
 feature_type: cross-feature
 flow_diagrams_waived: true
 flow_diagrams_waive_reason: "单进程桌面应用，无跨服务调用；改动只是综合与单学期两处文案和一个开关的分支，没有多步骤编排或失败分叉，不产流程图"
-lifecycle: in_progress
+lifecycle: done
+deploy_commit: e69d5a009c862305f15ed984ec6976d8473b6886
 ledger_generation: 2
 feature_branch: D-004-fix-grade-mixed-mode
 release_branch: main
 created_at: 2026-12-17
-updated_at: 2026-12-19
+updated_at: 2026-12-21
 phases:
   define: done
   define_summary:
@@ -38,7 +39,7 @@ phases:
   design: done
   implement: done
   verify: done
-  deliver: pending
+  deliver: done
 implementation:
   unit_tests: { total: 54, passed: 54, failed: 0 }  # verify 回环后全量：Implement 基线 19 + verify 补充 35
   coverage: "未配置覆盖率工具"

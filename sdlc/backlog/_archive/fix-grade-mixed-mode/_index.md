@@ -1,12 +1,12 @@
 ---
 slug: fix-grade-mixed-mode
-status: in_delivery
+status: done
 priority: P1
 feature_type: cross-feature
 related_features: [question-generation, paper-export, desktop-ui]
 release_branch: main
 created_at: 2026-12-17
-updated_at: 2026-12-17
+updated_at: 2026-12-21
 intake_skipped: false
 assigned_to: null
 knowledge_capture_backlog: null
