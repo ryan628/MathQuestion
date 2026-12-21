@@ -112,7 +112,9 @@ gates:
     review_doc: gate/gate-review-g4.md
     subject_fingerprint: "sha256:71b495fdac62"
   g5:
-    status: pending
+    status: passed
+    decided_at: "2026-12-21T10:52:28.658Z"
+    pinned_commit: "a1b87c771541176046a801e8d3aa8c3c85a53647"
 quality_checkpoint:
   schema_version: 2
   by_gate:
@@ -1898,4 +1900,14 @@ artifacts:
 **review_id**: 311716d9cbba942b627b1aaf46268aa04d33bf80ee6e034ec0178adb62559696
 **reviewed_commit**: 698e14e9d03cb8422f247e455dba891a27d96721
 **Decision**: passed — 2026-12-21T09:04:37.809Z
+<!-- /sdlc:gate-receipt -->
+<!-- sdlc:gate-receipt gate=g5 review_id=1b8758b6bee5c66b407166d447aab5c1c32b25c3ba0586446da8b38093332382 -->
+### G5 Review — 2026-12-21T09:36:13.667Z
+**Q1**: "恢复办法是：在主线 `git revert -m 1` 本次合并提交，重新 `mvn clean package -DskipTests`，换回旧 jar，约 10 分钟。这是桌面单机程序，不保存业务数据，已导出的 docx 不受影响，所以恢复没有数据代价。但这套步骤没有真的演练过（没有在合并后的主线上实际执行一次回退再打包），只是按 git 的标准行为推演。恢复的触发条件是你或老师在使用中发现综合或单学期导出的文件名、标题错误，或界面异常。"
+**A**: "接受，不额外演练（推荐）"
+**Q2**: "G5（第五道关，发布关）是上线决定：你确认后，我会在本机把分支 `D-004-fix-grade-mixed-mode` 用 `--no-ff` 合并到 `main` 并推送到远端，同时把这个交付标记为完成、把对应的需求条目归档。合并之后还需要有人重新打包 jar 并替换旧版（`mvn clean package -DskipTests`），这一步不在本流程内，由你自行做。本次发布内容：「年级综合」导出的文件名、试卷标题、界面标签和预览弹窗标题改成「N年级综合」，综合模式新增「关闭年级综合」按钮，返回和 ESC 同样退出综合；没有数据库、接口和配置变化，没有运维侧上线动作。已满足：G4 已通过，本机 54 个用例全过。仍未满足、你已在 G4 接受的：没有真机截图和真实 Word 检查，Python 包装脚本没执行过，界面用例要有桌面的机器才能跑。主线 `main` 比分支分叉点多了 5 个提交，只动了需求条目、交付总览和复盘文档共 3 个文件，与本分支的改动没有重叠；我已用合并预演检查，没有冲突。合并会生成一个合并提交。"
+**A**: "决定上线，合入 main（推荐）"
+**review_id**: 1b8758b6bee5c66b407166d447aab5c1c32b25c3ba0586446da8b38093332382
+**reviewed_commit**: a1b87c771541176046a801e8d3aa8c3c85a53647
+**Decision**: passed — 2026-12-21T10:52:28.658Z
 <!-- /sdlc:gate-receipt -->
