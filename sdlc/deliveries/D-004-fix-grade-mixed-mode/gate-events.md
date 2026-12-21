@@ -25,3 +25,4 @@
 | 2026-12-18T09:13:15Z | G2 | pending→passed | repass | Design | — | — | — | — | 2 |
 | 2026-12-18T14:41:00Z | G3 | pending→passed | pass | Implement | — | — | — | — | — |
 | 2026-12-21T04:12:09Z | G4 | pending→passed | pass | Deliver | — | — | — | — | — |
+| 2026-12-21T04:24:44Z | G4 | passed→pending | rollback | Verify | ai-self | verify-fail | 验收报告里 4 条用例写成「001 / 005」式简写，G5 前检查脚本识别不出，需补完整编号并重签 G4 | 验收报告；G4 检查指纹；G4 签收 | — |

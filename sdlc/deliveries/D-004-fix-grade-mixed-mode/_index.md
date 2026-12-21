@@ -106,11 +106,9 @@ gates:
     review_doc: gate/gate-review-g3.md
     storylines_touched: [sdlc/specs/storylines/test/paper-generation-flow.md]
   g4:
-    status: passed
-    decided_at: "2026-12-21T04:05:38.720Z"
-    pinned_commit: "d36b5de2f3a844490c8efc2bca6656486c32b187"
+    status: pending
     review_doc: gate/gate-review-g4.md
-    subject_fingerprint: "sha256:264313d3ee31"
+    subject_fingerprint: "sha256:71b495fdac62"
   g5:
     status: pending
 quality_checkpoint:
@@ -1383,7 +1381,7 @@ quality_checkpoint:
       units:
         -
           unit_id: "verification:validation-report-local-20261219-1503.md"
-          subject_fingerprint: "sha256:264313d3ee31"
+          subject_fingerprint: "sha256:71b495fdac62"
           state: "satisfied"
           source_ref:
             path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/validation-report-local-20261219-1503.md"
@@ -1427,7 +1425,7 @@ quality_checkpoint:
                 hit: false
                 reason: "无上游 backlog 意图变动"
           loop_control:
-            round: 3
+            round: 4
             prev_digest:
               count: 0
               max_severity: "advisory"
@@ -1439,11 +1437,11 @@ quality_checkpoint:
             runtime: "claude-code"
       node_closure:
         state: "satisfied"
-        round: 3
-        subject_fingerprint: "sha256:264313d3ee31"
+        round: 4
+        subject_fingerprint: "sha256:71b495fdac62"
         evidence:
-          mechanical: "六份归档 junit 加总 54 条无失败；test-report 对账 42/42；检查指纹节点与逐件同值"
-          semantic: "三轮 fresh reviewer：首轮提出 3 条材料级问题（首轮失败无日志、缺真实环境实测段、SC-63/64 豁免口径）；第二轮窄复核认定后两条已解决、首轮失败的限定仍有遗漏；第二轮意见已落实，落实后没有再单独复核"
+          mechanical: "六份归档 junit 加总 54 条无失败；test-report 对账 42/42；检查指纹节点与逐件同值；第四轮：G5 前检查脚本能识别出 4 条合并行里的用例"
+          semantic: "三轮 fresh reviewer：首轮提出 3 条材料级问题（首轮失败无日志、缺真实环境实测段、SC-63/64 豁免口径）；第二轮窄复核认定后两条已解决、首轮失败的限定仍有遗漏；第二轮意见已落实，落实后没有再单独复核。第四轮（受控重入）：fresh reviewer 复核验收报告 diff，确认只把 4 处简写补成完整编号，结果与归属未变，4 个编号在用例设计和 test-report 中均存在且为通过"
           behavioral: "presence-only"
         evaluation_provenance:
           reviewer_mode: "fresh-subagent"

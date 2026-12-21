@@ -62,9 +62,9 @@ flaky: []
 |----|----|------------|------------|
 | SC-23 | TC-API-FUNCTIONAL-001 / 002，TC-UI-FUNCTIONAL-001 | `Exporter.exportPages` + `ExporterTest` / `testSingleTermAnswerExport` | PASS |
 | SC-24 | TC-API-FUNCTIONAL-003，TC-UI-FUNCTIONAL-002 | 同上 | PASS |
-| SC-25 | TC-API-FUNCTIONAL-004，TC-API-BOUNDARY-001 / 005，TC-UI-FUNCTIONAL-003 | `Grade.mixedName` + `Exporter`（文件名） | PASS |
-| SC-26 | TC-API-FUNCTIONAL-005，TC-API-BOUNDARY-002 / 004，TC-UI-FUNCTIONAL-004 | `DocxGenerator`（主副标题、页码） | PASS |
-| SC-27 | TC-API-FUNCTIONAL-006 / 007，TC-UI-FUNCTIONAL-005 | `Exporter` + `DocxGenerator`（综合答案） | PASS |
+| SC-25 | TC-API-FUNCTIONAL-004，TC-API-BOUNDARY-001 / TC-API-BOUNDARY-005，TC-UI-FUNCTIONAL-003 | `Grade.mixedName` + `Exporter`（文件名） | PASS |
+| SC-26 | TC-API-FUNCTIONAL-005，TC-API-BOUNDARY-002 / TC-API-BOUNDARY-004，TC-UI-FUNCTIONAL-004 | `DocxGenerator`（主副标题、页码） | PASS |
+| SC-27 | TC-API-FUNCTIONAL-006 / TC-API-FUNCTIONAL-007，TC-UI-FUNCTIONAL-005 | `Exporter` + `DocxGenerator`（综合答案） | PASS |
 | SC-28 | TC-API-FUNCTIONAL-008，TC-API-BOUNDARY-003，TC-UI-FUNCTIONAL-006 | 旧签名等价、单学期标题不变 | PASS |
 | （EXT） | TC-API-EXCEPTION-001 | 导出目录无法创建时报错 | PASS |
 
@@ -78,7 +78,7 @@ flaky: []
 | SC-53 | TC-UI-FUNCTIONAL-004，TC-UI-IDEMPOTENT-001 | 「关闭年级综合」按钮 | PASS |
 | SC-54 | TC-UI-FUNCTIONAL-005 | 关闭后单学期出题 | PASS |
 | SC-55 | TC-UI-FUNCTIONAL-006 | 单学期标签不变 | PASS |
-| SC-56 | TC-UI-FUNCTIONAL-007 / 008 | 返回 / ESC | PASS |
+| SC-56 | TC-UI-FUNCTIONAL-007 / TC-UI-FUNCTIONAL-008 | 返回 / ESC | PASS |
 | SC-57 | TC-UI-FUNCTIONAL-012 | 预览弹窗标题 | PASS |
 
 ## Extension TC 矩阵
