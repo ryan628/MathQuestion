@@ -1,0 +1,1620 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-004-fix-grade-mixed-mode-g2",
+  "gate": "g2",
+  "review_id": "9f2c8f9494e6c713e2030c7e4b5518e55e4be87a9cd277e54ae0edf177ffd2a4",
+  "reviewed_commit": "f3e97ce12161e2f09969a604a19a888d9586dfb9",
+  "manifest": {
+    "phaseOutput": {
+      "version": 1,
+      "phase": "define",
+      "before": "in_progress"
+    },
+    "outputProjection": {
+      "version": 2,
+      "gateEventsTemplateSha256": "ccc225c6330d6b962a99e8ebf8afa16df274874b9f928121e8eceadc9bb03120"
+    },
+    "formatVersion": 2,
+    "catalogHashVersion": 3,
+    "inputSelectionVersion": 3,
+    "referenceDiscoveryVersion": 2,
+    "referencePolicyVersion": 2,
+    "referenceBaseline": "d6330a5c3cb2acd100006f614b1e08452e54d0dd",
+    "repository": "260dd69e29b6f0e1523156394905b72276752db243989dae8f91d2963f37551f",
+    "gate": "g2",
+    "base": "d6330a5c3cb2acd100006f614b1e08452e54d0dd",
+    "target": "f3e97ce12161e2f09969a604a19a888d9586dfb9",
+    "mdPath": "sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/gate-review-g2.md",
+    "digestPath": "sdlc/deliveries/D-004-fix-grade-mixed-mode/design-digest.md",
+    "inputs": [
+      {
+        "path": "sdlc/backlog/fix-grade-mixed-mode/_index.md",
+        "role": "evidence",
+        "sha256": "140ac5019ca344e751db57db2b1b12e877ebd735d2cd89eba18417493607eeb8"
+      },
+      {
+        "path": "sdlc/backlog/fix-grade-mixed-mode/stories.md",
+        "role": "evidence",
+        "sha256": "5ac14e63d7dd16aa9f3fc1dc8dca55927b014c849832afeb56b926ccedcff24a"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/_index.md",
+        "role": "catalog",
+        "sha256": "f8c519cd2ebf939b026a0752978f6e4adfafac44bba584163500e1860cd4d90b",
+        "sourceSha256": "5dde0892394e90a1a907e58831dbef98409b079a227aff359ae7052f8350bb7c"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/design-digest.md",
+        "role": "evidence",
+        "sha256": "481a9f3652e354c726cf6ef4427ae7d14f4f1a818a74e067564e33b65edf9d67"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/gate-review-g2.md",
+        "role": "evidence",
+        "sha256": "dba2289fdb9b860134b3197eb9e14255eec46be20cc678a6b13d17b54bdcac85"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/questions-g2.json",
+        "role": "evidence",
+        "sha256": "8a6cf0784d72fb30b073d2f29e09d1d3d59d86649afbfaa91967ae26e6a59e58"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/ops-checklist.md",
+        "role": "evidence",
+        "sha256": "a850a8f614ffa51ed0ef5db01e3dc374448904eb377d30680cd453013ab623e2"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/scope.md",
+        "role": "evidence",
+        "sha256": "26fdc7de030392df20eec76916a7ab9b8767a0410c225187c32948dd13048163"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/sources-audit.md",
+        "role": "evidence",
+        "sha256": "efb2933626cbea040c57da59b1d6b936720378a75fcff8b07820bf755c66af6a"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/ui/pc-count-input.proposal.html",
+        "role": "evidence",
+        "sha256": "7e2cbf74796586bf3e76a826625a4a40f439373f2c9acfe107a19aa633c8c4db"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/_index.md",
+        "role": "evidence",
+        "sha256": "98fa2e18b2811e241ef85efb0d8ce4b184d473618f50c618db4896808fb09c40"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/algorithms.md",
+        "role": "evidence",
+        "sha256": "2537480a2bbba7043f9f29f5d9622faf74cef71d2557e82afde38bbe8ee42f88"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/behaviors/_index.md",
+        "role": "evidence",
+        "sha256": "d34ccb89a6f2dfac2a24e10f7a463486e23e5c342c9531d0cec1f18d67ab73f3"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/behaviors/app-startup.gherkin",
+        "role": "evidence",
+        "sha256": "0b18318679063e3b1aa7b0ab81e4df206d25551e42c0c6dddc4abe7eb0a0291c"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/behaviors/generate-result-page.gherkin",
+        "role": "evidence",
+        "sha256": "23b2130e42b0a57a1fd7772381028bba33110896e2bde5675717cd57100a090b"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin",
+        "role": "evidence",
+        "sha256": "556ae4837679812ed18e97ea886d834f3ae37ef7f4de9468047f5fc15093d60d"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/behaviors/input-count-pages-and-dir.gherkin",
+        "role": "evidence",
+        "sha256": "63689918ce916cc131a4355492f8c517f823d239b664caf273c4e18c75424684"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/behaviors/output-directory-preference.gherkin",
+        "role": "evidence",
+        "sha256": "a156a6fe2d207fc7e5f710ce7e5deb61c635bc78e0e613f87aa6d2f8354be695"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/behaviors/preview-questions.gherkin",
+        "role": "evidence",
+        "sha256": "2ddf5671b0cf16f2d4bb88c1a004879c62e995f75666fe6e1efe170edf6147aa"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/behaviors/select-grade-term.gherkin",
+        "role": "evidence",
+        "sha256": "1e9ef0aba41f2de80d060e5979d5636bdac3c9ebea6183920c162d712a00d5ed"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/behaviors/select-question-type.gherkin",
+        "role": "evidence",
+        "sha256": "0f71b08b45bf610aea6a993c893fc71a2a56ea307a4dc0dd2ebc7952ca624333"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/contracts.md",
+        "role": "evidence",
+        "sha256": "d8cbb8e153c493c24d35d327215fecd9a20ec01d73ef649a5b60825ef2cba386"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/storylines/_index.md",
+        "role": "evidence",
+        "sha256": "4883ba3e402866622df67a33cbb9993867ae7035521ba68ab269436f7e8410ec"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/storylines/desktop-paper-flow.md",
+        "role": "evidence",
+        "sha256": "cae212b392cb29a23838e4abc3d68d97ca3c01da6ab60eb0f7758b768e84d5a9"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/ui/scene-registry.md",
+        "role": "evidence",
+        "sha256": "e63f8752867642926cc465002a0754529d3dab6beed24051a66f764a04f30cb1"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/ui/views/_index.md",
+        "role": "evidence",
+        "sha256": "e446c874e48c9956a28844071205ed35da5daa9496fca9c14a8a75193b4fcfd7"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/ui/views/pc-count-input.md",
+        "role": "evidence",
+        "sha256": "1dd3fd4c5444ad5d3727acfa5f96083504bd14cdf33db10af04643f65a2f9578"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/ui/views/pc-count-input.prototype.html",
+        "role": "evidence",
+        "sha256": "f2815079756b8a40e16863414bcaaf11256d4410a6b020889da62de26eacdbc0"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/ui/views/pc-home.md",
+        "role": "evidence",
+        "sha256": "19ba42988b55c2ffe7b3f72fd48a8c8a6972766f7a2ac1b44c5ea44ac0c6f62a"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/ui/views/pc-preview-dialog.md",
+        "role": "evidence",
+        "sha256": "627690b12f3a1ca4cdc6d8db496b851dc7d2933ff5e516a4cb6ac01acdecca5c"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/ui/views/pc-result.md",
+        "role": "evidence",
+        "sha256": "1e9925a52b276b46c1314d510848a738c165e29041db27b8bea20e2e190a0a4e"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/ui/views/pc-type-selection.md",
+        "role": "evidence",
+        "sha256": "007c66d4022db72e88d7b3929ff25a23baaf1547c7d731317694ee7a134d6883"
+      },
+      {
+        "path": "sdlc/specs/features/paper-export/_index.md",
+        "role": "evidence",
+        "sha256": "80c6aa8be71864a6b36640349aef5054aa1eccbd204f0fefe6df6853ea08eb9b"
+      },
+      {
+        "path": "sdlc/specs/features/paper-export/algorithms.md",
+        "role": "evidence",
+        "sha256": "e32935c92283452776dddbfbb4397f2c9a1e84bc19d419420bdac18c33d21605"
+      },
+      {
+        "path": "sdlc/specs/features/paper-export/behaviors/_index.md",
+        "role": "evidence",
+        "sha256": "96ffa467b20c701029c00b1575f1ad7d9831f2bd442bdea086a24f20c4879882"
+      },
+      {
+        "path": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+        "role": "evidence",
+        "sha256": "93c1647485148fb629220b08c1bba8eda8bcdd057b287e9fb95327bcc712b2ee"
+      },
+      {
+        "path": "sdlc/specs/features/paper-export/behaviors/docx-layout-and-pagination.gherkin",
+        "role": "evidence",
+        "sha256": "49f7fa9ae37045ecffd9b44fe8a541d34a80c3725d2b5c914ec0228ef6b20b7e"
+      },
+      {
+        "path": "sdlc/specs/features/paper-export/behaviors/docx-math-rendering.gherkin",
+        "role": "evidence",
+        "sha256": "e55df36b39fe1a7f343671cd13aeec1e0a61ac38b444c490ca6fe5ce0221989f"
+      },
+      {
+        "path": "sdlc/specs/features/paper-export/behaviors/export-paper-docx.gherkin",
+        "role": "evidence",
+        "sha256": "297872ed600029337284d52df7306c6fe15e9299147ac90df725274cd932acbe"
+      },
+      {
+        "path": "sdlc/specs/features/paper-export/contracts.md",
+        "role": "evidence",
+        "sha256": "0ab2dca5d57267a6267a7dbe73f8a8849ea2be2fdc1434fdf0275a459e62d94e"
+      },
+      {
+        "path": "sdlc/specs/features/paper-export/ui/views/_index.md",
+        "role": "evidence",
+        "sha256": "5af13948eecc4bc9c5df64c36bb475e32e57d6945c06760c6a3bdc2b8be31918"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/_index.md",
+        "role": "evidence",
+        "sha256": "532cb8ea44d66f14575a07439a5f88ca4efd7540b3d7bfad2e10757e969fc7e8"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/algorithms.md",
+        "role": "evidence",
+        "sha256": "e60f50aa9b2fc30d801605957eb671cc4525032945e7d2e6ac625e9f93eb862a"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/behaviors/_index.md",
+        "role": "evidence",
+        "sha256": "1bf8bce19bc8312a8e71e8597f2eb7000be290440137d4b365270f8aee56a51b"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/behaviors/generate-question-by-type.gherkin",
+        "role": "evidence",
+        "sha256": "9a4b36e1a99c6a29896d33d6f2d3586dba51edd7d5704cb2ef46b2ec3aed4cdf"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/behaviors/grade-mixed-quiz.gherkin",
+        "role": "evidence",
+        "sha256": "e0846c5d10342f664feff048195cbd073d30da87afc5b1e3e90e81a7112f10aa"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/behaviors/grade-term-catalog.gherkin",
+        "role": "evidence",
+        "sha256": "fbada053d2e1871b2133729660c83b2fb9208d900d7ca93bacbf32620b153c95"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/behaviors/grade1-random-variants.gherkin",
+        "role": "evidence",
+        "sha256": "6177a218196e0913dd99479b130e60f8f9fba1d53fb7c1201473e3f8fa710169"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/behaviors/grade2-random-variants.gherkin",
+        "role": "evidence",
+        "sha256": "78e1e8f046a0aa3cae9cca51d77ec7acc56f80df3f44cfa051e35ee537eb25f5"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/behaviors/grade3-6-random-variants.gherkin",
+        "role": "evidence",
+        "sha256": "17dacc2cf4f09874a9282f7774f92d07aefcb8a2cd31c07a212de4ad11f830be"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/behaviors/junior-high-random-variants.gherkin",
+        "role": "evidence",
+        "sha256": "0c94cf83ae5f538cb0dfa0e14b3f5c5a3d21532a9f63de022d4b7abefe19af2d"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/behaviors/question-type-random-variants.gherkin",
+        "role": "evidence",
+        "sha256": "ae066de579db9806a5c1012d0a8da6c570f87c497c1163a47c1b87ef840b0b23"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/behaviors/superscript-symbols.gherkin",
+        "role": "evidence",
+        "sha256": "57e2f0b673337b7eadc4ca22bea91d43b78e8689f0ab349e594085a9c7134cc8"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/contracts.md",
+        "role": "evidence",
+        "sha256": "566ab32029a4fb0777019c0c2fd0444284bb8ea67d0aae84c9eba09201ae620b"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/ui/views/_index.md",
+        "role": "evidence",
+        "sha256": "7230b9028e3ec948cf5040abc35969fa84584b85abb00f96e1d5c225704a95b8"
+      },
+      {
+        "path": "src/main/java/com/mathquestion/generator/DocxGenerator.java",
+        "role": "evidence",
+        "sha256": "835fdbf2de9d5197467f09e0d82c4e2d7e7a22b05756db0280ded9e17fdc1d15"
+      },
+      {
+        "path": "src/main/java/com/mathquestion/generator/Exporter.java",
+        "role": "evidence",
+        "sha256": "a31a6e9bfa36c57cedccd335e37f3ef743fc405ff31bdc2e9b2c37a0af5fa8fd"
+      },
+      {
+        "path": "src/main/java/com/mathquestion/ui/MainView.java",
+        "role": "evidence",
+        "sha256": "30ef0bc29b704ed9f8292126ea48e66a1952f7053f4171b27a9f3961e92fef4e"
+      }
+    ],
+    "discovery": {
+      "delivery": "sdlc/deliveries/D-004-fix-grade-mixed-mode",
+      "features": [
+        "question-generation",
+        "paper-export",
+        "desktop-ui"
+      ],
+      "backlog": null
+    },
+    "questions": [
+      {
+        "key": "g2_prototype_form",
+        "text": "本项目是 JavaFX 桌面应用，框架自带的界面原型工具要求填写 Vue 页面文件、T 码等 Web 专属字段，这些没法如实填，校验钩子因此留有 1 条「原型元信息缺失」警告（不是错误）。我手画了一份 HTML 示意图（改前 / 改后，红框标出 4 处改动），用来给你看界面改成什么样。示意图要不要作为本次 G2 的界面依据？",
+        "recommend": "接受手画示意图（推荐）：它能让你直观看到标签、文件名和关闭开关的位置，成本已经付过；元信息里的 T 码和页面文件字段对 JavaFX 不适用，硬编会写进不实内容，所以保留警告并在这里明示。代价是这份示意图不会被框架后续的自动校验覆盖。",
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "接受手画示意图，保留元信息警告（推荐）",
+            "description": "你能直接看到改动效果；代价是元信息警告一直留着，后续也没有自动校验兜底。适用于桌面应用这类没有 Web 原型工具链的项目。"
+          },
+          {
+            "label": "不要示意图，只按页面规格文字审",
+            "description": "审核更简单；代价是看不到标签和开关实际放哪，容易在实现后才发现位置不合适。我会删除这两份 HTML，页面规格文字保留。"
+          },
+          {
+            "label": "要求补全元信息",
+            "description": "按框架字段补齐；代价是 T 码、页面文件等字段对 JavaFX 没有真实值，只能编造，不建议。"
+          }
+        ]
+      },
+      {
+        "key": "g2_close_switch_position",
+        "text": "「关闭年级综合」开关放在哪里？示意图里放在左侧信息区、「七年级综合」标签的正下方，仅综合模式显示。",
+        "recommend": "放在标签下方（推荐）：关闭的是「七年级综合」这个状态，放在它旁边一眼能对上；底部按钮区已有「确 定」「返 回」，再放一个会让人分不清「关闭综合」和「返回」。代价是左侧区域稍微变高。",
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "标签正下方（推荐）",
+            "description": "与「七年级综合」状态相邻，意思直观；代价是左侧信息区多一个控件。适用于想让用户明确知道自己处于综合模式。"
+          },
+          {
+            "label": "底部按钮区，与「返 回」并排",
+            "description": "所有操作按钮集中在一排；代价是和「返 回」语义接近，容易误点，且「返 回」现状还会带出下一题的行为问题。"
+          }
+        ]
+      },
+      {
+        "key": "g2_back_button_in_mixed_mode",
+        "text": "综合模式下点「返 回」或按 ESC，现状是跳到上册的题型选择页，而且综合模式标志没有清除，之后随便选一个题型仍会按综合出题，界面标签也对不上。关闭开关做完后，这个按钮应该怎样？",
+        "recommend": "返回首页并同时关闭综合模式（推荐）：综合模式本来就跳过题型选择，回到上册题型页没有意义；与「关闭年级综合」回到学期选择保持一致。代价是需要在行为规格里新增 1 个场景（SC-56），Design 多一个改动点。",
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "返回首页并关闭综合模式（推荐）",
+            "description": "用户不会再看到「综合模式 + 上册题型」的错配状态；代价是新增 1 个行为场景并改「返 回」「ESC」两处。"
+          },
+          {
+            "label": "仍回上册题型选择页，但清除综合模式标志",
+            "description": "改动最小，现有「返 回」跳转不变；代价是用户从综合页退出后会落在一个没选过的上册题型页，体验别扭。"
+          },
+          {
+            "label": "不处理，本次只做关闭开关",
+            "description": "范围最小；代价是「返 回」之后选题型仍按综合出题的缺陷继续存在，并留到下次再修。"
+          }
+        ]
+      },
+      {
+        "key": "gate_decision",
+        "title": "综合模式行为规格是否通过 G2",
+        "blocking": true,
+        "text": "综合模式的行为规格（桌面界面 SC-50 ~ SC-56、导出命名 SC-25 ~ SC-28、综合出题与关闭 SC-63 / SC-64）是否完整、准确，可作为 Design / Implement 与验收的依据？上面三个问题你已拍板，答案已补进规格；独立复核已完成，没有阻断项，只剩几条建议级问题（见审核页「尚未确认的问题」）。",
+        "recommend": "通过（推荐）：US-01 ~ US-03 的每条验收标准都有对应场景，单学期回归也有场景；SC-50、SC-56 是你确认后补入的行为，副标题「全册综合」是本次提出的文案，通过即视为认可。剩余建议级问题都能在 Design 阶段处理，不影响其余行为。",
+        "multiSelect": false,
+        "options": [
+          {
+            "decision": "passed",
+            "label": "通过（推荐）",
+            "description": "确认规格可用并放行 G2；好处是进入 Design，代价是后续在 G4 仍要按实际验证结果复核。"
+          },
+          {
+            "decision": "rejected",
+            "label": "退回修改",
+            "description": "指出需补充或修正的行为；保持 Define 阶段返工，代价是重跑自审与本次 G2 审核。"
+          }
+        ]
+      }
+    ],
+    "unfrozenSources": [
+      {
+        "source": "sdlc/deliveries/D-004-fix-grade-mixed-mode/sources-audit.md",
+        "href": "MainView.java:204",
+        "reason": "源码定位未冻结 / 未核验：未声明 source_snapshot，不作为已验证依赖。"
+      },
+      {
+        "source": "sdlc/specs/features/question-generation/_index.md",
+        "href": "QuestionGenerator.java:1394",
+        "reason": "源码定位未冻结 / 未核验：未声明 source_snapshot，不作为已验证依赖。"
+      },
+      {
+        "source": "sdlc/backlog/fix-grade-mixed-mode/_index.md",
+        "href": "MainView.java:204",
+        "reason": "源码定位未冻结 / 未核验：未声明 source_snapshot，不作为已验证依赖。"
+      },
+      {
+        "source": "sdlc/backlog/fix-grade-mixed-mode/_index.md",
+        "href": "QuestionGenerator.java:60",
+        "reason": "源码定位未冻结 / 未核验：未声明 source_snapshot，不作为已验证依赖。"
+      }
+    ],
+    "projection": {
+      "frozen": [
+        "body (except validated receipt outputs)",
+        "frontmatter.artifacts.design_digest.path",
+        "frontmatter.artifacts.design_digest.role",
+        "frontmatter.artifacts.gate_questions_g2.path",
+        "frontmatter.artifacts.gate_questions_g2.role",
+        "frontmatter.artifacts.gate_review_g2.path",
+        "frontmatter.artifacts.gate_review_g2.role",
+        "frontmatter.artifacts.ops_checklist.path",
+        "frontmatter.artifacts.ops_checklist.role",
+        "frontmatter.artifacts.scope.path",
+        "frontmatter.artifacts.scope.role",
+        "frontmatter.artifacts.sources_audit.path",
+        "frontmatter.artifacts.sources_audit.role",
+        "frontmatter.artifacts.ui_proposal.path",
+        "frontmatter.artifacts.ui_proposal.role",
+        "frontmatter.backlog_slug",
+        "frontmatter.blockers",
+        "frontmatter.created_at",
+        "frontmatter.delivery_id",
+        "frontmatter.feature_branch",
+        "frontmatter.feature_type",
+        "frontmatter.features.0",
+        "frontmatter.features.1",
+        "frontmatter.features.2",
+        "frontmatter.features_affected.0",
+        "frontmatter.features_affected.1",
+        "frontmatter.features_affected.2",
+        "frontmatter.gates.g1.decided_at",
+        "frontmatter.gates.g1.status",
+        "frontmatter.gates.g2.review_doc",
+        "frontmatter.ledger_generation",
+        "frontmatter.lifecycle",
+        "frontmatter.phases.define",
+        "frontmatter.phases.deliver",
+        "frontmatter.phases.design",
+        "frontmatter.phases.implement",
+        "frontmatter.phases.verify",
+        "frontmatter.quality_checkpoint.by_gate.g2.contract_ref",
+        "frontmatter.quality_checkpoint.by_gate.g2.node_closure.evaluation_provenance.fallback",
+        "frontmatter.quality_checkpoint.by_gate.g2.node_closure.evaluation_provenance.reviewer_mode",
+        "frontmatter.quality_checkpoint.by_gate.g2.node_closure.evaluation_provenance.runtime",
+        "frontmatter.quality_checkpoint.by_gate.g2.node_closure.evidence.behavioral",
+        "frontmatter.quality_checkpoint.by_gate.g2.node_closure.evidence.mechanical",
+        "frontmatter.quality_checkpoint.by_gate.g2.node_closure.evidence.semantic",
+        "frontmatter.quality_checkpoint.by_gate.g2.node_closure.round",
+        "frontmatter.quality_checkpoint.by_gate.g2.node_closure.state",
+        "frontmatter.quality_checkpoint.by_gate.g2.node_closure.subject_fingerprint",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.dependencies.0.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.dependencies.0.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.dependencies.1.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.dependencies.1.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.evaluation_provenance.fallback",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.evaluation_provenance.reviewer_mode",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.evaluation_provenance.runtime",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.fingerprint_version",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.loop_control.consecutive_no_progress",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.loop_control.prev_digest.count",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.loop_control.prev_digest.max_severity",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.loop_control.root_cause_studied",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.loop_control.round",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.operation",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.source_ref.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.source_ref.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.state",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.subject_fingerprint",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.decision",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.0.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.0.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.0.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.1.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.1.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.1.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.2.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.2.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.2.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.3.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.3.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.3.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.4.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.4.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.4.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.5.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.5.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.5.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signals.0",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.unit_id",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.dependencies.0.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.dependencies.0.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.dependencies.1.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.dependencies.1.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.evaluation_provenance.fallback",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.evaluation_provenance.reviewer_mode",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.evaluation_provenance.runtime",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.fingerprint_version",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.loop_control.consecutive_no_progress",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.loop_control.prev_digest.count",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.loop_control.prev_digest.max_severity",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.loop_control.root_cause_studied",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.loop_control.round",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.operation",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.source_ref.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.source_ref.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.state",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.subject_fingerprint",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.decision",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.0.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.0.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.0.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.1.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.1.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.1.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.2.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.2.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.2.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.3.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.3.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.3.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.4.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.4.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.4.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.5.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.5.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.5.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signals.0",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.unit_id",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.dependencies.0.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.dependencies.0.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.dependencies.1.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.dependencies.1.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.evaluation_provenance.fallback",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.evaluation_provenance.reviewer_mode",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.evaluation_provenance.runtime",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.fingerprint_version",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.loop_control.consecutive_no_progress",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.loop_control.prev_digest.count",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.loop_control.prev_digest.max_severity",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.loop_control.root_cause_studied",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.loop_control.round",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.operation",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.source_ref.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.source_ref.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.state",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.subject_fingerprint",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.decision",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.0.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.0.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.0.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.1.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.1.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.1.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.2.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.2.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.2.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.3.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.3.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.3.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.4.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.4.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.4.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.5.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.5.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.5.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signals.0",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.unit_id",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.dependencies.0.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.dependencies.0.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.dependencies.1.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.dependencies.1.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.dependencies.2.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.dependencies.2.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.dependencies.3.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.dependencies.3.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.dependencies.4.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.dependencies.4.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.dependencies.5.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.dependencies.5.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.dependencies.6.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.dependencies.6.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.evaluation_provenance.fallback",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.evaluation_provenance.reviewer_mode",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.evaluation_provenance.runtime",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.fingerprint_version",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.loop_control.consecutive_no_progress",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.loop_control.prev_digest.count",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.loop_control.prev_digest.max_severity",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.loop_control.root_cause_studied",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.loop_control.round",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.operation",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.source_ref.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.source_ref.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.state",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.subject_fingerprint",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.decision",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.0.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.0.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.0.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.1.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.1.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.1.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.2.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.2.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.2.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.3.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.3.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.3.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.4.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.4.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.4.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.5.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.5.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.5.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signals.0",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.unit_id",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.dependencies.0.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.dependencies.0.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.dependencies.1.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.dependencies.1.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.dependencies.2.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.dependencies.2.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.dependencies.3.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.dependencies.3.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.evaluation_provenance.fallback",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.evaluation_provenance.reviewer_mode",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.evaluation_provenance.runtime",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.fingerprint_version",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.loop_control.consecutive_no_progress",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.loop_control.prev_digest.count",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.loop_control.prev_digest.max_severity",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.loop_control.root_cause_studied",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.loop_control.round",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.operation",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.source_ref.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.source_ref.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.state",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.subject_fingerprint",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.decision",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.0.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.0.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.0.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.1.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.1.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.1.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.2.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.2.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.2.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.3.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.3.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.3.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.4.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.4.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.4.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.5.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.5.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.5.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signals.0",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.unit_id",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.dependencies.0.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.dependencies.0.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.dependencies.1.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.dependencies.1.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.dependencies.2.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.dependencies.2.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.dependencies.3.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.dependencies.3.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.dependencies.4.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.dependencies.4.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.dependencies.5.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.dependencies.5.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.evaluation_provenance.fallback",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.evaluation_provenance.reviewer_mode",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.evaluation_provenance.runtime",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.fingerprint_version",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.loop_control.consecutive_no_progress",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.loop_control.prev_digest.count",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.loop_control.prev_digest.max_severity",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.loop_control.root_cause_studied",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.loop_control.round",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.operation",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.source_ref.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.source_ref.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.state",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.subject_fingerprint",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.decision",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.0.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.0.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.0.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.1.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.1.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.1.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.2.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.2.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.2.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.3.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.3.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.3.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.4.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.4.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.4.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.5.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.5.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.5.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signals.0",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.unit_id",
+        "frontmatter.quality_checkpoint.pending.0.action",
+        "frontmatter.quality_checkpoint.pending.0.blocking",
+        "frontmatter.quality_checkpoint.pending.0.id",
+        "frontmatter.quality_checkpoint.pending.0.owner",
+        "frontmatter.quality_checkpoint.pending.0.pointer",
+        "frontmatter.quality_checkpoint.pending.0.raised_at_gate",
+        "frontmatter.quality_checkpoint.pending.0.settlements",
+        "frontmatter.quality_checkpoint.schema_version",
+        "frontmatter.release_branch",
+        "frontmatter.schema_version",
+        "frontmatter.updated_at"
+      ],
+      "excluded": [
+        "gates.g2.status",
+        "gates.g3.status",
+        "gates.g4.status",
+        "gates.g5.status"
+      ]
+    },
+    "questionHash": "33202916fe7842a9b40e37c404071118726acf12f8489db15cd95e1da17be4eb",
+    "diffInputs": [
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/design-digest.md",
+        "mode": "100644",
+        "oid": "3a320bc1a617be649c2213d7f25dd42ed242e9ca"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/ops-checklist.md",
+        "mode": "100644",
+        "oid": "4f6d21ad70e1183c66ce85b03c884b46c77a9089"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/scope.md",
+        "mode": "100644",
+        "oid": "26b83b25b5e0926369235840bb2c2b3085c62f87"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/sources-audit.md",
+        "mode": "100644",
+        "oid": "025d72a37e44a4bb7999a0241ecdb19b038be40b"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/ui/pc-count-input.proposal.html",
+        "mode": "100644",
+        "oid": "c39a9a57c0a4e36a0030e1ccf9a2c569007d0024"
+      },
+      {
+        "path": "sdlc/specs/architecture/business.md",
+        "mode": "100644",
+        "oid": "90587afcf89d0e00c16b7157e682b60ea5ec52d7"
+      },
+      {
+        "path": "sdlc/specs/concepts/paper.md",
+        "mode": "100644",
+        "oid": "740c8aa5ccd500b245bed3968bf01a1f97e8e22a"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin",
+        "mode": "100644",
+        "oid": "3b7f13e627ff4d63eb6cc2e2de22f54b470e4060"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/ui/scene-registry.md",
+        "mode": "100644",
+        "oid": "629bc02bb42d5abaca07d16e5cfe76fc94b4898c"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/ui/views/pc-count-input.md",
+        "mode": "100644",
+        "oid": "c9b32e4b17594d64d68eed86f58f12f8acac4505"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/ui/views/pc-count-input.prototype.html",
+        "mode": "100644",
+        "oid": "32c1d34a3e05acc1278cf6a3d4ec0af4be113754"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/ui/views/pc-home.md",
+        "mode": "100644",
+        "oid": "c64aee074f37b6ed62457a8eecc031f8498801b3"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/ui/views/pc-result.md",
+        "mode": "100644",
+        "oid": "6bb9caed6f33e725c6eac0aaaa77bb23ed3f6135"
+      },
+      {
+        "path": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+        "mode": "100644",
+        "oid": "02d83fda9268c6c7a110a84a3d72aee4a6bea980"
+      },
+      {
+        "path": "sdlc/specs/features/paper-export/contracts.md",
+        "mode": "100644",
+        "oid": "518bb24d3112273a49dc2f50604cf32a4eba4ff6"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/behaviors/grade-mixed-quiz.gherkin",
+        "mode": "100644",
+        "oid": "9b0aa52e34618b02b5a6d38e9598017aabc7fcb1"
+      }
+    ],
+    "itemReview": {
+      "version": 1,
+      "base": "d6330a5c3cb2acd100006f614b1e08452e54d0dd",
+      "windowBase": "d6330a5c3cb2acd100006f614b1e08452e54d0dd",
+      "items": [
+        {
+          "key": "e74040d53ade4cd4daf41c8f9cece2846dc925214203424010dc651adacfa23e",
+          "path": "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin",
+          "change": "added",
+          "inWindow": true,
+          "type": "Scenario",
+          "background": "",
+          "id": "SC-50",
+          "numbered": true,
+          "title": "点击年级综合按钮进入综合模式输入页",
+          "rule": "用户进入、查看并关闭「年级综合」模式",
+          "tags": [
+            "@happy-path"
+          ],
+          "coversRaw": [
+            "Human 在 G2 前对话确认纳入的入口行为，stories 的 AC 未逐条写出"
+          ],
+          "steps": 3,
+          "line": 12,
+          "parseIssues": [],
+          "covers": [],
+          "coversIds": [],
+          "coversDeclared": true,
+          "coversUnrecognized": [
+            "Human 在 G2 前对话确认纳入的入口行为，stories 的 AC 未逐条写出"
+          ],
+          "text": "      Given 用户位于首页\n      When 用户点击某年级的「年级综合」按钮\n      Then 进入该年级的综合模式参数输入页"
+        },
+        {
+          "key": "f46afd2539ac7af2d1ba1d08310ed5c9408b7f5db21a481c6ee90f8367b56622",
+          "path": "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin",
+          "change": "added",
+          "inWindow": true,
+          "type": "Scenario",
+          "background": "",
+          "id": "SC-51",
+          "numbered": true,
+          "title": "综合模式输入页标签显示 X年级综合 且不显示具体题型名",
+          "rule": "用户进入、查看并关闭「年级综合」模式",
+          "tags": [],
+          "coversRaw": [
+            "US-02 AC-1"
+          ],
+          "steps": 4,
+          "line": 18,
+          "parseIssues": [],
+          "covers": [
+            "US-02 AC-1"
+          ],
+          "coversIds": [],
+          "coversDeclared": true,
+          "coversUnrecognized": [],
+          "text": "      Given 用户位于 \"七年级\" 的综合模式输入页\n      When 用户查看已选摘要\n      Then 年级标签显示 \"七年级综合\"\n      And 摘要不显示具体题型名"
+        },
+        {
+          "key": "623a8de484d1567b40b1fca0e81d1cba3700a14109ee66eb4094fe8e90418d21",
+          "path": "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin",
+          "change": "added",
+          "inWindow": true,
+          "type": "Scenario",
+          "background": "",
+          "id": "SC-52",
+          "numbered": true,
+          "title": "综合模式结果页标签显示 X年级综合 且不显示具体题型名",
+          "rule": "用户进入、查看并关闭「年级综合」模式",
+          "tags": [],
+          "coversRaw": [
+            "US-02 AC-2"
+          ],
+          "steps": 4,
+          "line": 25,
+          "parseIssues": [],
+          "covers": [
+            "US-02 AC-2"
+          ],
+          "coversIds": [],
+          "coversDeclared": true,
+          "coversUnrecognized": [],
+          "text": "      Given 用户已按 \"七年级\" 综合模式完成一次生成\n      When 用户查看结果页摘要\n      Then 年级标签显示 \"七年级综合\"\n      And 摘要不显示具体题型名"
+        },
+        {
+          "key": "dd1295f6b0694423116c1b0ce2bef92dd2f91f0d4a3566e84d7ea3bf67433630",
+          "path": "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin",
+          "change": "added",
+          "inWindow": true,
+          "type": "Scenario",
+          "background": "",
+          "id": "SC-53",
+          "numbered": true,
+          "title": "综合模式界面提供关闭开关并恢复单学期选择状态",
+          "rule": "用户进入、查看并关闭「年级综合」模式",
+          "tags": [],
+          "coversRaw": [
+            "US-03 AC-1, US-03 AC-2"
+          ],
+          "steps": 4,
+          "line": 32,
+          "parseIssues": [],
+          "covers": [
+            "US-03 AC-1",
+            "US-03 AC-2"
+          ],
+          "coversIds": [],
+          "coversDeclared": true,
+          "coversUnrecognized": [],
+          "text": "      Given 用户处于 \"七年级\" 综合模式\n      When 用户点击「关闭年级综合」开关\n      Then 退出综合模式并返回学期选择页\n      And 界面恢复原有的单学期与单题型选择状态"
+        },
+        {
+          "key": "480c7497299b380183a909e01f2638a4ec52aeeb694446317ea147fd499bd338",
+          "path": "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin",
+          "change": "added",
+          "inWindow": true,
+          "type": "Scenario",
+          "background": "",
+          "id": "SC-54",
+          "numbered": true,
+          "title": "关闭综合模式后恢复单学期单题型选择与出题",
+          "rule": "用户进入、查看并关闭「年级综合」模式",
+          "tags": [],
+          "coversRaw": [
+            "US-03 AC-3"
+          ],
+          "steps": 4,
+          "line": 39,
+          "parseIssues": [],
+          "covers": [
+            "US-03 AC-3"
+          ],
+          "coversIds": [],
+          "coversDeclared": true,
+          "coversUnrecognized": [],
+          "text": "      Given 用户此前开启了年级综合模式并已关闭\n      When 用户重新选择学期 \"三年级上册\" 与题型 \"整十整百数乘一位数\" 并生成\n      Then 出题按所选单学期单题型生成\n      And 界面标签恢复显示 \"三年级第一学期\" 与所选题型名"
+        },
+        {
+          "key": "3fa2bbb1c36fcff8cd88766351fa28cdf15c7ebfef1c3e154ad2cf00eaf209d2",
+          "path": "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin",
+          "change": "added",
+          "inWindow": true,
+          "type": "Scenario",
+          "background": "",
+          "id": "SC-55",
+          "numbered": true,
+          "title": "单学期模式界面标签保持不变",
+          "rule": "用户进入、查看并关闭「年级综合」模式",
+          "tags": [],
+          "coversRaw": [
+            "US-02 AC-3"
+          ],
+          "steps": 4,
+          "line": 46,
+          "parseIssues": [],
+          "covers": [
+            "US-02 AC-3"
+          ],
+          "coversIds": [],
+          "coversDeclared": true,
+          "coversUnrecognized": [],
+          "text": "      Given 用户选择了学期 \"三年级上册\" 的题型 \"整十整百数乘一位数\"\n      When 用户查看输入页与结果页的已选摘要\n      Then 年级标签显示 \"三年级第一学期\"\n      And 题型标签显示 \"整十整百数乘一位数\""
+        },
+        {
+          "key": "bd4cbac486f43ff32b8a60b09c58831ae1b2e4f1d67eeba19f6e2d238e8c815e",
+          "path": "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin",
+          "change": "added",
+          "inWindow": true,
+          "type": "Scenario",
+          "background": "",
+          "id": "SC-56",
+          "numbered": true,
+          "title": "综合模式下点击返回或按 ESC 返回首页并关闭综合模式",
+          "rule": "用户进入、查看并关闭「年级综合」模式",
+          "tags": [],
+          "coversRaw": [
+            "Human 在 G2 前对话确认纳入的返回行为，stories 的 AC 未逐条写出"
+          ],
+          "steps": 5,
+          "line": 53,
+          "parseIssues": [],
+          "covers": [],
+          "coversIds": [],
+          "coversDeclared": true,
+          "coversUnrecognized": [
+            "Human 在 G2 前对话确认纳入的返回行为，stories 的 AC 未逐条写出"
+          ],
+          "text": "      Given 用户处于 \"七年级\" 综合模式的输入页\n      When 用户点击「返 回」按钮或按 ESC 键\n      Then 返回首页\n      And 综合模式已关闭\n      And 此后用户选择学期与题型进入输入页，年级标签显示所选学期名并显示所选题型名"
+        },
+        {
+          "key": "67e194ae0fbbb4b06b88c34853d28be8e96406a91209cdf7787c2c18e47bb533",
+          "path": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+          "change": "added",
+          "inWindow": true,
+          "type": "Scenario",
+          "background": "",
+          "id": "SC-23",
+          "numbered": true,
+          "title": "勾选「同时导出答案」时一并生成试卷与答案 DOCX",
+          "rule": "导出试卷时支持按年级命名并可选同时导出答案文档",
+          "tags": [
+            "@happy-path"
+          ],
+          "coversRaw": [
+            "US-01 AC-4"
+          ],
+          "steps": 6,
+          "line": 7,
+          "parseIssues": [],
+          "covers": [
+            "US-01 AC-4"
+          ],
+          "coversIds": [],
+          "coversDeclared": true,
+          "coversUnrecognized": [],
+          "text": "      Given 用户在桌面界面选择了学期/年级 \"三年级上册\"\n      And 用户勾选了「同时导出答案」复选框\n      When 用户执行导出试卷操作\n      Then 导出目录下生成 \"三年级上册_口算题.docx\"\n      And 同一导出目录下生成 \"三年级上册_答案.docx\"\n      And 答案文档沿用深红色 B22222 答案文字与无学生信息栏排版"
+        },
+        {
+          "key": "b065c37bc62e5a96226f63801f561fbd4a18f0f6ee87af7780d27dae2615c4b8",
+          "path": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+          "change": "added",
+          "inWindow": true,
+          "type": "Scenario",
+          "background": "",
+          "id": "SC-24",
+          "numbered": true,
+          "title": "未勾选「同时导出答案」时仅生成试卷 DOCX",
+          "rule": "导出试卷时支持按年级命名并可选同时导出答案文档",
+          "tags": [],
+          "coversRaw": [
+            "US-01 AC-4"
+          ],
+          "steps": 5,
+          "line": 16,
+          "parseIssues": [],
+          "covers": [
+            "US-01 AC-4"
+          ],
+          "coversIds": [],
+          "coversDeclared": true,
+          "coversUnrecognized": [],
+          "text": "      Given 用户在桌面界面选择了学期/年级 \"三年级上册\"\n      And 用户未勾选「同时导出答案」复选框\n      When 用户执行导出试卷操作\n      Then 导出目录下仅生成 \"三年级上册_口算题.docx\"\n      And 不生成 \"三年级上册_答案.docx\""
+        },
+        {
+          "key": "6292f4b6194e7c529e74881e75358ff39c5e4765c8a57cc31a400df02ceb90f8",
+          "path": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+          "change": "added",
+          "inWindow": true,
+          "type": "Scenario",
+          "background": "",
+          "id": "SC-25",
+          "numbered": true,
+          "title": "综合模式导出文件名为「X年级综合_口算题.docx」",
+          "rule": "导出试卷时支持按年级命名并可选同时导出答案文档",
+          "tags": [
+            "@happy-path"
+          ],
+          "coversRaw": [
+            "US-01 AC-1"
+          ],
+          "steps": 3,
+          "line": 25,
+          "parseIssues": [],
+          "covers": [
+            "US-01 AC-1"
+          ],
+          "coversIds": [],
+          "coversDeclared": true,
+          "coversUnrecognized": [],
+          "text": "      Given 用户在桌面界面选择了 \"七年级\" 的「年级综合」模式\n      When 用户执行导出试卷操作\n      Then 导出目录下生成 \"七年级综合_口算题.docx\""
+        },
+        {
+          "key": "9bdc52e665bdcc65d789b7a64c8f2e6afb6b51c322bd93ec43e4948041e366ae",
+          "path": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+          "change": "added",
+          "inWindow": true,
+          "type": "Scenario",
+          "background": "",
+          "id": "SC-26",
+          "numbered": true,
+          "title": "综合模式文档主标题与副标题如实标注综合",
+          "rule": "导出试卷时支持按年级命名并可选同时导出答案文档",
+          "tags": [],
+          "coversRaw": [
+            "US-01 AC-2"
+          ],
+          "steps": 5,
+          "line": 31,
+          "parseIssues": [],
+          "covers": [
+            "US-01 AC-2"
+          ],
+          "coversIds": [],
+          "coversDeclared": true,
+          "coversUnrecognized": [],
+          "text": "      Given 用户在桌面界面选择了 \"七年级\" 的「年级综合」模式\n      When 用户执行导出试卷操作\n      Then 试卷文档主标题为 \"七年级综合口算题\"\n      And 试卷文档副标题为 \"全册综合\"\n      And 多页导出时副标题追加「（第 X 页 / 共 N 页）」"
+        },
+        {
+          "key": "6bfb7ed18eb4f31c4621358d91f1a018116556bc8a6d03386c2e667dc25e4585",
+          "path": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+          "change": "added",
+          "inWindow": true,
+          "type": "Scenario",
+          "background": "",
+          "id": "SC-27",
+          "numbered": true,
+          "title": "综合模式勾选同时导出答案生成配套答案文档",
+          "rule": "导出试卷时支持按年级命名并可选同时导出答案文档",
+          "tags": [],
+          "coversRaw": [
+            "US-01 AC-3"
+          ],
+          "steps": 8,
+          "line": 39,
+          "parseIssues": [],
+          "covers": [
+            "US-01 AC-3"
+          ],
+          "coversIds": [],
+          "coversDeclared": true,
+          "coversUnrecognized": [],
+          "text": "      Given 用户在桌面界面选择了 \"七年级\" 的「年级综合」模式\n      And 用户勾选了「同时导出答案」复选框\n      When 用户执行导出试卷操作\n      Then 导出目录下生成 \"七年级综合_口算题.docx\"\n      And 同一导出目录下生成 \"七年级综合_答案.docx\"\n      And 答案文档主标题为 \"七年级综合口算题答案\"\n      And 答案文档副标题为 \"全册综合\"\n      And 答案文档多页导出时副标题追加「（第 X 页 / 共 N 页）」"
+        },
+        {
+          "key": "3ec453c19e2f01fa44b1ceb63a4d462095229e0d064853a5c4ea53101d600f93",
+          "path": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+          "change": "added",
+          "inWindow": true,
+          "type": "Scenario",
+          "background": "",
+          "id": "SC-28",
+          "numbered": true,
+          "title": "单学期模式命名与文档标题保持不变",
+          "rule": "导出试卷时支持按年级命名并可选同时导出答案文档",
+          "tags": [],
+          "coversRaw": [
+            "US-01 AC-4"
+          ],
+          "steps": 5,
+          "line": 50,
+          "parseIssues": [],
+          "covers": [
+            "US-01 AC-4"
+          ],
+          "coversIds": [],
+          "coversDeclared": true,
+          "coversUnrecognized": [],
+          "text": "      Given 用户在桌面界面选择了学期 \"三年级上册\" 的题型 \"整十整百数乘一位数\"\n      When 用户执行导出试卷操作\n      Then 导出目录下生成 \"三年级上册_口算题.docx\"\n      And 试卷文档主标题为 \"三年级第一学期口算题\"\n      And 试卷文档副标题为 \"整十整百数乘一位数\""
+        },
+        {
+          "key": "94c4944127a1c28f2885538e1306f430ff0db782848818797c69315e5e5fc115",
+          "path": "sdlc/specs/features/question-generation/behaviors/grade-mixed-quiz.gherkin",
+          "change": "added",
+          "inWindow": true,
+          "type": "Scenario",
+          "background": "",
+          "id": "SC-63",
+          "numbered": true,
+          "title": "启用「年级综合」模式生成全年级综合题目",
+          "rule": "启用「年级综合」模式时合并该年级上下册全部题型随机抽题",
+          "tags": [
+            "@happy-path"
+          ],
+          "coversRaw": [
+            "既有综合出题行为，本交付不改动，作为关闭综合模式后的对照"
+          ],
+          "steps": 6,
+          "line": 7,
+          "parseIssues": [],
+          "covers": [],
+          "coversIds": [],
+          "coversDeclared": true,
+          "coversUnrecognized": [
+            "既有综合出题行为，本交付不改动，作为关闭综合模式后的对照"
+          ],
+          "text": "      Given 用户位于首页\n      And 用户点击 \"三年级\" 的「年级综合」按钮\n      When 用户生成指定题量（如 60 题）的题目\n      Then 系统合并 \"三年级上册\" 与 \"三年级下册\" 的全部题型池\n      And 从合并后的题型池中随机抽取并生成 60 道有效题目\n      And 每道题目均包含合法算式与答案，符合数学上标规范"
+        },
+        {
+          "key": "b87106d148148579e45b64dec64faa3fa684fe1c4bf80bbda2a5ee2d70c4d909",
+          "path": "sdlc/specs/features/question-generation/behaviors/grade-mixed-quiz.gherkin",
+          "change": "added",
+          "inWindow": true,
+          "type": "Scenario",
+          "background": "",
+          "id": "SC-64",
+          "numbered": true,
+          "title": "关闭「年级综合」模式恢复单学期单题型出题",
+          "rule": "启用「年级综合」模式时合并该年级上下册全部题型随机抽题",
+          "tags": [],
+          "coversRaw": [
+            "US-03 AC-2, US-03 AC-3"
+          ],
+          "steps": 4,
+          "line": 16,
+          "parseIssues": [],
+          "covers": [
+            "US-03 AC-2",
+            "US-03 AC-3"
+          ],
+          "coversIds": [],
+          "coversDeclared": true,
+          "coversUnrecognized": [],
+          "text": "      Given 用户此前通过「年级综合」按钮进入了综合模式\n      When 用户点击「关闭年级综合」开关\n      Then 界面恢复原有的单学期与单题型选择状态\n      And 此后用户重新选定学期与题型并生成时，题目仅来自所选学期的所选题型，不含年级综合题型池中的其他题型"
+        },
+        {
+          "type": "Scenario",
+          "background": "",
+          "id": null,
+          "numbered": false,
+          "title": "勾选「同时导出答案」时一并生成试卷与答案 DOCX",
+          "rule": "导出试卷时支持按年级命名并可选同时导出答案文档",
+          "tags": [
+            "@happy-path"
+          ],
+          "coversRaw": [],
+          "steps": 6,
+          "line": 6,
+          "parseIssues": [],
+          "covers": [],
+          "coversIds": [],
+          "coversDeclared": false,
+          "coversUnrecognized": [],
+          "text": "      Given 用户在桌面界面选择了学期/年级 \"三年级上册\"\n      And 用户勾选了「同时导出答案」复选框\n      When 用户执行导出试卷操作\n      Then 导出目录下生成 \"三年级上册_口算题.docx\"\n      And 同一导出目录下生成 \"三年级上册_答案.docx\"\n      And 答案文档沿用深红色 B22222 答案文字与无学生信息栏排版",
+          "path": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+          "change": "removed",
+          "inWindow": true,
+          "key": "3c3d4b89ae170707d02537748c24fc1d9a8a21cf147d9574399db2150be99a59"
+        },
+        {
+          "type": "Scenario",
+          "background": "",
+          "id": null,
+          "numbered": false,
+          "title": "未勾选「同时导出答案」时仅生成试卷 DOCX",
+          "rule": "导出试卷时支持按年级命名并可选同时导出答案文档",
+          "tags": [],
+          "coversRaw": [],
+          "steps": 5,
+          "line": 14,
+          "parseIssues": [],
+          "covers": [],
+          "coversIds": [],
+          "coversDeclared": false,
+          "coversUnrecognized": [],
+          "text": "      Given 用户在桌面界面选择了学期/年级 \"三年级上册\"\n      And 用户未勾选「同时导出答案」复选框\n      When 用户执行导出试卷操作\n      Then 导出目录下仅生成 \"三年级上册_口算题.docx\"\n      And 不生成 \"三年级上册_答案.docx\"",
+          "path": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+          "change": "removed",
+          "inWindow": true,
+          "key": "cd0647c28ed1eae84c6a3283c02aea0ed3b265f7538fb74e5bca00dc45b1b4b8"
+        },
+        {
+          "type": "Scenario",
+          "background": "",
+          "id": null,
+          "numbered": false,
+          "title": "启用「年级综合」模式生成全年级综合题目",
+          "rule": "启用「年级综合」模式时合并该年级上下册全部题型随机抽题",
+          "tags": [
+            "@happy-path"
+          ],
+          "coversRaw": [],
+          "steps": 6,
+          "line": 6,
+          "parseIssues": [],
+          "covers": [],
+          "coversIds": [],
+          "coversDeclared": false,
+          "coversUnrecognized": [],
+          "text": "      Given 用户在桌面界面选择了 \"三年级\" 对应的学期\n      And 用户在学期选择区开启了「年级综合」模式切换按钮\n      When 用户生成指定题量（如 60 题）的题目\n      Then 系统合并 \"三年级上册\" 与 \"三年级下册\" 的全部题型池\n      And 从合并后的题型池中随机抽取并生成 60 道有效题目\n      And 每道题目均包含合法算式与答案，符合数学上标规范",
+          "path": "sdlc/specs/features/question-generation/behaviors/grade-mixed-quiz.gherkin",
+          "change": "removed",
+          "inWindow": true,
+          "key": "234b1790b7af754662df8e7e5293877c2fa6b8fc8145ba29e28a6ee1eff7b27e"
+        },
+        {
+          "type": "Scenario",
+          "background": "",
+          "id": null,
+          "numbered": false,
+          "title": "关闭「年级综合」模式恢复单学期单题型出题",
+          "rule": "启用「年级综合」模式时合并该年级上下册全部题型随机抽题",
+          "tags": [],
+          "coversRaw": [],
+          "steps": 4,
+          "line": 14,
+          "parseIssues": [],
+          "covers": [],
+          "coversIds": [],
+          "coversDeclared": false,
+          "coversUnrecognized": [],
+          "text": "      Given 用户此前开启了「年级综合」模式\n      When 用户关闭「年级综合」模式切换按钮\n      Then 界面恢复原有的单学期与单题型选择状态\n      And 出题逻辑恢复为按所选单学期单题型生成",
+          "path": "sdlc/specs/features/question-generation/behaviors/grade-mixed-quiz.gherkin",
+          "change": "removed",
+          "inWindow": true,
+          "key": "06f53ae895722b96d949902e4fd026d7fa7e3390a9786a5e1b074d897933b197"
+        }
+      ],
+      "decisions": [],
+      "unchangedCount": 133,
+      "issues": [],
+      "warnings": [
+        "sdlc/specs/features/desktop-ui/behaviors/app-startup.gherkin:10：BH-43 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/app-startup.gherkin:16：BH-44 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/app-startup.gherkin:22：BH-45 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/app-startup.gherkin:27：BH-46 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/app-startup.gherkin:33：BH-47 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/generate-result-page.gherkin:10：BH-21 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/generate-result-page.gherkin:16：BH-22 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/generate-result-page.gherkin:21：BH-23 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/generate-result-page.gherkin:27：BH-24 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/generate-result-page.gherkin:44：SC-48 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/generate-result-page.gherkin:50：SC-49 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/generate-result-page.gherkin:55：BH-27 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/generate-result-page.gherkin:60：BH-28 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/generate-result-page.gherkin:65：BH-29 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/input-count-pages-and-dir.gherkin:10：BH-09 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/input-count-pages-and-dir.gherkin:15：BH-10 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/input-count-pages-and-dir.gherkin:20：BH-11 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/input-count-pages-and-dir.gherkin:54：BH-16 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/input-count-pages-and-dir.gherkin:65：BH-18 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/input-count-pages-and-dir.gherkin:76：BH-20 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/output-directory-preference.gherkin:34：BH-42 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/preview-questions.gherkin:10：BH-30 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/preview-questions.gherkin:21：BH-32 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/preview-questions.gherkin:50：BH-37 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/select-grade-term.gherkin:10：BH-01 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/select-grade-term.gherkin:16：BH-02 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/select-grade-term.gherkin:21：BH-03 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/select-grade-term.gherkin:26：BH-04 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/select-question-type.gherkin:10：BH-05 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/select-question-type.gherkin:15：BH-06 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/desktop-ui/behaviors/select-question-type.gherkin:20：BH-07 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/paper-export/behaviors/docx-layout-and-pagination.gherkin:53：BH-14 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/paper-export/behaviors/docx-layout-and-pagination.gherkin:58：BH-15 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/paper-export/behaviors/export-paper-docx.gherkin:10：BH-01 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/paper-export/behaviors/export-paper-docx.gherkin:16：BH-02 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/paper-export/behaviors/export-paper-docx.gherkin:34：BH-05 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/paper-export/behaviors/export-paper-docx.gherkin:40：BH-06 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/paper-export/behaviors/export-paper-docx.gherkin:45：SC-22 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/question-generation/behaviors/generate-question-by-type.gherkin:10：BH-08 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/question-generation/behaviors/generate-question-by-type.gherkin:16：BH-09 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/question-generation/behaviors/generate-question-by-type.gherkin:21：BH-10 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/question-generation/behaviors/generate-question-by-type.gherkin:27：BH-11 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/question-generation/behaviors/generate-question-by-type.gherkin:32：BH-12 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/question-generation/behaviors/generate-question-by-type.gherkin:37：BH-13 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/question-generation/behaviors/generate-question-by-type.gherkin:43：BH-14 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/question-generation/behaviors/generate-question-by-type.gherkin:48：BH-15 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/question-generation/behaviors/generate-question-by-type.gherkin:54：BH-16 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/question-generation/behaviors/grade-term-catalog.gherkin:10：BH-01 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/question-generation/behaviors/grade-term-catalog.gherkin:16：BH-02 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/question-generation/behaviors/grade-term-catalog.gherkin:21：BH-03 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/question-generation/behaviors/grade-term-catalog.gherkin:27：BH-04 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/question-generation/behaviors/grade-term-catalog.gherkin:32：BH-05 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/question-generation/behaviors/grade-term-catalog.gherkin:38：BH-06 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/question-generation/behaviors/grade-term-catalog.gherkin:43：BH-07 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/question-generation/behaviors/junior-high-random-variants.gherkin:40：SC-60 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/question-generation/behaviors/junior-high-random-variants.gherkin:45：SC-61 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/question-generation/behaviors/junior-high-random-variants.gherkin:50：SC-62 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/question-generation/behaviors/superscript-symbols.gherkin:10：BH-55 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/question-generation/behaviors/superscript-symbols.gherkin:15：BH-56 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/question-generation/behaviors/superscript-symbols.gherkin:20：BH-57 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/question-generation/behaviors/superscript-symbols.gherkin:26：BH-58 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。",
+        "sdlc/specs/features/question-generation/behaviors/superscript-symbols.gherkin:31：BH-59 未声明 covers 对应需求，请 AI 补齐后重新生成审核页。"
+      ],
+      "taskIssues": []
+    },
+    "scenarioChanges": [
+      {
+        "id": "SC-50",
+        "path": "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin",
+        "line": 12,
+        "change": "added"
+      },
+      {
+        "id": "SC-51",
+        "path": "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin",
+        "line": 18,
+        "change": "added"
+      },
+      {
+        "id": "SC-52",
+        "path": "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin",
+        "line": 25,
+        "change": "added"
+      },
+      {
+        "id": "SC-53",
+        "path": "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin",
+        "line": 32,
+        "change": "added"
+      },
+      {
+        "id": "SC-54",
+        "path": "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin",
+        "line": 39,
+        "change": "added"
+      },
+      {
+        "id": "SC-55",
+        "path": "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin",
+        "line": 46,
+        "change": "added"
+      },
+      {
+        "id": "SC-56",
+        "path": "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin",
+        "line": 53,
+        "change": "added"
+      },
+      {
+        "id": "SC-23",
+        "path": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+        "line": 7,
+        "change": "added"
+      },
+      {
+        "id": "SC-24",
+        "path": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+        "line": 16,
+        "change": "added"
+      },
+      {
+        "id": "SC-25",
+        "path": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+        "line": 25,
+        "change": "added"
+      },
+      {
+        "id": "SC-26",
+        "path": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+        "line": 31,
+        "change": "added"
+      },
+      {
+        "id": "SC-27",
+        "path": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+        "line": 39,
+        "change": "added"
+      },
+      {
+        "id": "SC-28",
+        "path": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+        "line": 50,
+        "change": "added"
+      },
+      {
+        "id": "SC-63",
+        "path": "sdlc/specs/features/question-generation/behaviors/grade-mixed-quiz.gherkin",
+        "line": 7,
+        "change": "added"
+      },
+      {
+        "id": "SC-64",
+        "path": "sdlc/specs/features/question-generation/behaviors/grade-mixed-quiz.gherkin",
+        "line": 16,
+        "change": "added"
+      },
+      {
+        "id": null,
+        "path": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+        "line": 6,
+        "change": "removed"
+      },
+      {
+        "id": null,
+        "path": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+        "line": 14,
+        "change": "removed"
+      },
+      {
+        "id": null,
+        "path": "sdlc/specs/features/question-generation/behaviors/grade-mixed-quiz.gherkin",
+        "line": 6,
+        "change": "removed"
+      },
+      {
+        "id": null,
+        "path": "sdlc/specs/features/question-generation/behaviors/grade-mixed-quiz.gherkin",
+        "line": 14,
+        "change": "removed"
+      }
+    ],
+    "reviewId": "9f2c8f9494e6c713e2030c7e4b5518e55e4be87a9cd277e54ae0edf177ffd2a4",
+    "displayHash": "576ddffa6e0ad249aae4a41d1d9d53f091f8ff2638c1224bb5cfa238b9d665f3"
+  },
+  "questions_snapshot": [
+    {
+      "key": "g2_prototype_form",
+      "text": "本项目是 JavaFX 桌面应用，框架自带的界面原型工具要求填写 Vue 页面文件、T 码等 Web 专属字段，这些没法如实填，校验钩子因此留有 1 条「原型元信息缺失」警告（不是错误）。我手画了一份 HTML 示意图（改前 / 改后，红框标出 4 处改动），用来给你看界面改成什么样。示意图要不要作为本次 G2 的界面依据？",
+      "recommend": "接受手画示意图（推荐）：它能让你直观看到标签、文件名和关闭开关的位置，成本已经付过；元信息里的 T 码和页面文件字段对 JavaFX 不适用，硬编会写进不实内容，所以保留警告并在这里明示。代价是这份示意图不会被框架后续的自动校验覆盖。",
+      "multiSelect": false,
+      "options": [
+        {
+          "label": "接受手画示意图，保留元信息警告（推荐）",
+          "description": "你能直接看到改动效果；代价是元信息警告一直留着，后续也没有自动校验兜底。适用于桌面应用这类没有 Web 原型工具链的项目。"
+        },
+        {
+          "label": "不要示意图，只按页面规格文字审",
+          "description": "审核更简单；代价是看不到标签和开关实际放哪，容易在实现后才发现位置不合适。我会删除这两份 HTML，页面规格文字保留。"
+        },
+        {
+          "label": "要求补全元信息",
+          "description": "按框架字段补齐；代价是 T 码、页面文件等字段对 JavaFX 没有真实值，只能编造，不建议。"
+        }
+      ]
+    },
+    {
+      "key": "g2_close_switch_position",
+      "text": "「关闭年级综合」开关放在哪里？示意图里放在左侧信息区、「七年级综合」标签的正下方，仅综合模式显示。",
+      "recommend": "放在标签下方（推荐）：关闭的是「七年级综合」这个状态，放在它旁边一眼能对上；底部按钮区已有「确 定」「返 回」，再放一个会让人分不清「关闭综合」和「返回」。代价是左侧区域稍微变高。",
+      "multiSelect": false,
+      "options": [
+        {
+          "label": "标签正下方（推荐）",
+          "description": "与「七年级综合」状态相邻，意思直观；代价是左侧信息区多一个控件。适用于想让用户明确知道自己处于综合模式。"
+        },
+        {
+          "label": "底部按钮区，与「返 回」并排",
+          "description": "所有操作按钮集中在一排；代价是和「返 回」语义接近，容易误点，且「返 回」现状还会带出下一题的行为问题。"
+        }
+      ]
+    },
+    {
+      "key": "g2_back_button_in_mixed_mode",
+      "text": "综合模式下点「返 回」或按 ESC，现状是跳到上册的题型选择页，而且综合模式标志没有清除，之后随便选一个题型仍会按综合出题，界面标签也对不上。关闭开关做完后，这个按钮应该怎样？",
+      "recommend": "返回首页并同时关闭综合模式（推荐）：综合模式本来就跳过题型选择，回到上册题型页没有意义；与「关闭年级综合」回到学期选择保持一致。代价是需要在行为规格里新增 1 个场景（SC-56），Design 多一个改动点。",
+      "multiSelect": false,
+      "options": [
+        {
+          "label": "返回首页并关闭综合模式（推荐）",
+          "description": "用户不会再看到「综合模式 + 上册题型」的错配状态；代价是新增 1 个行为场景并改「返 回」「ESC」两处。"
+        },
+        {
+          "label": "仍回上册题型选择页，但清除综合模式标志",
+          "description": "改动最小，现有「返 回」跳转不变；代价是用户从综合页退出后会落在一个没选过的上册题型页，体验别扭。"
+        },
+        {
+          "label": "不处理，本次只做关闭开关",
+          "description": "范围最小；代价是「返 回」之后选题型仍按综合出题的缺陷继续存在，并留到下次再修。"
+        }
+      ]
+    },
+    {
+      "key": "gate_decision",
+      "title": "综合模式行为规格是否通过 G2",
+      "blocking": true,
+      "text": "综合模式的行为规格（桌面界面 SC-50 ~ SC-56、导出命名 SC-25 ~ SC-28、综合出题与关闭 SC-63 / SC-64）是否完整、准确，可作为 Design / Implement 与验收的依据？上面三个问题你已拍板，答案已补进规格；独立复核已完成，没有阻断项，只剩几条建议级问题（见审核页「尚未确认的问题」）。",
+      "recommend": "通过（推荐）：US-01 ~ US-03 的每条验收标准都有对应场景，单学期回归也有场景；SC-50、SC-56 是你确认后补入的行为，副标题「全册综合」是本次提出的文案，通过即视为认可。剩余建议级问题都能在 Design 阶段处理，不影响其余行为。",
+      "multiSelect": false,
+      "options": [
+        {
+          "decision": "passed",
+          "label": "通过（推荐）",
+          "description": "确认规格可用并放行 G2；好处是进入 Design，代价是后续在 G4 仍要按实际验证结果复核。"
+        },
+        {
+          "decision": "rejected",
+          "label": "退回修改",
+          "description": "指出需补充或修正的行为；保持 Define 阶段返工，代价是重跑自审与本次 G2 审核。"
+        }
+      ]
+    }
+  ],
+  "answer_snapshot": {
+    "answers": {
+      "g2_prototype_form": "接受手画示意图，保留元信息警告（推荐）",
+      "g2_close_switch_position": "标签正下方（推荐）",
+      "g2_back_button_in_mixed_mode": "返回首页并关闭综合模式（推荐）",
+      "gate_decision": "通过（推荐）"
+    },
+    "freeform": "",
+    "decision": null,
+    "human_review": {
+      "confirmed": true,
+      "objections": []
+    }
+  },
+  "created_at": "2026-12-18T07:54:02.261Z",
+  "answered_by": "terminal",
+  "answered_at": "2026-12-18T07:57:04.670Z",
+  "sha256": "e1db6cbfe0b387088287d09930a979a244bbe87ead4e26171080528543a18faf"
+}

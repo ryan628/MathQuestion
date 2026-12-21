@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>门禁评审索引</title>
+<style>
+body{font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:#f6f7f9;color:#1a1f26;max-width:760px;margin:0 auto;padding:32px 20px;line-height:1.6}
+@media(prefers-color-scheme:dark){body{background:#0e1116;color:#e7ebf0}}
+h1{font-size:22px}.sub{color:#69737f;font-size:13px;margin-bottom:22px}
+a.card{display:block;text-decoration:none;color:inherit;border:1px solid #e0e5ea;border-radius:10px;padding:14px 18px;margin:10px 0;transition:.15s}
+@media(prefers-color-scheme:dark){a.card{border-color:#262d36}}
+a.card:hover{border-color:#0f7a8b;transform:translateX(3px)}
+.gate{font-weight:700;font-size:15px}.gate .g{color:#0f7a8b}.said{color:#69737f;font-size:12.5px;margin-top:4px}
+</style></head><body>
+<h1>门禁评审索引</h1>
+<div class="sub">门禁评审导航入口 · 每卡链接对应 gate-review-{gate}.html（自包含，file:// 双击即看）</div>
+<a class="card" href="gate-review-g2.html"><div class="gate"><span class="g">G2</span> · 正式审核页</div><div class="said">选「年级综合」出题导出的卷子，文件名和标题却写成「七年级上册」加上册第一个题型名，名实不符；而且进了综合模式就退不出来。这次把规格改成如实标注「七年级综合」并加一个关闭开关，请确认这套行为规格可以当作后面设计和验收的依据。</div></a>
+<a class="card" href="gate-review-g3.html"><div class="gate"><span class="g">G3</span> · 正式审核页</div><div class="said">选「年级综合」出题导出，文件名、标题、界面标签现在都写成上册第一个题型，名不副实，还退不出综合模式。设计方案是：给年级加一个「七年级综合」取名方法，导出和文档标题按它命名，界面加关闭开关。按你的要求，界面行为也用自动化测试验证。请确认方案可以开工。</div></a>
+<a class="card" href="gate-review-g4.html"><div class="gate"><span class="g">G4</span> · 门禁评审</div><div class="said">选「年级综合」出题导出，现在文件名、试卷标题、界面标签和预览弹窗都写成「七年级综合」，综合模式也有了「关闭年级综合」开关，返回和 ESC 同样退出综合。本机 54 个自动用例全过、42 条测试用例对账全过。要你确认的是：验证没覆盖的部分你能不能接受，以及「没有 TF 环境」这一条放行说明你是否认可。</div></a>
+<a class="card" href="gate-review-g5.html"><div class="gate"><span class="g">G5</span> · 门禁评审</div><div class="said">这是上线决定。你点头后，我把「年级综合」名实不符的修复合并进主分支并推送；之后需要你自己重新打包 jar 替换旧版。出问题时先换回备份的旧 jar，不丢数据。要你确认两件事：回退办法没演练过你接不接受，以及是否决定上线并合入。</div></a>
+</body></html>

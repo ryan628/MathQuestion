@@ -1,0 +1,2507 @@
+{
+  "schema_version": 1,
+  "decision_id": "D-004-fix-grade-mixed-mode-g3c",
+  "gate": "g3",
+  "review_id": "89528b4c80233fb844c028c8a6852343cc08c1540ef32740083d6c1a66c52288",
+  "reviewed_commit": "ec3e779090cf104c1339c84cc3e7275141afebd8",
+  "manifest": {
+    "phaseOutput": {
+      "version": 1,
+      "phase": "design",
+      "before": "pending"
+    },
+    "outputProjection": {
+      "version": 2,
+      "gateEventsTemplateSha256": "ccc225c6330d6b962a99e8ebf8afa16df274874b9f928121e8eceadc9bb03120"
+    },
+    "formatVersion": 2,
+    "catalogHashVersion": 3,
+    "inputSelectionVersion": 3,
+    "referenceDiscoveryVersion": 2,
+    "referencePolicyVersion": 2,
+    "referenceBaseline": "12d9583f4ae28de9f4a1c463645fd1c3bfc641b0",
+    "repository": "260dd69e29b6f0e1523156394905b72276752db243989dae8f91d2963f37551f",
+    "gate": "g3",
+    "base": "d6330a5c3cb2acd100006f614b1e08452e54d0dd",
+    "target": "ec3e779090cf104c1339c84cc3e7275141afebd8",
+    "mdPath": "sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/gate-review-g3.md",
+    "digestPath": "sdlc/deliveries/D-004-fix-grade-mixed-mode/design-digest.md",
+    "inputs": [
+      {
+        "path": "sdlc/backlog/fix-grade-mixed-mode/stories.md",
+        "role": "evidence",
+        "sha256": "5ac14e63d7dd16aa9f3fc1dc8dca55927b014c849832afeb56b926ccedcff24a"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/_index.md",
+        "role": "catalog",
+        "sha256": "f88a5265c9c23861d7ad7f8ac6c93d3bb30bcef0bd37ba9d6ef67a509b81f79d",
+        "sourceSha256": "e246a9d9d6749f1c115df9ec5d2743e6aef2d7c8f623f774eab2311d722cf94f"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/decisions.md",
+        "role": "evidence",
+        "sha256": "191190037b5908f67ca039fa2e63493265600edbb3fbd0b0864712372f437216"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/design-digest.md",
+        "role": "evidence",
+        "sha256": "a1778fe066f196acfb5515816346cb78ff2f87186ca0a4f7b2ca953b36ac024c"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/gate-events.md",
+        "role": "gate-events",
+        "sha256": "2cc96f75bb9056818e5ee40f803bed60508608fd70c240e851d3d5e3a5b59de8",
+        "sourceSha256": "2cc96f75bb9056818e5ee40f803bed60508608fd70c240e851d3d5e3a5b59de8"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/gate-review-g2.md",
+        "role": "evidence",
+        "sha256": "469964161bcb698f66eb0e51ccdedc8c00458cd947a0d8f6d3ae5f2cd28eecdf"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/gate-review-g3.md",
+        "role": "evidence",
+        "sha256": "6baa01cf758d1c187e8fc388e90ad76ff0cd1793b994252fe80440f24da00881"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/questions-g2.json",
+        "role": "evidence",
+        "sha256": "3b1b9d54c5a1efa0c607bd13df055817ddfbe084e00c724ee3ca11214cd4727b"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/questions-g3.json",
+        "role": "evidence",
+        "sha256": "caa6486103973949e6d7278f3a48c80c66dbe1305e941020764473caaa661fd5"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/receipts/D-004-fix-grade-mixed-mode-g2.json",
+        "role": "evidence",
+        "sha256": "4dc6ebe1ea964eb356dc2bc27a2b63e76e1a989e05e4a822c596b836ab6d9b84"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/gate/receipts/D-004-fix-grade-mixed-mode-g2b.json",
+        "role": "evidence",
+        "sha256": "3d23eea44655d1a376eaa926195ba9d36344d3aaee7322f9cbd874a706048bda"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/ops-checklist.md",
+        "role": "evidence",
+        "sha256": "a850a8f614ffa51ed0ef5db01e3dc374448904eb377d30680cd453013ab623e2"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/scope.md",
+        "role": "evidence",
+        "sha256": "1a355bcca5d69c19fbf667da9cf5452ae53bd913664cd4aa69a2fe686d9fe080"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/sources-audit.md",
+        "role": "evidence",
+        "sha256": "9c5c8d34b3fc7fbdd89fb992738ff65f3bc71ebddc3fb658f8b2dfe1cdded1fe"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md",
+        "role": "evidence",
+        "sha256": "d5f40cd4826de8214cc6f709de16262a3e00e6265b6323ed27f93d7deffec111"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/ui/pc-count-input.proposal.html",
+        "role": "evidence",
+        "sha256": "7e2cbf74796586bf3e76a826625a4a40f439373f2c9acfe107a19aa633c8c4db"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/_index.md",
+        "role": "evidence",
+        "sha256": "98fa2e18b2811e241ef85efb0d8ce4b184d473618f50c618db4896808fb09c40"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/algorithms.md",
+        "role": "evidence",
+        "sha256": "2537480a2bbba7043f9f29f5d9622faf74cef71d2557e82afde38bbe8ee42f88"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/behaviors/_index.md",
+        "role": "evidence",
+        "sha256": "be0b694536a9794c35ddf75c4cae1b76fc965146ac09c38b2ee4b17c573e78f9"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/behaviors/app-startup.gherkin",
+        "role": "evidence",
+        "sha256": "0b18318679063e3b1aa7b0ab81e4df206d25551e42c0c6dddc4abe7eb0a0291c"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/behaviors/generate-result-page.gherkin",
+        "role": "evidence",
+        "sha256": "23b2130e42b0a57a1fd7772381028bba33110896e2bde5675717cd57100a090b"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin",
+        "role": "evidence",
+        "sha256": "65e81bca9945fa5f8a0235ffef2e615371622a7c38fe7f5d3604b6464926ca1d"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/behaviors/input-count-pages-and-dir.gherkin",
+        "role": "evidence",
+        "sha256": "63689918ce916cc131a4355492f8c517f823d239b664caf273c4e18c75424684"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/behaviors/output-directory-preference.gherkin",
+        "role": "evidence",
+        "sha256": "a156a6fe2d207fc7e5f710ce7e5deb61c635bc78e0e613f87aa6d2f8354be695"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/behaviors/preview-questions.gherkin",
+        "role": "evidence",
+        "sha256": "2ddf5671b0cf16f2d4bb88c1a004879c62e995f75666fe6e1efe170edf6147aa"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/behaviors/select-grade-term.gherkin",
+        "role": "evidence",
+        "sha256": "1e9ef0aba41f2de80d060e5979d5636bdac3c9ebea6183920c162d712a00d5ed"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/behaviors/select-question-type.gherkin",
+        "role": "evidence",
+        "sha256": "0f71b08b45bf610aea6a993c893fc71a2a56ea307a4dc0dd2ebc7952ca624333"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/contracts.md",
+        "role": "evidence",
+        "sha256": "98e191ed8ae098d88cebaa21655df6a48eb9228b9bf23594cf3a859ef1cf9c1e"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/storylines/_index.md",
+        "role": "evidence",
+        "sha256": "4883ba3e402866622df67a33cbb9993867ae7035521ba68ab269436f7e8410ec"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/storylines/desktop-paper-flow.md",
+        "role": "evidence",
+        "sha256": "cae212b392cb29a23838e4abc3d68d97ca3c01da6ab60eb0f7758b768e84d5a9"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/test/grade-mixed-mode/manual-cases.md",
+        "role": "evidence",
+        "sha256": "4f3bffc6819bd869039453bd030ebd48e7b537a86eb2066f7482e44ccccb318d"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/test/grade-mixed-mode/review-report.md",
+        "role": "evidence",
+        "sha256": "36a65c0d876229604a35d558d7a329a93dcdaef172e6bd8cbec1ceb11894a147"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/test/grade-mixed-mode/test-cases.md",
+        "role": "evidence",
+        "sha256": "3a538f6c5af907ab27a7967e63fd6b218fac3b0cfaed50ba4cce00c1467e38ba"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/test/grade-mixed-mode/test-points.md",
+        "role": "evidence",
+        "sha256": "ac8b584508cd8f01ccd2d22d1f32b2043c4c321dc342c48a31d369c70a67c6b7"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/ui/scene-registry.md",
+        "role": "evidence",
+        "sha256": "e63f8752867642926cc465002a0754529d3dab6beed24051a66f764a04f30cb1"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/ui/views/_index.md",
+        "role": "evidence",
+        "sha256": "e446c874e48c9956a28844071205ed35da5daa9496fca9c14a8a75193b4fcfd7"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/ui/views/pc-count-input.md",
+        "role": "evidence",
+        "sha256": "1dd3fd4c5444ad5d3727acfa5f96083504bd14cdf33db10af04643f65a2f9578"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/ui/views/pc-count-input.prototype.html",
+        "role": "evidence",
+        "sha256": "f2815079756b8a40e16863414bcaaf11256d4410a6b020889da62de26eacdbc0"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/ui/views/pc-home.md",
+        "role": "evidence",
+        "sha256": "19ba42988b55c2ffe7b3f72fd48a8c8a6972766f7a2ac1b44c5ea44ac0c6f62a"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/ui/views/pc-preview-dialog.md",
+        "role": "evidence",
+        "sha256": "3db3677dca38f0913d8aa4c31fbe385ecfa820e9da3969182cee1c0eeec3426d"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/ui/views/pc-result.md",
+        "role": "evidence",
+        "sha256": "1e9925a52b276b46c1314d510848a738c165e29041db27b8bea20e2e190a0a4e"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/ui/views/pc-type-selection.md",
+        "role": "evidence",
+        "sha256": "007c66d4022db72e88d7b3929ff25a23baaf1547c7d731317694ee7a134d6883"
+      },
+      {
+        "path": "sdlc/specs/features/paper-export/_index.md",
+        "role": "evidence",
+        "sha256": "80c6aa8be71864a6b36640349aef5054aa1eccbd204f0fefe6df6853ea08eb9b"
+      },
+      {
+        "path": "sdlc/specs/features/paper-export/algorithms.md",
+        "role": "evidence",
+        "sha256": "e32935c92283452776dddbfbb4397f2c9a1e84bc19d419420bdac18c33d21605"
+      },
+      {
+        "path": "sdlc/specs/features/paper-export/behaviors/_index.md",
+        "role": "evidence",
+        "sha256": "96ffa467b20c701029c00b1575f1ad7d9831f2bd442bdea086a24f20c4879882"
+      },
+      {
+        "path": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+        "role": "evidence",
+        "sha256": "93c1647485148fb629220b08c1bba8eda8bcdd057b287e9fb95327bcc712b2ee"
+      },
+      {
+        "path": "sdlc/specs/features/paper-export/behaviors/docx-layout-and-pagination.gherkin",
+        "role": "evidence",
+        "sha256": "49f7fa9ae37045ecffd9b44fe8a541d34a80c3725d2b5c914ec0228ef6b20b7e"
+      },
+      {
+        "path": "sdlc/specs/features/paper-export/behaviors/docx-math-rendering.gherkin",
+        "role": "evidence",
+        "sha256": "e55df36b39fe1a7f343671cd13aeec1e0a61ac38b444c490ca6fe5ce0221989f"
+      },
+      {
+        "path": "sdlc/specs/features/paper-export/behaviors/export-paper-docx.gherkin",
+        "role": "evidence",
+        "sha256": "297872ed600029337284d52df7306c6fe15e9299147ac90df725274cd932acbe"
+      },
+      {
+        "path": "sdlc/specs/features/paper-export/contracts.md",
+        "role": "evidence",
+        "sha256": "9d9e84a4abc0d5d6595f765509f3317eaf5a4799a280e49e1996b217e63eff12"
+      },
+      {
+        "path": "sdlc/specs/features/paper-export/test/answer-export/api-test-procedure.md",
+        "role": "evidence",
+        "sha256": "3c7f5c2a9351260705f4310034129b700e13a644a7e02693cde5f468db760c3d"
+      },
+      {
+        "path": "sdlc/specs/features/paper-export/test/answer-export/manual-cases.md",
+        "role": "evidence",
+        "sha256": "1e24b47a04493db75c8561ead4acb7b0d02abf0a8739f58a6d9e704e42a352fa"
+      },
+      {
+        "path": "sdlc/specs/features/paper-export/test/answer-export/review-report.md",
+        "role": "evidence",
+        "sha256": "13e75518a050f771ece83c260aa2aa4d3b51ab903d0f689abd7bf76d69e10322"
+      },
+      {
+        "path": "sdlc/specs/features/paper-export/test/answer-export/test-cases.md",
+        "role": "evidence",
+        "sha256": "d9b86f80d92e2f8ff06e3f0e32f81380e9175e7d416660efccddcf8089a8f072"
+      },
+      {
+        "path": "sdlc/specs/features/paper-export/test/answer-export/test-points.md",
+        "role": "evidence",
+        "sha256": "652876366c7e8a22538274abe75c77c8967c0958af7b29ea072f37d392b35d3b"
+      },
+      {
+        "path": "sdlc/specs/features/paper-export/ui/views/_index.md",
+        "role": "evidence",
+        "sha256": "5af13948eecc4bc9c5df64c36bb475e32e57d6945c06760c6a3bdc2b8be31918"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/_index.md",
+        "role": "evidence",
+        "sha256": "532cb8ea44d66f14575a07439a5f88ca4efd7540b3d7bfad2e10757e969fc7e8"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/algorithms.md",
+        "role": "evidence",
+        "sha256": "e60f50aa9b2fc30d801605957eb671cc4525032945e7d2e6ac625e9f93eb862a"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/behaviors/_index.md",
+        "role": "evidence",
+        "sha256": "1bf8bce19bc8312a8e71e8597f2eb7000be290440137d4b365270f8aee56a51b"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/behaviors/generate-question-by-type.gherkin",
+        "role": "evidence",
+        "sha256": "9a4b36e1a99c6a29896d33d6f2d3586dba51edd7d5704cb2ef46b2ec3aed4cdf"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/behaviors/grade-mixed-quiz.gherkin",
+        "role": "evidence",
+        "sha256": "e0846c5d10342f664feff048195cbd073d30da87afc5b1e3e90e81a7112f10aa"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/behaviors/grade-term-catalog.gherkin",
+        "role": "evidence",
+        "sha256": "fbada053d2e1871b2133729660c83b2fb9208d900d7ca93bacbf32620b153c95"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/behaviors/grade1-random-variants.gherkin",
+        "role": "evidence",
+        "sha256": "6177a218196e0913dd99479b130e60f8f9fba1d53fb7c1201473e3f8fa710169"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/behaviors/grade2-random-variants.gherkin",
+        "role": "evidence",
+        "sha256": "78e1e8f046a0aa3cae9cca51d77ec7acc56f80df3f44cfa051e35ee537eb25f5"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/behaviors/grade3-6-random-variants.gherkin",
+        "role": "evidence",
+        "sha256": "17dacc2cf4f09874a9282f7774f92d07aefcb8a2cd31c07a212de4ad11f830be"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/behaviors/junior-high-random-variants.gherkin",
+        "role": "evidence",
+        "sha256": "0c94cf83ae5f538cb0dfa0e14b3f5c5a3d21532a9f63de022d4b7abefe19af2d"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/behaviors/question-type-random-variants.gherkin",
+        "role": "evidence",
+        "sha256": "ae066de579db9806a5c1012d0a8da6c570f87c497c1163a47c1b87ef840b0b23"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/behaviors/superscript-symbols.gherkin",
+        "role": "evidence",
+        "sha256": "57e2f0b673337b7eadc4ca22bea91d43b78e8689f0ab349e594085a9c7134cc8"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/contracts.md",
+        "role": "evidence",
+        "sha256": "566ab32029a4fb0777019c0c2fd0444284bb8ea67d0aae84c9eba09201ae620b"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/test/grade-mixed-quiz/api-test-procedure.md",
+        "role": "evidence",
+        "sha256": "287c2afeef020d7b9defd03e1f11cbd1fa247691d2c577cfb0c8ec8a1cddb651"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/test/grade-mixed-quiz/manual-cases.md",
+        "role": "evidence",
+        "sha256": "c765ed3445f63b54986b6ee36da61637ddf6898121774bfa7e3c50818cc6a163"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/test/grade-mixed-quiz/review-report.md",
+        "role": "evidence",
+        "sha256": "8faa09572ca6f0a5378ceebe719d8527f798ebb758ceef5697685234f5f8008e"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/test/grade-mixed-quiz/test-cases.md",
+        "role": "evidence",
+        "sha256": "479606f806529f4781962253e9ee439fa12ab70b77e5c3768687c4dac4790508"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/test/grade-mixed-quiz/test-points.md",
+        "role": "evidence",
+        "sha256": "aac2264b7d60bc6998cef7d4469578f6c2c23e32b30b3a5b29b86d764043cca3"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/ui/views/_index.md",
+        "role": "evidence",
+        "sha256": "7230b9028e3ec948cf5040abc35969fa84584b85abb00f96e1d5c225704a95b8"
+      },
+      {
+        "path": "src/main/java/com/mathquestion/generator/DocxGenerator.java",
+        "role": "evidence",
+        "sha256": "835fdbf2de9d5197467f09e0d82c4e2d7e7a22b05756db0280ded9e17fdc1d15"
+      },
+      {
+        "path": "src/main/java/com/mathquestion/generator/Exporter.java",
+        "role": "evidence",
+        "sha256": "a31a6e9bfa36c57cedccd335e37f3ef743fc405ff31bdc2e9b2c37a0af5fa8fd"
+      },
+      {
+        "path": "src/main/java/com/mathquestion/model/Grade.java",
+        "role": "evidence",
+        "sha256": "ab21e6e456a18ac6296476a01bda564400057414a41a5e71d63a332e585e598f"
+      },
+      {
+        "path": "src/main/java/com/mathquestion/ui/MainView.java",
+        "role": "evidence",
+        "sha256": "30ef0bc29b704ed9f8292126ea48e66a1952f7053f4171b27a9f3961e92fef4e"
+      },
+      {
+        "path": "src/test/java/com/mathquestion/generator/ExporterTest.java",
+        "role": "evidence",
+        "sha256": "c9eb17c56fe856090404629cfc2577d1de9e9d01e17034fe7816dc960f80862b"
+      }
+    ],
+    "discovery": {
+      "delivery": "sdlc/deliveries/D-004-fix-grade-mixed-mode",
+      "features": [
+        "question-generation",
+        "paper-export",
+        "desktop-ui"
+      ],
+      "backlog": null
+    },
+    "questions": [
+      {
+        "key": "adr_confirm",
+        "title": "四条技术决策（ADR-01 ~ ADR-04）是否认可",
+        "blocking": false,
+        "text": "ADR-01：导出方法和文档生成方法各加一个带「是否综合」开关的新写法，旧写法转调新写法，已有调用不用改；综合时不再看题型。ADR-02：给年级加一个取「七年级综合」这类名字的方法，18 个学期各自对应，取不到时退回「7年级综合」并记日志。ADR-03：见下面「返回行为」一题。ADR-04：按你的要求，界面行为也用 TestFX 自动化，命名与标题仍用自动测试。请看一遍有没有你不认可的。",
+        "recommend": "认可（推荐）：每条都列了被否掉的备选和代价，旧调用不受影响，取名出错时有兜底。代价是新增两处重载，后续维护要同时看新旧两个写法。",
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "认可（推荐）",
+            "description": "按这四条设计执行；好处是改动面小、旧代码不动，代价是多两处重载写法。"
+          },
+          {
+            "label": "有异议",
+            "description": "在备注里写明哪一条不认可；会退回 Design 调整并重新送审。"
+          }
+        ]
+      },
+      {
+        "key": "adr03_return_home",
+        "title": "「恢复原有选择状态」按「回首页重新选」实现，是否认可",
+        "blocking": true,
+        "text": "G2 通过的规格 SC-53 写的是关闭综合后「恢复原有选择状态」，SC-56 写的是返回首页。设计把它理解为：点「关闭年级综合」、综合模式下点「返 回」或按 ESC，都只是关掉综合标志并回到首页，由用户重新选学期和题型，不去记住进入综合前选的是什么。关闭按钮只出现在输入页；结果页继续用现有的「返回主菜单」。这是对已通过文字的一种解读，不是原文。",
+        "recommend": "认可（推荐）：综合入口本来就是从首页点进来的，回首页最贴合进入前的状态，也不需要新增状态记录。代价是用户关闭后要重新选一次学期和题型。",
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "认可（推荐）",
+            "description": "关闭即回首页重新选；好处是实现最简单、不增加状态，代价是需要重新选择。"
+          },
+          {
+            "label": "要记住进入前的选择",
+            "description": "关闭后回到进入综合前所在的页面和选择；好处是少点几下，代价是要新增状态记录、规格也要回 G2 补写。"
+          }
+        ]
+      },
+      {
+        "key": "ui_automation_scope",
+        "title": "界面验证怎么做：补界面自动化的范围",
+        "blocking": true,
+        "text": "你在审查中选了「要补界面自动化」，设计据此改为引入 TestFX（只在测试范围，版本 4.0.18），并在本机用临时工程实测通过。范围按你选的「覆盖全部界面场景」：SC-50~57 的界面场景（标签、关闭开关、返回/ESC、预览标题、生成传参）各有自动用例，新增一个测试底座任务；Verify 阶段仍补一次实机截图核对观感。代价：新增测试依赖、任务从 7 个变成 8 个，界面测试按文字找控件，改文案要同步改用例。",
+        "recommend": "TestFX 覆盖全部界面场景（推荐）：证据可重复，符合项目规则；已实测可行。代价是新增依赖和一个底座任务。",
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "TestFX 覆盖全部界面场景（推荐）",
+            "description": "引入 TestFX，给 SC-50~57 的界面场景各写自动用例；好处是证据可重复，代价是新增依赖、任务数增加。"
+          },
+          {
+            "label": "只补关键几条",
+            "description": "TestFX 只覆盖关闭开关、返回/ESC、综合标签三条主路径，其余人工；工作量小，但仍有人工缺口。"
+          },
+          {
+            "label": "不引依赖，抽成可单测的方法",
+            "description": "把标签、标题判断抽成纯方法用 JUnit 测，界面连线人工；不引依赖，但要改 MainView 结构，超出外科手术范围。"
+          }
+        ]
+      },
+      {
+        "key": "output_dir_isolation",
+        "title": "界面测试把导出目录隔离到临时目录的办法",
+        "blocking": true,
+        "text": "界面自动化测试走到结果页会真的把 docx 写进导出目录（Windows 默认 C:\\口算题），而这个目录只能通过原生文件选择框修改，测试点不了。需要选一个隔离办法。",
+        "recommend": "测试前写偏好设置（推荐）：不改生产代码；代价是测试期间会短暂改动本机偏好设置，进程中途崩溃可能残留，测试里已写明恢复（原先没有该键就删除）。",
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "测试前写偏好设置（推荐）",
+            "description": "启动界面前把保存导出目录的偏好设置指向临时目录，结束恢复；不改生产代码，代价是会短暂改动本机偏好设置。"
+          },
+          {
+            "label": "反射改私有字段",
+            "description": "测试里直接改 MainView 的导出目录字段；不碰偏好设置，但依赖字段名，改名即失败。"
+          },
+          {
+            "label": "给生产代码加测试用入口",
+            "description": "MainView 增加可设置导出目录的方法；最稳，但为测试改生产代码，超出外科手术范围。"
+          }
+        ]
+      },
+      {
+        "key": "keep_new_tests",
+        "title": "新增的自动测试验证通过后，是留在仓库还是删掉",
+        "blocking": true,
+        "text": "新增测试：年级名称测试类（GradeTest）和导出测试类里新增的几个用例。你的全局习惯是「单元测试验证通过后删除，不留在代码库」，但这个项目的基线是已有的 JUnit 测试保留在仓库，验收证据也要求可重复运行。两条规则在这里冲突。",
+        "recommend": "保留（推荐）：项目已有 8 个测试都留着，新用例留下才能让以后改命名时被拦住；也满足验收证据可重复。代价是不符合你全局「用完即删」的习惯，仓库多几个测试文件。",
+        "multiSelect": false,
+        "options": [
+          {
+            "label": "保留（推荐）",
+            "description": "与项目现有测试一起保留；好处是回归有保护、证据可重复，代价是违背全局用完即删的习惯。"
+          },
+          {
+            "label": "验证通过后删除",
+            "description": "按全局习惯删除新增测试；好处是仓库干净，代价是以后没有这些回归保护，G4 证据也无法重复。"
+          }
+        ]
+      },
+      {
+        "key": "gate_decision",
+        "title": "G3 设计方案是否通过，可以进入实现",
+        "blocking": true,
+        "text": "本次共 4 条技术决策、8 个实现任务（测试底座 1、年级名称 1、文档标题 1、导出命名 1、界面 4）；规格 SC-50 ~ SC-57 与导出场景 SC-23 ~ SC-28 都有任务承接，SC-63 / SC-64 出题行为不改，已在决策里写明豁免，SC-64 在 Verify 人工抽查生成的题目。测试设计 4 份已由你确认（审查后按「界面自动化」同步了验证口径）；信源抽查 6 条全部与原文一致。「结果页没有打开答案文档按钮」的待办经核实结果页已有该按钮，已结算，无需代码改动。需要如实告知：界面自动化改动后的复核最后一轮提出的修订已落实，但落实后没有再单独复核一次。是否通过 G3？",
+        "recommend": "通过（推荐）：设计已按你的要求补上界面自动化，且已在本机实测 TestFX 可用；三处需要你拍板的点（返回行为、界面验证范围与目录隔离、测试去留）都已逐一确认。代价是通过后新增依赖与测试底座要在 Implement 里先做，方案变更要回退重过 G3。",
+        "multiSelect": false,
+        "options": [
+          {
+            "decision": "passed",
+            "label": "通过（推荐）",
+            "description": "放行进入 Implement；好处是可以开始按任务写代码，代价是后续改方案需回退 G3。"
+          },
+          {
+            "decision": "rejected",
+            "label": "退回修改",
+            "description": "指出要调整的决策或任务；保持 Design 阶段返工，代价是重跑自审与本次 G3 审核。"
+          }
+        ]
+      }
+    ],
+    "unfrozenSources": [
+      {
+        "source": "sdlc/deliveries/D-004-fix-grade-mixed-mode/sources-audit.md",
+        "href": "MainView.java:185",
+        "reason": "源码定位未冻结 / 未核验：未声明 source_snapshot，不作为已验证依赖。"
+      },
+      {
+        "source": "sdlc/deliveries/D-004-fix-grade-mixed-mode/sources-audit.md",
+        "href": "DocxGenerator.java:39",
+        "reason": "源码定位未冻结 / 未核验：未声明 source_snapshot，不作为已验证依赖。"
+      },
+      {
+        "source": "sdlc/deliveries/D-004-fix-grade-mixed-mode/sources-audit.md",
+        "href": "Exporter.java:50",
+        "reason": "源码定位未冻结 / 未核验：未声明 source_snapshot，不作为已验证依赖。"
+      },
+      {
+        "source": "sdlc/deliveries/D-004-fix-grade-mixed-mode/sources-audit.md",
+        "href": "Grade.java:36",
+        "reason": "源码定位未冻结 / 未核验：未声明 source_snapshot，不作为已验证依赖。"
+      },
+      {
+        "source": "sdlc/deliveries/D-004-fix-grade-mixed-mode/sources-audit.md",
+        "href": "MainView.java:476",
+        "reason": "源码定位未冻结 / 未核验：未声明 source_snapshot，不作为已验证依赖。"
+      },
+      {
+        "source": "sdlc/deliveries/D-004-fix-grade-mixed-mode/decisions.md",
+        "href": "MainView.java:185",
+        "reason": "源码定位未冻结 / 未核验：未声明 source_snapshot，不作为已验证依赖。"
+      },
+      {
+        "source": "sdlc/deliveries/D-004-fix-grade-mixed-mode/decisions.md",
+        "href": "MainView.java:36",
+        "reason": "源码定位未冻结 / 未核验：未声明 source_snapshot，不作为已验证依赖。"
+      },
+      {
+        "source": "sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md",
+        "href": "Grade.java:36",
+        "reason": "源码定位未冻结 / 未核验：未声明 source_snapshot，不作为已验证依赖。"
+      },
+      {
+        "source": "sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md",
+        "href": "MainView.java:102",
+        "reason": "源码定位未冻结 / 未核验：未声明 source_snapshot，不作为已验证依赖。"
+      },
+      {
+        "source": "sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md",
+        "href": "MainView.java:36",
+        "reason": "源码定位未冻结 / 未核验：未声明 source_snapshot，不作为已验证依赖。"
+      },
+      {
+        "source": "sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md",
+        "href": "MainView.java:444",
+        "reason": "源码定位未冻结 / 未核验：未声明 source_snapshot，不作为已验证依赖。"
+      },
+      {
+        "source": "sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md",
+        "href": "MainView.java:264",
+        "reason": "源码定位未冻结 / 未核验：未声明 source_snapshot，不作为已验证依赖。"
+      },
+      {
+        "source": "sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md",
+        "href": "MainView.java:476",
+        "reason": "源码定位未冻结 / 未核验：未声明 source_snapshot，不作为已验证依赖。"
+      },
+      {
+        "source": "sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md",
+        "href": "MainView.java:622",
+        "reason": "源码定位未冻结 / 未核验：未声明 source_snapshot，不作为已验证依赖。"
+      },
+      {
+        "source": "sdlc/specs/features/question-generation/_index.md",
+        "href": "QuestionGenerator.java:1394",
+        "reason": "源码定位未冻结 / 未核验：未声明 source_snapshot，不作为已验证依赖。"
+      }
+    ],
+    "projection": {
+      "frozen": [
+        "body (except validated receipt outputs)",
+        "frontmatter.artifacts.design_digest.path",
+        "frontmatter.artifacts.design_digest.role",
+        "frontmatter.artifacts.gate_questions_g2.path",
+        "frontmatter.artifacts.gate_questions_g2.role",
+        "frontmatter.artifacts.gate_review_g2.path",
+        "frontmatter.artifacts.gate_review_g2.role",
+        "frontmatter.artifacts.ops_checklist.path",
+        "frontmatter.artifacts.ops_checklist.role",
+        "frontmatter.artifacts.scope.path",
+        "frontmatter.artifacts.scope.role",
+        "frontmatter.artifacts.sources_audit.path",
+        "frontmatter.artifacts.sources_audit.role",
+        "frontmatter.artifacts.ui_proposal.path",
+        "frontmatter.artifacts.ui_proposal.role",
+        "frontmatter.backlog_slug",
+        "frontmatter.blockers",
+        "frontmatter.created_at",
+        "frontmatter.delivery_id",
+        "frontmatter.feature_branch",
+        "frontmatter.feature_type",
+        "frontmatter.features.0",
+        "frontmatter.features.1",
+        "frontmatter.features.2",
+        "frontmatter.features_affected.0",
+        "frontmatter.features_affected.1",
+        "frontmatter.features_affected.2",
+        "frontmatter.flow_diagrams_waive_reason",
+        "frontmatter.flow_diagrams_waived",
+        "frontmatter.gates.g1.decided_at",
+        "frontmatter.gates.g1.status",
+        "frontmatter.gates.g2.commit",
+        "frontmatter.gates.g2.decided_at",
+        "frontmatter.gates.g2.pinned_commit",
+        "frontmatter.gates.g2.review_doc",
+        "frontmatter.gates.g2.status",
+        "frontmatter.gates.g2.subject_fingerprint",
+        "frontmatter.gates.g3.review_doc",
+        "frontmatter.gates.g3.storylines_touched.0",
+        "frontmatter.ledger_generation",
+        "frontmatter.lifecycle",
+        "frontmatter.phases.define",
+        "frontmatter.phases.define_summary.behaviors_count",
+        "frontmatter.phases.define_summary.behaviors_generated.0",
+        "frontmatter.phases.define_summary.behaviors_generated.1",
+        "frontmatter.phases.define_summary.behaviors_generated.10",
+        "frontmatter.phases.define_summary.behaviors_generated.11",
+        "frontmatter.phases.define_summary.behaviors_generated.12",
+        "frontmatter.phases.define_summary.behaviors_generated.13",
+        "frontmatter.phases.define_summary.behaviors_generated.14",
+        "frontmatter.phases.define_summary.behaviors_generated.15",
+        "frontmatter.phases.define_summary.behaviors_generated.2",
+        "frontmatter.phases.define_summary.behaviors_generated.3",
+        "frontmatter.phases.define_summary.behaviors_generated.4",
+        "frontmatter.phases.define_summary.behaviors_generated.5",
+        "frontmatter.phases.define_summary.behaviors_generated.6",
+        "frontmatter.phases.define_summary.behaviors_generated.7",
+        "frontmatter.phases.define_summary.behaviors_generated.8",
+        "frontmatter.phases.define_summary.behaviors_generated.9",
+        "frontmatter.phases.define_summary.has_ui",
+        "frontmatter.phases.deliver",
+        "frontmatter.phases.design",
+        "frontmatter.phases.implement",
+        "frontmatter.phases.verify",
+        "frontmatter.quality_checkpoint.by_gate.g2.contract_ref",
+        "frontmatter.quality_checkpoint.by_gate.g2.node_closure.evaluation_provenance.fallback",
+        "frontmatter.quality_checkpoint.by_gate.g2.node_closure.evaluation_provenance.reviewer_mode",
+        "frontmatter.quality_checkpoint.by_gate.g2.node_closure.evaluation_provenance.runtime",
+        "frontmatter.quality_checkpoint.by_gate.g2.node_closure.evidence.behavioral",
+        "frontmatter.quality_checkpoint.by_gate.g2.node_closure.evidence.mechanical",
+        "frontmatter.quality_checkpoint.by_gate.g2.node_closure.evidence.semantic",
+        "frontmatter.quality_checkpoint.by_gate.g2.node_closure.round",
+        "frontmatter.quality_checkpoint.by_gate.g2.node_closure.state",
+        "frontmatter.quality_checkpoint.by_gate.g2.node_closure.subject_fingerprint",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.dependencies.0.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.dependencies.0.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.dependencies.1.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.dependencies.1.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.evaluation_provenance.fallback",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.evaluation_provenance.reviewer_mode",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.evaluation_provenance.runtime",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.fingerprint_version",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.loop_control.consecutive_no_progress",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.loop_control.prev_digest.count",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.loop_control.prev_digest.max_severity",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.loop_control.root_cause_studied",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.loop_control.round",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.operation",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.source_ref.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.source_ref.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.state",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.subject_fingerprint",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.decision",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.0.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.0.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.0.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.1.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.1.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.1.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.2.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.2.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.2.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.3.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.3.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.3.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.4.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.4.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.4.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.5.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.5.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signal_trace.5.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.trigger_trace.signals.0",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.0.unit_id",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.dependencies.0.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.dependencies.0.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.dependencies.1.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.dependencies.1.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.evaluation_provenance.fallback",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.evaluation_provenance.reviewer_mode",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.evaluation_provenance.runtime",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.fingerprint_version",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.loop_control.consecutive_no_progress",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.loop_control.prev_digest.count",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.loop_control.prev_digest.max_severity",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.loop_control.root_cause_studied",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.loop_control.round",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.operation",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.source_ref.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.source_ref.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.state",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.subject_fingerprint",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.decision",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.0.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.0.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.0.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.1.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.1.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.1.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.2.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.2.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.2.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.3.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.3.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.3.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.4.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.4.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.4.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.5.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.5.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signal_trace.5.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.trigger_trace.signals.0",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.1.unit_id",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.dependencies.0.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.dependencies.0.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.dependencies.1.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.dependencies.1.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.evaluation_provenance.fallback",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.evaluation_provenance.reviewer_mode",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.evaluation_provenance.runtime",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.fingerprint_version",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.loop_control.consecutive_no_progress",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.loop_control.prev_digest.count",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.loop_control.prev_digest.max_severity",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.loop_control.root_cause_studied",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.loop_control.round",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.operation",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.source_ref.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.source_ref.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.state",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.subject_fingerprint",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.decision",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.0.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.0.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.0.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.1.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.1.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.1.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.2.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.2.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.2.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.3.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.3.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.3.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.4.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.4.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.4.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.5.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.5.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signal_trace.5.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.trigger_trace.signals.0",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.2.unit_id",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.dependencies.0.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.dependencies.0.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.dependencies.1.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.dependencies.1.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.dependencies.2.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.dependencies.2.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.dependencies.3.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.dependencies.3.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.dependencies.4.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.dependencies.4.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.dependencies.5.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.dependencies.5.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.dependencies.6.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.dependencies.6.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.evaluation_provenance.fallback",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.evaluation_provenance.reviewer_mode",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.evaluation_provenance.runtime",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.fingerprint_version",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.loop_control.consecutive_no_progress",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.loop_control.prev_digest.count",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.loop_control.prev_digest.max_severity",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.loop_control.root_cause_studied",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.loop_control.round",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.operation",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.source_ref.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.source_ref.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.state",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.subject_fingerprint",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.decision",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.0.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.0.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.0.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.1.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.1.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.1.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.2.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.2.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.2.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.3.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.3.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.3.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.4.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.4.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.4.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.5.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.5.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signal_trace.5.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.trigger_trace.signals.0",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.3.unit_id",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.dependencies.0.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.dependencies.0.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.dependencies.1.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.dependencies.1.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.dependencies.2.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.dependencies.2.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.dependencies.3.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.dependencies.3.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.evaluation_provenance.fallback",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.evaluation_provenance.reviewer_mode",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.evaluation_provenance.runtime",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.fingerprint_version",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.loop_control.consecutive_no_progress",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.loop_control.prev_digest.count",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.loop_control.prev_digest.max_severity",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.loop_control.root_cause_studied",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.loop_control.round",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.operation",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.source_ref.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.source_ref.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.state",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.subject_fingerprint",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.decision",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.0.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.0.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.0.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.1.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.1.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.1.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.2.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.2.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.2.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.3.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.3.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.3.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.4.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.4.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.4.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.5.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.5.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signal_trace.5.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.trigger_trace.signals.0",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.4.unit_id",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.dependencies.0.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.dependencies.0.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.dependencies.1.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.dependencies.1.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.dependencies.2.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.dependencies.2.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.dependencies.3.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.dependencies.3.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.dependencies.4.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.dependencies.4.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.dependencies.5.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.dependencies.5.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.evaluation_provenance.fallback",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.evaluation_provenance.reviewer_mode",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.evaluation_provenance.runtime",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.fingerprint_version",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.loop_control.consecutive_no_progress",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.loop_control.prev_digest.count",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.loop_control.prev_digest.max_severity",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.loop_control.root_cause_studied",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.loop_control.round",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.operation",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.source_ref.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.source_ref.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.state",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.subject_fingerprint",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.decision",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.0.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.0.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.0.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.1.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.1.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.1.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.2.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.2.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.2.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.3.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.3.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.3.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.4.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.4.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.4.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.5.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.5.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signal_trace.5.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.trigger_trace.signals.0",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.5.unit_id",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.dependencies.0.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.dependencies.0.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.dependencies.1.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.dependencies.1.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.dependencies.2.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.dependencies.2.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.evaluation_provenance.fallback",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.evaluation_provenance.reviewer_mode",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.evaluation_provenance.runtime",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.fingerprint_version",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.loop_control.consecutive_no_progress",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.loop_control.prev_digest.count",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.loop_control.prev_digest.max_severity",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.loop_control.root_cause_studied",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.loop_control.round",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.operation",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.source_ref.path",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.source_ref.selector",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.state",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.subject_fingerprint",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.trigger_trace.decision",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.trigger_trace.signal_trace.0.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.trigger_trace.signal_trace.0.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.trigger_trace.signal_trace.0.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.trigger_trace.signal_trace.1.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.trigger_trace.signal_trace.1.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.trigger_trace.signal_trace.1.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.trigger_trace.signal_trace.2.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.trigger_trace.signal_trace.2.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.trigger_trace.signal_trace.2.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.trigger_trace.signal_trace.3.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.trigger_trace.signal_trace.3.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.trigger_trace.signal_trace.3.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.trigger_trace.signal_trace.4.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.trigger_trace.signal_trace.4.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.trigger_trace.signal_trace.4.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.trigger_trace.signal_trace.5.hit",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.trigger_trace.signal_trace.5.reason",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.trigger_trace.signal_trace.5.signal",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.trigger_trace.signals.0",
+        "frontmatter.quality_checkpoint.by_gate.g2.units.6.unit_id",
+        "frontmatter.quality_checkpoint.by_gate.g3.contract_ref",
+        "frontmatter.quality_checkpoint.by_gate.g3.node_closure.evaluation_provenance.fallback",
+        "frontmatter.quality_checkpoint.by_gate.g3.node_closure.evaluation_provenance.reviewer_mode",
+        "frontmatter.quality_checkpoint.by_gate.g3.node_closure.evaluation_provenance.runtime",
+        "frontmatter.quality_checkpoint.by_gate.g3.node_closure.evidence.behavioral",
+        "frontmatter.quality_checkpoint.by_gate.g3.node_closure.evidence.mechanical",
+        "frontmatter.quality_checkpoint.by_gate.g3.node_closure.evidence.semantic",
+        "frontmatter.quality_checkpoint.by_gate.g3.node_closure.round",
+        "frontmatter.quality_checkpoint.by_gate.g3.node_closure.state",
+        "frontmatter.quality_checkpoint.by_gate.g3.node_closure.subject_fingerprint",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.dependencies.0.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.dependencies.0.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.dependencies.1.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.dependencies.1.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.evaluation_provenance.fallback",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.evaluation_provenance.reviewer_mode",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.evaluation_provenance.runtime",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.fingerprint_version",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.loop_control.consecutive_no_progress",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.loop_control.prev_digest.count",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.loop_control.prev_digest.max_severity",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.loop_control.root_cause_studied",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.loop_control.round",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.operation",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.source_ref.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.source_ref.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.state",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.subject_fingerprint",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.trigger_trace.decision",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.trigger_trace.signal_trace.0.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.trigger_trace.signal_trace.0.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.trigger_trace.signal_trace.0.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.trigger_trace.signal_trace.1.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.trigger_trace.signal_trace.1.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.trigger_trace.signal_trace.1.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.trigger_trace.signal_trace.2.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.trigger_trace.signal_trace.2.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.trigger_trace.signal_trace.2.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.trigger_trace.signal_trace.3.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.trigger_trace.signal_trace.3.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.trigger_trace.signal_trace.3.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.trigger_trace.signal_trace.4.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.trigger_trace.signal_trace.4.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.trigger_trace.signal_trace.4.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.trigger_trace.signal_trace.5.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.trigger_trace.signal_trace.5.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.trigger_trace.signal_trace.5.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.trigger_trace.signals.0",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.0.unit_id",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.dependencies.0.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.dependencies.0.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.dependencies.1.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.dependencies.1.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.evaluation_provenance.fallback",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.evaluation_provenance.reviewer_mode",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.evaluation_provenance.runtime",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.fingerprint_version",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.loop_control.consecutive_no_progress",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.loop_control.prev_digest.count",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.loop_control.prev_digest.max_severity",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.loop_control.root_cause_studied",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.loop_control.round",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.operation",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.source_ref.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.source_ref.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.state",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.subject_fingerprint",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.trigger_trace.decision",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.trigger_trace.signal_trace.0.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.trigger_trace.signal_trace.0.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.trigger_trace.signal_trace.0.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.trigger_trace.signal_trace.1.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.trigger_trace.signal_trace.1.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.trigger_trace.signal_trace.1.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.trigger_trace.signal_trace.2.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.trigger_trace.signal_trace.2.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.trigger_trace.signal_trace.2.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.trigger_trace.signal_trace.3.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.trigger_trace.signal_trace.3.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.trigger_trace.signal_trace.3.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.trigger_trace.signal_trace.4.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.trigger_trace.signal_trace.4.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.trigger_trace.signal_trace.4.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.trigger_trace.signal_trace.5.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.trigger_trace.signal_trace.5.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.trigger_trace.signal_trace.5.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.trigger_trace.signals.0",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.1.unit_id",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.dependencies.0.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.dependencies.0.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.dependencies.1.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.dependencies.1.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.dependencies.2.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.dependencies.2.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.dependencies.3.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.dependencies.3.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.dependencies.4.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.dependencies.4.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.evaluation_provenance.fallback",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.evaluation_provenance.reviewer_mode",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.evaluation_provenance.runtime",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.fingerprint_version",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.loop_control.consecutive_no_progress",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.loop_control.prev_digest.count",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.loop_control.prev_digest.max_severity",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.loop_control.root_cause_studied",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.loop_control.round",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.operation",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.source_ref.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.source_ref.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.state",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.subject_fingerprint",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.trigger_trace.decision",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.trigger_trace.signal_trace.0.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.trigger_trace.signal_trace.0.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.trigger_trace.signal_trace.0.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.trigger_trace.signal_trace.1.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.trigger_trace.signal_trace.1.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.trigger_trace.signal_trace.1.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.trigger_trace.signal_trace.2.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.trigger_trace.signal_trace.2.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.trigger_trace.signal_trace.2.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.trigger_trace.signal_trace.3.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.trigger_trace.signal_trace.3.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.trigger_trace.signal_trace.3.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.trigger_trace.signal_trace.4.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.trigger_trace.signal_trace.4.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.trigger_trace.signal_trace.4.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.trigger_trace.signal_trace.5.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.trigger_trace.signal_trace.5.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.trigger_trace.signal_trace.5.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.trigger_trace.signals.0",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.10.unit_id",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.dependencies.0.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.dependencies.0.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.dependencies.1.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.dependencies.1.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.dependencies.2.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.dependencies.2.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.dependencies.3.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.dependencies.3.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.dependencies.4.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.dependencies.4.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.evaluation_provenance.fallback",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.evaluation_provenance.reviewer_mode",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.evaluation_provenance.runtime",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.fingerprint_version",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.loop_control.consecutive_no_progress",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.loop_control.prev_digest.count",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.loop_control.prev_digest.max_severity",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.loop_control.root_cause_studied",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.loop_control.round",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.operation",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.source_ref.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.source_ref.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.state",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.subject_fingerprint",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.trigger_trace.decision",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.trigger_trace.signal_trace.0.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.trigger_trace.signal_trace.0.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.trigger_trace.signal_trace.0.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.trigger_trace.signal_trace.1.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.trigger_trace.signal_trace.1.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.trigger_trace.signal_trace.1.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.trigger_trace.signal_trace.2.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.trigger_trace.signal_trace.2.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.trigger_trace.signal_trace.2.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.trigger_trace.signal_trace.3.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.trigger_trace.signal_trace.3.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.trigger_trace.signal_trace.3.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.trigger_trace.signal_trace.4.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.trigger_trace.signal_trace.4.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.trigger_trace.signal_trace.4.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.trigger_trace.signal_trace.5.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.trigger_trace.signal_trace.5.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.trigger_trace.signal_trace.5.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.trigger_trace.signals.0",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.11.unit_id",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.dependencies.0.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.dependencies.0.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.dependencies.1.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.dependencies.1.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.evaluation_provenance.fallback",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.evaluation_provenance.reviewer_mode",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.evaluation_provenance.runtime",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.fingerprint_version",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.loop_control.consecutive_no_progress",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.loop_control.prev_digest.count",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.loop_control.prev_digest.max_severity",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.loop_control.root_cause_studied",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.loop_control.round",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.operation",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.source_ref.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.source_ref.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.state",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.subject_fingerprint",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.trigger_trace.decision",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.trigger_trace.signal_trace.0.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.trigger_trace.signal_trace.0.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.trigger_trace.signal_trace.0.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.trigger_trace.signal_trace.1.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.trigger_trace.signal_trace.1.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.trigger_trace.signal_trace.1.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.trigger_trace.signal_trace.2.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.trigger_trace.signal_trace.2.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.trigger_trace.signal_trace.2.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.trigger_trace.signal_trace.3.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.trigger_trace.signal_trace.3.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.trigger_trace.signal_trace.3.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.trigger_trace.signal_trace.4.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.trigger_trace.signal_trace.4.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.trigger_trace.signal_trace.4.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.trigger_trace.signal_trace.5.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.trigger_trace.signal_trace.5.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.trigger_trace.signal_trace.5.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.trigger_trace.signals.0",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.2.unit_id",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.dependencies.0.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.dependencies.0.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.dependencies.1.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.dependencies.1.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.evaluation_provenance.fallback",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.evaluation_provenance.reviewer_mode",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.evaluation_provenance.runtime",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.fingerprint_version",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.loop_control.consecutive_no_progress",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.loop_control.prev_digest.count",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.loop_control.prev_digest.max_severity",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.loop_control.root_cause_studied",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.loop_control.round",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.operation",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.source_ref.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.source_ref.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.state",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.subject_fingerprint",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.trigger_trace.decision",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.trigger_trace.signal_trace.0.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.trigger_trace.signal_trace.0.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.trigger_trace.signal_trace.0.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.trigger_trace.signal_trace.1.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.trigger_trace.signal_trace.1.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.trigger_trace.signal_trace.1.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.trigger_trace.signal_trace.2.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.trigger_trace.signal_trace.2.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.trigger_trace.signal_trace.2.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.trigger_trace.signal_trace.3.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.trigger_trace.signal_trace.3.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.trigger_trace.signal_trace.3.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.trigger_trace.signal_trace.4.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.trigger_trace.signal_trace.4.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.trigger_trace.signal_trace.4.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.trigger_trace.signal_trace.5.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.trigger_trace.signal_trace.5.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.trigger_trace.signal_trace.5.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.trigger_trace.signals.0",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.3.unit_id",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.dependencies.0.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.dependencies.0.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.dependencies.1.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.dependencies.1.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.dependencies.2.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.dependencies.2.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.evaluation_provenance.fallback",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.evaluation_provenance.reviewer_mode",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.evaluation_provenance.runtime",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.fingerprint_version",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.loop_control.consecutive_no_progress",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.loop_control.prev_digest.count",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.loop_control.prev_digest.max_severity",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.loop_control.root_cause_studied",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.loop_control.round",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.operation",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.source_ref.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.source_ref.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.state",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.subject_fingerprint",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.trigger_trace.decision",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.trigger_trace.signal_trace.0.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.trigger_trace.signal_trace.0.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.trigger_trace.signal_trace.0.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.trigger_trace.signal_trace.1.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.trigger_trace.signal_trace.1.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.trigger_trace.signal_trace.1.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.trigger_trace.signal_trace.2.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.trigger_trace.signal_trace.2.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.trigger_trace.signal_trace.2.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.trigger_trace.signal_trace.3.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.trigger_trace.signal_trace.3.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.trigger_trace.signal_trace.3.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.trigger_trace.signal_trace.4.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.trigger_trace.signal_trace.4.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.trigger_trace.signal_trace.4.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.trigger_trace.signal_trace.5.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.trigger_trace.signal_trace.5.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.trigger_trace.signal_trace.5.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.trigger_trace.signals.0",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.4.unit_id",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.dependencies.0.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.dependencies.0.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.dependencies.1.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.dependencies.1.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.dependencies.2.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.dependencies.2.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.dependencies.3.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.dependencies.3.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.dependencies.4.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.dependencies.4.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.dependencies.5.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.dependencies.5.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.dependencies.6.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.dependencies.6.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.dependencies.7.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.dependencies.7.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.dependencies.8.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.dependencies.8.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.evaluation_provenance.fallback",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.evaluation_provenance.reviewer_mode",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.evaluation_provenance.runtime",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.fingerprint_version",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.loop_control.consecutive_no_progress",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.loop_control.prev_digest.count",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.loop_control.prev_digest.max_severity",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.loop_control.root_cause_studied",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.loop_control.round",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.operation",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.source_ref.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.source_ref.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.state",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.subject_fingerprint",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.trigger_trace.decision",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.trigger_trace.signal_trace.0.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.trigger_trace.signal_trace.0.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.trigger_trace.signal_trace.0.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.trigger_trace.signal_trace.1.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.trigger_trace.signal_trace.1.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.trigger_trace.signal_trace.1.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.trigger_trace.signal_trace.2.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.trigger_trace.signal_trace.2.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.trigger_trace.signal_trace.2.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.trigger_trace.signal_trace.3.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.trigger_trace.signal_trace.3.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.trigger_trace.signal_trace.3.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.trigger_trace.signal_trace.4.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.trigger_trace.signal_trace.4.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.trigger_trace.signal_trace.4.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.trigger_trace.signal_trace.5.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.trigger_trace.signal_trace.5.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.trigger_trace.signal_trace.5.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.trigger_trace.signals.0",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.5.unit_id",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.dependencies.0.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.dependencies.0.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.dependencies.1.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.dependencies.1.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.dependencies.2.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.dependencies.2.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.dependencies.3.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.dependencies.3.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.dependencies.4.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.dependencies.4.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.dependencies.5.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.dependencies.5.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.dependencies.6.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.dependencies.6.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.dependencies.7.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.dependencies.7.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.dependencies.8.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.dependencies.8.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.evaluation_provenance.fallback",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.evaluation_provenance.reviewer_mode",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.evaluation_provenance.runtime",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.fingerprint_version",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.loop_control.consecutive_no_progress",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.loop_control.prev_digest.count",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.loop_control.prev_digest.max_severity",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.loop_control.root_cause_studied",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.loop_control.round",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.operation",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.source_ref.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.source_ref.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.state",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.subject_fingerprint",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.trigger_trace.decision",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.trigger_trace.signal_trace.0.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.trigger_trace.signal_trace.0.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.trigger_trace.signal_trace.0.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.trigger_trace.signal_trace.1.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.trigger_trace.signal_trace.1.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.trigger_trace.signal_trace.1.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.trigger_trace.signal_trace.2.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.trigger_trace.signal_trace.2.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.trigger_trace.signal_trace.2.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.trigger_trace.signal_trace.3.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.trigger_trace.signal_trace.3.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.trigger_trace.signal_trace.3.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.trigger_trace.signal_trace.4.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.trigger_trace.signal_trace.4.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.trigger_trace.signal_trace.4.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.trigger_trace.signal_trace.5.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.trigger_trace.signal_trace.5.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.trigger_trace.signal_trace.5.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.trigger_trace.signals.0",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.6.unit_id",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.dependencies.0.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.dependencies.0.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.dependencies.1.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.dependencies.1.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.dependencies.2.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.dependencies.2.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.dependencies.3.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.dependencies.3.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.dependencies.4.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.dependencies.4.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.dependencies.5.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.dependencies.5.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.dependencies.6.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.dependencies.6.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.dependencies.7.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.dependencies.7.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.dependencies.8.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.dependencies.8.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.evaluation_provenance.fallback",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.evaluation_provenance.reviewer_mode",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.evaluation_provenance.runtime",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.fingerprint_version",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.loop_control.consecutive_no_progress",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.loop_control.prev_digest.count",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.loop_control.prev_digest.max_severity",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.loop_control.root_cause_studied",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.loop_control.round",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.operation",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.source_ref.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.source_ref.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.state",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.subject_fingerprint",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.trigger_trace.decision",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.trigger_trace.signal_trace.0.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.trigger_trace.signal_trace.0.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.trigger_trace.signal_trace.0.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.trigger_trace.signal_trace.1.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.trigger_trace.signal_trace.1.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.trigger_trace.signal_trace.1.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.trigger_trace.signal_trace.2.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.trigger_trace.signal_trace.2.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.trigger_trace.signal_trace.2.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.trigger_trace.signal_trace.3.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.trigger_trace.signal_trace.3.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.trigger_trace.signal_trace.3.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.trigger_trace.signal_trace.4.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.trigger_trace.signal_trace.4.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.trigger_trace.signal_trace.4.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.trigger_trace.signal_trace.5.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.trigger_trace.signal_trace.5.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.trigger_trace.signal_trace.5.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.trigger_trace.signals.0",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.7.unit_id",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.dependencies.0.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.dependencies.0.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.dependencies.1.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.dependencies.1.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.dependencies.2.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.dependencies.2.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.dependencies.3.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.dependencies.3.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.dependencies.4.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.dependencies.4.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.dependencies.5.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.dependencies.5.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.dependencies.6.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.dependencies.6.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.dependencies.7.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.dependencies.7.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.dependencies.8.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.dependencies.8.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.dependencies.9.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.dependencies.9.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.evaluation_provenance.fallback",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.evaluation_provenance.reviewer_mode",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.evaluation_provenance.runtime",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.fingerprint_version",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.loop_control.consecutive_no_progress",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.loop_control.prev_digest.count",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.loop_control.prev_digest.max_severity",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.loop_control.root_cause_studied",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.loop_control.round",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.operation",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.source_ref.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.source_ref.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.state",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.subject_fingerprint",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.trigger_trace.decision",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.trigger_trace.signal_trace.0.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.trigger_trace.signal_trace.0.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.trigger_trace.signal_trace.0.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.trigger_trace.signal_trace.1.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.trigger_trace.signal_trace.1.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.trigger_trace.signal_trace.1.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.trigger_trace.signal_trace.2.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.trigger_trace.signal_trace.2.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.trigger_trace.signal_trace.2.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.trigger_trace.signal_trace.3.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.trigger_trace.signal_trace.3.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.trigger_trace.signal_trace.3.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.trigger_trace.signal_trace.4.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.trigger_trace.signal_trace.4.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.trigger_trace.signal_trace.4.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.trigger_trace.signal_trace.5.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.trigger_trace.signal_trace.5.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.trigger_trace.signal_trace.5.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.trigger_trace.signals.0",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.8.unit_id",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.dependencies.0.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.dependencies.0.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.dependencies.1.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.dependencies.1.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.dependencies.2.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.dependencies.2.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.dependencies.3.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.dependencies.3.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.dependencies.4.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.dependencies.4.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.dependencies.5.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.dependencies.5.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.dependencies.6.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.dependencies.6.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.dependencies.7.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.dependencies.7.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.dependencies.8.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.dependencies.8.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.dependencies.9.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.dependencies.9.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.evaluation_provenance.fallback",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.evaluation_provenance.reviewer_mode",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.evaluation_provenance.runtime",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.fingerprint_version",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.loop_control.consecutive_no_progress",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.loop_control.prev_digest.count",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.loop_control.prev_digest.max_severity",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.loop_control.root_cause_studied",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.loop_control.round",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.operation",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.source_ref.path",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.source_ref.selector",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.state",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.subject_fingerprint",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.trigger_trace.decision",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.trigger_trace.signal_trace.0.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.trigger_trace.signal_trace.0.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.trigger_trace.signal_trace.0.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.trigger_trace.signal_trace.1.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.trigger_trace.signal_trace.1.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.trigger_trace.signal_trace.1.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.trigger_trace.signal_trace.2.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.trigger_trace.signal_trace.2.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.trigger_trace.signal_trace.2.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.trigger_trace.signal_trace.3.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.trigger_trace.signal_trace.3.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.trigger_trace.signal_trace.3.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.trigger_trace.signal_trace.4.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.trigger_trace.signal_trace.4.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.trigger_trace.signal_trace.4.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.trigger_trace.signal_trace.5.hit",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.trigger_trace.signal_trace.5.reason",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.trigger_trace.signal_trace.5.signal",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.trigger_trace.signals.0",
+        "frontmatter.quality_checkpoint.by_gate.g3.units.9.unit_id",
+        "frontmatter.quality_checkpoint.pending.0.action",
+        "frontmatter.quality_checkpoint.pending.0.blocking",
+        "frontmatter.quality_checkpoint.pending.0.id",
+        "frontmatter.quality_checkpoint.pending.0.owner",
+        "frontmatter.quality_checkpoint.pending.0.pointer",
+        "frontmatter.quality_checkpoint.pending.0.raised_at_gate",
+        "frontmatter.quality_checkpoint.pending.0.settlements.g3.basis.assessed_commit",
+        "frontmatter.quality_checkpoint.pending.0.settlements.g3.basis.definition_fingerprint",
+        "frontmatter.quality_checkpoint.pending.0.settlements.g3.basis.evidence_refs.0.ref.path",
+        "frontmatter.quality_checkpoint.pending.0.settlements.g3.basis.evidence_refs.0.ref.selector",
+        "frontmatter.quality_checkpoint.pending.0.settlements.g3.basis.evidence_refs.0.sha256",
+        "frontmatter.quality_checkpoint.pending.0.settlements.g3.basis.subjects.0.fingerprint",
+        "frontmatter.quality_checkpoint.pending.0.settlements.g3.basis.subjects.0.operation",
+        "frontmatter.quality_checkpoint.pending.0.settlements.g3.basis.subjects.0.ref.path",
+        "frontmatter.quality_checkpoint.pending.0.settlements.g3.basis.subjects.0.ref.selector",
+        "frontmatter.quality_checkpoint.pending.0.settlements.g3.basis.subjects.1.fingerprint",
+        "frontmatter.quality_checkpoint.pending.0.settlements.g3.basis.subjects.1.operation",
+        "frontmatter.quality_checkpoint.pending.0.settlements.g3.basis.subjects.1.ref.path",
+        "frontmatter.quality_checkpoint.pending.0.settlements.g3.basis.subjects.1.ref.selector",
+        "frontmatter.quality_checkpoint.pending.0.settlements.g3.basis.subjects.2.fingerprint",
+        "frontmatter.quality_checkpoint.pending.0.settlements.g3.basis.subjects.2.operation",
+        "frontmatter.quality_checkpoint.pending.0.settlements.g3.basis.subjects.2.ref.path",
+        "frontmatter.quality_checkpoint.pending.0.settlements.g3.basis.subjects.2.ref.selector",
+        "frontmatter.quality_checkpoint.pending.0.settlements.g3.basis.subjects.3.fingerprint",
+        "frontmatter.quality_checkpoint.pending.0.settlements.g3.basis.subjects.3.operation",
+        "frontmatter.quality_checkpoint.pending.0.settlements.g3.basis.subjects.3.ref.path",
+        "frontmatter.quality_checkpoint.pending.0.settlements.g3.basis.subjects.3.ref.selector",
+        "frontmatter.quality_checkpoint.pending.0.settlements.g3.basis.subjects.4.fingerprint",
+        "frontmatter.quality_checkpoint.pending.0.settlements.g3.basis.subjects.4.operation",
+        "frontmatter.quality_checkpoint.pending.0.settlements.g3.basis.subjects.4.ref.path",
+        "frontmatter.quality_checkpoint.pending.0.settlements.g3.basis.subjects.4.ref.selector",
+        "frontmatter.quality_checkpoint.pending.0.settlements.g3.basis.version",
+        "frontmatter.quality_checkpoint.pending.0.settlements.g3.evidence",
+        "frontmatter.quality_checkpoint.pending.0.settlements.g3.outcome",
+        "frontmatter.quality_checkpoint.schema_version",
+        "frontmatter.release_branch",
+        "frontmatter.schema_version",
+        "frontmatter.updated_at"
+      ],
+      "excluded": [
+        "artifacts.gate_events (canonical generated registration)",
+        "artifacts.gate_receipts",
+        "gates.g3.status",
+        "gates.g4.status",
+        "gates.g5.status"
+      ]
+    },
+    "questionHash": "739df2cb60a499d720471c32f982658509a2115e89e31ad67470dddd3391ae72",
+    "diffInputs": [
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/decisions.md",
+        "mode": "100644",
+        "oid": "d6e0ba7f14e01f1c6485ed38a14930292e6ba2f4"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/design-digest.md",
+        "mode": "100644",
+        "oid": "bc32b2df7c2dd75609cba6e911177c62e21048ed"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/ops-checklist.md",
+        "mode": "100644",
+        "oid": "4f6d21ad70e1183c66ce85b03c884b46c77a9089"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/scope.md",
+        "mode": "100644",
+        "oid": "792112f2c5f623f066f441d1064d935614409d55"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/sources-audit.md",
+        "mode": "100644",
+        "oid": "3df978fdfc28b42a40137e42467c9a20aca5eeee"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md",
+        "mode": "100644",
+        "oid": "7015e64f67fc1e01cdd7b61eacf6a27a05945eb7"
+      },
+      {
+        "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/ui/pc-count-input.proposal.html",
+        "mode": "100644",
+        "oid": "c39a9a57c0a4e36a0030e1ccf9a2c569007d0024"
+      },
+      {
+        "path": "sdlc/specs/architecture/business.md",
+        "mode": "100644",
+        "oid": "90587afcf89d0e00c16b7157e682b60ea5ec52d7"
+      },
+      {
+        "path": "sdlc/specs/concepts/paper.md",
+        "mode": "100644",
+        "oid": "740c8aa5ccd500b245bed3968bf01a1f97e8e22a"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin",
+        "mode": "100644",
+        "oid": "ff6728cb14eeba48afbbc4b531c84c8b1b6a62c0"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/contracts.md",
+        "mode": "100644",
+        "oid": "66877825f5f4c6ec3cd5e031632a8685b52e448e"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/ui/scene-registry.md",
+        "mode": "100644",
+        "oid": "629bc02bb42d5abaca07d16e5cfe76fc94b4898c"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/ui/views/pc-count-input.md",
+        "mode": "100644",
+        "oid": "c9b32e4b17594d64d68eed86f58f12f8acac4505"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/ui/views/pc-count-input.prototype.html",
+        "mode": "100644",
+        "oid": "32c1d34a3e05acc1278cf6a3d4ec0af4be113754"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/ui/views/pc-home.md",
+        "mode": "100644",
+        "oid": "c64aee074f37b6ed62457a8eecc031f8498801b3"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/ui/views/pc-preview-dialog.md",
+        "mode": "100644",
+        "oid": "79cb8e07cb5233bcf5192961cc42e164c6717233"
+      },
+      {
+        "path": "sdlc/specs/features/desktop-ui/ui/views/pc-result.md",
+        "mode": "100644",
+        "oid": "6bb9caed6f33e725c6eac0aaaa77bb23ed3f6135"
+      },
+      {
+        "path": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+        "mode": "100644",
+        "oid": "02d83fda9268c6c7a110a84a3d72aee4a6bea980"
+      },
+      {
+        "path": "sdlc/specs/features/paper-export/contracts.md",
+        "mode": "100644",
+        "oid": "c9ac979f88dad403835e6db16fd534e4576bf642"
+      },
+      {
+        "path": "sdlc/specs/features/question-generation/behaviors/grade-mixed-quiz.gherkin",
+        "mode": "100644",
+        "oid": "9b0aa52e34618b02b5a6d38e9598017aabc7fcb1"
+      }
+    ],
+    "itemReview": {
+      "version": 1,
+      "base": "d6330a5c3cb2acd100006f614b1e08452e54d0dd",
+      "windowBase": "d6330a5c3cb2acd100006f614b1e08452e54d0dd",
+      "items": [
+        {
+          "key": "549a164ccd2eefe9a6384c006feede5245530d170cbecc7f8e0d03df82555756",
+          "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md",
+          "change": "added",
+          "inWindow": true,
+          "type": "Task",
+          "id": "add-grade-mixed-name",
+          "title": "给 Grade 增加「X年级综合」名称访问器",
+          "status": null,
+          "group": "DOMAIN",
+          "fields": {
+            "一句话": "任何一个学期都能直接取到「七年级综合」这样的中文名称，界面、文件名和标题都用它。",
+            "层级": "DOMAIN",
+            "变更点": "`Grade` 新增 `getMixedName()`，内部用私有静态数组按 `year-1` 取中文年级名再拼「综合」；下标越界时退回现有的数字写法（如「7年级综合」）并记日志。",
+            "落点依据": "",
+            "覆盖场景": "SC-25, SC-27（名称来源；SC-51、SC-52 的界面显示由 mainview-mixed-labels 承担）",
+            "验证": "新建 JUnit 测试类 `GradeTest`（现仓库无此类）并加用例 `testMixedNameCoversAllEighteenTerms`（18 个学期逐个断言，如 `GRADE7_TERM1.getMixedName()` 等于「七年级综合」，上下册结果相同）",
+            "影响范围回归": "`mvn test` 现有用例",
+            "依赖": "无",
+            "地基验证": "已验证（`mvn -q -o test` 本地可跑，基线无报错输出、退出码 0）",
+            "复杂度信号": "文件数=2（`Grade.java` + 新建 `GradeTest.java`），跨层=否，决策可逆=是，外部澄清=否"
+          },
+          "fieldLines": {
+            "一句话": 22,
+            "层级": 23,
+            "变更点": 24,
+            "落点依据": 25,
+            "覆盖场景": 29,
+            "验证": 30,
+            "影响范围回归": 31,
+            "依赖": 32,
+            "地基验证": 33,
+            "复杂度信号": 34
+          },
+          "line": 20,
+          "parseIssues": [],
+          "text": "- **一句话**：任何一个学期都能直接取到「七年级综合」这样的中文名称，界面、文件名和标题都用它。\n- **层级**：DOMAIN\n- **变更点**：`Grade` 新增 `getMixedName()`，内部用私有静态数组按 `year-1` 取中文年级名再拼「综合」；下标越界时退回现有的数字写法（如「7年级综合」）并记日志。\n- **落点依据**：\n    - 规格来源：`sdlc/specs/features/paper-export/contracts.md#DOCX 固定文本与版式常量`（文件名前缀行）；`sdlc/specs/features/paper-export/behaviors/answer-export.gherkin#SC-25`\n    - 代码落点：`src/main/java/com/mathquestion/model/Grade.java:50-52`（`getYear()` 之后新增访问器，`year` 字段在 `Grade.java:36`）\n    - 定位方式：`answer-export.gherkin#SC-25`（文件名「七年级综合_口算题.docx」）→ 文件名前缀由 `Exporter.exportPages` 拼装（`Exporter.java:79-81`）→ 其输入 `grade` 为 `Grade` 枚举 → 中文年级名需来自 `Grade`（`Grade.java:42-48` 构造只存 `year/term/displayName/titleName/stageName`，无「七年级」）✅追踪闭合\n- **覆盖场景**：SC-25, SC-27（名称来源；SC-51、SC-52 的界面显示由 mainview-mixed-labels 承担）\n- **验证**：新建 JUnit 测试类 `GradeTest`（现仓库无此类）并加用例 `testMixedNameCoversAllEighteenTerms`（18 个学期逐个断言，如 `GRADE7_TERM1.getMixedName()` 等于「七年级综合」，上下册结果相同）\n- **影响范围回归**：`mvn test` 现有用例\n- **依赖**：无\n- **地基验证**：已验证（`mvn -q -o test` 本地可跑，基线无报错输出、退出码 0）\n- **复杂度信号**：文件数=2（`Grade.java` + 新建 `GradeTest.java`），跨层=否，决策可逆=是，外部澄清=否\n---",
+          "depends": [],
+          "coversIds": [
+            "SC-25",
+            "SC-27",
+            "SC-51",
+            "SC-52"
+          ],
+          "coverageExemption": null
+        },
+        {
+          "key": "8fe549f5d7942a20d1a98922d8e47f601e1a25296b9029693b1fa2d5435f3bed",
+          "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md",
+          "change": "added",
+          "inWindow": true,
+          "type": "Task",
+          "id": "docx-mixed-titles",
+          "title": "综合模式下文档主标题与副标题如实标注",
+          "status": null,
+          "group": "DOMAIN",
+          "fields": {
+            "一句话": "综合模式导出的试卷主标题是「七年级综合口算题」、副标题是「全册综合」，答案卷主标题是「七年级综合口算题答案」；单学期文档不变。",
+            "层级": "DOMAIN",
+            "变更点": "`DocxGenerator.generateQuestionDocxPages` 与 `generateAnswerDocxPages` 各新增带 `boolean gradeMixed` 的重载，旧签名委托并传 `false`；`gradeMixed=true` 时主标题 = `grade.getMixedName()` + 「口算题」/「口算题答案」，副标题 = 「全册综合」，不读取 `type`。",
+            "落点依据": "",
+            "覆盖场景": "SC-26, SC-27, SC-28",
+            "验证": "新增 JUnit 用例 `ExporterTest.testMixedModeDocxTitles`（直接调用本任务新增的 `DocxGenerator.generateQuestionDocxPages` / `generateAnswerDocxPages` 重载，不经 `Exporter`，避免依赖后续任务；生成 2 页综合文档与答案文档，解包 `word/document.xml`，断言试卷与答案文档都含「七年级综合口算题」/「七年级综合口算题答案」与「全册综合（第 1 页 / 共 2 页）」，不含「七年级第一学期」）；并在同一用例内加单学期正向断言：三年级上册文档主标题含「三年级第一学期口算题」、副标题为题型名，答案卷同理（SC-28。既有测试不解包标题，不能证明单学期不变）",
+            "影响范围回归": "`ExporterTest` 既有两条用例、`AllFeaturesVerificationTest` 仍能编译并通过",
+            "依赖": "add-grade-mixed-name",
+            "地基验证": "已验证（`DocxGenerator.java` 与旧签名调用点已读：测试里直接调用 6 处，`DocxGenerator.java:39/48`、`Exporter.java:50/57` 为内部委托，旧签名都不改）",
+            "复杂度信号": "文件数=1，跨层=否，决策可逆=是，外部澄清=否"
+          },
+          "fieldLines": {
+            "一句话": 40,
+            "层级": 41,
+            "变更点": 42,
+            "落点依据": 43,
+            "覆盖场景": 48,
+            "验证": 49,
+            "影响范围回归": 50,
+            "依赖": 51,
+            "地基验证": 52,
+            "复杂度信号": 53
+          },
+          "line": 38,
+          "parseIssues": [],
+          "text": "- **一句话**：综合模式导出的试卷主标题是「七年级综合口算题」、副标题是「全册综合」，答案卷主标题是「七年级综合口算题答案」；单学期文档不变。\n- **层级**：DOMAIN\n- **变更点**：`DocxGenerator.generateQuestionDocxPages` 与 `generateAnswerDocxPages` 各新增带 `boolean gradeMixed` 的重载，旧签名委托并传 `false`；`gradeMixed=true` 时主标题 = `grade.getMixedName()` + 「口算题」/「口算题答案」，副标题 = 「全册综合」，不读取 `type`。\n- **落点依据**：\n    - 规格来源：`sdlc/specs/features/paper-export/behaviors/answer-export.gherkin#SC-26`；`sdlc/specs/features/paper-export/behaviors/answer-export.gherkin#SC-27`；`sdlc/specs/features/paper-export/behaviors/answer-export.gherkin#SC-28`；`sdlc/specs/features/paper-export/contracts.md#DOCX 固定文本与版式常量`（题目卷主标题、答案卷主标题、副标题行）\n    - 代码落点：`src/main/java/com/mathquestion/generator/DocxGenerator.java:60-67`（题目卷标题拼装）、`:78-84`（答案卷标题拼装）\n    - 定位方式：`answer-export.gherkin#SC-26`（综合模式主标题、副标题）→ `contracts.md` 常量表「副标题」行 → `DocxGenerator.generateQuestionDocxPages` 的 `mainTitle` / `baseSubTitle`（`DocxGenerator.java:61-62`）→ 传入 `buildMultiPageDocumentXml`（`:65`、定义 `:121`）；答案卷同理（`:79-82`）✅追踪闭合\n    - 复用锚点说明：多页时在副标题后追加「（第 X 页 / 共 N 页）」的现有逻辑，综合副标题直接传入即可保持该行为，不改它。{origin: local, source_ref: {path: src/main/java/com/mathquestion/generator/DocxGenerator.java, selector: L143-L145}, existence: verified, readiness: verified, evidence: src/main/java/com/mathquestion/generator/DocxGenerator.java#L143-L145}\n- **覆盖场景**：SC-26, SC-27, SC-28\n- **验证**：新增 JUnit 用例 `ExporterTest.testMixedModeDocxTitles`（直接调用本任务新增的 `DocxGenerator.generateQuestionDocxPages` / `generateAnswerDocxPages` 重载，不经 `Exporter`，避免依赖后续任务；生成 2 页综合文档与答案文档，解包 `word/document.xml`，断言试卷与答案文档都含「七年级综合口算题」/「七年级综合口算题答案」与「全册综合（第 1 页 / 共 2 页）」，不含「七年级第一学期」）；并在同一用例内加单学期正向断言：三年级上册文档主标题含「三年级第一学期口算题」、副标题为题型名，答案卷同理（SC-28。既有测试不解包标题，不能证明单学期不变）\n- **影响范围回归**：`ExporterTest` 既有两条用例、`AllFeaturesVerificationTest` 仍能编译并通过\n- **依赖**：add-grade-mixed-name\n- **地基验证**：已验证（`DocxGenerator.java` 与旧签名调用点已读：测试里直接调用 6 处，`DocxGenerator.java:39/48`、`Exporter.java:50/57` 为内部委托，旧签名都不改）\n- **复杂度信号**：文件数=1，跨层=否，决策可逆=是，外部澄清=否\n---",
+          "depends": [
+            "add-grade-mixed-name"
+          ],
+          "coversIds": [
+            "SC-26",
+            "SC-27",
+            "SC-28"
+          ],
+          "coverageExemption": null
+        },
+        {
+          "key": "01cc029a930d185b438f062b173e1bbdfa4e34416f9cd5b8b4676db74b2c0bfc",
+          "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md",
+          "change": "added",
+          "inWindow": true,
+          "type": "Task",
+          "id": "export-mixed-file-name",
+          "title": "综合模式导出文件名前缀如实标注",
+          "status": null,
+          "group": "DOMAIN",
+          "fields": {
+            "一句话": "综合模式导出的文件叫「七年级综合_口算题.docx」，勾选同时导出答案时另有「七年级综合_答案.docx」；单学期文件名不变。",
+            "层级": "DOMAIN",
+            "变更点": "`Exporter.exportPages` 新增带 `boolean gradeMixed` 的重载，旧签名委托并传 `false`；`gradeMixed=true` 时前缀 = `grade.getMixedName() + \"_\"`，并把 `gradeMixed` 传给 `DocxGenerator` 的两个新重载。",
+            "落点依据": "",
+            "覆盖场景": "SC-23, SC-24, SC-25, SC-27, SC-28",
+            "验证": "新增 JUnit 用例 `ExporterTest.testMixedModeFileNames`（下列断言全部写在这一个方法内，按 `exportAnswer` × `gradeMixed` 共 4 种组合逐一断言，其中综合组合的 `type` 入参传 null 以证明空值安全；综合模式勾选答案：断言文件名「七年级综合_口算题.docx」「七年级综合_答案.docx」；不勾选：断言答案文件为 null；并断言旧签名对单学期仍得「三年级上册_口算题.docx」；4 种组合用于防两个相邻布尔参数传反，对应 ADR-01）",
+            "影响范围回归": "`ExporterTest` 既有两条、`QuestionGeneratorTest`（导出相关两处）",
+            "依赖": "docx-mixed-titles",
+            "地基验证": "已验证（`Exporter.java` 已读，调用链完整）",
+            "复杂度信号": "文件数=1，跨层=否，决策可逆=是，外部澄清=否"
+          },
+          "fieldLines": {
+            "一句话": 59,
+            "层级": 60,
+            "变更点": 61,
+            "落点依据": 62,
+            "覆盖场景": 66,
+            "验证": 67,
+            "影响范围回归": 68,
+            "依赖": 69,
+            "地基验证": 70,
+            "复杂度信号": 71
+          },
+          "line": 57,
+          "parseIssues": [],
+          "text": "- **一句话**：综合模式导出的文件叫「七年级综合_口算题.docx」，勾选同时导出答案时另有「七年级综合_答案.docx」；单学期文件名不变。\n- **层级**：DOMAIN\n- **变更点**：`Exporter.exportPages` 新增带 `boolean gradeMixed` 的重载，旧签名委托并传 `false`；`gradeMixed=true` 时前缀 = `grade.getMixedName() + \"_\"`，并把 `gradeMixed` 传给 `DocxGenerator` 的两个新重载。\n- **落点依据**：\n    - 规格来源：`sdlc/specs/features/paper-export/behaviors/answer-export.gherkin#SC-25`；`sdlc/specs/features/paper-export/behaviors/answer-export.gherkin#SC-27`；`sdlc/specs/features/paper-export/behaviors/answer-export.gherkin#SC-23`；`sdlc/specs/features/paper-export/behaviors/answer-export.gherkin#SC-24`；`sdlc/specs/features/paper-export/contracts.md#DOCX 固定文本与版式常量`（文件名前缀、口算题文件名、答案文件名行）\n    - 代码落点：`src/main/java/com/mathquestion/generator/Exporter.java:71-97`（`exportPages` 全方法，前缀拼装在 `:79-81`，两次生成调用在 `:83`、`:88`）\n    - 定位方式：`answer-export.gherkin#SC-25`（综合模式文件名）→ `contracts.md` 常量表「口算题文件名」行 → `Exporter.exportPages` 的 `prefix` 变量（`Exporter.java:79-81`）→ 生成调用 `DocxGenerator.generateQuestionDocxPages(...)`（`:83`）与 `generateAnswerDocxPages(...)`（`:88`）✅追踪闭合\n- **覆盖场景**：SC-23, SC-24, SC-25, SC-27, SC-28\n- **验证**：新增 JUnit 用例 `ExporterTest.testMixedModeFileNames`（下列断言全部写在这一个方法内，按 `exportAnswer` × `gradeMixed` 共 4 种组合逐一断言，其中综合组合的 `type` 入参传 null 以证明空值安全；综合模式勾选答案：断言文件名「七年级综合_口算题.docx」「七年级综合_答案.docx」；不勾选：断言答案文件为 null；并断言旧签名对单学期仍得「三年级上册_口算题.docx」；4 种组合用于防两个相邻布尔参数传反，对应 ADR-01）\n- **影响范围回归**：`ExporterTest` 既有两条、`QuestionGeneratorTest`（导出相关两处）\n- **依赖**：docx-mixed-titles\n- **地基验证**：已验证（`Exporter.java` 已读，调用链完整）\n- **复杂度信号**：文件数=1，跨层=否，决策可逆=是，外部澄清=否\n---",
+          "depends": [
+            "docx-mixed-titles"
+          ],
+          "coversIds": [
+            "SC-23",
+            "SC-24",
+            "SC-25",
+            "SC-27",
+            "SC-28"
+          ],
+          "coverageExemption": null
+        },
+        {
+          "key": "f2bed2d554f94b8548b4ea531f7836a336844fa7ceb1bd2219427ce2144832a7",
+          "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md",
+          "change": "added",
+          "inWindow": true,
+          "type": "Task",
+          "id": "ui-test-infra",
+          "title": "引入 TestFX 并建立启动 MainView 的测试底座",
+          "status": null,
+          "group": "UI",
+          "fields": {
+            "一句话": "项目里能用自动测试启动主界面、点击按钮、读取标签文字，后面四个界面任务都靠它做自动验收。",
+            "层级": "UI",
+            "变更点": "`pom.xml` 增加 `org.testfx:testfx-junit5:4.0.18`（test 范围）；新建测试类 `MainViewMixedModeUiTest`（`ApplicationExtension`），底座包含：① `@BeforeEach` 先用 `prefs.get(key,null)` 保存原值，再在构造 `MainView` 之前把偏好设置 `custom_output_dir`（`java.util.prefs.Preferences.userNodeForPackage(MainView.class)`）指向临时目录；`@AfterEach` 与 `@AfterAll`（兜底）恢复：原值为 null 时 `remove` 该键，否则 `put` 回原值，放进 try/catch 并打日志（ADR-04，Human 已选）；② `@Start` 里 `new MainView(stage)`、自建 `Scene` 并设窗口大小，要保证 9 张年级卡片都在可视区（首页内容在 ScrollPane 里，七至九年级卡片靠下），否则辅助方法点击前先把目标卡片滚入可视区；③ 辅助方法：按「某年级卡片」限定范围点击其「年级综合」「上 册」「下 册」按钮。后续任务往同一个类里加用例。",
+            "落点依据": "",
+            "覆盖场景": "SC-50",
+            "验证": "新增 JUnit 用例 `MainViewMixedModeUiTest.testHomeShowsGradeMixedEntry`：启动后断言首页存在 9 个「年级综合」按钮（每个年级卡片一个）；再点「七年级」卡片的「年级综合」进入输入页，断言以「保存路径: 」开头的标签包含临时目录路径（同时验证隔离生效与卡片可点）",
+            "影响范围回归": "`mvn -q -o test` 现有 8 个用例仍通过；离线构建需先联网拉一次 TestFX 依赖（`~/.m2` 目前没有）",
+            "依赖": "无",
+            "地基验证": "部分已验证（临时工程用 `testfx-junit5:4.0.18` + JavaFX 17.0.2 + JUnit 5.10.0，`mvn test` 退出码 0，窗口启动、点击、断言通过，仅有「类从未命名模块加载」警告；`MainView` 本身在 TestFX 下的启动由本任务首个用例确认。导出目录取自偏好设置键 `custom_output_dir`，见 `MainView.java:36,45,49-51`）",
+            "复杂度信号": "文件数=2（`pom.xml` + 新测试类），跨层=否，决策可逆=是，外部澄清=否"
+          },
+          "fieldLines": {
+            "一句话": 77,
+            "层级": 78,
+            "变更点": 79,
+            "落点依据": 80,
+            "覆盖场景": 84,
+            "验证": 85,
+            "影响范围回归": 86,
+            "依赖": 87,
+            "地基验证": 88,
+            "复杂度信号": 89
+          },
+          "line": 75,
+          "parseIssues": [],
+          "text": "- **一句话**：项目里能用自动测试启动主界面、点击按钮、读取标签文字，后面四个界面任务都靠它做自动验收。\n- **层级**：UI\n- **变更点**：`pom.xml` 增加 `org.testfx:testfx-junit5:4.0.18`（test 范围）；新建测试类 `MainViewMixedModeUiTest`（`ApplicationExtension`），底座包含：① `@BeforeEach` 先用 `prefs.get(key,null)` 保存原值，再在构造 `MainView` 之前把偏好设置 `custom_output_dir`（`java.util.prefs.Preferences.userNodeForPackage(MainView.class)`）指向临时目录；`@AfterEach` 与 `@AfterAll`（兜底）恢复：原值为 null 时 `remove` 该键，否则 `put` 回原值，放进 try/catch 并打日志（ADR-04，Human 已选）；② `@Start` 里 `new MainView(stage)`、自建 `Scene` 并设窗口大小，要保证 9 张年级卡片都在可视区（首页内容在 ScrollPane 里，七至九年级卡片靠下），否则辅助方法点击前先把目标卡片滚入可视区；③ 辅助方法：按「某年级卡片」限定范围点击其「年级综合」「上 册」「下 册」按钮。后续任务往同一个类里加用例。\n- **落点依据**：\n    - 规格来源：`sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin#SC-50`；首页「年级综合」入口是各界面用例的起点\n    - 代码落点：`pom.xml` 依赖段；`src/main/java/com/mathquestion/ui/MainView.java:78-97`（构造方法，接收 `Stage` 并默认显示首页）\n    - 定位方式：`grade-mixed-mode.gherkin#SC-50` → 首页入口由 `MainView.showHomePage()` 生成（`MainView.java:102`、综合入口按钮在 `:204-209`）→ 构造方法 `MainView(Stage)` 直接调 `showHomePage()`（`:96`），测试只需传入 `Stage` 即可启动 ✅追踪闭合\n- **覆盖场景**：SC-50\n- **验证**：新增 JUnit 用例 `MainViewMixedModeUiTest.testHomeShowsGradeMixedEntry`：启动后断言首页存在 9 个「年级综合」按钮（每个年级卡片一个）；再点「七年级」卡片的「年级综合」进入输入页，断言以「保存路径: 」开头的标签包含临时目录路径（同时验证隔离生效与卡片可点）\n- **影响范围回归**：`mvn -q -o test` 现有 8 个用例仍通过；离线构建需先联网拉一次 TestFX 依赖（`~/.m2` 目前没有）\n- **依赖**：无\n- **地基验证**：部分已验证（临时工程用 `testfx-junit5:4.0.18` + JavaFX 17.0.2 + JUnit 5.10.0，`mvn test` 退出码 0，窗口启动、点击、断言通过，仅有「类从未命名模块加载」警告；`MainView` 本身在 TestFX 下的启动由本任务首个用例确认。导出目录取自偏好设置键 `custom_output_dir`，见 `MainView.java:36,45,49-51`）\n- **复杂度信号**：文件数=2（`pom.xml` + 新测试类），跨层=否，决策可逆=是，外部澄清=否\n---",
+          "depends": [],
+          "coversIds": [
+            "SC-50"
+          ],
+          "coverageExemption": null
+        },
+        {
+          "key": "be43060a51e13bb91b2860deaf7ac67218709b15fae259c4dfa781013064dd4d",
+          "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md",
+          "change": "added",
+          "inWindow": true,
+          "type": "Task",
+          "id": "mainview-mixed-labels",
+          "title": "综合模式下输入页与结果页的已选摘要如实显示",
+          "status": null,
+          "group": "UI",
+          "fields": {
+            "一句话": "综合模式的输入页和结果页只显示「七年级综合」，不再出现单个题型名；单学期模式的摘要不变；首页「年级综合」入口行为不变。",
+            "层级": "UI",
+            "变更点": "`MainView.showCountInputPage` 与 `showResultPage` 的年级标签改用 `selectedGrade.getMixedName()`，综合模式下不创建也不加入题型标签；单学期分支保持原样。",
+            "落点依据": "",
+            "覆盖场景": "SC-51, SC-52, SC-55",
+            "验证": "新增 TestFX 用例 `MainViewMixedModeUiTest.testMixedLabels`：① 用底座的按卡片点击方法点「七年级」卡片的「年级综合」，进输入页后点「确  定」（两个空格）走到结果页，断言输入页与结果页年级标签为「七年级综合」，且不存在文字等于上册首个题型名（取自 `QuestionType.getByGrade(Grade.GRADE7_TERM1).get(0).getName()`，不写死）的标签；② 另走「三年级上册」+「整十整百数乘一位数」，断言年级标签为「三年级第一学期」、题型标签为题型名",
+            "影响范围回归": "`mvn -q -o test` 全部通过（含首页入口用例 `testHomeShowsGradeMixedEntry`）",
+            "依赖": "add-grade-mixed-name, ui-test-infra",
+            "地基验证": "已验证（TestFX 在本机可启动 JavaFX 界面，见 ui-test-infra）",
+            "复杂度信号": "文件数=1，跨层=否，决策可逆=是，外部澄清=否"
+          },
+          "fieldLines": {
+            "一句话": 95,
+            "层级": 96,
+            "变更点": 97,
+            "落点依据": 98,
+            "覆盖场景": 102,
+            "验证": 103,
+            "影响范围回归": 104,
+            "依赖": 105,
+            "地基验证": 106,
+            "复杂度信号": 107
+          },
+          "line": 93,
+          "parseIssues": [],
+          "text": "- **一句话**：综合模式的输入页和结果页只显示「七年级综合」，不再出现单个题型名；单学期模式的摘要不变；首页「年级综合」入口行为不变。\n- **层级**：UI\n- **变更点**：`MainView.showCountInputPage` 与 `showResultPage` 的年级标签改用 `selectedGrade.getMixedName()`，综合模式下不创建也不加入题型标签；单学期分支保持原样。\n- **落点依据**：\n    - 规格来源：`sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin#SC-51`；`sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin#SC-52`；`sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin#SC-55`；`sdlc/specs/features/desktop-ui/ui/views/pc-count-input.md`（路由与字段映射：左侧年级标签、左侧题型标签）；原型 `sdlc/deliveries/D-004-fix-grade-mixed-mode/ui/pc-count-input.proposal.html`\n    - 代码落点：`src/main/java/com/mathquestion/ui/MainView.java:297-307`（输入页标签与 `leftInfo` 装配）、`:504-521`（结果页标签与 `leftInfo` 装配）\n    - 定位方式：`pc-count-input.md` 「左侧年级标签 ← / 左侧题型标签 ←」映射行 → `MainView.showCountInputPage()` 的 `gradeLabel` / `typeLabel`（`MainView.java:297-305`）；`grade-mixed-mode.gherkin#SC-52` → `MainView.showResultPage()` 的 `gradeLabel` / `typeLabel`（`:504-510`）✅追踪闭合\n- **覆盖场景**：SC-51, SC-52, SC-55\n- **验证**：新增 TestFX 用例 `MainViewMixedModeUiTest.testMixedLabels`：① 用底座的按卡片点击方法点「七年级」卡片的「年级综合」，进输入页后点「确  定」（两个空格）走到结果页，断言输入页与结果页年级标签为「七年级综合」，且不存在文字等于上册首个题型名（取自 `QuestionType.getByGrade(Grade.GRADE7_TERM1).get(0).getName()`，不写死）的标签；② 另走「三年级上册」+「整十整百数乘一位数」，断言年级标签为「三年级第一学期」、题型标签为题型名\n- **影响范围回归**：`mvn -q -o test` 全部通过（含首页入口用例 `testHomeShowsGradeMixedEntry`）\n- **依赖**：add-grade-mixed-name, ui-test-infra\n- **地基验证**：已验证（TestFX 在本机可启动 JavaFX 界面，见 ui-test-infra）\n- **复杂度信号**：文件数=1，跨层=否，决策可逆=是，外部澄清=否\n---",
+          "depends": [
+            "add-grade-mixed-name",
+            "ui-test-infra"
+          ],
+          "coversIds": [
+            "SC-51",
+            "SC-52",
+            "SC-55"
+          ],
+          "coverageExemption": null
+        },
+        {
+          "key": "a06ac56751b5666236381cb005eb546ee39669538c02ee6fb1cc0769f55b32fa",
+          "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md",
+          "change": "added",
+          "inWindow": true,
+          "type": "Task",
+          "id": "mainview-close-switch",
+          "title": "综合模式提供「关闭年级综合」开关并让返回同样退出",
+          "status": null,
+          "group": "UI",
+          "fields": {
+            "一句话": "综合模式的输入页在标签正下方有「关闭年级综合」按钮，点它或点「返 回」/按 ESC 都回到首页并退出综合模式，之后重选学期与题型按单学期出题。",
+            "层级": "UI",
+            "变更点": "`MainView.showCountInputPage` 在综合模式下于年级标签正下方加「关闭年级综合」按钮（单学期不显示）；该按钮动作 = `gradeMixedMode=false` 后 `showHomePage()`；「返 回」按钮在综合模式下改为同一动作，单学期仍回题型页（ESC 经 `backBtn.fire()` 自动跟随）。",
+            "落点依据": "",
+            "覆盖场景": "SC-53, SC-54, SC-56, SC-64",
+            "验证": "新增 TestFX 用例 `MainViewMixedModeUiTest.testCloseSwitchAndBack`，同一用例内分步断言：① 综合模式输入页点「关闭年级综合」回首页；② 再进入点「返 回」回首页；③ 再进入先点预设「20 题」按钮拿到焦点再按 ESC 回首页（ESC 处理器挂在页面容器上，无焦点时事件收不到；不用输入框拿焦点，因为文本框可能先消费 ESC）；每次回首页后断言已退出综合模式；④ 再从首页进单学期，输入页没有「关闭年级综合」按钮，在单学期输入页点「返  回」回题型页、再点题型页「返  回」回首页（每次点击前按当前页重新查找按钮）；⑤ 关闭后重选「三年级上册」+「整十整百数乘一位数」，输入页标签为单学期，点「确  定」生成后结果页标签也为单学期（SC-54；SC-64 在 decisions.md 已豁免，由 Verify 人工抽查生成的题目）",
+            "影响范围回归": "`mvn -q -o test` 全部通过；单学期题型页「返 回」仍回首页（`MainView.java:264`）与输入页「返 回」仍回题型页（已含在 `testCloseSwitchAndBack` 的第 ④ 步）",
+            "依赖": "mainview-mixed-labels, ui-test-infra",
+            "地基验证": "已验证（同 mainview-mixed-labels）",
+            "复杂度信号": "文件数=1，跨层=否，决策可逆=是，外部澄清=否"
+          },
+          "fieldLines": {
+            "一句话": 113,
+            "层级": 114,
+            "变更点": 115,
+            "落点依据": 116,
+            "覆盖场景": 120,
+            "验证": 121,
+            "影响范围回归": 122,
+            "依赖": 123,
+            "地基验证": 124,
+            "复杂度信号": 125
+          },
+          "line": 111,
+          "parseIssues": [],
+          "text": "- **一句话**：综合模式的输入页在标签正下方有「关闭年级综合」按钮，点它或点「返 回」/按 ESC 都回到首页并退出综合模式，之后重选学期与题型按单学期出题。\n- **层级**：UI\n- **变更点**：`MainView.showCountInputPage` 在综合模式下于年级标签正下方加「关闭年级综合」按钮（单学期不显示）；该按钮动作 = `gradeMixedMode=false` 后 `showHomePage()`；「返 回」按钮在综合模式下改为同一动作，单学期仍回题型页（ESC 经 `backBtn.fire()` 自动跟随）。\n- **落点依据**：\n    - 规格来源：`sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin#SC-53`；`sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin#SC-54`；`sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin#SC-56`；`sdlc/specs/features/question-generation/behaviors/grade-mixed-quiz.gherkin#SC-64`；`sdlc/specs/features/desktop-ui/ui/views/pc-count-input.md`（操作表：关闭年级综合、返 回、键盘 ESC 三行）；原型 `sdlc/deliveries/D-004-fix-grade-mixed-mode/ui/pc-count-input.proposal.html`\n    - 代码落点：`src/main/java/com/mathquestion/ui/MainView.java:290-307`（`leftInfo` 装配处）、`:440-444`（`backBtn`）、`:454-460`（ESC 事件）\n    - 定位方式：`pc-count-input.md` 「操作」表「返 回」行 → `MainView.showCountInputPage()` 的 `backBtn.setOnAction`（`MainView.java:444`）；ESC 行 → `page.setOnKeyPressed` 调 `backBtn.fire()`（`:457-458`）；关闭开关位置取 `leftInfo`（`:290-307`）✅追踪闭合\n- **覆盖场景**：SC-53, SC-54, SC-56, SC-64\n- **验证**：新增 TestFX 用例 `MainViewMixedModeUiTest.testCloseSwitchAndBack`，同一用例内分步断言：① 综合模式输入页点「关闭年级综合」回首页；② 再进入点「返 回」回首页；③ 再进入先点预设「20 题」按钮拿到焦点再按 ESC 回首页（ESC 处理器挂在页面容器上，无焦点时事件收不到；不用输入框拿焦点，因为文本框可能先消费 ESC）；每次回首页后断言已退出综合模式；④ 再从首页进单学期，输入页没有「关闭年级综合」按钮，在单学期输入页点「返  回」回题型页、再点题型页「返  回」回首页（每次点击前按当前页重新查找按钮）；⑤ 关闭后重选「三年级上册」+「整十整百数乘一位数」，输入页标签为单学期，点「确  定」生成后结果页标签也为单学期（SC-54；SC-64 在 decisions.md 已豁免，由 Verify 人工抽查生成的题目）\n- **影响范围回归**：`mvn -q -o test` 全部通过；单学期题型页「返 回」仍回首页（`MainView.java:264`）与输入页「返 回」仍回题型页（已含在 `testCloseSwitchAndBack` 的第 ④ 步）\n- **依赖**：mainview-mixed-labels, ui-test-infra\n- **地基验证**：已验证（同 mainview-mixed-labels）\n- **复杂度信号**：文件数=1，跨层=否，决策可逆=是，外部澄清=否\n---",
+          "depends": [
+            "mainview-mixed-labels",
+            "ui-test-infra"
+          ],
+          "coversIds": [
+            "SC-53",
+            "SC-54",
+            "SC-56",
+            "SC-64"
+          ],
+          "coverageExemption": null
+        },
+        {
+          "key": "317f8ec378ec47a6f0de450a696ac5e1710511c4b621f4ae59e36ec77e02058a",
+          "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md",
+          "change": "added",
+          "inWindow": true,
+          "type": "Task",
+          "id": "wire-mixed-export",
+          "title": "界面生成时把「综合模式」传给导出",
+          "status": null,
+          "group": "UI",
+          "fields": {
+            "一句话": "在综合模式点「确 定」生成后，结果页和磁盘上的文件名都是「七年级综合」，不再是「七年级上册」。",
+            "层级": "UI",
+            "变更点": "`MainView.executeGenerate` 调用 `Exporter.exportPages(...)` 时改用新重载，把 `gradeMixedMode` 作为最后一个参数传入；其余生成逻辑（混合抽题）不改。",
+            "落点依据": "",
+            "覆盖场景": "SC-25, SC-27",
+            "验证": "新增 TestFX 用例 `MainViewMixedModeUiTest.testGenerateUsesMixedName`，同一用例内分步断言：导出目录由底座指向临时目录，每步前清空目录并用 `File.exists` 断言文件（不依赖结果页文字）。① 综合模式勾选「同时导出答案」生成，目录里出现「七年级综合_口算题.docx」与「七年级综合_答案.docx」；② 返回后重进综合模式，先取消勾选「同时导出答案」再生成，只出现「七年级综合_口算题.docx」；③ 点「🏠 返回主菜单」（包含匹配「返回主菜单」）回首页，单学期生成，此时不再勾选答案，只断言「三年级上册_口算题.docx」存在。docx 内标题与副标题已由 `testMixedModeDocxTitles` 覆盖",
+            "影响范围回归": "`mvn -q -o test` 全部通过；单学期文件名「三年级上册_口算题.docx」不变（已含在用例第 ③ 步）",
+            "依赖": "export-mixed-file-name, mainview-mixed-labels, ui-test-infra",
+            "地基验证": "已验证（导出目录取自偏好设置键 `custom_output_dir`，`MainView.java:36,45,49-51`；隔离方案由 Human 选定并在 ui-test-infra 实现；TestFX 可用性见 ui-test-infra）",
+            "复杂度信号": "文件数=1，跨层=否，决策可逆=是，外部澄清=否"
+          },
+          "fieldLines": {
+            "一句话": 131,
+            "层级": 132,
+            "变更点": 133,
+            "落点依据": 134,
+            "覆盖场景": 138,
+            "验证": 139,
+            "影响范围回归": 140,
+            "依赖": 141,
+            "地基验证": 142,
+            "复杂度信号": 143
+          },
+          "line": 129,
+          "parseIssues": [],
+          "text": "- **一句话**：在综合模式点「确 定」生成后，结果页和磁盘上的文件名都是「七年级综合」，不再是「七年级上册」。\n- **层级**：UI\n- **变更点**：`MainView.executeGenerate` 调用 `Exporter.exportPages(...)` 时改用新重载，把 `gradeMixedMode` 作为最后一个参数传入；其余生成逻辑（混合抽题）不改。\n- **落点依据**：\n    - 规格来源：`sdlc/specs/features/paper-export/behaviors/answer-export.gherkin#SC-25`；`sdlc/specs/features/paper-export/behaviors/answer-export.gherkin#SC-27`；综合出题行为本交付不改，见 decisions.md 覆盖豁免\n    - 代码落点：`src/main/java/com/mathquestion/ui/MainView.java:466-481`（`executeGenerate`，导出调用在 `:476`）\n    - 定位方式：`answer-export.gherkin#SC-25`（综合模式用户执行导出）→ `contracts.md` `Exporter.exportPages` 行 → 唯一调用点 `MainView.executeGenerate`（`MainView.java:476`；全仓检索 `Exporter.exportPages` 在 `src/main` 仅此一处）✅追踪闭合\n- **覆盖场景**：SC-25, SC-27\n- **验证**：新增 TestFX 用例 `MainViewMixedModeUiTest.testGenerateUsesMixedName`，同一用例内分步断言：导出目录由底座指向临时目录，每步前清空目录并用 `File.exists` 断言文件（不依赖结果页文字）。① 综合模式勾选「同时导出答案」生成，目录里出现「七年级综合_口算题.docx」与「七年级综合_答案.docx」；② 返回后重进综合模式，先取消勾选「同时导出答案」再生成，只出现「七年级综合_口算题.docx」；③ 点「🏠 返回主菜单」（包含匹配「返回主菜单」）回首页，单学期生成，此时不再勾选答案，只断言「三年级上册_口算题.docx」存在。docx 内标题与副标题已由 `testMixedModeDocxTitles` 覆盖\n- **影响范围回归**：`mvn -q -o test` 全部通过；单学期文件名「三年级上册_口算题.docx」不变（已含在用例第 ③ 步）\n- **依赖**：export-mixed-file-name, mainview-mixed-labels, ui-test-infra\n- **地基验证**：已验证（导出目录取自偏好设置键 `custom_output_dir`，`MainView.java:36,45,49-51`；隔离方案由 Human 选定并在 ui-test-infra 实现；TestFX 可用性见 ui-test-infra）\n- **复杂度信号**：文件数=1，跨层=否，决策可逆=是，外部澄清=否\n---",
+          "depends": [
+            "export-mixed-file-name",
+            "mainview-mixed-labels",
+            "ui-test-infra"
+          ],
+          "coversIds": [
+            "SC-25",
+            "SC-27"
+          ],
+          "coverageExemption": null
+        },
+        {
+          "key": "e91b9a5555619562173e573012f29155382a56a0049c156dade599f0c0f724dd",
+          "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/tasks.md",
+          "change": "added",
+          "inWindow": true,
+          "type": "Task",
+          "id": "mainview-preview-title",
+          "title": "综合模式下预览弹窗标题如实标注",
+          "status": null,
+          "group": "UI",
+          "fields": {
+            "一句话": "综合模式在结果页点「实时预览题目」，弹窗标题是「题目与答案实时预览 - 七年级综合」，不再显示上册第一个题型名；单学期仍显示所选题型名。",
+            "层级": "UI",
+            "变更点": "`MainView.showPreviewDialog` 设置弹窗标题处，综合模式取 `selectedGrade.getMixedName()`，单学期保持 `selectedType.getName()`。",
+            "落点依据": "",
+            "覆盖场景": "SC-55, SC-57",
+            "验证": "新增 TestFX 用例 `MainViewMixedModeUiTest.testPreviewTitle`，同一用例内两步断言：① 综合模式生成后点「实时预览题目」，弹窗标题为「题目与答案实时预览 - 七年级综合」（按钮文字为「👁 实时预览题目」，用包含匹配；弹窗标题经 `listWindows()` 过滤出显示中且标题以「题目与答案实时预览」开头的窗口取得；断言后用 `interact(() -> dialogWindow.hide())` 关闭，不靠按钮文字，否则 `showAndWait` 会阻塞后续操作）；② 点「🏠 返回主菜单」回首页重走单学期生成后仍为「题目与答案实时预览 - 整十整百数乘一位数」",
+            "影响范围回归": "`mvn -q -o test` 全部通过；预览弹窗页签与分页在 Verify 阶段实机补一次截图核对",
+            "依赖": "add-grade-mixed-name, ui-test-infra",
+            "地基验证": "已验证（同 mainview-mixed-labels）",
+            "复杂度信号": "文件数=1，跨层=否，决策可逆=是，外部澄清=否"
+          },
+          "fieldLines": {
+            "一句话": 149,
+            "层级": 150,
+            "变更点": 151,
+            "落点依据": 152,
+            "覆盖场景": 156,
+            "验证": 157,
+            "影响范围回归": 158,
+            "依赖": 159,
+            "地基验证": 160,
+            "复杂度信号": 161
+          },
+          "line": 147,
+          "parseIssues": [],
+          "text": "- **一句话**：综合模式在结果页点「实时预览题目」，弹窗标题是「题目与答案实时预览 - 七年级综合」，不再显示上册第一个题型名；单学期仍显示所选题型名。\n- **层级**：UI\n- **变更点**：`MainView.showPreviewDialog` 设置弹窗标题处，综合模式取 `selectedGrade.getMixedName()`，单学期保持 `selectedType.getName()`。\n- **落点依据**：\n    - 规格来源：`sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin#SC-57`；`sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin#SC-55`；`sdlc/specs/features/desktop-ui/ui/views/pc-preview-dialog.md`（路由与字段映射：弹窗标题）\n    - 代码落点：`src/main/java/com/mathquestion/ui/MainView.java:622`（`showPreviewDialog` 中的 `dialog.setTitle(...)`）\n    - 定位方式：`grade-mixed-mode.gherkin#SC-57`（预览弹窗标题）→ `pc-preview-dialog.md` 映射行「弹窗标题 ←」→ `MainView.showPreviewDialog()` 里 `dialog.setTitle(\"题目与答案实时预览 - \" + selectedType.getName())`（`MainView.java:622`）✅追踪闭合\n- **覆盖场景**：SC-55, SC-57\n- **验证**：新增 TestFX 用例 `MainViewMixedModeUiTest.testPreviewTitle`，同一用例内两步断言：① 综合模式生成后点「实时预览题目」，弹窗标题为「题目与答案实时预览 - 七年级综合」（按钮文字为「👁 实时预览题目」，用包含匹配；弹窗标题经 `listWindows()` 过滤出显示中且标题以「题目与答案实时预览」开头的窗口取得；断言后用 `interact(() -> dialogWindow.hide())` 关闭，不靠按钮文字，否则 `showAndWait` 会阻塞后续操作）；② 点「🏠 返回主菜单」回首页重走单学期生成后仍为「题目与答案实时预览 - 整十整百数乘一位数」\n- **影响范围回归**：`mvn -q -o test` 全部通过；预览弹窗页签与分页在 Verify 阶段实机补一次截图核对\n- **依赖**：add-grade-mixed-name, ui-test-infra\n- **地基验证**：已验证（同 mainview-mixed-labels）\n- **复杂度信号**：文件数=1，跨层=否，决策可逆=是，外部澄清=否\n---",
+          "depends": [
+            "add-grade-mixed-name",
+            "ui-test-infra"
+          ],
+          "coversIds": [
+            "SC-55",
+            "SC-57"
+          ],
+          "coverageExemption": null
+        }
+      ],
+      "decisions": [
+        {
+          "key": "c9ccc45b9226207e484a3ec062a02221491d37f3c75ab7902b2a75507cd27587",
+          "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/decisions.md",
+          "change": "added",
+          "inWindow": true,
+          "type": "ADR",
+          "id": "ADR-01",
+          "title": "：导出层如何得知「当前是综合模式」",
+          "fields": {
+            "decision": "`Exporter.exportPages` 现有 4 参、5 参（含 `exportAnswer`）两个签名，新增一个末尾多 `boolean gradeMixed` 的最全重载，旧的两个依次委托它并传 `false`；`DocxGenerator.generateQuestionDocxPages` / `generateAnswerDocxPages` 同样各加一个重载。`gradeMixed=true` 时前缀取 `grade.getMixedName()`，主标题取「{名称}口算题」/「{名称}口算题答案」，副标题取固定文案「全册综合」；`grade` 为空时按旧逻辑降级并记日志。",
+            "rationale": "旧签名的调用点（`QuestionGeneratorTest`、`ExporterTest`、`AllFeaturesVerificationTest`，直接调用 6 处，另有内部委托）和单学期行为完全不变，满足 scope 的「单学期回归不变」约束；模式作为显式参数，不靠猜。",
+            "alternatives": "| 方案 | 否定原因 |\n| 综合模式传 `type=null` 当标记 | 靠空值隐含语义，旧调用误传 null 会静默变成综合命名；`MainView` 还要多维护一套「综合时清空 selectedType」 |\n| 新建 `ExportNaming` 记录类承载前缀/标题 | 为 3 处文案多造一个类，单学期调用也得改；本交付改动面小，过度设计 |",
+            "status": ""
+          },
+          "extras": [
+            {
+              "label": "背景",
+              "value": "综合模式入口把 `selectedGrade` 置为上册、`selectedType` 置为上册首个题型（`MainView.java:204-208`），`Exporter` / `DocxGenerator` 只能看到这两个值，所以文件名、主副标题都套用了单学期值（`Exporter.java:79-83`、`DocxGenerator.java:61-62,80`）。需要让导出层区分两种模式。",
+              "line": 13
+            },
+            {
+              "label": "代价",
+              "value": "多 3 个重载；`gradeMixed=true` 时 `type` 参数不再使用（`MainView` 仍会传入，实现按空值安全处理）；`exportAnswer` 与 `gradeMixed` 是相邻两个布尔参数，容易传反，测试要覆盖 4 种组合。",
+              "line": 16
+            }
+          ],
+          "inAltTable": true,
+          "line": 11,
+          "parseIssues": [],
+          "text": "**背景**：综合模式入口把 `selectedGrade` 置为上册、`selectedType` 置为上册首个题型（`MainView.java:204-208`），`Exporter` / `DocxGenerator` 只能看到这两个值，所以文件名、主副标题都套用了单学期值（`Exporter.java:79-83`、`DocxGenerator.java:61-62,80`）。需要让导出层区分两种模式。\n**决策**：`Exporter.exportPages` 现有 4 参、5 参（含 `exportAnswer`）两个签名，新增一个末尾多 `boolean gradeMixed` 的最全重载，旧的两个依次委托它并传 `false`；`DocxGenerator.generateQuestionDocxPages` / `generateAnswerDocxPages` 同样各加一个重载。`gradeMixed=true` 时前缀取 `grade.getMixedName()`，主标题取「{名称}口算题」/「{名称}口算题答案」，副标题取固定文案「全册综合」；`grade` 为空时按旧逻辑降级并记日志。\n**理由**：旧签名的调用点（`QuestionGeneratorTest`、`ExporterTest`、`AllFeaturesVerificationTest`，直接调用 6 处，另有内部委托）和单学期行为完全不变，满足 scope 的「单学期回归不变」约束；模式作为显式参数，不靠猜。\n**代价**：多 3 个重载；`gradeMixed=true` 时 `type` 参数不再使用（`MainView` 仍会传入，实现按空值安全处理）；`exportAnswer` 与 `gradeMixed` 是相邻两个布尔参数，容易传反，测试要覆盖 4 种组合。\n**被否定的方案**\n| 方案 | 否定原因 |\n|------|---------|\n| 综合模式传 `type=null` 当标记 | 靠空值隐含语义，旧调用误传 null 会静默变成综合命名；`MainView` 还要多维护一套「综合时清空 selectedType」 |\n| 新建 `ExportNaming` 记录类承载前缀/标题 | 为 3 处文案多造一个类，单学期调用也得改；本交付改动面小，过度设计 |"
+        },
+        {
+          "key": "fd5c8717433a0b9dec2f295a6f9f4fa701d2ef6207d7aa940f97800e5a9ea655",
+          "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/decisions.md",
+          "change": "added",
+          "inWindow": true,
+          "type": "ADR",
+          "id": "ADR-02",
+          "title": "：中文年级名「七年级」从哪里来",
+          "fields": {
+            "decision": "在 `Grade` 增加 `public String getMixedName()`，返回「{中文年级名}综合」，供输入页、结果页、预览弹窗标题、文件名前缀、文档主标题共用；中文年级名取自类内私有静态数组 `{\"一年级\",…,\"九年级\"}` 按 `year-1` 取值，不改 18 个枚举常量的构造参数。下标越界时退回 `getYear()+\"年级综合\"` 并记日志，不返回空串。",
+            "rationale": "模型层单点定义，界面标签、文件名前缀、主标题三处共用同一个值，不会各拼各的；不动枚举常量，改动只在 `Grade.java` 一处。",
+            "alternatives": "| 方案 | 否定原因 |\n| `MainView` 内用 `createGradeCard` 的 `gradeName` 参数 | 导出层拿不到，文件名与标题又得另传字符串，两处各存一份 |\n| 从 `getDisplayName()` 截掉「上册/下册」 | 依赖显示名恰好以两字结尾，改名即静默出错 |\n| 取 `getDisplayName()` 中「年级」之前的前缀 | 依赖显示名格式恒为「X年级…」，格式一变就静默出错；与数组相比省不了测试 |\n| 给 18 个枚举常量的构造器加一个参数 | 要改 18 处常量，改动面远大于一个静态数组 |",
+            "status": ""
+          },
+          "extras": [
+            {
+              "label": "背景",
+              "value": "行为要求显示「七年级综合」（SC-25、SC-51、SC-57），现有 `MainView` 用 `getYear()` 拼出「7年级综合」（`MainView.java:297-299,504-506`），`Grade` 没有「七年级」访问器（scope 约束已点明）。导出层、界面与预览弹窗都要用，必须同源。",
+              "line": 27
+            },
+            {
+              "label": "代价",
+              "value": "`Grade` 公开 API 多一个访问器；私有数组与 `displayName` 是两份并行数据，改名时要同步（测试逐学期断言兜底）；枚举目前只有 1-9 年级，越界兜底只是防御。",
+              "line": 30
+            }
+          ],
+          "inAltTable": true,
+          "line": 25,
+          "parseIssues": [],
+          "text": "**背景**：行为要求显示「七年级综合」（SC-25、SC-51、SC-57），现有 `MainView` 用 `getYear()` 拼出「7年级综合」（`MainView.java:297-299,504-506`），`Grade` 没有「七年级」访问器（scope 约束已点明）。导出层、界面与预览弹窗都要用，必须同源。\n**决策**：在 `Grade` 增加 `public String getMixedName()`，返回「{中文年级名}综合」，供输入页、结果页、预览弹窗标题、文件名前缀、文档主标题共用；中文年级名取自类内私有静态数组 `{\"一年级\",…,\"九年级\"}` 按 `year-1` 取值，不改 18 个枚举常量的构造参数。下标越界时退回 `getYear()+\"年级综合\"` 并记日志，不返回空串。\n**理由**：模型层单点定义，界面标签、文件名前缀、主标题三处共用同一个值，不会各拼各的；不动枚举常量，改动只在 `Grade.java` 一处。\n**代价**：`Grade` 公开 API 多一个访问器；私有数组与 `displayName` 是两份并行数据，改名时要同步（测试逐学期断言兜底）；枚举目前只有 1-9 年级，越界兜底只是防御。\n**被否定的方案**\n| 方案 | 否定原因 |\n|------|---------|\n| `MainView` 内用 `createGradeCard` 的 `gradeName` 参数 | 导出层拿不到，文件名与标题又得另传字符串，两处各存一份 |\n| 从 `getDisplayName()` 截掉「上册/下册」 | 依赖显示名恰好以两字结尾，改名即静默出错 |\n| 取 `getDisplayName()` 中「年级」之前的前缀 | 依赖显示名格式恒为「X年级…」，格式一变就静默出错；与数组相比省不了测试 |\n| 给 18 个枚举常量的构造器加一个参数 | 要改 18 处常量，改动面远大于一个静态数组 |"
+        },
+        {
+          "key": "e48634889ff432f6cf1a5705b3098e807e1947d70b77c6448cd297e09a9c4fe4",
+          "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/decisions.md",
+          "change": "added",
+          "inWindow": true,
+          "type": "ADR",
+          "id": "ADR-03",
+          "title": "：关闭开关与「返 回」怎么处理选择状态",
+          "fields": {
+            "decision": "关闭按钮与「返 回」/ESC（综合模式下）都只做 `gradeMixedMode = false` 后 `showHomePage()`，不保存、不恢复进入前的 `selectedGrade` / `selectedType`；首页每个入口按钮本来就会重新设置 `gradeMixedMode` 与 `selectedGrade`（`MainView.java:185,195,205`），题型页会重新设置 `selectedType`，所以回首页后用户必须重新选，旧值不会被读到。关闭按钮只放在输入页；结果页靠既有的「返回主菜单」退出。",
+            "rationale": "不加快照字段，状态机最简；与 SC-54「重新选择学期与题型并生成」一致。",
+            "alternatives": "| 方案 | 否定原因 |\n| 进入综合模式前快照学期/题型，关闭时恢复 | 关闭后回首页，快照从不被读取；白增状态字段 |\n| 关闭后直接进上册题型页 | 与 G2 已确认的「回首页」（SC-53/SC-56）不符 |",
+            "status": ""
+          },
+          "extras": [
+            {
+              "label": "背景",
+              "value": "SC-53 要求关闭后「恢复原有的单学期与单题型选择状态」；SC-56 要求综合模式下「返 回」/ESC 回首页并关闭综合模式。现状「返 回」固定进上册题型页且不清标志（`MainView.java:440-444`）。G2 阶段留下的待办：「原有选择状态」未定义是恢复进入前的值还是清空。",
+              "line": 43
+            },
+            {
+              "label": "代价",
+              "value": "把 SC-53 的「恢复原有选择状态」读成「回到首页重新选」，这是对 G2 已通过文字的解读（SC-53 的「学期选择页」按首页理解，与 SC-56 一致），已列入 G3 题集请 Human 确认；用户在综合模式前的单学期选择不会被「记住」。",
+              "line": 46
+            }
+          ],
+          "inAltTable": true,
+          "line": 41,
+          "parseIssues": [],
+          "text": "**背景**：SC-53 要求关闭后「恢复原有的单学期与单题型选择状态」；SC-56 要求综合模式下「返 回」/ESC 回首页并关闭综合模式。现状「返 回」固定进上册题型页且不清标志（`MainView.java:440-444`）。G2 阶段留下的待办：「原有选择状态」未定义是恢复进入前的值还是清空。\n**决策**：关闭按钮与「返 回」/ESC（综合模式下）都只做 `gradeMixedMode = false` 后 `showHomePage()`，不保存、不恢复进入前的 `selectedGrade` / `selectedType`；首页每个入口按钮本来就会重新设置 `gradeMixedMode` 与 `selectedGrade`（`MainView.java:185,195,205`），题型页会重新设置 `selectedType`，所以回首页后用户必须重新选，旧值不会被读到。关闭按钮只放在输入页；结果页靠既有的「返回主菜单」退出。\n**理由**：不加快照字段，状态机最简；与 SC-54「重新选择学期与题型并生成」一致。\n**代价**：把 SC-53 的「恢复原有选择状态」读成「回到首页重新选」，这是对 G2 已通过文字的解读（SC-53 的「学期选择页」按首页理解，与 SC-56 一致），已列入 G3 题集请 Human 确认；用户在综合模式前的单学期选择不会被「记住」。\n**被否定的方案**\n| 方案 | 否定原因 |\n|------|---------|\n| 进入综合模式前快照学期/题型，关闭时恢复 | 关闭后回首页，快照从不被读取；白增状态字段 |\n| 关闭后直接进上册题型页 | 与 G2 已确认的「回首页」（SC-53/SC-56）不符 |"
+        },
+        {
+          "key": "7d39c0342f8fc0c5e29d3b718460e163b4f294bd6c2faece50fb47128145743e",
+          "path": "sdlc/deliveries/D-004-fix-grade-mixed-mode/decisions.md",
+          "change": "added",
+          "inWindow": true,
+          "type": "ADR",
+          "id": "ADR-04",
+          "title": "：怎么验证（引入 TestFX 覆盖界面场景）",
+          "fields": {
+            "decision": "命名与标题（SC-25~28 的导出层）用 JUnit 对生成的 docx 解包断言；界面行为（SC-50~57 及界面传参）用 TestFX 写自动化用例，按文字查找按钮和标签，不给生产代码加 id；`pom.xml` 只新增 `org.testfx:testfx-junit5:4.0.18`（test 范围）一项依赖。导出目录隔离（Human 在 G3 选定）：`MainView` 的导出目录取自偏好设置键 `custom_output_dir`（`MainView.java:36,45,49-51`，Windows 下默认 `C:\\口算题`），只能经原生目录选择框修改，测试点不了；所以测试在构造 `MainView` 之前把该偏好设置指向临时目录，结束后恢复原值（原先没有该键就删除该键），不改生产代码。界面用例在 Verify 阶段仍补一次实机截图作观感核对，但验收证据以自动化为准。",
+            "rationale": "满足项目「验收证据应可重复」；依赖仅在测试范围，不进最终 jar；已实测可行，不是假设。",
+            "alternatives": "| 方案 | 否定原因 |\n| 只补三条关键路径、其余人工 | Human 已选全覆盖；留人工缺口不符「证据可重复」 |\n| 把标签/标题选择抽成纯方法再用 JUnit 断言 | 为三处文案重构 `MainView`，违反外科手术原则，也测不到界面连线 |\n| JUnit 里直接起 JavaFX 工具包自己写点击 | 要重写 TestFX 已有的点击、等待、查找，改动比价值大 |\n| 全部只靠人工 | Human 已否决 |",
+            "status": ""
+          },
+          "extras": [
+            {
+              "label": "背景",
+              "value": "项目原本只有 JUnit 5，没有 JavaFX 界面自动化框架（`pom.xml` 依赖仅 JavaFX 与 JUnit）。SC-50~57 是界面行为，SC-25/27 中「界面把综合标志传给导出」也在界面层。Human 在 G3 明确要求补界面自动化，范围为覆盖全部界面场景。可行性已在临时工程实测：`testfx-junit5:4.0.18` 能从仓库解析，配 JavaFX 17.0.2 与 JUnit 5.10.0，本机用 `mvn test` 能启动窗口并点击按钮、断言通过（只有一条「类从未命名模块加载」的警告，不影响结果）。注意这只证明 TestFX 在本机可用，本项目 `MainView` 能否在其下启动由 ui-test-infra 的首个用例确认。",
+              "line": 57
+            },
+            {
+              "label": "代价",
+              "value": "新增一个测试依赖和一个测试基础任务；界面测试依赖本机有桌面会话，纯无头构建机上需另配（本项目目前没有 CI，未验证）；界面测试按文字找控件，改文案会让用例失败，需同步；查找比想象中麻烦：首页每个年级卡片都有同名「年级综合」「上 册」「下 册」按钮（各 9 个），必须按所在卡片限定范围点击；按钮文字含两个空格（「返  回」「确  定」）和 emoji 前缀（「👁 实时预览题目」），需照源码文字或包含匹配；`MainView` 构造时不创建场景，测试要自建并固定窗口大小；偏好设置会在测试期间被短暂改动，进程中途崩溃可能残留；与你全局「验证后删除测试」的习惯相反，已按你的选择保留这些测试。",
+              "line": 60
+            }
+          ],
+          "inAltTable": false,
+          "line": 55,
+          "parseIssues": [],
+          "text": "**背景**：项目原本只有 JUnit 5，没有 JavaFX 界面自动化框架（`pom.xml` 依赖仅 JavaFX 与 JUnit）。SC-50~57 是界面行为，SC-25/27 中「界面把综合标志传给导出」也在界面层。Human 在 G3 明确要求补界面自动化，范围为覆盖全部界面场景。可行性已在临时工程实测：`testfx-junit5:4.0.18` 能从仓库解析，配 JavaFX 17.0.2 与 JUnit 5.10.0，本机用 `mvn test` 能启动窗口并点击按钮、断言通过（只有一条「类从未命名模块加载」的警告，不影响结果）。注意这只证明 TestFX 在本机可用，本项目 `MainView` 能否在其下启动由 ui-test-infra 的首个用例确认。\n**决策**：命名与标题（SC-25~28 的导出层）用 JUnit 对生成的 docx 解包断言；界面行为（SC-50~57 及界面传参）用 TestFX 写自动化用例，按文字查找按钮和标签，不给生产代码加 id；`pom.xml` 只新增 `org.testfx:testfx-junit5:4.0.18`（test 范围）一项依赖。导出目录隔离（Human 在 G3 选定）：`MainView` 的导出目录取自偏好设置键 `custom_output_dir`（`MainView.java:36,45,49-51`，Windows 下默认 `C:\\口算题`），只能经原生目录选择框修改，测试点不了；所以测试在构造 `MainView` 之前把该偏好设置指向临时目录，结束后恢复原值（原先没有该键就删除该键），不改生产代码。界面用例在 Verify 阶段仍补一次实机截图作观感核对，但验收证据以自动化为准。\n**理由**：满足项目「验收证据应可重复」；依赖仅在测试范围，不进最终 jar；已实测可行，不是假设。\n**代价**：新增一个测试依赖和一个测试基础任务；界面测试依赖本机有桌面会话，纯无头构建机上需另配（本项目目前没有 CI，未验证）；界面测试按文字找控件，改文案会让用例失败，需同步；查找比想象中麻烦：首页每个年级卡片都有同名「年级综合」「上 册」「下 册」按钮（各 9 个），必须按所在卡片限定范围点击；按钮文字含两个空格（「返  回」「确  定」）和 emoji 前缀（「👁 实时预览题目」），需照源码文字或包含匹配；`MainView` 构造时不创建场景，测试要自建并固定窗口大小；偏好设置会在测试期间被短暂改动，进程中途崩溃可能残留；与你全局「验证后删除测试」的习惯相反，已按你的选择保留这些测试。\n**被否定的方案**\n| 方案 | 否定原因 |\n|------|---------|\n| 只补三条关键路径、其余人工 | Human 已选全覆盖；留人工缺口不符「证据可重复」 |\n| 把标签/标题选择抽成纯方法再用 JUnit 断言 | 为三处文案重构 `MainView`，违反外科手术原则，也测不到界面连线 |\n| JUnit 里直接起 JavaFX 工具包自己写点击 | 要重写 TestFX 已有的点击、等待、查找，改动比价值大 |\n| 全部只靠人工 | Human 已否决 |\n---"
+        }
+      ],
+      "unchangedCount": 0,
+      "issues": [],
+      "warnings": [],
+      "taskIssues": []
+    },
+    "scenarioChanges": [
+      {
+        "id": "SC-50",
+        "path": "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin",
+        "line": 12,
+        "change": "added"
+      },
+      {
+        "id": "SC-51",
+        "path": "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin",
+        "line": 18,
+        "change": "added"
+      },
+      {
+        "id": "SC-52",
+        "path": "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin",
+        "line": 25,
+        "change": "added"
+      },
+      {
+        "id": "SC-53",
+        "path": "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin",
+        "line": 32,
+        "change": "added"
+      },
+      {
+        "id": "SC-54",
+        "path": "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin",
+        "line": 39,
+        "change": "added"
+      },
+      {
+        "id": "SC-55",
+        "path": "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin",
+        "line": 46,
+        "change": "added"
+      },
+      {
+        "id": "SC-56",
+        "path": "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin",
+        "line": 54,
+        "change": "added"
+      },
+      {
+        "id": "SC-57",
+        "path": "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin",
+        "line": 62,
+        "change": "added"
+      },
+      {
+        "id": "SC-23",
+        "path": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+        "line": 7,
+        "change": "added"
+      },
+      {
+        "id": "SC-24",
+        "path": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+        "line": 16,
+        "change": "added"
+      },
+      {
+        "id": "SC-25",
+        "path": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+        "line": 25,
+        "change": "added"
+      },
+      {
+        "id": "SC-26",
+        "path": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+        "line": 31,
+        "change": "added"
+      },
+      {
+        "id": "SC-27",
+        "path": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+        "line": 39,
+        "change": "added"
+      },
+      {
+        "id": "SC-28",
+        "path": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+        "line": 50,
+        "change": "added"
+      },
+      {
+        "id": "SC-63",
+        "path": "sdlc/specs/features/question-generation/behaviors/grade-mixed-quiz.gherkin",
+        "line": 7,
+        "change": "added"
+      },
+      {
+        "id": "SC-64",
+        "path": "sdlc/specs/features/question-generation/behaviors/grade-mixed-quiz.gherkin",
+        "line": 16,
+        "change": "added"
+      },
+      {
+        "id": null,
+        "path": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+        "line": 6,
+        "change": "removed"
+      },
+      {
+        "id": null,
+        "path": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+        "line": 14,
+        "change": "removed"
+      },
+      {
+        "id": null,
+        "path": "sdlc/specs/features/question-generation/behaviors/grade-mixed-quiz.gherkin",
+        "line": 6,
+        "change": "removed"
+      },
+      {
+        "id": null,
+        "path": "sdlc/specs/features/question-generation/behaviors/grade-mixed-quiz.gherkin",
+        "line": 14,
+        "change": "removed"
+      }
+    ],
+    "reviewId": "89528b4c80233fb844c028c8a6852343cc08c1540ef32740083d6c1a66c52288",
+    "displayHash": "7cded3c3010c19228f5f5d3d6f63e8b63afbfe479e8f7755533c540244a20434"
+  },
+  "questions_snapshot": [
+    {
+      "key": "adr_confirm",
+      "title": "四条技术决策（ADR-01 ~ ADR-04）是否认可",
+      "blocking": false,
+      "text": "ADR-01：导出方法和文档生成方法各加一个带「是否综合」开关的新写法，旧写法转调新写法，已有调用不用改；综合时不再看题型。ADR-02：给年级加一个取「七年级综合」这类名字的方法，18 个学期各自对应，取不到时退回「7年级综合」并记日志。ADR-03：见下面「返回行为」一题。ADR-04：按你的要求，界面行为也用 TestFX 自动化，命名与标题仍用自动测试。请看一遍有没有你不认可的。",
+      "recommend": "认可（推荐）：每条都列了被否掉的备选和代价，旧调用不受影响，取名出错时有兜底。代价是新增两处重载，后续维护要同时看新旧两个写法。",
+      "multiSelect": false,
+      "options": [
+        {
+          "label": "认可（推荐）",
+          "description": "按这四条设计执行；好处是改动面小、旧代码不动，代价是多两处重载写法。"
+        },
+        {
+          "label": "有异议",
+          "description": "在备注里写明哪一条不认可；会退回 Design 调整并重新送审。"
+        }
+      ]
+    },
+    {
+      "key": "adr03_return_home",
+      "title": "「恢复原有选择状态」按「回首页重新选」实现，是否认可",
+      "blocking": true,
+      "text": "G2 通过的规格 SC-53 写的是关闭综合后「恢复原有选择状态」，SC-56 写的是返回首页。设计把它理解为：点「关闭年级综合」、综合模式下点「返 回」或按 ESC，都只是关掉综合标志并回到首页，由用户重新选学期和题型，不去记住进入综合前选的是什么。关闭按钮只出现在输入页；结果页继续用现有的「返回主菜单」。这是对已通过文字的一种解读，不是原文。",
+      "recommend": "认可（推荐）：综合入口本来就是从首页点进来的，回首页最贴合进入前的状态，也不需要新增状态记录。代价是用户关闭后要重新选一次学期和题型。",
+      "multiSelect": false,
+      "options": [
+        {
+          "label": "认可（推荐）",
+          "description": "关闭即回首页重新选；好处是实现最简单、不增加状态，代价是需要重新选择。"
+        },
+        {
+          "label": "要记住进入前的选择",
+          "description": "关闭后回到进入综合前所在的页面和选择；好处是少点几下，代价是要新增状态记录、规格也要回 G2 补写。"
+        }
+      ]
+    },
+    {
+      "key": "ui_automation_scope",
+      "title": "界面验证怎么做：补界面自动化的范围",
+      "blocking": true,
+      "text": "你在审查中选了「要补界面自动化」，设计据此改为引入 TestFX（只在测试范围，版本 4.0.18），并在本机用临时工程实测通过。范围按你选的「覆盖全部界面场景」：SC-50~57 的界面场景（标签、关闭开关、返回/ESC、预览标题、生成传参）各有自动用例，新增一个测试底座任务；Verify 阶段仍补一次实机截图核对观感。代价：新增测试依赖、任务从 7 个变成 8 个，界面测试按文字找控件，改文案要同步改用例。",
+      "recommend": "TestFX 覆盖全部界面场景（推荐）：证据可重复，符合项目规则；已实测可行。代价是新增依赖和一个底座任务。",
+      "multiSelect": false,
+      "options": [
+        {
+          "label": "TestFX 覆盖全部界面场景（推荐）",
+          "description": "引入 TestFX，给 SC-50~57 的界面场景各写自动用例；好处是证据可重复，代价是新增依赖、任务数增加。"
+        },
+        {
+          "label": "只补关键几条",
+          "description": "TestFX 只覆盖关闭开关、返回/ESC、综合标签三条主路径，其余人工；工作量小，但仍有人工缺口。"
+        },
+        {
+          "label": "不引依赖，抽成可单测的方法",
+          "description": "把标签、标题判断抽成纯方法用 JUnit 测，界面连线人工；不引依赖，但要改 MainView 结构，超出外科手术范围。"
+        }
+      ]
+    },
+    {
+      "key": "output_dir_isolation",
+      "title": "界面测试把导出目录隔离到临时目录的办法",
+      "blocking": true,
+      "text": "界面自动化测试走到结果页会真的把 docx 写进导出目录（Windows 默认 C:\\口算题），而这个目录只能通过原生文件选择框修改，测试点不了。需要选一个隔离办法。",
+      "recommend": "测试前写偏好设置（推荐）：不改生产代码；代价是测试期间会短暂改动本机偏好设置，进程中途崩溃可能残留，测试里已写明恢复（原先没有该键就删除）。",
+      "multiSelect": false,
+      "options": [
+        {
+          "label": "测试前写偏好设置（推荐）",
+          "description": "启动界面前把保存导出目录的偏好设置指向临时目录，结束恢复；不改生产代码，代价是会短暂改动本机偏好设置。"
+        },
+        {
+          "label": "反射改私有字段",
+          "description": "测试里直接改 MainView 的导出目录字段；不碰偏好设置，但依赖字段名，改名即失败。"
+        },
+        {
+          "label": "给生产代码加测试用入口",
+          "description": "MainView 增加可设置导出目录的方法；最稳，但为测试改生产代码，超出外科手术范围。"
+        }
+      ]
+    },
+    {
+      "key": "keep_new_tests",
+      "title": "新增的自动测试验证通过后，是留在仓库还是删掉",
+      "blocking": true,
+      "text": "新增测试：年级名称测试类（GradeTest）和导出测试类里新增的几个用例。你的全局习惯是「单元测试验证通过后删除，不留在代码库」，但这个项目的基线是已有的 JUnit 测试保留在仓库，验收证据也要求可重复运行。两条规则在这里冲突。",
+      "recommend": "保留（推荐）：项目已有 8 个测试都留着，新用例留下才能让以后改命名时被拦住；也满足验收证据可重复。代价是不符合你全局「用完即删」的习惯，仓库多几个测试文件。",
+      "multiSelect": false,
+      "options": [
+        {
+          "label": "保留（推荐）",
+          "description": "与项目现有测试一起保留；好处是回归有保护、证据可重复，代价是违背全局用完即删的习惯。"
+        },
+        {
+          "label": "验证通过后删除",
+          "description": "按全局习惯删除新增测试；好处是仓库干净，代价是以后没有这些回归保护，G4 证据也无法重复。"
+        }
+      ]
+    },
+    {
+      "key": "gate_decision",
+      "title": "G3 设计方案是否通过，可以进入实现",
+      "blocking": true,
+      "text": "本次共 4 条技术决策、8 个实现任务（测试底座 1、年级名称 1、文档标题 1、导出命名 1、界面 4）；规格 SC-50 ~ SC-57 与导出场景 SC-23 ~ SC-28 都有任务承接，SC-63 / SC-64 出题行为不改，已在决策里写明豁免，SC-64 在 Verify 人工抽查生成的题目。测试设计 4 份已由你确认（审查后按「界面自动化」同步了验证口径）；信源抽查 6 条全部与原文一致。「结果页没有打开答案文档按钮」的待办经核实结果页已有该按钮，已结算，无需代码改动。需要如实告知：界面自动化改动后的复核最后一轮提出的修订已落实，但落实后没有再单独复核一次。是否通过 G3？",
+      "recommend": "通过（推荐）：设计已按你的要求补上界面自动化，且已在本机实测 TestFX 可用；三处需要你拍板的点（返回行为、界面验证范围与目录隔离、测试去留）都已逐一确认。代价是通过后新增依赖与测试底座要在 Implement 里先做，方案变更要回退重过 G3。",
+      "multiSelect": false,
+      "options": [
+        {
+          "decision": "passed",
+          "label": "通过（推荐）",
+          "description": "放行进入 Implement；好处是可以开始按任务写代码，代价是后续改方案需回退 G3。"
+        },
+        {
+          "decision": "rejected",
+          "label": "退回修改",
+          "description": "指出要调整的决策或任务；保持 Design 阶段返工，代价是重跑自审与本次 G3 审核。"
+        }
+      ]
+    }
+  ],
+  "answer_snapshot": {
+    "answers": {
+      "adr_confirm": "认可（推荐）",
+      "adr03_return_home": "认可（推荐）",
+      "ui_automation_scope": "TestFX 覆盖全部界面场景（推荐）",
+      "output_dir_isolation": "测试前写偏好设置（推荐）",
+      "keep_new_tests": "保留（推荐）",
+      "gate_decision": "通过（推荐）"
+    },
+    "freeform": "",
+    "decision": null,
+    "human_review": {
+      "confirmed": true,
+      "objections": []
+    }
+  },
+  "created_at": "2026-12-18T14:35:28.562Z",
+  "answered_by": "terminal",
+  "answered_at": "2026-12-18T14:36:38.598Z",
+  "sha256": "4a781c2547f8236f7c89d11d5493af6c73ed8abd70f2c30a999ec5efb68bd574"
+}

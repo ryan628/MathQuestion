@@ -29,7 +29,7 @@ artifacts:
 
 | 文件 | 摘要 |
 |------|------|
-| [behaviors/_index.md](behaviors/_index.md) | 3 Rules, 22 Scenarios（导出试卷文档 / 试卷排版与分页 / 分数的数学排版与答案着色） |
+| [behaviors/_index.md](behaviors/_index.md) | 4 Rules, 28 Scenarios（导出试卷文档 / 试卷排版与分页 / 分数的数学排版与答案着色 / 可选导出答案文档与按年级命名） |
 | [contracts.md](contracts.md) | 8 条契约索引项（Exporter / DocxGenerator 进程内公开 API）+ 公共数据结构 `ExportResult` + 版式常量 |
 | [algorithms.md](algorithms.md) | 2 算法: 多页 DOCX 文档 XML 构建（ALG-001）、单元格数学内容渲染（ALG-002） |
 | [ui/views/_index.md](ui/views/_index.md) | 本 Feature 无独立前端页面（占位声明） |
@@ -41,12 +41,13 @@ artifacts:
 | BH-01 ~ BH-06 导出试卷文档（6） + SC-22 非 Windows 默认导出目录（1） | `contracts.md#数据传递契约`（Exporter.export / exportPages / DEFAULT_EXPORT_DIR）+ `generator/Exporter.java` |
 | BH-07 ~ BH-16 试卷排版与分页（10） | `contracts.md#DOCX-固定文本与版式常量` + `algorithms.md#ALG-001` + `generator/DocxGenerator.java` |
 | BH-17 ~ BH-21 分数的数学排版与答案着色（5） | `contracts.md#DOCX-固定文本与版式常量` + `algorithms.md#ALG-002` + `generator/DocxGenerator.java` |
+| SC-23 ~ SC-28 可选导出答案文档与按年级命名（6） | `contracts.md#DOCX-固定文本与版式常量` + `generator/Exporter.java`（exportPages 命名前缀 / answerDocx）+ `generator/DocxGenerator.java`（generateAnswerDocxPages） |
 
 ## 不变量
 
 | ID | 规则 | 来源 | 说明 |
 |----|------|------|------|
-| INV-001 | 导出唯一产物为 `口算题.docx`，不生成 `.doc` / `.htm` / 答案文件 | business | 单测 `testExporter` / `testMultiPageExporterMiddleSchool` 断言不生成废弃文件 |
+| INV-001 | 默认仅生成试卷文档；勾选「同时导出答案」时另生成配套答案文档；不生成 `.doc` / `.htm` 等废弃格式文件 | business | 单测 `testExporter` / `testMultiPageExporterMiddleSchool` / `ExporterTest` 守护 |
 | INV-002 | 含分数的算式以 OMML 真分式（`m:oMath` / `m:f`）排版 | technical | `buildCellMathXml`；`AllFeaturesVerificationTest.testDocxSinglePageStrictConstraint` 守护 |
 | INV-003 | 答案卷文字为深红色 `B22222`，且不显示学生信息栏 | technical | `buildCellMathXml` / `appendOmmlRun` / `generateAnswerDocxPages` |
 | INV-004 | 多页导出每页独立标题、页间插入分页符、副标题带页码 | business | `buildMultiPageDocumentXml` |

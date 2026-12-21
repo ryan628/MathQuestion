@@ -7,8 +7,8 @@
 | 类型 | 名称 | 描述 |
 |------|------|------|
 | api | Exporter.export | 单页导出便捷入口 |
-| api | Exporter.exportPages | 多页导出核心方法（创建目录并生成 `口算题.docx`） |
-| api | Exporter.ExportResult | 导出结果记录（文件 / 页数 / 总题数） |
+| api | Exporter.exportPages | 多页导出核心方法（创建目录并生成 `{前缀}_口算题.docx`，勾选时另生成 `{前缀}_答案.docx`） |
+| api | Exporter.ExportResult | 导出结果记录（题目卷文件 / 答案文件 / 页数 / 总题数） |
 | api | Exporter.DEFAULT_EXPORT_DIR | 默认导出目录常量 |
 | api | DocxGenerator.generateQuestionDocx / generateQuestionDocxPages | 生成题目卷 DOCX |
 | api | DocxGenerator.generateAnswerDocx / generateAnswerDocxPages | 生成答案卷 DOCX |
@@ -24,12 +24,12 @@
 | 类型 | 名称 | 拥有者 | 字段 | 备注 |
 |------|------|-------|------|------|
 | api | `Exporter.export(File targetDir, Grade grade, QuestionType type, List<Question> questions)` | paper-export | 返回 `ExportResult`；questions 作为单页题目 | throws IOException；等价于 exportPages 单页列表；covers: BH-01 |
-| api | `Exporter.exportPages(File targetDir, Grade grade, QuestionType type, List<List<Question>> pages)` | paper-export | 返回 `ExportResult(questionDocx, totalPages=pages.size(), totalQuestions=各页题数之和)` | throws IOException；targetDir 不存在时尝试 mkdirs，失败抛 "无法创建输出目录: " + 绝对路径；唯一输出文件 `口算题.docx`；covers: BH-02 ~ BH-06 |
-| api | `Exporter.ExportResult(File questionDocx, int totalPages, int totalQuestions)` | paper-export | record 三字段 | 不可变结果记录；covers: BH-01, BH-02 |
+| api | `Exporter.exportPages(File targetDir, Grade grade, QuestionType type, List<List<Question>> pages)` | paper-export | 返回 `ExportResult(questionDocx, totalPages=pages.size(), totalQuestions=各页题数之和)` | throws IOException；targetDir 不存在时尝试 mkdirs，失败抛 "无法创建输出目录: " + 绝对路径；输出文件 `{前缀}_口算题.docx`，勾选「同时导出答案」时另生成 `{前缀}_答案.docx`，前缀与标题规则见下方「DOCX 固定文本与版式常量」；covers: BH-02 ~ BH-06, SC-23 ~ SC-28 |
+| api | `Exporter.ExportResult(File questionDocx, File answerDocx, int totalPages, int totalQuestions)` | paper-export | record 四字段（answerDocx 未勾选同时导出答案时为 null） | 不可变结果记录；covers: BH-01, BH-02, SC-23 ~ SC-27 |
 | api | `Exporter.DEFAULT_EXPORT_DIR` | paper-export | 按 `os.name` 解析：Windows → `C:\口算题`；其他系统 → `${user.home}/口算题` | 静态常量（public static final String，类加载时解析）；covers: BH-06, SC-22 |
 | api | `DocxGenerator.generateQuestionDocx(File outputFile, Grade grade, QuestionType type, List<Question> questions)` | paper-export | 单页题目卷 DOCX | throws IOException；委托 generateQuestionDocxPages 单页封装；covers: BH-07, BH-08 |
-| api | `DocxGenerator.generateQuestionDocxPages(File outputFile, Grade grade, QuestionType type, List<List<Question>> pages)` | paper-export | 多页题目卷 DOCX | 主标题 = `{grade.titleName}口算题`，副标题 = `{type.name}`，学生信息栏 = 班级/学号/姓名/成绩；covers: BH-07 ~ BH-16 |
-| api | `DocxGenerator.generateAnswerDocx(File outputFile, Grade grade, QuestionType type, List<Question> questions)` / `generateAnswerDocxPages(...)` | paper-export | 答案卷 DOCX | 主标题 = `{grade.titleName}口算题答案`；不显示学生信息栏；isAnswer=true；covers: BH-16, BH-20, BH-21 |
+| api | `DocxGenerator.generateQuestionDocxPages(File outputFile, Grade grade, QuestionType type, List<List<Question>> pages)` | paper-export | 多页题目卷 DOCX | 单学期：主标题 = `{grade.titleName}口算题`，副标题 = `{type.name}`；年级综合模式：主标题 = 「X年级综合口算题」，副标题 = 「全册综合」；学生信息栏 = 班级/学号/姓名/成绩；covers: BH-07 ~ BH-16, SC-26, SC-28 |
+| api | `DocxGenerator.generateAnswerDocx(File outputFile, Grade grade, QuestionType type, List<Question> questions)` / `generateAnswerDocxPages(...)` | paper-export | 答案卷 DOCX | 单学期：主标题 = `{grade.titleName}口算题答案`；年级综合模式：主标题 = 「X年级综合口算题答案」，副标题 = 「全册综合」；不显示学生信息栏；isAnswer=true；covers: BH-16, BH-20, BH-21, SC-27 |
 | api | `DocxGenerator.buildMultiPageDocumentXml(String mainTitle, String baseSubTitle, String studentInfo, List<List<Question>> pages, boolean isAnswer)` | paper-export | 返回 `word/document.xml` 字符串 | 见 ALG-001；covers: BH-07 ~ BH-16 |
 | api | `DocxGenerator.buildCellMathXml(StringBuilder sb, String text, int fontSize, boolean isAnswer)` | paper-export | 向 sb 追加单元格 XML | 见 ALG-002；covers: BH-17 ~ BH-21 |
 
@@ -59,7 +59,8 @@
 
 | 字段 | 类型 | 说明 |
 |------|------|------|
-| questionDocx | File | 生成的 `口算题.docx` 文件对象（位于 targetDir） |
+| questionDocx | File | 生成的 `{前缀}_口算题.docx` 文件对象（位于 targetDir） |
+| answerDocx | File | 生成的 `{前缀}_答案.docx` 文件对象（位于 targetDir）；未勾选「同时导出答案」时为 null |
 | totalPages | integer | 页数 = `pages.size()` |
 | totalQuestions | integer | 总题数 = 各页题目数累加 |
 
@@ -75,10 +76,12 @@
 
 | 项 | 值 |
 |----|----|
-| 口算题文件名 | `口算题.docx` |
-| 题目卷主标题 | `{grade.titleName}口算题`（如「一年级第一学期口算题」） |
-| 答案卷主标题 | `{grade.titleName}口算题答案` |
-| 副标题 | `{type.name}`；多页时追加 `（第 X 页 / 共 N 页）` |
+| 文件名前缀 | 单学期：学期名（如「三年级上册」）；年级综合模式：「X年级综合」（如「七年级综合」）（covers: SC-23, SC-25, SC-28） |
+| 口算题文件名 | `{前缀}_口算题.docx`（如 `三年级上册_口算题.docx`、`七年级综合_口算题.docx`） |
+| 答案文件名 | `{前缀}_答案.docx`，仅勾选「同时导出答案」时生成（covers: SC-23, SC-24, SC-27） |
+| 题目卷主标题 | 单学期：`{grade.titleName}口算题`（如「一年级第一学期口算题」）；年级综合：「X年级综合口算题」（如「七年级综合口算题」）（covers: SC-26, SC-28） |
+| 答案卷主标题 | 单学期：`{grade.titleName}口算题答案`；年级综合：「X年级综合口算题答案」（covers: SC-27） |
+| 副标题 | 单学期：`{type.name}`；年级综合：「全册综合」；多页时追加 `（第 X 页 / 共 N 页）`（covers: SC-26, SC-27, SC-28） |
 | 学生信息栏 | `班级：__________    学号：________    姓名：__________    成绩：__________` |
 | 纸张与页边距 | A4（11906 × 16838 twip），上下 800 twip、左右 1134 twip |
 | 表格 | 4 列无边框表格，表宽 9026 twip，列宽 2256 twip，单元格不换行（noWrap） |
@@ -86,6 +89,10 @@
 | 紧凑排版（题目数 ≥ 80） | 标题间距缩小、行高 500 twip、算式字号 19 半磅（9.5pt） |
 | 答案着色 | 答案卷文字颜色 `B22222`（深红） |
 | DOCX 包条目 | `[Content_Types].xml`、`_rels/.rels`、`word/_rels/document.xml.rels`、`word/styles.xml`、`word/settings.xml`、`word/document.xml` |
+
+> 年级综合模式的传入方式：`Exporter.exportPages` 与 `DocxGenerator.generateQuestionDocxPages` / `generateAnswerDocxPages` 各提供一个多 `boolean gradeMixed` 末位参数的重载，原签名等价于 `gradeMixed=false`；`gradeMixed=true` 时 `type` 参数不参与命名与标题。「X年级综合」中的中文年级名来自 `Grade.getMixedName()`（返回如「七年级综合」，上下册相同），界面标签、文件名前缀、主标题共用该值。本契约约束产出文件名与标题文本，不改变上方各行的字段与 covers。
+
+- **covers**: sdlc/specs/features/paper-export/behaviors/answer-export.gherkin#SC-23, sdlc/specs/features/paper-export/behaviors/answer-export.gherkin#SC-24, sdlc/specs/features/paper-export/behaviors/answer-export.gherkin#SC-25, sdlc/specs/features/paper-export/behaviors/answer-export.gherkin#SC-26, sdlc/specs/features/paper-export/behaviors/answer-export.gherkin#SC-27, sdlc/specs/features/paper-export/behaviors/answer-export.gherkin#SC-28
 
 ## 错误码
 
@@ -114,4 +121,9 @@
 
 - code: `src/main/java/com/mathquestion/generator/Exporter.java`, `generator/DocxGenerator.java`
 - code tests: `src/test/java/com/mathquestion/generator/QuestionGeneratorTest.java`, `AllFeaturesVerificationTest.java`
+
+### fix-grade-mixed-mode @ 2026-12-18
+
+- specs：`sdlc/specs/features/paper-export/behaviors/answer-export.gherkin#SC-23 ~ SC-28`（文件名前缀、标题、答案文件）
+- backlog：`sdlc/backlog/fix-grade-mixed-mode/stories.md#US-01`（AC-1 ~ AC-4）
 <!-- sources-manifest:end -->

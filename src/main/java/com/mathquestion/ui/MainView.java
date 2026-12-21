@@ -295,16 +295,25 @@ public class MainView extends BorderPane {
         chooseLabel.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #333333;");
 
         Label gradeLabel = new Label(gradeMixedMode
-                ? selectedGrade.getYear() + "年级综合"
+                ? selectedGrade.getMixedName()
                 : selectedGrade.getTitleName());
         gradeLabel.getStyleClass().add("label-green-value");
         gradeLabel.setStyle("-fx-font-size: 18px;");
 
-        Label typeLabel = new Label(selectedType.getName());
-        typeLabel.getStyleClass().add("label-green-value");
-        typeLabel.setStyle("-fx-font-size: 18px;");
-
-        leftInfo.getChildren().addAll(chooseLabel, gradeLabel, typeLabel);
+        leftInfo.getChildren().addAll(chooseLabel, gradeLabel);
+        // 综合模式不显示题型名（综合出题不按单个题型），改为在年级标签正下方提供「关闭年级综合」开关
+        Button closeMixedBtn = null; // 动作要等题量、页数输入框建好后再绑定
+        if (gradeMixedMode) {
+            closeMixedBtn = new Button("关闭年级综合");
+            closeMixedBtn.setStyle("-fx-font-size: 13px; -fx-padding: 5 12 5 12; -fx-text-fill: #C05621; "
+                    + "-fx-background-color: #FFFAF0; -fx-border-color: #C05621; -fx-border-radius: 4; -fx-background-radius: 4;");
+            leftInfo.getChildren().add(closeMixedBtn);
+        } else {
+            Label typeLabel = new Label(selectedType.getName());
+            typeLabel.getStyleClass().add("label-green-value");
+            typeLabel.setStyle("-fx-font-size: 18px;");
+            leftInfo.getChildren().add(typeLabel);
+        }
 
         // 右侧卡片：输入题目数、页数与目录设置
         VBox rightInput = new VBox(12);
@@ -441,7 +450,22 @@ public class MainView extends BorderPane {
         backBtn.getStyleClass().add("button-classic");
         backBtn.setPrefWidth(120);
         backBtn.setPrefHeight(36);
-        backBtn.setOnAction(e -> showTypeSelectionPage());
+        // 综合模式下没有题型页可回，「返 回」与 ESC 同「关闭年级综合」：退出综合模式并回首页
+        backBtn.setOnAction(e -> {
+            if (gradeMixedMode) {
+                rememberCountAndPages(countField, pageField);
+                closeGradeMixedMode();
+            } else {
+                showTypeSelectionPage();
+            }
+        });
+        // 「关闭年级综合」与「返 回」一样，退出前记下输入框里合法的题量与页数，下次进入时回填
+        if (closeMixedBtn != null) {
+            closeMixedBtn.setOnAction(e -> {
+                rememberCountAndPages(countField, pageField);
+                closeGradeMixedMode();
+            });
+        }
 
         buttonBox.getChildren().addAll(confirmBtn, backBtn);
 
@@ -460,6 +484,31 @@ public class MainView extends BorderPane {
         });
     }
 
+    /**
+     * 退出年级综合模式并回到首页（不保存、不恢复进入前的选择，用户回首页后重新选学期与题型）
+     */
+    private void closeGradeMixedMode() {
+        this.gradeMixedMode = false;
+        showHomePage();
+    }
+
+    /**
+     * 退出输入页前记下输入框里合法的题量与页数（题量 1~200、页数 1~50），下次进入输入页时回填；
+     * 输入不合法就保持原值，不弹提示、不影响退出。
+     */
+    private void rememberCountAndPages(TextField countField, TextField pageField) {
+        try {
+            int count = Integer.parseInt(countField.getText().trim());
+            int pages = Integer.parseInt(pageField.getText().trim());
+            if (count >= 1 && count <= 200 && pages >= 1 && pages <= 50) {
+                this.questionsPerPage = count;
+                this.pageCount = pages;
+            }
+        } catch (Exception ignored) {
+            // 输入不是数字：保持原值
+        }
+    }
+
     // ==========================================
     // 执行生成逻辑 (按页批量生成)
     // ==========================================
@@ -473,7 +522,7 @@ public class MainView extends BorderPane {
                 this.lastGeneratedPages.add(pageQs);
             }
 
-            this.lastExportResult = Exporter.exportPages(outputDirectory, selectedGrade, selectedType, lastGeneratedPages, exportAnswer);
+            this.lastExportResult = Exporter.exportPages(outputDirectory, selectedGrade, selectedType, lastGeneratedPages, exportAnswer, gradeMixedMode);
             showResultPage();
         } catch (Exception ex) {
             showAlert("导出文件失败: " + ex.getMessage());
@@ -502,12 +551,9 @@ public class MainView extends BorderPane {
         chooseLabel.setStyle("-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #333333;");
 
         Label gradeLabel = new Label(gradeMixedMode
-                ? selectedGrade.getYear() + "年级综合"
+                ? selectedGrade.getMixedName()
                 : selectedGrade.getTitleName());
         gradeLabel.getStyleClass().add("label-green-value");
-
-        Label typeLabel = new Label(selectedType.getName());
-        typeLabel.getStyleClass().add("label-green-value");
 
         Label countInfo = new Label("出题规格:");
         countInfo.setStyle("-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #333333; -fx-padding: 8 0 0 0;");
@@ -518,7 +564,14 @@ public class MainView extends BorderPane {
         Label totalLabel = new Label("共计: " + lastExportResult.totalQuestions() + " 道题目");
         totalLabel.setStyle("-fx-font-size: 16px; -fx-text-fill: #22543D; -fx-font-weight: bold;");
 
-        leftInfo.getChildren().addAll(chooseLabel, gradeLabel, typeLabel, countInfo, specLabel, totalLabel);
+        leftInfo.getChildren().addAll(chooseLabel, gradeLabel);
+        // 综合模式不显示题型名（综合出题不按单个题型）
+        if (!gradeMixedMode) {
+            Label typeLabel = new Label(selectedType.getName());
+            typeLabel.getStyleClass().add("label-green-value");
+            leftInfo.getChildren().add(typeLabel);
+        }
+        leftInfo.getChildren().addAll(countInfo, specLabel, totalLabel);
 
         // 右侧文件状态与核心操作按钮 (仅保留 口算题.docx)
         VBox rightBox = new VBox(14);
@@ -619,7 +672,7 @@ public class MainView extends BorderPane {
         if (lastGeneratedPages == null || lastGeneratedPages.isEmpty()) return;
 
         Dialog<Void> dialog = new Dialog<>();
-        dialog.setTitle("题目与答案实时预览 - " + selectedType.getName());
+        dialog.setTitle("题目与答案实时预览 - " + (gradeMixedMode ? selectedGrade.getMixedName() : selectedType.getName()));
         dialog.initOwner(primaryStage);
 
         VBox dialogBox = new VBox(10);

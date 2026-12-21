@@ -51,6 +51,21 @@ public enum Grade {
         return year;
     }
 
+    private static final String[] YEAR_CN_NAMES = {"一", "二", "三", "四", "五", "六", "七", "八", "九"};
+
+    /**
+     * 年级综合名称，如「七年级综合」；上册、下册同一年级结果相同。
+     * 年级序号取不到中文名时退回数字写法（如「7年级综合」）并记日志，不抛异常。
+     */
+    public String getMixedName() {
+        try {
+            return YEAR_CN_NAMES[year - 1] + "年级综合";
+        } catch (Exception e) {
+            System.err.println("年级综合名称取中文年级名失败，退回数字写法: year=" + year + ", " + e);
+            return year + "年级综合";
+        }
+    }
+
     public int getTerm() {
         return term;
     }

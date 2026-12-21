@@ -7,9 +7,9 @@
 
 | 页面 | 文件 | 路由 | 描述 | 功能点数 |
 |------|------|------|------|---------|
-| 首页（学期选择） | [pc-home.md](pc-home.md) | view=showHomePage() | 按小学/初中学段展示 9 张年级卡片（上册/下册入口） | 3 |
+| 首页（学期选择） | [pc-home.md](pc-home.md) | view=showHomePage() | 按小学/初中学段展示 9 张年级卡片（上册/下册/年级综合入口） | 4 |
 | 题型选择页 | [pc-type-selection.md](pc-type-selection.md) | view=showTypeSelectionPage() | 三列按钮列出所选学期全部题型，点击进入题量输入 | 3 |
-| 参数输入页 | [pc-count-input.md](pc-count-input.md) | view=showCountInputPage() | 输入每页题量/页数/保存目录并确认生成 | 6 |
+| 参数输入页 | [pc-count-input.md](pc-count-input.md) | view=showCountInputPage() | 输入每页题量/页数/保存目录并确认生成（综合模式可关闭） | 7 |
 | 生成结果页 | [pc-result.md](pc-result.md) | view=showResultPage() | 展示选择摘要、导出文件与打开/预览/重生成操作 | 5 |
 | 预览弹窗 | [pc-preview-dialog.md](pc-preview-dialog.md) | dialog=showPreviewDialog() | 题目/参考答案两页签 + 多页切换 + 分数上下渲染 | 4 |
 

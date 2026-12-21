@@ -1,0 +1,126 @@
+{
+  "gate": "g2",
+  "slug": "D-004-fix-grade-mixed-mode",
+  "layers_run": [
+    "L1",
+    "L2"
+  ],
+  "lenses_run": [
+    "feasibility",
+    "adversarial-security",
+    "consistency",
+    "completeness"
+  ],
+  "stop_reason": "lens-exhausted",
+  "dimension_set": [
+    {
+      "name": "behaviors-completeness",
+      "taxonomy": [
+        "stage-purpose"
+      ]
+    },
+    {
+      "name": "gwt-format",
+      "taxonomy": [
+        "stage-purpose"
+      ]
+    },
+    {
+      "name": "stories-behaviors-mapping",
+      "taxonomy": [
+        "stage-purpose",
+        "carry-from:G1"
+      ]
+    },
+    {
+      "name": "criterion-adequacy",
+      "taxonomy": [
+        "criterion-adequacy"
+      ]
+    },
+    {
+      "name": "upstream-g1-traceability",
+      "taxonomy": [
+        "carry-from:G1"
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-001",
+      "severity": "minor",
+      "lens": "consistency",
+      "artifact_pointer": "sdlc/specs/features/paper-export/contracts.md",
+      "counterexample": "| api | `Exporter.ExportResult(File questionDocx, int totalPages, int totalQuestions)` | paper-export | record 三字段 | 不可变结果记录；covers: BH-01, BH-02 |",
+      "message": "contracts.md 的 Exporter.ExportResult 契约仍为三字段（questionDocx/totalPages/totalQuestions），与当前实现四字段（新增 File answerDocx）及答案导出行为不一致——按其编写会漏掉 answerDocx。",
+      "disposition": "carried-to-caller"
+    },
+    {
+      "id": "F-002",
+      "severity": "minor",
+      "lens": "consistency",
+      "artifact_pointer": "sdlc/specs/concepts/paper.md",
+      "counterexample": "1. 导出唯一产物为 `口算题.docx`（不生成 `.doc` / `.htm` / 答案文件）",
+      "message": "concepts/paper.md 不变量 1 仍称导出唯一产物且不生成答案文件，与答案导出能力（answer-export SC-23/SC-27）矛盾。",
+      "disposition": "carried-to-caller"
+    },
+    {
+      "id": "F-003",
+      "severity": "minor",
+      "lens": "consistency",
+      "artifact_pointer": "sdlc/specs/architecture/business.md",
+      "counterexample": "| 导出唯一产物为 `口算题.docx`（答案仅预览不落盘） | paper-export, desktop-ui | 目标目录出现多余文件，违背既定导出契约 |",
+      "message": "business.md 跨功能约束仍称『答案仅预览不落盘』，与答案导出能力矛盾。",
+      "disposition": "carried-to-caller"
+    }
+  ],
+  "residual": [
+    {
+      "finding_pointer": "F-001",
+      "severity": "minor",
+      "disposition": "carried-to-caller",
+      "summary": "contracts.md ExportResult 契约三字段未跟上实现四字段（含 answerDocx）"
+    },
+    {
+      "finding_pointer": "F-002",
+      "severity": "minor",
+      "disposition": "carried-to-caller",
+      "summary": "concepts/paper.md 不变量 1『导出唯一产物、不生成答案文件』已过时"
+    },
+    {
+      "finding_pointer": "F-003",
+      "severity": "minor",
+      "disposition": "carried-to-caller",
+      "summary": "business.md『答案仅预览不落盘』约束已过时"
+    }
+  ],
+  "validation_probe": [
+    {
+      "probe": "构造综合模式导出的文件名或标题被外部输入注入（如年级名含 ../ 或绝对路径）从而越权写到其他目录的场景",
+      "target": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+      "verdict": "not-violates",
+      "rationale": "综合模式前缀「X年级综合」只由内置 Grade 枚举（9 个年级固定中文名）派生，无用户输入自由度；Exporter.exportPages 仍只在用户已选择的 targetDir 下拼接固定中文文件名，没有路径穿越或注入面。"
+    },
+    {
+      "probe": "认为 SC-26/SC-27 把副标题定为「全册综合」属于超出 G1 授权的新增需求",
+      "target": "sdlc/deliveries/D-004-fix-grade-mixed-mode/scope.md",
+      "verdict": "not-violates",
+      "rationale": "stories.md 的 US-01 AC-2 只要求副标题不显示单一题型名，且「不在本次 Backlog 条目范围」明确将「具体标题措辞/副标题文案的最终定稿（Design/Define 阶段细化）」留给 Define，属于授权范围内的细化。"
+    },
+    {
+      "probe": "认为 SC-25~SC-27 无法实现，因为 Exporter/DocxGenerator 现有公开 API 只接受 Grade 与 QuestionType，且标题/前缀固定取 grade.titleName/displayName 与 type.name",
+      "target": "sdlc/deliveries/D-004-fix-grade-mixed-mode/scope.md",
+      "verdict": "not-violates",
+      "rationale": "两者均为进程内 Java API 与内部实现（Exporter.java、DocxGenerator.java），可在 Design 阶段新增综合模式参数或重载来确定前缀与标题，无外部依赖或冻结外部契约阻碍；scope.md 的依赖声明已列这两个类。"
+    },
+    {
+      "probe": "认为 US-01 AC-3（答案文档主标题和副标题与试卷一致且带「答案」）缺少 Scenario 覆盖",
+      "target": "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin",
+      "verdict": "not-violates",
+      "rationale": "SC-27 同时断言导出「七年级综合_口算题.docx」与「七年级综合_答案.docx」，并断言答案文档主标题「七年级综合口算题答案」与副标题「全册综合」，完整覆盖 AC-3。"
+    }
+  ],
+  "gaps": [],
+  "produced_by": "dc-qualify-audit",
+  "derived_from_artifact_hash": "5cd8a1c5548343e6c2edbc08bd73af2b01e53239ebc686089d8e755391cbba19"
+}

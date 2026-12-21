@@ -28,6 +28,9 @@ import java.util.zip.ZipOutputStream;
  */
 public class DocxGenerator {
 
+    /** 年级综合模式的副标题固定文案 */
+    private static final String MIXED_SUB_TITLE = "全册综合";
+
     private static final Pattern FRACTION_PATTERN = Pattern.compile("([\\d\\w√±²³⁴⁵⁶⁷⁸⁹⁺⁻]+)/([\\d\\w²³⁴⁵⁶⁷⁸⁹⁺⁻]+)");
 
     /**
@@ -58,8 +61,17 @@ public class DocxGenerator {
      * @throws IOException IO 异常
      */
     public static void generateQuestionDocxPages(File outputFile, Grade grade, QuestionType type, List<List<Question>> pages) throws IOException {
-        String mainTitle = grade.getTitleName() + "口算题";
-        String baseSubTitle = type.getName();
+        generateQuestionDocxPages(outputFile, grade, type, pages, false);
+    }
+
+    /**
+     * 生成口算题目 DOCX 文档 (支持多页，可指定年级综合模式)
+     *
+     * @param gradeMixed true 时标题为「X年级综合口算题」、副标题为「全册综合」，不读取 type
+     */
+    public static void generateQuestionDocxPages(File outputFile, Grade grade, QuestionType type, List<List<Question>> pages, boolean gradeMixed) throws IOException {
+        String mainTitle = gradeMixed ? grade.getMixedName() + "口算题" : grade.getTitleName() + "口算题";
+        String baseSubTitle = gradeMixed ? MIXED_SUB_TITLE : type.getName();
         String studentInfo = "班级：__________    学号：________    姓名：__________    成绩：__________";
 
         String documentXml = buildMultiPageDocumentXml(mainTitle, baseSubTitle, studentInfo, pages, false);
@@ -76,8 +88,17 @@ public class DocxGenerator {
      * @throws IOException IO 异常
      */
     public static void generateAnswerDocxPages(File outputFile, Grade grade, QuestionType type, List<List<Question>> pages) throws IOException {
-        String mainTitle = grade.getTitleName() + "口算题答案";
-        String baseSubTitle = type.getName();
+        generateAnswerDocxPages(outputFile, grade, type, pages, false);
+    }
+
+    /**
+     * 生成口算题答案 DOCX 文档 (支持多页，可指定年级综合模式)
+     *
+     * @param gradeMixed true 时标题为「X年级综合口算题答案」、副标题为「全册综合」，不读取 type
+     */
+    public static void generateAnswerDocxPages(File outputFile, Grade grade, QuestionType type, List<List<Question>> pages, boolean gradeMixed) throws IOException {
+        String mainTitle = gradeMixed ? grade.getMixedName() + "口算题答案" : grade.getTitleName() + "口算题答案";
+        String baseSubTitle = gradeMixed ? MIXED_SUB_TITLE : type.getName();
 
         String documentXml = buildMultiPageDocumentXml(mainTitle, baseSubTitle, null, pages, true);
         writeDocxZip(outputFile, documentXml);

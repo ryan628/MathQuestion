@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>baseline（现状）：综合模式 参数输入页 / 结果页</title>
+<style>
+  body{font-family:"Microsoft YaHei",sans-serif;background:#f4f6f9;margin:0;padding:16px;color:#333}
+  .tip{background:#FFF5F5;border:1px solid #FEB2B2;color:#9B2C2C;padding:8px 12px;border-radius:6px;margin-bottom:12px;font-size:13px}
+  .tabs button{padding:6px 16px;border:1px solid #CBD5E0;background:#fff;cursor:pointer;border-radius:4px 4px 0 0}
+  .tabs button.on{background:#2B6CB0;color:#fff;border-color:#2B6CB0}
+  .win{background:#fff;border:1px solid #CBD5E0;border-radius:6px;padding:24px;max-width:760px}
+  .row{display:flex;gap:40px}
+  .left{min-width:220px}.left .k{font-weight:bold;font-size:16px;margin-bottom:8px}
+  .v{color:#2F855A;font-weight:bold;font-size:18px;margin:6px 0}
+  .right{flex:1}.right label{display:block;font-weight:bold;margin:10px 0 4px}
+  input[type=text]{padding:6px;width:160px}
+  .chip{display:inline-block;border:1px solid #CBD5E0;border-radius:12px;padding:2px 10px;margin:4px 4px 0 0;font-size:12px;background:#fff}
+  .sum{background:#EBF8FF;border:1px solid #BEE3F8;color:#2B6CB0;font-weight:bold;padding:4px 8px;border-radius:4px;display:inline-block;margin-top:10px;font-size:13px}
+  .btns{text-align:center;margin-top:20px}.btns button{padding:8px 28px;margin:0 14px;border-radius:4px;border:1px solid #A0AEC0;background:#fff}
+  .btns .p{background:#2B6CB0;color:#fff;border-color:#2B6CB0}
+  .scr{display:none}.scr.on{display:block}
+  .card{border:1px solid #E2E8F0;border-radius:6px;padding:12px;background:#F7FAFC;margin-top:10px;font-size:13px}
+</style>
+</head>
+<body>
+<div class="tip">baseline = 当前已部署行为（D-003 合入后）。综合模式的标签/文件名误用单学期值：年级标签显示「7年级综合」、题型标签显示上册第一个题型名，且无关闭开关。</div>
+<div class="tabs"><button class="on" onclick="go('s1',this)">参数输入页</button><button onclick="go('s2',this)">生成结果页</button></div>
+
+<div id="s1" class="win scr on">
+  <div class="row">
+    <div class="left"><div class="k">您选择的是:</div><div class="v">7年级综合</div><div class="v">有理数加法（含负数）</div></div>
+    <div class="right">
+      <label>输入题目数 (每页):</label><input type="text" value="100">
+      <div><span class="chip">20 题</span><span class="chip">50 题</span><span class="chip">80 题</span><span class="chip">100 题</span></div>
+      <label>出多少页:</label><input type="text" value="1">
+      <div><span class="chip">1 页</span><span class="chip">2 页</span><span class="chip">3 页</span><span class="chip">5 页</span><span class="chip">10 页</span></div>
+      <div class="sum">📊 共计: 100 道题（共 1 页，每页 100 题）</div>
+      <div class="card">保存路径: C:\口算题 <button>更改目录...</button></div>
+      <div style="margin-top:10px"><label style="display:inline"><input type="checkbox"> 同时导出答案</label></div>
+    </div>
+  </div>
+  <div class="btns"><button class="p">确  定</button><button>返  回</button></div>
+</div>
+
+<div id="s2" class="win scr">
+  <div class="row">
+    <div class="left"><div class="k">您选择的是:</div><div class="v">7年级综合</div><div class="v">有理数加法（含负数）</div>
+      <div class="k" style="margin-top:12px">出题规格:</div><div style="color:#2B6CB0;font-weight:bold">每页 100 题 × 共 1 页</div>
+      <div style="color:#22543D;font-weight:bold;margin-top:6px">共计: 100 道题目</div></div>
+    <div class="right"><div class="card">📘 七年级上册_口算题.docx (标准 Word 试卷排版)<br>保存路径: C:\口算题\七年级上册_口算题.docx</div>
+      <div class="btns" style="text-align:left"><button class="p">📄 在 Word 中打开试卷 (DOCX)</button></div></div>
+  </div>
+</div>
+<script>function go(id,b){document.querySelectorAll('.scr').forEach(e=>e.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.tabs button').forEach(e=>e.classList.remove('on'));b.classList.add('on')}</script>
+</body>
+</html>
