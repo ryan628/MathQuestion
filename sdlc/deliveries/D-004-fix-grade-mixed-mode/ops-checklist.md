@@ -1,7 +1,7 @@
 ---
 delivery: "D-004-fix-grade-mixed-mode"
 generated_at: "2026-12-17"
-has_ops_actions: null
+has_ops_actions: false
 ---
 
 # 运维侧待办清单：D-004-fix-grade-mixed-mode
@@ -12,6 +12,8 @@ has_ops_actions: null
 
 > implement 阶段回填：8 个任务逐个按「机械特征 + 语义兜底」判定，均没有代码部署带不到、需人工执行的动作，未新增清单项。
 > 唯一的环境事项：新增 `test` 范围依赖 TestFX 4.0.18，全新环境首次构建需联网拉取一次；这是开发环境事项，不属上线动作，不进清单。`has_ops_actions` 仍由 deliver 收口裁定。
+
+> deliver 收口裁定：补漏扫描（对照改动文件和规格，没有 DDL、配置、权限、MQ、多语言、产线补数据类改动）后确认，**本 Delivery 无运维侧上线动作**，清单为空，`has_ops_actions: false`。
 
 ---
 

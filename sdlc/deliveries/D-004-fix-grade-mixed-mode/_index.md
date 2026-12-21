@@ -1449,6 +1449,74 @@ quality_checkpoint:
           reviewer_mode: "fresh-subagent"
           fallback: "none"
           runtime: "claude-code"
+    g5:
+      contract_ref: "deliver-g5-release"
+      units:
+        -
+          unit_id: "release:release-plan.md"
+          subject_fingerprint: "sha256:f7e7a4c78afb"
+          state: "satisfied"
+          source_ref:
+            path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/release-plan.md"
+            selector: ""
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            -
+              path: "sdlc/deliveries/D-004-fix-grade-mixed-mode/validation-report-local-20261219-1503.md"
+              selector: ""
+          trigger_trace:
+            signals:
+              - 1
+            decision: "evaluate"
+            signal_trace:
+              -
+                signal: 1
+                hit: true
+                reason: "对象完成态跃迁：发布计划落盘即触发（机械下限）"
+              -
+                signal: 2
+                hit: false
+                reason: "未变更其他对象的上游锚"
+              -
+                signal: 3
+                hit: false
+                reason: "无跨文件契约冲突线索"
+              -
+                signal: 4
+                hit: false
+                reason: "无新增外部依赖断言"
+              -
+                signal: 5
+                hit: false
+                reason: "无算法或数值口径变更"
+              -
+                signal: 6
+                hit: false
+                reason: "无上游 backlog 意图变动"
+          loop_control:
+            round: 2
+            prev_digest:
+              count: 5
+              max_severity: "advisory"
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance:
+            reviewer_mode: "fresh-subagent"
+            fallback: "none"
+            runtime: "claude-code"
+      node_closure:
+        state: "satisfied"
+        round: 2
+        subject_fingerprint: "sha256:f7e7a4c78afb"
+        evidence:
+          mechanical: "G4 当前指纹 sha256:71b495fdac62 与 gates.g4.subject_fingerprint 一致；信源清单机械检查无缺失；发布计划 76 行含 Summary；ops-checklist 已定为 has_ops_actions false"
+          semantic: "第一轮 fresh reviewer 指出 5 处：副标题文案、包装脚本清单、node 脚本只跑一份、回滚缺决定人与执行人、旧 jar 备份步骤；已逐条订正。第二轮 fresh reviewer 复核：两条判据均满足，另提 2 处小建议（信源清单补脚本、去内部编号），已采纳，之后没有再单独复核。信源抽查 3 条全部一致"
+          behavioral: "presence-only"
+        evaluation_provenance:
+          reviewer_mode: "fresh-subagent"
+          fallback: "none"
+          runtime: "claude-code"
   pending:
     -
       id: "p-result-answer-doc"
@@ -1651,6 +1719,15 @@ artifacts:
   gate_questions_g4:
     path: gate/questions-g4.json
     role: G4 题集
+  release_plan:
+    path: release-plan.md
+    role: 发布计划（G5 审查产物）
+  gate_review_g5:
+    path: gate/gate-review-g5.md
+    role: G5 审核正文
+  gate_questions_g5:
+    path: gate/questions-g5.json
+    role: G5 题集
   gate_receipts:
     path: gate/receipts/
 ---

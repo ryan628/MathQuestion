@@ -72,9 +72,27 @@ phases:
         verdict: consistent
         note: "题量与页数须同时合法才保存；首轮失败本身无归档日志，只确认了修复代码与规格一致"
   g5:
-    state: todo
-    audited_at: null
-    evidence: []
+    state: done          # 3 条抽查全部 consistent
+    audited_at: "2026-12-21T17:30:00+08:00"
+    evidence:
+      - artifact: release-plan.md
+        assertion: "试卷主标题「N年级综合口算题」、副标题固定为「全册综合」（release-plan.md:14）"
+        source_ref: src/main/java/com/mathquestion/generator/DocxGenerator.java:32,73-74
+        excerpt: "32: private static final String MIXED_SUB_TITLE = \"全册综合\"; 73: String mainTitle = gradeMixed ? grade.getMixedName() + \"口算题\" : grade.getTitleName() + \"口算题\"; 74: String baseSubTitle = gradeMixed ? MIXED_SUB_TITLE : type.getName(); Grade.java:62: return YEAR_CN_NAMES[year - 1] + \"年级综合\";"
+        verdict: consistent
+        note: "只核了题目卷；答案卷同理见 DocxGenerator.java:100-101；文件名「N年级综合」前缀见 Exporter.java:90 未逐字核对完整拼装"
+      - artifact: release-plan.md
+        assertion: "本机 54 个自动用例全过；54 = JUnit 29 + 界面 25（release-plan.md:6、:92）"
+        source_ref: sdlc/deliveries/D-004-fix-grade-mixed-mode/attachments/test-reports/TEST-*.xml（六份 testsuite 第 2 行）
+        excerpt: "tests=\"2\"（AllFeaturesVerificationTest）、\"17\"（ExporterTest）、\"2\"（GradeMixedQuizTest）、\"7\"（QuestionGeneratorTest）、\"1\"（GradeTest）、\"25\"（MainViewMixedModeUiTest）；2+17+2+7+1=29，+25=54；test-report.md:71「通过 42 · 失败 0 · skip 0 · flaky 0 · 未执行 0（分母 42…）」"
+        verdict: consistent
+        note: "本次未重新核 failures/errors/skipped 属性（G4 抽查已核为 0）；未逐条核 42 条对账映射"
+      - artifact: release-plan.md
+        assertion: "另新增 5 个薄包装脚本（tests/api 下 2 个 Python、tests/browser 下 3 个 node）（release-plan.md:17）"
+        source_ref: tests/
+        excerpt: "tests/api/question-generation/test_question_generation_mvn.py、tests/api/paper-export/test_paper_export_mvn.py；tests/browser/question-generation/question-generation-mvn.js、tests/browser/paper-export/paper-export-mvn.js、tests/browser/desktop-ui/desktop-ui-mvn.js"
+        verdict: consistent
+        note: "只核了文件数量与语言类型，未核脚本内容是否确为薄包装"
 override: null
 ---
 
@@ -126,3 +144,27 @@ G3 信源抽查：decisions.md 3 条、tasks.md 3 条，共 6 条，全部 consi
    - 观察一：题量与页数要同时合法才保存；只有一个合法时两个都不保存。报告写「不合法就保持原值」，没说这一点，不算不符。
    - 观察二：`grade-mixed-mode.gherkin` 的 SC-50、SC-53 正文没写「回填」，回填要求只在 review-report、test-cases、test-points 和 pc-count-input 里。报告把它挂在 SC-50 / SC-53 下，追溯链靠 test-cases 衔接。
    - 观察三：「首轮失败」这件事本身，`test-run-log.jsonl` 有 6 处 fail / IDEMPOTENT 关键词命中，未逐行核对首轮失败记录，该点只确认了修复代码和规格一致。
+
+## G5 抽查（2026-12-21）
+
+抽查对象：`release-plan.md`，共 3 条，全部一致，不符 = 0。
+
+1. 综合模式标题文案
+   - 断言（:14）：试卷主标题「N年级综合口算题」、副标题固定为「全册综合」。
+   - 信源：`DocxGenerator.java:32` `MIXED_SUB_TITLE = "全册综合"`；`:73` 综合时主标题 = `grade.getMixedName() + "口算题"`；`:74` 综合时副标题 = `MIXED_SUB_TITLE`；`Grade.java:62` `getMixedName()` 返回 `YEAR_CN_NAMES[year - 1] + "年级综合"`。
+   - 结论：一致。
+   - 限制：只核了题目卷；文件名前缀与页码命名未逐字核对。
+
+2. 用例数
+   - 断言（:6、:92）：54 个自动用例，JUnit 29 + 界面 25；42 条对账。
+   - 信源：六份 `TEST-*.xml` 的 tests 为 2/17/2/7/1/25，前五份合计 29，加界面 25 = 54；`test-report.md:71` 通过 42、分母 42。
+   - 结论：一致。
+   - 限制：本次未重核 failures/errors/skipped（G4 已核为 0）；未逐条核 42 条对账映射；「新增 35 条」未核。
+
+3. 薄包装脚本数量
+   - 断言（:17）：5 个薄包装脚本，`tests/api` 下 2 个 Python、`tests/browser` 下 3 个 node。
+   - 信源：`tests/` 实际文件 5 个，api 下 2 个 `.py`，browser 下 3 个 `.js`。
+   - 结论：一致。
+   - 限制：未读脚本内容，不确认确为「薄包装」。
+
+未抽查：回滚方案、风险等级判断、`pom.xml` 改动描述。原定的「旧签名保留」在 release-plan 中并无该断言，故改抽第 3 条。
