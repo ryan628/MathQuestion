@@ -24,3 +24,4 @@
 | 2026-12-18T08:43:30Z | G2 | passed→pending | rollback | Design | human-directive | spec-gap | 预览弹窗标题在综合模式仍显示单题型名，Human 确认纳入本次修复，需补行为规格与页面规格 | grade-mixed-mode 行为文件；预览弹窗页面规格；scope；G2 签收 | — |
 | 2026-12-18T09:13:15Z | G2 | pending→passed | repass | Design | — | — | — | — | 2 |
 | 2026-12-18T14:41:00Z | G3 | pending→passed | pass | Implement | — | — | — | — | — |
+| 2026-12-21T04:12:09Z | G4 | pending→passed | pass | Deliver | — | — | — | — | — |
