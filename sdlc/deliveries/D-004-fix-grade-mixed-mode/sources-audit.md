@@ -83,13 +83,13 @@ phases:
         note: "只核了题目卷；答案卷同理见 DocxGenerator.java:100-101；文件名「N年级综合」前缀见 Exporter.java:90 未逐字核对完整拼装"
       - artifact: release-plan.md
         assertion: "本机 54 个自动用例全过；54 = JUnit 29 + 界面 25（release-plan.md:6、:92）"
-        source_ref: sdlc/deliveries/D-004-fix-grade-mixed-mode/attachments/test-reports/TEST-*.xml（六份 testsuite 第 2 行）
+        source_ref: sdlc/deliveries/D-004-fix-grade-mixed-mode/attachments/test-reports/TEST-com.mathquestion.ui.MainViewMixedModeUiTest.xml
         excerpt: "tests=\"2\"（AllFeaturesVerificationTest）、\"17\"（ExporterTest）、\"2\"（GradeMixedQuizTest）、\"7\"（QuestionGeneratorTest）、\"1\"（GradeTest）、\"25\"（MainViewMixedModeUiTest）；2+17+2+7+1=29，+25=54；test-report.md:71「通过 42 · 失败 0 · skip 0 · flaky 0 · 未执行 0（分母 42…）」"
         verdict: consistent
         note: "本次未重新核 failures/errors/skipped 属性（G4 抽查已核为 0）；未逐条核 42 条对账映射"
       - artifact: release-plan.md
         assertion: "另新增 5 个薄包装脚本（tests/api 下 2 个 Python、tests/browser 下 3 个 node）（release-plan.md:17）"
-        source_ref: tests/
+        source_ref: tests/browser/desktop-ui/desktop-ui-mvn.js
         excerpt: "tests/api/question-generation/test_question_generation_mvn.py、tests/api/paper-export/test_paper_export_mvn.py；tests/browser/question-generation/question-generation-mvn.js、tests/browser/paper-export/paper-export-mvn.js、tests/browser/desktop-ui/desktop-ui-mvn.js"
         verdict: consistent
         note: "只核了文件数量与语言类型，未核脚本内容是否确为薄包装"
