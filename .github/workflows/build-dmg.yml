@@ -1,0 +1,37 @@
+name: build-dmg
+
+# 手动触发：在 macOS 机器上打 dmg，并传到指定 tag 的 Release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 要上传 dmg 的 Release tag（例如 v1.3.0）
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  dmg:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+          cache: maven
+      - name: 打包 dmg
+        run: |
+          chmod +x package-mac.sh
+          ./package-mac.sh
+      - name: 上传到 Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VER="${{ inputs.tag }}"
+          VER="${VER#v}"
+          cp dist/MathQuestion-*.dmg "dist/MathQuestion-${VER}-macos-arm64.dmg"
+          gh release upload "${{ inputs.tag }}" "dist/MathQuestion-${VER}-macos-arm64.dmg" --clobber
