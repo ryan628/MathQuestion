@@ -14,6 +14,7 @@ extensions: []
 |------|------|--------|------|
 | [feat-answer-docx/](feat-answer-docx/) | done | P2 | 新增答案.docx（含按年级命名） |
 | [feat-grade-mixed-quiz/](feat-grade-mixed-quiz/) | done | P2 | 新增年级综合出题 |
+| [feat-answer-explanation/](feat-answer-explanation/) | collected | P2 | 答案文档增加详解选项（五到九年级：公式/定理 + 逐步依据） |
 
 ## Archive
 
