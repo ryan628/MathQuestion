@@ -364,7 +364,7 @@ quality_checkpoint:
 <!-- change-ledger:begin -->
 ## 本交付变更清单
 
-> `14d47b1...293c3aa` @ 2026-12-26 · 机械派生，手工编辑会被覆盖
+> `14d47b1...f3bc110` @ 2026-12-26 · 机械派生，手工编辑会被覆盖
 
 **specs 变更**：
 
@@ -381,7 +381,7 @@ quality_checkpoint:
 | 修改 | [pc-count-input.prototype.html](../../specs/features/desktop-ui/ui/views/pc-count-input.prototype.html) <!-- sdlc/specs/features/desktop-ui/ui/views/pc-count-input.prototype.html --> |
 | 修改 | [pc-preview-dialog.md](../../specs/features/desktop-ui/ui/views/pc-preview-dialog.md) <!-- sdlc/specs/features/desktop-ui/ui/views/pc-preview-dialog.md --> |
 | 修改 | [_index.md](../../specs/features/paper-export/_index.md) <!-- sdlc/specs/features/paper-export/_index.md --> |
-| 修改 | [algorithms.md](../../specs/features/paper-export/algorithms.md)（未提交） <!-- sdlc/specs/features/paper-export/algorithms.md --> |
+| 修改 | [algorithms.md](../../specs/features/paper-export/algorithms.md) <!-- sdlc/specs/features/paper-export/algorithms.md --> |
 | 修改 | [_index.md](../../specs/features/paper-export/behaviors/_index.md) <!-- sdlc/specs/features/paper-export/behaviors/_index.md --> |
 | 新增 | [answer-explanation-export.gherkin](../../specs/features/paper-export/behaviors/answer-explanation-export.gherkin) <!-- sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin --> |
 | 修改 | [docx-math-rendering.gherkin](../../specs/features/paper-export/behaviors/docx-math-rendering.gherkin) <!-- sdlc/specs/features/paper-export/behaviors/docx-math-rendering.gherkin --> |
@@ -404,11 +404,13 @@ quality_checkpoint:
 | 新增 | [coverage.md](coverage.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/coverage.md --> |
 | 新增 | [data-testid-audit.md](data-testid-audit.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/data-testid-audit.md --> |
 | 新增 | [design-digest.md](design-digest.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/design-digest.md --> |
-| 新增 | [gate-review-g2.md](gate/gate-review-g2.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g2.md --> |
+| 新增 | [gate-review-g2.html](gate/gate-review-g2.html)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g2.html --> |
+| 新增 | [gate-review-g2.md](gate/gate-review-g2.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g2.md --> |
+| 新增 | [index.html](gate/index.html)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/index.html --> |
 | 新增 | [questions-g2.json](gate/questions-g2.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/questions-g2.json --> |
 | 新增 | [ops-checklist.md](ops-checklist.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/ops-checklist.md --> |
 | 新增 | [scope.md](scope.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/scope.md --> |
-| 新增 | [sources-audit.md](sources-audit.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/sources-audit.md --> |
+| 新增 | [sources-audit.md](sources-audit.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/sources-audit.md --> |
 | 新增 | [test-coverage-map.md](test-coverage-map.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/test-coverage-map.md --> |
 | 新增 | [pc-count-input.proposal.html](ui/pc-count-input.proposal.html) <!-- sdlc/deliveries/D-005-feat-answer-explanation/ui/pc-count-input.proposal.html --> |
 
