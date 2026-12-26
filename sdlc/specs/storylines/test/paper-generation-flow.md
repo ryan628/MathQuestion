@@ -43,7 +43,7 @@ source_storyline: sdlc/specs/storylines/paper-generation-flow.md
 
 | STC-ID | 维度 | covers | refs (BH) | Title | Priority |
 |--------|------|--------|-----------|-------|----------|
-| STC-MAIN-001 | MAIN | S1,S2,S3,S4,S5,S6,S7,S5→S6,S6→S7 | question-generation/grade-term-catalog#BH-01, desktop-ui/select-grade-term#BH-01, desktop-ui/select-grade-term#BH-03, question-generation/grade-term-catalog#BH-04, desktop-ui/select-question-type#BH-05, desktop-ui/select-question-type#BH-06, desktop-ui/input-count-pages-and-dir#BH-09, desktop-ui/input-count-pages-and-dir#BH-12, desktop-ui/output-directory-preference#BH-42, question-generation/generate-question-by-type#BH-08, question-generation/generate-question-by-type#BH-10, question-generation/question-type-random-variants#BH-17, paper-export/export-paper-docx#BH-01, paper-export/docx-layout-and-pagination#BH-07, paper-export/docx-layout-and-pagination#BH-12, paper-export/docx-math-rendering#BH-18, desktop-ui/generate-result-page#BH-22, desktop-ui/preview-questions#BH-30, desktop-ui/preview-questions#BH-32, desktop-ui/preview-questions#BH-35, desktop-ui/generate-result-page#BH-25, desktop-ui/grade-mixed-mode#SC-55 | 单学期：选学期→选题型→设参数→生成→导出→预览→打开 Word 全程走通 | P0 |
+| STC-MAIN-001 | MAIN | S1,S2,S3,S4,S5,S6,S7,S5→S6,S6→S7 | question-generation/grade-term-catalog#BH-01, desktop-ui/select-grade-term#BH-01, desktop-ui/select-grade-term#BH-03, question-generation/grade-term-catalog#BH-04, desktop-ui/select-question-type#BH-05, desktop-ui/select-question-type#BH-06, desktop-ui/input-count-pages-and-dir#BH-09, desktop-ui/input-count-pages-and-dir#BH-12, desktop-ui/output-directory-preference#BH-42, question-generation/generate-question-by-type#BH-08, question-generation/generate-question-by-type#BH-10, question-generation/question-type-random-variants#BH-17, paper-export/export-paper-docx#BH-01, paper-export/docx-layout-and-pagination#BH-07, paper-export/docx-layout-and-pagination#BH-12, paper-export/docx-math-rendering#SC-18, desktop-ui/generate-result-page#BH-22, desktop-ui/preview-questions#BH-30, desktop-ui/preview-questions#BH-32, desktop-ui/preview-questions#BH-35, desktop-ui/generate-result-page#BH-25, desktop-ui/grade-mixed-mode#SC-55 | 单学期：选学期→选题型→设参数→生成→导出→预览→打开 Word 全程走通 | P0 |
 | STC-ALT-001 | ALT | A1 | desktop-ui/input-count-pages-and-dir#BH-14 | 题量超过 200 弹窗并停留在输入页 | P0 |
 | STC-ALT-002 | ALT | A1 | desktop-ui/input-count-pages-and-dir#BH-15 | 页数超过 50 弹窗并停留在输入页 | P0 |
 | STC-ALT-003 | ALT | A1 | desktop-ui/input-count-pages-and-dir#BH-16 | 题量或页数输入非数字弹窗并停留在输入页 | P0 |
@@ -55,7 +55,7 @@ source_storyline: sdlc/specs/storylines/paper-generation-flow.md
 | STC-ALT-009 | ALT | A4 | desktop-ui/grade-mixed-mode#SC-53, desktop-ui/grade-mixed-mode#SC-54, question-generation/grade-mixed-quiz#SC-64 | 点「关闭年级综合」回首页，之后重选按单学期单题型出题 | P0 |
 | STC-ALT-010 | ALT | A4 | desktop-ui/grade-mixed-mode#SC-56 | 综合输入页点「返 回」或按 ESC 回首页并关闭综合 | P0 |
 | STC-ALT-011 | ALT | A4 | desktop-ui/grade-mixed-mode#SC-55, paper-export/answer-export#SC-28 | 单学期模式标签、文件名、标题保持原样（综合改动不外溢） | P0 |
-| STC-RULE-001 | RULE | R1 | paper-export/docx-math-rendering#BH-18, desktop-ui/preview-questions#BH-35 | 题面答案无「^」且含分数的算式在试卷与预览中都是上下真分式 | P0 |
+| STC-RULE-001 | RULE | R1 | paper-export/docx-math-rendering#SC-18, desktop-ui/preview-questions#BH-35 | 题面答案无「^」且含分数的算式在试卷与预览中都是上下真分式 | P0 |
 | STC-RULE-002 | RULE | R1 | paper-export/docx-layout-and-pagination#BH-07, paper-export/answer-export#SC-26, paper-export/answer-export#SC-27, paper-export/answer-export#SC-28 | 试卷主副标题按模式取值：单学期取学期标题与题型名，综合取「X年级综合口算题」与「全册综合」 | P0 |
 | STC-RULE-003 | RULE | R1 | question-generation/generate-question-by-type#BH-10 | 一、二年级题目答案为非负整数 | P1 |
 | STC-RULE-004 | RULE | R2 | paper-export/answer-export#SC-23, paper-export/answer-export#SC-24, paper-export/answer-export#SC-27, desktop-ui/preview-questions#BH-30 | 答案文件仅在勾选「同时导出答案」时生成，预览里的参考答案不受影响 | P0 |
@@ -71,7 +71,7 @@ source_storyline: sdlc/specs/storylines/paper-generation-flow.md
 
 - **Title**：单学期：选学期→选题型→设参数→生成→导出→预览→打开 Word 全程走通
 - **covers**：S1, S2, S3, S4, S5, S6, S7（含 hand-off 衔接 S5→S6、S6→S7）
-- **refs (BH)**：question-generation/grade-term-catalog#BH-01, desktop-ui/select-grade-term#BH-01, desktop-ui/select-grade-term#BH-03, question-generation/grade-term-catalog#BH-04, desktop-ui/select-question-type#BH-05, desktop-ui/select-question-type#BH-06, desktop-ui/input-count-pages-and-dir#BH-09, desktop-ui/input-count-pages-and-dir#BH-12, desktop-ui/output-directory-preference#BH-42, question-generation/generate-question-by-type#BH-08, question-generation/generate-question-by-type#BH-10, question-generation/question-type-random-variants#BH-17, paper-export/export-paper-docx#BH-01, paper-export/docx-layout-and-pagination#BH-07, paper-export/docx-layout-and-pagination#BH-12, paper-export/docx-math-rendering#BH-18, desktop-ui/generate-result-page#BH-22, desktop-ui/preview-questions#BH-30, desktop-ui/preview-questions#BH-32, desktop-ui/preview-questions#BH-35, desktop-ui/generate-result-page#BH-25, desktop-ui/grade-mixed-mode#SC-55
+- **refs (BH)**：question-generation/grade-term-catalog#BH-01, desktop-ui/select-grade-term#BH-01, desktop-ui/select-grade-term#BH-03, question-generation/grade-term-catalog#BH-04, desktop-ui/select-question-type#BH-05, desktop-ui/select-question-type#BH-06, desktop-ui/input-count-pages-and-dir#BH-09, desktop-ui/input-count-pages-and-dir#BH-12, desktop-ui/output-directory-preference#BH-42, question-generation/generate-question-by-type#BH-08, question-generation/generate-question-by-type#BH-10, question-generation/question-type-random-variants#BH-17, paper-export/export-paper-docx#BH-01, paper-export/docx-layout-and-pagination#BH-07, paper-export/docx-layout-and-pagination#BH-12, paper-export/docx-math-rendering#SC-18, desktop-ui/generate-result-page#BH-22, desktop-ui/preview-questions#BH-30, desktop-ui/preview-questions#BH-32, desktop-ui/preview-questions#BH-35, desktop-ui/generate-result-page#BH-25, desktop-ui/grade-mixed-mode#SC-55
 - **Preconditions**：应用刚启动，位于首页，之前没有使用过「年级综合」；保存目录指向一个空目录；走查用「三年级上册」+ 题型「整十整百数乘一位数」，每页题量 20、页数 2、勾选「同时导出答案」（页数取 2 是为了核对多页页码与预览切页）。
 - **流程与逐步断言**（每个 step 一个断言检查点，铁律 §4）：
   1. **[S1] 选择年级学期**：操作 在首页点击「三年级」卡片的「上 册」 → 断言 首页有 9 张年级卡片且卡片显示该年级题型总数；点击后进入题型选择页，页面对应「三年级第一学期」，不是别的学期。
@@ -196,7 +196,7 @@ source_storyline: sdlc/specs/storylines/paper-generation-flow.md
 
 - **Title**：题面答案无「^」且含分数的算式在试卷与预览中都是上下真分式
 - **covers**：R1
-- **refs (BH)**：paper-export/docx-math-rendering#BH-18, desktop-ui/preview-questions#BH-35
+- **refs (BH)**：paper-export/docx-math-rendering#SC-18, desktop-ui/preview-questions#BH-35
 - **约束**：题面与答案使用规范 Unicode 数学符号，不含 `^`（CI-002）；含分数的算式在试卷与预览中均以上下真分式呈现（CI-005）。
 - **断言**：选一个含分数、含乘方的题型（例如六年级或初中的分数运算与乘方类题型）生成后：预览弹窗与 Word 试卷里，分数都是分子在上、分母在下，不是「1/2」斜杠写法；题面与答案里搜不到「^」字符，乘方显示为上标等规范符号；答案文档里同样如此。
 

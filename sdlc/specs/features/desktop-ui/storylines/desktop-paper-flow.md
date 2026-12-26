@@ -1,13 +1,13 @@
 ---
 slug: desktop-paper-flow
-status: approved
+status: draft
 involved_features:
   - desktop-ui
 actors:
   - user
   - system
 created_at: 2026-12-15
-updated_at: 2026-12-16
+updated_at: 2026-12-26
 ---
 
 # Storyline · 桌面出卷流程
@@ -34,8 +34,8 @@ updated_at: 2026-12-16
 
 ### 3. 设置题量、页数与保存目录
 - actor: user
-- behavior: desktop-ui/input-count-pages-and-dir#BH-09, desktop-ui/input-count-pages-and-dir#BH-12, desktop-ui/input-count-pages-and-dir#BH-19, desktop-ui/input-count-pages-and-dir#BH-20
-- 描述：输入页显示所选学期/题型，用户输入每页题量（默认 100，可用预设芯片 20/50/80/100）、页数（默认 1，可用预设芯片 1/2/3/5/10），页面动态显示总题数汇总；需要时可点击「更改目录...」更换保存路径（经用户偏好持久化）。
+- behavior: desktop-ui/input-count-pages-and-dir#BH-09, desktop-ui/input-count-pages-and-dir#BH-12, desktop-ui/input-count-pages-and-dir#BH-19, desktop-ui/input-count-pages-and-dir#BH-20, desktop-ui/choose-answer-explanation#SC-58, desktop-ui/choose-answer-explanation#SC-59
+- 描述：输入页显示所选学期/题型，用户输入每页题量（默认 100，可用预设芯片 20/50/80/100）、页数（默认 1，可用预设芯片 1/2/3/5/10），页面动态显示总题数汇总；需要时可点击「更改目录...」更换保存路径（经用户偏好持久化）；可勾选「同时导出答案」，五到九年级勾选后还可勾选「详解」。
 
 ### 4. 确认生成并导出
 - actor: user → system
@@ -67,7 +67,7 @@ updated_at: 2026-12-16
 ## Business Rules
 
 - 题量取值范围 1~200，页数取值范围 1~50（越界阻止生成）。
-- 导出统一为单文件 `口算题.docx`；答案不落盘，仅在预览弹窗「参考答案」页签展示。
+- 默认只导出试卷；勾选「同时导出答案」时另导出答案文档，同时勾选「详解」时答案文档带逐题详解。预览弹窗「参考答案」页签始终可看答案，不显示题号和详解。
 - 导出目录默认按 OS 解析（Windows `C:\口算题`，其他 `${user.home}/口算题`），用户更改后经 `java.util.prefs.Preferences`（key `custom_output_dir`）跨会话保留。
 - 预览中分数以分子在上、分母在下的上下结构呈现；答案文字深红 `#C00000`。
 
@@ -80,4 +80,9 @@ updated_at: 2026-12-16
 
 - code: `src/main/java/com/mathquestion/ui/MainView.java`（各 showXxxPage 与事件处理）、`App.java`
 - specs: `specs/features/desktop-ui/behaviors/*.gherkin`
+
+### feat-answer-explanation @ 2026-12-26
+
+- backlog：`sdlc/backlog/feat-answer-explanation/stories.md#US-01`
+- specs：`sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-58`
 <!-- sources-manifest:end -->

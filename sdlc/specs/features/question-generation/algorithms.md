@@ -39,9 +39,13 @@
 - 10 以内连加：`a + b + c ≤ 10`；连减：`a - b - c ≥ 0`
 - 20 以内进位加法：`a, b ∈ 2..9` 且 `a + b ≥ 11`；退位减法：`a - b` 的个位不够减（a ∈ 11..18）
 - 表内除法：`a = b × 商`，商 ∈ 1..9；表内乘法：两因数 ∈ 1..9
-- 同分母分数加法：`分子和 < 分母` 时答案为 `和/分母`，等于分母时答案为 `1`
+- 同分母分数加减、分数加减混合、求倒数：结果约分为最简分数，分子能被分母整除时答案写整数（结果为 0 时写 `0`）
 - 异分母分数加减：通分后约分（最大公约数 `gcd`），分子能被分母整除时答案写整数
 - 分数除法：结果约分为最简分数，分子能被分母整除时答案写整数
+- 化简比：前项和后项同时除以最大公约数
+- 合并同类项：系数为 1 或 -1 时省略 1
+- 二次根式乘法：把被开方数中的完全平方因数开出来，能开尽时写整数
+- 小数结果：去掉末尾多余的 0，结果是整数时写整数
 - 幂表达式：指数一律转上标（`x²`、`aⁿ`、`2⁻¹`），不出现 `^`
 
 ### 边界
@@ -108,4 +112,9 @@
 
 - code: `src/main/java/com/mathquestion/generator/QuestionGenerator.java`（generateSingle L43-213、toSuperscript L1616-1648、各题型生成方法 L220-1602）
 - code tests: `src/test/java/com/mathquestion/generator/AllFeaturesVerificationTest.java`（testAll18GradesDiversityAndUniqueness）、`QuestionGeneratorTest.java`
+
+### feat-answer-explanation @ 2026-12-26
+
+- backlog：`sdlc/backlog/feat-answer-explanation/stories.md#US-05`（AC-1 ~ AC-5）
+- specs：`sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-81`（SC-81 ~ SC-85）
 <!-- sources-manifest:end -->

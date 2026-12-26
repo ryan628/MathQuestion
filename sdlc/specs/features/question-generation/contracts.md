@@ -13,6 +13,7 @@
 | api | QuestionType.getByGrade | 按学期查询题型列表 |
 | api | Grade.getByStage / getByYear | 按学段 / 年级查询学期列表 |
 | model | Question | 题目值对象（算式 + 答案） |
+| model | 详解 | 一道题的依据和分步过程（五到九年级） |
 
 ## 外部接口契约
 
@@ -62,6 +63,29 @@
 | getAnswer() | string | 读取答案 |
 | getFullEquation() | string | 返回 `expression + answer` 直接拼接 |
 | toString() | string | 同 getFullEquation() |
+
+### 答案写法约定
+
+| 答案种类 | 写法 | covers |
+|---------|------|--------|
+| 比 | 最简整数比，如 `1:2` | SC-81 |
+| 分数 | 最简分数，能整除时写整数，为 0 时写 `0` | SC-82 |
+| 含字母的一次项 | 系数为 1 或 -1 时省略 1，如 `a`、`-a` | SC-83 |
+| 二次根式 | 最简二次根式，能开尽时写整数，如 `2√2`、`2` | SC-84 |
+| 小数 | 去掉末尾多余的 0，是整数时写整数 | SC-85 |
+
+### 详解
+
+一道五到九年级题目的说明，与题目的算式和答案对应。一到四年级题目没有详解。取得详解的方法签名由 Design 确定。
+
+| 内容 | 类型 | 说明 |
+|------|------|------|
+| 依据 | string[] | 至少一条；所用的公式、定理、法则或性质，各题型对应关系见 SC-68、SC-74 |
+| 步骤 | 步骤[] | 至少一步，按书写顺序排列 |
+| 步骤.算式 | string | 这一步的算式或结论，数字来自本题；数学写法与答案相同（分数 `a/b`、乘方上标） |
+| 步骤.依据 | string | 这一步为什么成立，不能为空 |
+
+约束：最后一步的结果与该题答案的写法相同（SC-67、SC-73）；是否需要详解不影响出题结果（SC-87）。covers: SC-65 ~ SC-80
 
 ### QuestionType（enum，133 个常量）
 
@@ -123,4 +147,9 @@
 
 - code: `src/main/java/com/mathquestion/model/Grade.java`, `model/QuestionType.java`, `model/Question.java`, `generator/QuestionGenerator.java`
 - code tests: `src/test/java/com/mathquestion/generator/QuestionGeneratorTest.java`, `AllFeaturesVerificationTest.java`
+
+### feat-answer-explanation @ 2026-12-26
+
+- backlog：`sdlc/backlog/feat-answer-explanation/stories.md#US-03`（US-03 ~ US-05）
+- specs：`sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin#SC-68`
 <!-- sources-manifest:end -->

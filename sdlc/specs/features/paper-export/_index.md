@@ -29,7 +29,7 @@ artifacts:
 
 | 文件 | 摘要 |
 |------|------|
-| [behaviors/_index.md](behaviors/_index.md) | 4 Rules, 28 Scenarios（导出试卷文档 / 试卷排版与分页 / 分数的数学排版与答案着色 / 可选导出答案文档与按年级命名） |
+| [behaviors/_index.md](behaviors/_index.md) | 5 Rules, 37 Scenarios（导出试卷文档 / 试卷排版与分页 / 分数的数学排版与答案着色 / 可选导出答案文档与按年级命名 / 带详解的答案文档） |
 | [contracts.md](contracts.md) | 8 条契约索引项（Exporter / DocxGenerator 进程内公开 API）+ 公共数据结构 `ExportResult` + 版式常量 |
 | [algorithms.md](algorithms.md) | 2 算法: 多页 DOCX 文档 XML 构建（ALG-001）、单元格数学内容渲染（ALG-002） |
 | [ui/views/_index.md](ui/views/_index.md) | 本 Feature 无独立前端页面（占位声明） |
@@ -40,8 +40,9 @@ artifacts:
 |------------------------------|---------|
 | BH-01 ~ BH-06 导出试卷文档（6） + SC-22 非 Windows 默认导出目录（1） | `contracts.md#数据传递契约`（Exporter.export / exportPages / DEFAULT_EXPORT_DIR）+ `generator/Exporter.java` |
 | BH-07 ~ BH-16 试卷排版与分页（10） | `contracts.md#DOCX-固定文本与版式常量` + `algorithms.md#ALG-001` + `generator/DocxGenerator.java` |
-| BH-17 ~ BH-21 分数的数学排版与答案着色（5） | `contracts.md#DOCX-固定文本与版式常量` + `algorithms.md#ALG-002` + `generator/DocxGenerator.java` |
+| SC-17 ~ SC-21 分数的数学排版与答案着色（5） | `contracts.md#DOCX-固定文本与版式常量` + `algorithms.md#ALG-002` + `generator/DocxGenerator.java` |
 | SC-23 ~ SC-28 可选导出答案文档与按年级命名（6） | `contracts.md#DOCX-固定文本与版式常量` + `generator/Exporter.java`（exportPages 命名前缀 / answerDocx）+ `generator/DocxGenerator.java`（generateAnswerDocxPages） |
+| SC-29 ~ SC-37 带详解的答案文档（9） | `contracts.md#题号与详解段` + `generator/Exporter.java`、`generator/DocxGenerator.java` |
 
 ## 不变量
 
@@ -49,13 +50,14 @@ artifacts:
 |----|------|------|------|
 | INV-001 | 默认仅生成试卷文档；勾选「同时导出答案」时另生成配套答案文档；不生成 `.doc` / `.htm` 等废弃格式文件 | business | 单测 `testExporter` / `testMultiPageExporterMiddleSchool` / `ExporterTest` 守护 |
 | INV-002 | 含分数的算式以 OMML 真分式（`m:oMath` / `m:f`）排版 | technical | `buildCellMathXml`；`AllFeaturesVerificationTest.testDocxSinglePageStrictConstraint` 守护 |
-| INV-003 | 答案卷文字为深红色 `B22222`，且不显示学生信息栏 | technical | `buildCellMathXml` / `appendOmmlRun` / `generateAnswerDocxPages` |
+| INV-003 | 答案表和详解中的完整等式为深红色 `B22222`（详解的依据和步骤为黑色），答案卷不显示学生信息栏 | technical | `buildCellMathXml` / `appendOmmlRun` / `generateAnswerDocxPages` |
 | INV-004 | 多页导出每页独立标题、页间插入分页符、副标题带页码 | business | `buildMultiPageDocumentXml` |
 | INV-005 | 题目表格固定 4 列无边框，页面为 A4 | technical | `buildMultiPageDocumentXml` 表格与 sectPr |
+| INV-006 | 只有勾选详解时才有题号和详解；同一道题在试卷、答案表、详解三处题号相同 | business | SC-30、SC-33 |
 
 ## 依赖的其他功能
 
-- [question-generation](../question-generation/) — 使用其 `Question` 题目模型（算式表达式 + 答案）、`Grade` / `QuestionType` 字典读取标题与题型名
+- [question-generation](../question-generation/) — 使用其 `Question` 题目模型（算式表达式 + 答案）、五到九年级题目的详解（依据 + 步骤）、`Grade` / `QuestionType` 字典读取标题与题型名
 
 ## 边界声明
 
@@ -71,7 +73,7 @@ artifacts:
 
 | 类别 | 资源 | 业务概念 | 说明 |
 |------|------|---------|------|
-| 模型 | `Question`、`Grade`、`QuestionType` | 题目 / 学期 / 题型 | 只读（见 question-generation/contracts.md） |
+| 模型 | `Question`、详解、`Grade`、`QuestionType` | 题目 / 详解 / 学期 / 题型 | 只读（见 question-generation/contracts.md） |
 
 ### 外部服务依赖
 
@@ -86,4 +88,8 @@ artifacts:
 
 - code: `src/main/java/com/mathquestion/generator/Exporter.java`, `generator/DocxGenerator.java`
 - code tests: `src/test/java/com/mathquestion/generator/QuestionGeneratorTest.java`, `AllFeaturesVerificationTest.java`
+
+### feat-answer-explanation @ 2026-12-26
+
+- backlog：`sdlc/backlog/feat-answer-explanation/stories.md#US-02`
 <!-- sources-manifest:end -->

@@ -80,12 +80,12 @@
 - sb: StringBuilder — 输出缓冲（追加 XML 片段）
 - text: string — 单元格文本（题面算式或完整等式）
 - fontSize: integer — 字号（半磅）
-- isAnswer: boolean — 是否答案卷（决定颜色）
+- isAnswer: boolean — 是否按答案颜色显示（答案表和详解中的完整等式为 true；详解的依据和步骤为 false）
 
 **输出**:
 - 无返回值；向 sb 追加单元格 XML（普通 `<w:r>` 或 `<m:oMath>`）
 
-**covers**: [BH-17 不含分数的算式按普通数学文本渲染, BH-18 含分数的算式渲染为上下真分式, BH-19 分数前后的算式文本原样保留, BH-20 答案卷的普通算式文字显示为深红色, BH-21 答案卷真分式的分子与分母显示为深红色]
+**covers**: [SC-17 不含分数的算式按普通数学文本渲染, SC-18 含分数的算式渲染为上下真分式, SC-19 分数前后的算式文本原样保留, SC-20 答案卷的普通算式文字显示为深红色, SC-21 答案卷真分式的分子与分母显示为深红色]
 
 **引用**:
 - contracts.md → DOCX 固定文本与版式常量（字号、答案着色 `B22222`）
@@ -143,4 +143,9 @@
 
 - code: `src/main/java/com/mathquestion/generator/DocxGenerator.java`（buildMultiPageDocumentXml L121-298、buildCellMathXml L303-346、appendOmmlRun L348-360、writeDocxZip L89-109）、`generator/Exporter.java`（export L31-35、exportPages L47-66）
 - code tests: `src/test/java/com/mathquestion/generator/AllFeaturesVerificationTest.java`（testDocxSinglePageStrictConstraint）、`QuestionGeneratorTest.java`（testExporter / testMultiPageExporterMiddleSchool）
+
+### feat-answer-explanation @ 2026-12-26
+
+- specs：`sdlc/specs/features/paper-export/behaviors/docx-math-rendering.gherkin#SC-20`（着色范围，SC-20、SC-21）
+- specs：`sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-37`（依据和步骤用黑色）
 <!-- sources-manifest:end -->

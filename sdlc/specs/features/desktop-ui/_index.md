@@ -32,7 +32,7 @@ artifacts:
 
 | 文件 | 摘要 |
 |------|------|
-| [behaviors/_index.md](behaviors/_index.md) | 8 Rules, 56 Scenarios（学期选择 / 题型选择 / 题量页数目录输入 / 生成结果页 / 预览弹窗 / 输出目录偏好 / 应用启动 / 年级综合模式界面） |
+| [behaviors/_index.md](behaviors/_index.md) | 9 Rules, 67 Scenarios（学期选择 / 题型选择 / 题量页数目录输入 / 生成结果页 / 预览弹窗 / 输出目录偏好 / 应用启动 / 年级综合模式界面 / 选择答案是否带详解） |
 | [contracts.md](contracts.md) | 6 条契约索引项 + 界面状态字段 + 文案常量 + 跨模块调用（QuestionGenerator / Exporter / Preferences / 启动参数） |
 | [ui/views/_index.md](ui/views/_index.md) | 5 视图（首页 / 题型选择页 / 参数输入页 / 生成结果页 / 预览弹窗）+ 跳转关系图 |
 | [storylines/_index.md](storylines/_index.md) | 1 业务主线: desktop-paper-flow（7 步） |
@@ -49,7 +49,8 @@ artifacts:
 | BH-30 ~ BH-37 预览题目与参考答案（8） | `ui/views/pc-preview-dialog.md` + `algorithms.md#ALG-001` + `ui/MainView.java`（showPreviewDialog / buildMathPreviewNode） |
 | BH-38 ~ BH-42 输出目录偏好记忆（5） | `contracts.md#数据传递契约`（Preferences key `custom_output_dir`）+ `ui/MainView.java`（loadSavedOutputDirectory / saveOutputDirectory） |
 | BH-43 ~ BH-47 应用启动与窗口初始化（5） | `contracts.md#数据传递契约`（App.start / 启动参数）+ `App.java`、`Launcher.java` |
-| SC-50 ~ SC-56 年级综合模式界面（7） | `ui/views/pc-home.md` / `pc-count-input.md` / `pc-result.md` + `ui/MainView.java`（showHomePage / showCountInputPage / showResultPage） |
+| SC-50 ~ SC-57 年级综合模式界面（8） | `ui/views/pc-home.md` / `pc-count-input.md` / `pc-result.md` / `pc-preview-dialog.md` + `ui/MainView.java`（showHomePage / showCountInputPage / showResultPage / showPreviewDialog） |
+| SC-58 ~ SC-67 选择答案是否带详解（10） | `ui/views/pc-count-input.md` / `pc-preview-dialog.md` + `ui/MainView.java`（showCountInputPage / executeGenerate） |
 
 ## 不变量
 
@@ -61,11 +62,12 @@ artifacts:
 | INV-004 | 预览中分数以分子在上、分母在下的上下结构呈现，答案文字深红 `#C00000` | technical | `buildMathPreviewNode`（见 ALG-001） |
 | INV-005 | 窗口标题为 `中小学数学口算题出题系统 (苏教版 1-9年级)`，初始尺寸 880×620（最小 840×580） | technical | `App.start` / `MainView.APP_TITLE` |
 | INV-006 | 首页展示 9 张年级卡片（小学 6 + 初中 3），题型选择页按学期列出全部题型 | business | `showHomePage` / `showTypeSelectionPage` |
+| INV-007 | 只有五到九年级且勾选「同时导出答案」时才可能带详解；取消「同时导出答案」一定清除详解勾选 | business | SC-59 ~ SC-62、SC-66 |
 
 ## 依赖的其他功能
 
 - [question-generation](../question-generation/) — 调用 `QuestionGenerator.generateBatch` 生成题目、读取 `Grade` / `QuestionType` 字典
-- [paper-export](../paper-export/) — 调用 `Exporter.exportPages` 导出 `口算题.docx`
+- [paper-export](../paper-export/) — 调用 `Exporter.exportPages` 导出 `口算题.docx`，并传递是否导出答案、是否带详解
 
 ## 边界声明
 
@@ -97,4 +99,8 @@ artifacts:
 ### adopt @ 2026-12-15
 
 - code: `src/main/java/com/mathquestion/ui/MainView.java`, `App.java`, `Launcher.java`, `src/main/resources/css/style.css`
+
+### feat-answer-explanation @ 2026-12-26
+
+- backlog：`sdlc/backlog/feat-answer-explanation/stories.md#US-01`
 <!-- sources-manifest:end -->

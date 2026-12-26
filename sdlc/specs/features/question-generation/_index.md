@@ -23,14 +23,14 @@ artifacts:
 
 ## 概述
 
-让用户能够按苏教版 1-9 年级的学期与 133 种题型随机生成口算/代数速算题目（算式 + 答案），以便为出卷提供题源。核心能力包括：18 学期 + 133 题型业务字典、按题型随机生成单题/批量题目、Unicode 数学上标符号转换。不包括：试卷 DOCX 排版与导出（见 paper-export）、JavaFX 桌面界面（见 desktop-ui）。
+让用户能够按苏教版 1-9 年级的学期与 133 种题型随机生成口算/代数速算题目（算式 + 答案，五到九年级另有详解），以便为出卷提供题源。核心能力包括：18 学期 + 133 题型业务字典、按题型随机生成单题/批量题目、Unicode 数学上标符号转换。不包括：试卷 DOCX 排版与导出（见 paper-export）、JavaFX 桌面界面（见 desktop-ui）。
 
 ## Spec 地图
 
 | 文件 | 摘要 |
 |------|------|
-| [behaviors/_index.md](behaviors/_index.md) | 9 Rules, 64 Scenarios（学期与题型字典 / 按题型生成 / 混合题型随机变式 / 一至九年级随机变式 / 上标符号规范 / 年级综合出题） |
-| [contracts.md](contracts.md) | 7 条进程内公开 API 契约 + 3 个公共数据结构（Question / QuestionType / Grade） |
+| [behaviors/_index.md](behaviors/_index.md) | 12 Rules, 88 Scenarios（学期与题型字典 / 按题型生成 / 混合题型随机变式 / 一至九年级随机变式 / 上标符号规范 / 年级综合出题 / 五到九年级详解 / 答案化到最简） |
+| [contracts.md](contracts.md) | 7 条进程内公开 API 契约 + 4 个公共数据结构（Question / 详解 / QuestionType / Grade） |
 | [algorithms.md](algorithms.md) | 2 算法: 题型分发生成（ALG-001）、数学上标字符转换（ALG-002） |
 | [ui/views/_index.md](ui/views/_index.md) | 本 Feature 无独立前端页面（占位声明） |
 
@@ -48,6 +48,8 @@ artifacts:
 | SC-60 ~ SC-62 初中综合练习随机抽子题型（3） | `algorithms.md#ALG-001`（`QuestionGenerator.java:1394,1469,1547` 对应生成方法） |
 | BH-55 ~ BH-59 数学上标符号规范（5） | `algorithms.md#ALG-002` + `contracts.md#上标字符映射` |
 | SC-63 ~ SC-64 年级综合出题（2） | `generator/QuestionGenerator.java`（generateGradeMixedBatch） |
+| SC-65 ~ SC-80 五到九年级详解（16） | `contracts.md#详解`（实现位置由 Design 确定） |
+| SC-81 ~ SC-88 答案化到最简（8） | `contracts.md#答案写法约定` + `generator/QuestionGenerator.java` |
 
 ## 不变量
 
@@ -58,6 +60,8 @@ artifacts:
 | INV-003 | 一、二年级口算题答案均为非负整数 | business | 单测 `testOriginalGrade1And2TypesAnswerNonNegative` 守护 |
 | INV-004 | 题型枚举与生成分发一一对应（133 个 switch 分支覆盖全部枚举值） | technical | `generateSingle` switch 表达式覆盖全部 133 常量（无 default 分支） |
 | INV-005 | `Question` 不可变；`getFullEquation` = expression + answer 直接拼接 | technical | `Question.java` final 字段 |
+| INV-006 | 所有题型的答案都化到最简，写法见 `contracts.md#答案写法约定` | business | SC-81 ~ SC-88 |
+| INV-007 | 五到九年级每道题都有详解，且最后一步结果与答案写法相同 | business | SC-65 ~ SC-80 |
 
 ## 依赖的其他功能
 
@@ -72,6 +76,7 @@ artifacts:
 | 模型 | `Grade`（18 学期枚举） | 学期（年级 + 上下册 + 学段） | `com.mathquestion.model.Grade` |
 | 模型 | `QuestionType`（133 题型枚举） | 题型（按学期分组） | `com.mathquestion.model.QuestionType` |
 | 模型 | `Question`（算式 + 答案） | 题目 | `com.mathquestion.model.Question` |
+| 模型 | 详解（依据 + 步骤，五到九年级） | 详解 | 内容约定见 contracts.md「详解」，承载形式由 Design 确定 |
 | API | `QuestionGenerator.generateBatch` / `generateSingle` / `toSuperscript` | 按题型出题 / 上标转换 | 进程内公开方法，契约见 contracts.md |
 
 ### uses（本功能依赖的资源）
@@ -91,4 +96,8 @@ artifacts:
 
 - code: `src/main/java/com/mathquestion/model/Grade.java`, `model/QuestionType.java`, `model/Question.java`, `generator/QuestionGenerator.java`
 - code tests: `src/test/java/com/mathquestion/generator/QuestionGeneratorTest.java`, `AllFeaturesVerificationTest.java`
+
+### feat-answer-explanation @ 2026-12-26
+
+- backlog：`sdlc/backlog/feat-answer-explanation/stories.md#US-03`（US-03 ~ US-05）
 <!-- sources-manifest:end -->

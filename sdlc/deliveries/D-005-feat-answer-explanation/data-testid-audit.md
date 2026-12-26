@@ -1,0 +1,160 @@
+---
+schema_version: 1
+# 派生条件：sdlc/_index.md frontmatter testid_audit ≠ disabled
+#           且本 Delivery 范围含 sdlc/specs/features/{feature}/ui/views/ 变更
+#           （缺省视为 enabled；testid_audit: disabled 或非 UI Feature → 不派生本文件，
+#            本文件缺失即不阻断老 Delivery / 低代码平台类豁免）
+# 3 阶段状态机：define → design → implement；每阶段由 Gate 前派的 sub-agent 写证据 + 更新 state
+phases:
+  define:
+    state: done          # todo | done（state ≠ done → 对应 Gate（G2）硬阻断）
+    audited_at: "2026-12-26T22:00:43+08:00"     # ISO8601；sub-agent 完成审计的时间戳
+    evidence:
+      k_count: 0         # 「操作」表非 `-` 行数（实际标注数）
+      j_count: 13        # 「操作」表标 `-` 行数（显式豁免数）
+      empty_count: 0     # 留空行数（漏标信号）
+      naming_violations: []   # 命名合规违规列表：{file, line, value, rule_violated}
+      findings: []            # 漏点清单：{type, file, line, detail, fixable_by_ai}
+      auto_fix_trace:         # AI 自动补漏轨迹：{round, fixed_files[], remaining_findings_count}
+        - round: 1
+          fixed_files: [specs/features/desktop-ui/ui/views/pc-preview-dialog.md]
+          remaining_findings_count: 0
+  design:
+    state: todo
+    audited_at: null
+    evidence:
+      naming_violations: []   # 命名合规深检：kebab-case / ASCII / 同作用域唯一性
+      contract_entity_consistency:
+        passed: null           # boolean；ui/views ↔ contracts/entities 一致性
+        violations: []         # 列具体页面 + 字段 + 不一致点
+      findings: []
+      auto_fix_trace: []
+  implement:
+    state: todo
+    audited_at: null
+    evidence:
+      vue_landings: []         # Vue 元素 data-testid 落地清单：{file, line, testid, transparent_layer}
+      transparent_layer_breakdown:
+        native: 0              # 原生直写层
+        self_attrs: 0          # 自研 $attrs 透传层
+        wrapped: 0             # 第三方包裹/回退层
+      playwright_consumption:
+        testid_selectors: 0    # 按 testid 选择的断言数
+        fallback_selectors: 0  # 按 role/text/business name 兜底的断言数
+      findings: []
+      auto_fix_trace: []
+---
+
+# data-testid 全流程审计
+
+<!-- Delivery 级审计产物：放在 deliveries/{slug}/data-testid-audit.md -->
+<!-- 受众：Gate 机读校验（机读 frontmatter）+ G2/G3/G4 审查 Builder（人读漏点清单 + 收敛轨迹） -->
+<!-- 派生时机：Define init 步骤（按上方 frontmatter 注释条件触发）；3 阶段 sub-agent 审计逐步翻 state→done -->
+
+## Summary
+
+本 Delivery 的 data-testid 全流程审计记录。3 阶段（define / design / implement）状态机：每阶段由 Gate 前派的 sub-agent 审计对应阶段产出，写证据 + 更新 `state`。
+
+- `state: todo` → 对应 Gate（G2/G3/G4）**硬阻断**（未 done 不放行，报告含漏点）
+- `state: done` → Gate 放行
+- 漏点 → AI 自动补漏 loop（按 [implement SKILL.md AI 自动补漏指令] 4 边界）→ 复审 → 收敛即终止
+
+**与既有三道软门关系**：既有软门（模板 schema + SKILL Read + Inline Digest 计数）保留不动，本审计在其上叠加机械验证层（strengthen 而非 supersedes）。
+
+---
+
+## 证据 schema 语义
+
+### Define 阶段（G2 前 sub-agent 审计）
+
+| 字段 | 语义 |
+|------|------|
+| `k_count` | `ui/views/*.md`「操作」表 data-testid 列非 `-` 行数（实际标注的可自动化覆盖元素数） |
+| `j_count` | 「操作」表标 `-` 行数（显式豁免，由 Playwright 按 role/text/business name 兜底） |
+| `empty_count` | 留空行数 = 漏标信号；**必须为 0** 才能 `state: done` |
+| `naming_violations` | 命名合规初检违规列表（kebab-case / ASCII / 同作用域唯一性） |
+| `findings` | 漏点清单（type / 位置 / 细节 / 是否可 AI 自动补） |
+| `auto_fix_trace` | AI 自动补漏轨迹（每轮改动文件清单 + 剩余漏点数） |
+
+**本次审计结果**（计数只含本次改动的两个页面；只数「操作」主表，不数「操作语义」表）：
+
+| 页面 | 范围 | 非 `-` | 写 `-` | 留空 |
+|------|------|--------|--------|------|
+| `pc-count-input.md`（119~128 行） | 本次改动 | 0 | 10 | 0 |
+| `pc-preview-dialog.md`（71~73 行） | 本次改动 | 0 | 3 | 0 |
+| **本次合计** | — | **0** | **13** | **0** |
+| `pc-home.md`（94~96 行） | 存量 | 0 | 3 | 0 |
+| `pc-result.md`（79~83 行） | 存量 | 0 | 5 | 0 |
+| `pc-type-selection.md`（62~64 行） | 存量 | 0 | 3 | 0 |
+| **存量合计** | — | **0** | **11** | **0** |
+
+- **豁免**：JavaFX 桌面软件没有网页 DOM，`-` 视为明确豁免。
+- **命名**：没有实际标注值，无命名违规。
+- **漏点**：无。上一轮发现预览弹窗缺「试卷题目 / 参考答案」页签切换一行，现已补上（72 行，写 `-`），复审通过。
+
+### Design 阶段（G3 前 sub-agent 审计）
+
+| 字段 | 语义 |
+|------|------|
+| `naming_violations` | 命名合规深检（在 Define 初检基础上跨页/跨 feature 唯一性 + 与 contracts/entities 字段名映射合理性） |
+| `contract_entity_consistency` | `ui/views/` 标注的 data-testid 与 contracts.md endpoint / entities.md 字段映射一致性（如 testid 暗含的字段名 ≠ entities 字段 → 标违规） |
+| `findings` | 漏点清单 + 一致性违规清单 |
+| `auto_fix_trace` | 同 Define |
+
+### Implement 阶段（G4 前 sub-agent 审计）
+
+| 字段 | 语义 |
+|------|------|
+| `vue_landings` | Vue 元素 data-testid 落地清单（按文件 + 行 + testid 值 + 所属透传层归档） |
+| `transparent_layer_breakdown` | 三层透传分布：原生直写 / 自研 `$attrs` 透传 / 第三方包裹或回退 |
+| `playwright_consumption` | playwright 选择器对 data-testid 的消费率（按 testid 选择 vs 按 role/text/business name 兜底） |
+| `findings` | 漏点清单（Vue 元素漏 data-testid / 透传层断链 / playwright 选择器漂移） |
+| `auto_fix_trace` | 同 Define |
+
+---
+
+## 漏点 finding schema
+
+每条 finding 形如：
+
+```yaml
+- type: empty_row                          # empty_row | naming_violation | vue_missing_testid | transparent_break | playwright_drift
+  file: specs/features/{name}/ui/views/pc-CourseMgmt.md  # 漏点位置文件
+  line: 42                                 # 行号（若适用）
+  detail: 「操作」表第 3 行 data-testid 列留空 # 人读描述
+  fixable_by_ai: true                      # 是否在 AI 自动补漏 4 边界内
+```
+
+---
+
+## 自动补漏轨迹
+
+每轮 AI 自动补漏写一条 trace：
+
+```yaml
+- round: 1
+  fixed_at: 2026-06-30T10:30:00Z
+  fixed_files:
+    - specs/features/{name}/ui/views/pc-CourseMgmt.md     # 填留空行
+    - src/views/CourseMgmt.vue                            # 加 data-testid 属性
+  remaining_findings_count: 2                              # 复审后剩余漏点数
+```
+
+收敛终止条件（按 [implement SKILL.md AI 自动补漏指令]）：
+
+- 收敛即终止（`remaining_findings_count == 0` → state: done）
+- 连续 N 轮（N 见 decisions.md ADR-03，默认 5）未收敛 → 升级 Builder 介入，Gate 仍阻断
+
+---
+
+<!-- 模板版本：v1 -->
+
+
+## 信源清单
+
+<!-- sources-manifest:begin -->
+### D-005-feat-answer-explanation @ 2026-12-26
+
+- specs：`sdlc/specs/features/desktop-ui/ui/views/pc-count-input.md#操作`
+- specs：`sdlc/specs/features/desktop-ui/ui/views/pc-preview-dialog.md#操作`
+<!-- sources-manifest:end -->

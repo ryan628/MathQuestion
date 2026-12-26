@@ -15,8 +15,11 @@
 | [junior-high-random-variants.gherkin](junior-high-random-variants.gherkin) | 初中代数运算随机变式 | 8 | 无 | stable |
 | [superscript-symbols.gherkin](superscript-symbols.gherkin) | 数学上标符号规范 | 5 | 无（单测 testNoCaretInExponentsAndSuperscriptFormat） | stable |
 | [grade-mixed-quiz.gherkin](grade-mixed-quiz.gherkin) | 年级综合出题 | 2 | 无（单测 QuestionGeneratorTest） | stable |
+| [explain-answers-grade5-6.gherkin](explain-answers-grade5-6.gherkin) | 五六年级题目的详解 | 6 | 无 | draft |
+| [explain-answers-grade7-9.gherkin](explain-answers-grade7-9.gherkin) | 七到九年级题目的详解 | 10 | 无 | draft |
+| [simplest-form-answers.gherkin](simplest-form-answers.gherkin) | 答案化到最简 | 8 | 无 | draft |
 
-**总计**: 9 Rules, 64 Scenarios
+**总计**: 12 Rules, 88 Scenarios
 
 字段说明：
 - **守护机制**: 该 Rule 由哪个 hook/guard 实施（便于实现时定位，无则留空）
@@ -40,4 +43,9 @@ Rule 粒度指引：
 
 - code: `src/main/java/com/mathquestion/model/Grade.java`, `model/QuestionType.java`, `model/Question.java`, `generator/QuestionGenerator.java`
 - code tests: `src/test/java/com/mathquestion/generator/QuestionGeneratorTest.java`, `AllFeaturesVerificationTest.java`
+
+### feat-answer-explanation @ 2026-12-26
+
+- backlog：`sdlc/backlog/feat-answer-explanation/stories.md#US-03`（US-03 ~ US-05）
+- code：`src/main/java/com/mathquestion/generator/QuestionGenerator.java:1019`（只用于核对例题在现有数字范围内）
 <!-- sources-manifest:end -->

@@ -9,7 +9,7 @@
 |------|------|------|------|---------|
 | 首页（学期选择） | [pc-home.md](pc-home.md) | view=showHomePage() | 按小学/初中学段展示 9 张年级卡片（上册/下册/年级综合入口） | 4 |
 | 题型选择页 | [pc-type-selection.md](pc-type-selection.md) | view=showTypeSelectionPage() | 三列按钮列出所选学期全部题型，点击进入题量输入 | 3 |
-| 参数输入页 | [pc-count-input.md](pc-count-input.md) | view=showCountInputPage() | 输入每页题量/页数/保存目录并确认生成（综合模式可关闭） | 7 |
+| 参数输入页 | [pc-count-input.md](pc-count-input.md) | view=showCountInputPage() | 输入每页题量/页数/保存目录，选择是否导出答案和详解，确认生成（综合模式可关闭） | 9 |
 | 生成结果页 | [pc-result.md](pc-result.md) | view=showResultPage() | 展示选择摘要、导出文件与打开/预览/重生成操作 | 5 |
 | 预览弹窗 | [pc-preview-dialog.md](pc-preview-dialog.md) | dialog=showPreviewDialog() | 题目/参考答案两页签 + 多页切换 + 分数上下渲染 | 4 |
 
@@ -78,4 +78,8 @@ JavaFX 视图（本仓为手写 JavaFX 代码，非模板生成）：页面组�
 ### adopt @ 2026-12-15
 
 - code: `src/main/java/com/mathquestion/ui/MainView.java`, `src/main/java/com/mathquestion/App.java`, `src/main/resources/css/style.css`
+
+### feat-answer-explanation @ 2026-12-26
+
+- backlog：`sdlc/backlog/feat-answer-explanation/stories.md#US-01`
 <!-- sources-manifest:end -->
