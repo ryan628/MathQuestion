@@ -315,7 +315,7 @@ quality_checkpoint:
       node_closure:
         state: "satisfied"
         round: 2
-        subject_fingerprint: "sha256:8a5f7aeb6d9d"
+        subject_fingerprint: "sha256:4827c80585a3"
         evidence:
           mechanical: "define-checks 单元级 8 个全过、节点级三个功能全过；信源机械校验 13/13 命中"
           semantic: "首轮格式审查 3 处必改（SC-87 前提、SC-20/21 着色范围、详解交接）均已改正，由 8 份独立复核逐一确认，无 blocking/material；复核后只改了信源段标题写法和导出算法的信源条目，未改行为"
@@ -364,42 +364,52 @@ quality_checkpoint:
 <!-- change-ledger:begin -->
 ## 本交付变更清单
 
-> `14d47b1...6ef4655` @ 2026-12-26 · 机械派生，手工编辑会被覆盖
+> `14d47b1...293c3aa` @ 2026-12-26 · 机械派生，手工编辑会被覆盖
 
 **specs 变更**：
 
 | 变更 | 文件 |
 |------|------|
-| 修改 | [_index.md](../../specs/features/desktop-ui/_index.md)（未提交） <!-- sdlc/specs/features/desktop-ui/_index.md --> |
-| 修改 | [_index.md](../../specs/features/desktop-ui/behaviors/_index.md)（未提交） <!-- sdlc/specs/features/desktop-ui/behaviors/_index.md --> |
-| 新增 | [choose-answer-explanation.gherkin](../../specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin)（未提交） <!-- sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin --> |
-| 修改 | [contracts.md](../../specs/features/desktop-ui/contracts.md)（未提交） <!-- sdlc/specs/features/desktop-ui/contracts.md --> |
-| 修改 | [desktop-paper-flow.md](../../specs/features/desktop-ui/storylines/desktop-paper-flow.md)（未提交） <!-- sdlc/specs/features/desktop-ui/storylines/desktop-paper-flow.md --> |
-| 修改 | [scene-registry.md](../../specs/features/desktop-ui/ui/scene-registry.md)（未提交） <!-- sdlc/specs/features/desktop-ui/ui/scene-registry.md --> |
-| 修改 | [_index.md](../../specs/features/desktop-ui/ui/views/_index.md)（未提交） <!-- sdlc/specs/features/desktop-ui/ui/views/_index.md --> |
-| 修改 | [pc-count-input.md](../../specs/features/desktop-ui/ui/views/pc-count-input.md)（未提交） <!-- sdlc/specs/features/desktop-ui/ui/views/pc-count-input.md --> |
-| 修改 | [pc-count-input.prototype.html](../../specs/features/desktop-ui/ui/views/pc-count-input.prototype.html)（未提交） <!-- sdlc/specs/features/desktop-ui/ui/views/pc-count-input.prototype.html --> |
-| 修改 | [pc-preview-dialog.md](../../specs/features/desktop-ui/ui/views/pc-preview-dialog.md)（未提交） <!-- sdlc/specs/features/desktop-ui/ui/views/pc-preview-dialog.md --> |
-| 修改 | [_index.md](../../specs/features/paper-export/_index.md)（未提交） <!-- sdlc/specs/features/paper-export/_index.md --> |
+| 修改 | [_index.md](../../specs/features/desktop-ui/_index.md) <!-- sdlc/specs/features/desktop-ui/_index.md --> |
+| 修改 | [_index.md](../../specs/features/desktop-ui/behaviors/_index.md) <!-- sdlc/specs/features/desktop-ui/behaviors/_index.md --> |
+| 新增 | [choose-answer-explanation.gherkin](../../specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin) <!-- sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin --> |
+| 修改 | [contracts.md](../../specs/features/desktop-ui/contracts.md) <!-- sdlc/specs/features/desktop-ui/contracts.md --> |
+| 修改 | [desktop-paper-flow.md](../../specs/features/desktop-ui/storylines/desktop-paper-flow.md) <!-- sdlc/specs/features/desktop-ui/storylines/desktop-paper-flow.md --> |
+| 修改 | [scene-registry.md](../../specs/features/desktop-ui/ui/scene-registry.md) <!-- sdlc/specs/features/desktop-ui/ui/scene-registry.md --> |
+| 修改 | [_index.md](../../specs/features/desktop-ui/ui/views/_index.md) <!-- sdlc/specs/features/desktop-ui/ui/views/_index.md --> |
+| 修改 | [pc-count-input.md](../../specs/features/desktop-ui/ui/views/pc-count-input.md) <!-- sdlc/specs/features/desktop-ui/ui/views/pc-count-input.md --> |
+| 修改 | [pc-count-input.prototype.html](../../specs/features/desktop-ui/ui/views/pc-count-input.prototype.html) <!-- sdlc/specs/features/desktop-ui/ui/views/pc-count-input.prototype.html --> |
+| 修改 | [pc-preview-dialog.md](../../specs/features/desktop-ui/ui/views/pc-preview-dialog.md) <!-- sdlc/specs/features/desktop-ui/ui/views/pc-preview-dialog.md --> |
+| 修改 | [_index.md](../../specs/features/paper-export/_index.md) <!-- sdlc/specs/features/paper-export/_index.md --> |
 | 修改 | [algorithms.md](../../specs/features/paper-export/algorithms.md)（未提交） <!-- sdlc/specs/features/paper-export/algorithms.md --> |
-| 修改 | [_index.md](../../specs/features/paper-export/behaviors/_index.md)（未提交） <!-- sdlc/specs/features/paper-export/behaviors/_index.md --> |
-| 新增 | [answer-explanation-export.gherkin](../../specs/features/paper-export/behaviors/answer-explanation-export.gherkin)（未提交） <!-- sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin --> |
-| 修改 | [docx-math-rendering.gherkin](../../specs/features/paper-export/behaviors/docx-math-rendering.gherkin)（未提交） <!-- sdlc/specs/features/paper-export/behaviors/docx-math-rendering.gherkin --> |
-| 修改 | [contracts.md](../../specs/features/paper-export/contracts.md)（未提交） <!-- sdlc/specs/features/paper-export/contracts.md --> |
-| 修改 | [_index.md](../../specs/features/question-generation/_index.md)（未提交） <!-- sdlc/specs/features/question-generation/_index.md --> |
-| 修改 | [algorithms.md](../../specs/features/question-generation/algorithms.md)（未提交） <!-- sdlc/specs/features/question-generation/algorithms.md --> |
-| 修改 | [_index.md](../../specs/features/question-generation/behaviors/_index.md)（未提交） <!-- sdlc/specs/features/question-generation/behaviors/_index.md --> |
-| 新增 | [explain-answers-grade5-6.gherkin](../../specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin)（未提交） <!-- sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin --> |
-| 新增 | [explain-answers-grade7-9.gherkin](../../specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin)（未提交） <!-- sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin --> |
-| 新增 | [simplest-form-answers.gherkin](../../specs/features/question-generation/behaviors/simplest-form-answers.gherkin)（未提交） <!-- sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin --> |
-| 修改 | [contracts.md](../../specs/features/question-generation/contracts.md)（未提交） <!-- sdlc/specs/features/question-generation/contracts.md --> |
-| 修改 | [paper-generation-flow.md](../../specs/storylines/paper-generation-flow.md)（未提交） <!-- sdlc/specs/storylines/paper-generation-flow.md --> |
-| 修改 | [paper-generation-flow.md](../../specs/storylines/test/paper-generation-flow.md)（未提交） <!-- sdlc/specs/storylines/test/paper-generation-flow.md --> |
+| 修改 | [_index.md](../../specs/features/paper-export/behaviors/_index.md) <!-- sdlc/specs/features/paper-export/behaviors/_index.md --> |
+| 新增 | [answer-explanation-export.gherkin](../../specs/features/paper-export/behaviors/answer-explanation-export.gherkin) <!-- sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin --> |
+| 修改 | [docx-math-rendering.gherkin](../../specs/features/paper-export/behaviors/docx-math-rendering.gherkin) <!-- sdlc/specs/features/paper-export/behaviors/docx-math-rendering.gherkin --> |
+| 修改 | [contracts.md](../../specs/features/paper-export/contracts.md) <!-- sdlc/specs/features/paper-export/contracts.md --> |
+| 修改 | [_index.md](../../specs/features/question-generation/_index.md) <!-- sdlc/specs/features/question-generation/_index.md --> |
+| 修改 | [algorithms.md](../../specs/features/question-generation/algorithms.md) <!-- sdlc/specs/features/question-generation/algorithms.md --> |
+| 修改 | [_index.md](../../specs/features/question-generation/behaviors/_index.md) <!-- sdlc/specs/features/question-generation/behaviors/_index.md --> |
+| 新增 | [explain-answers-grade5-6.gherkin](../../specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin) <!-- sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin --> |
+| 新增 | [explain-answers-grade7-9.gherkin](../../specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin) <!-- sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin --> |
+| 新增 | [simplest-form-answers.gherkin](../../specs/features/question-generation/behaviors/simplest-form-answers.gherkin) <!-- sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin --> |
+| 修改 | [contracts.md](../../specs/features/question-generation/contracts.md) <!-- sdlc/specs/features/question-generation/contracts.md --> |
+| 修改 | [paper-generation-flow.md](../../specs/storylines/paper-generation-flow.md) <!-- sdlc/specs/storylines/paper-generation-flow.md --> |
+| 修改 | [paper-generation-flow.md](../../specs/storylines/test/paper-generation-flow.md) <!-- sdlc/specs/storylines/test/paper-generation-flow.md --> |
 
 **本 delivery 产物**：
 
 | 变更 | 文件 |
 |------|------|
-| 新增 | []()（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/ --> |
+| 新增 | [branch-base.json](branch-base.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/branch-base.json --> |
+| 新增 | [coverage.md](coverage.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/coverage.md --> |
+| 新增 | [data-testid-audit.md](data-testid-audit.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/data-testid-audit.md --> |
+| 新增 | [design-digest.md](design-digest.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/design-digest.md --> |
+| 新增 | [gate-review-g2.md](gate/gate-review-g2.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g2.md --> |
+| 新增 | [questions-g2.json](gate/questions-g2.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/questions-g2.json --> |
+| 新增 | [ops-checklist.md](ops-checklist.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/ops-checklist.md --> |
+| 新增 | [scope.md](scope.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/scope.md --> |
+| 新增 | [sources-audit.md](sources-audit.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/sources-audit.md --> |
+| 新增 | [test-coverage-map.md](test-coverage-map.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/test-coverage-map.md --> |
+| 新增 | [pc-count-input.proposal.html](ui/pc-count-input.proposal.html) <!-- sdlc/deliveries/D-005-feat-answer-explanation/ui/pc-count-input.proposal.html --> |
 
 <!-- change-ledger:end -->

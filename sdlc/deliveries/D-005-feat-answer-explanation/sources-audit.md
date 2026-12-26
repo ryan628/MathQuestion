@@ -15,37 +15,37 @@ phases:
     evidence:
       - artifact: "scope.md"
         assertion: "旧答案化到最简，涉及 14 种单项题型及包含它们的综合练习"
-        source_ref: "sdlc/backlog/feat-answer-explanation/stories.md:139"
+        source_ref: sdlc/backlog/feat-answer-explanation/stories.md:139
         excerpt: "共 14 种题型的答案没化到最简或小数末尾多 0（清单见 US-05）"
         verdict: "consistent"
         note: "US-05 的 AC-1 ~ AC-5 逐个点名的题型为 1＋5＋1＋1＋6＝14 种，与断言一致"
       - artifact: "scope.md"
         assertion: "主线 `specs/storylines/paper-generation-flow.md` 步骤 3、4、5 同步更新"
-        source_ref: "sdlc/backlog/feat-answer-explanation/stories.md:17"
+        source_ref: sdlc/backlog/feat-answer-explanation/stories.md:17
         excerpt: "本条目落在主线 `paper-generation-flow` 的步骤 3（设置参数）、步骤 4（生成题目）、步骤 5（排版导出）；步骤 6 的预览弹窗不改。"
         verdict: "consistent"
         note: "已核对主线文件的未提交差异：「步骤」段内只改了步骤 3、4、5"
       - artifact: "scope.md"
         assertion: "**数据约束**：不联网，不保存「详解」勾选到磁盘。"
-        source_ref: "sdlc/backlog/feat-answer-explanation/stories.md:36"
+        source_ref: sdlc/backlog/feat-answer-explanation/stories.md:36
         excerpt: "关闭软件后重新打开恢复为未勾选"
         verdict: "consistent"
         note: "摘录支撑「不保存勾选」；「不联网」的依据在 sdlc/specs/storylines/paper-generation-flow.md:23（无网络与账号），首轮时清单锚点没有覆盖该行；scope.md 信源清单已补 #Context 锚点，复查确认第 23 行在「Context（可选）」段内，已覆盖"
       - artifact: "coverage.md"
         assertion: "乘 10 或 100 得到整数时带 `.0`（`generator/QuestionGenerator.java:1068`）；除法分支不会得到整数，没有这个问题"
-        source_ref: "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1068"
+        source_ref: src/main/java/com/mathquestion/generator/QuestionGenerator.java:1068
         excerpt: 'return new Question(val + "×" + factor + "＝", String.valueOf(res));'
         verdict: "consistent"
         note: "首轮不符（除法不会出现 .0），已修正后复查。乘法结果是 double，整数时 String.valueOf 输出带 .0；除法（1070 ~ 1071 行）的被除数为 0.10 ~ 8.99，除以 10 或 100 后最大 0.899，穷举 1780 种组合没有整数结果"
       - artifact: "coverage.md"
         assertion: "5 种模式里有 2 种不约分（`generator/QuestionGenerator.java:1146`、`generator/QuestionGenerator.java:1162`）"
-        source_ref: "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1162"
+        source_ref: src/main/java/com/mathquestion/generator/QuestionGenerator.java:1162
         excerpt: 'return new Question(m1 + "/" + d + "＋" + m2 + "/" + d + "－" + m3 + "/" + d + "＝", num + "/" + d);'
         verdict: "consistent"
         note: "1140 行 random.nextInt(5) 共 5 种模式；1146 行同样直接写 rem/d；其余 3 种的答案已是最简"
       - artifact: "coverage.md"
         assertion: "14 种单项题型的答案写法（出题功能 SC-81 ~ SC-88）"
-        source_ref: "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin:4"
+        source_ref: sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin:4
         excerpt: "# 需求追溯: US-05（SC-81 ~ SC-88）"
         verdict: "consistent"
         note: "该文件实有 SC-81 ~ SC-88 共 8 个场景，编号连续"
