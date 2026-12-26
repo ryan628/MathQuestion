@@ -14,6 +14,7 @@ extensions: []
 | D-002-feat-answer-docx | paper-export, desktop-ui | functional | done | D-002-feat-answer-docx | 2026-12-17 |
 | D-003-feat-grade-mixed-quiz | question-generation, desktop-ui | functional | done | D-003-feat-grade-mixed-quiz | 2026-12-17 |
 | D-004-fix-grade-mixed-mode | question-generation, paper-export, desktop-ui | cross-feature | done | D-004-fix-grade-mixed-mode | 2026-12-21 |
+| D-005-feat-answer-explanation | question-generation, paper-export, desktop-ui | cross-feature | in_progress | D-005-feat-answer-explanation | 2026-12-26 |
 
 ## 知识回馈
 

@@ -1,6 +1,6 @@
 ---
 slug: feat-answer-explanation
-status: ready
+status: in_delivery
 priority: P1
 feature_type: cross-feature
 related_features: [question-generation, paper-export, desktop-ui]
@@ -154,7 +154,7 @@ quality_checkpoint:
 **slug**：feat-answer-explanation
 **优先级**：P1（2026-12-26 确认）
 **类型**：新功能，跨三个 Feature（cross-feature）
-**状态**：ready
+**状态**：in_delivery
 **创建于**：2026-12-26
 **更新于**：2026-12-26
 
