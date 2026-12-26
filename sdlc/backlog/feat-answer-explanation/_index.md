@@ -1,6 +1,6 @@
 ---
 slug: feat-answer-explanation
-status: triaged
+status: ready
 priority: P1
 feature_type: cross-feature
 related_features: [question-generation, paper-export, desktop-ui]
@@ -9,10 +9,144 @@ updated_at: 2026-12-26
 intake_skipped: false
 lineage_kind: none
 assigned_to: null
+release_branch: main
 knowledge_capture_backlog: null
 impact_analysis:
   features: [question-generation, paper-export, desktop-ui]
   complexity: Feature
+ready_checklist:
+  clear_goal: true
+  business_value: true
+  priority_set: true
+  impact_analyzed: true
+  no_conflict: true
+  granularity_ok: true
+  related_features_locked: true
+  backlog_relation_scanned: true
+quality_checkpoint:
+  schema_version: 2
+  by_gate:
+    g1:
+      contract_ref: supply-g1-ready
+      units:
+        - unit_id: US-01
+          subject_fingerprint: "sha256:5ae64d11f9ac"
+          state: satisfied
+          trigger_trace:
+            signals: [1, 2, 3]
+            decision: evaluate
+            signal_trace:
+              - { signal: 1, hit: true, reason: "故事和验收标准已写完" }
+              - { signal: 2, hit: true, reason: "勾选状态跨年级组合多，容易有歧义" }
+              - { signal: 3, hit: true, reason: "复审后补充了清除和恢复勾选的规则" }
+              - { signal: 4, hit: false, reason: "歧义已由信号 2 覆盖" }
+              - { signal: 5, hit: false, reason: "两轮问题不同，没有重复失败" }
+              - { signal: 6, hit: false, reason: "指纹与审查时一致" }
+          loop_control:
+            round: 3
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance:
+            reviewer_mode: fresh-subagent
+            runtime: claude-code
+            fallback: none
+        - unit_id: US-02
+          subject_fingerprint: "sha256:0e47f7b7760e"
+          state: satisfied
+          trigger_trace:
+            signals: [1, 2, 3]
+            decision: evaluate
+            signal_trace:
+              - { signal: 1, hit: true, reason: "故事和验收标准已写完" }
+              - { signal: 2, hit: true, reason: "加题号与版式不变之间可能冲突" }
+              - { signal: 3, hit: true, reason: "复审后补充了缩小字号和最长题型的要求" }
+              - { signal: 4, hit: false, reason: "版式风险已由信号 2 覆盖" }
+              - { signal: 5, hit: false, reason: "每轮意见逐步收窄，没有重复失败" }
+              - { signal: 6, hit: false, reason: "指纹与审查时一致" }
+          loop_control:
+            round: 3
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance:
+            reviewer_mode: fresh-subagent
+            runtime: claude-code
+            fallback: none
+        - unit_id: US-03
+          subject_fingerprint: "sha256:de9ff03341dd"
+          state: satisfied
+          trigger_trace:
+            signals: [1, 2, 4]
+            decision: evaluate
+            signal_trace:
+              - { signal: 1, hit: true, reason: "故事和验收标准已写完" }
+              - { signal: 2, hit: true, reason: "详解要与答案写法一致，依赖 US-05" }
+              - { signal: 3, hit: false, reason: "第二轮后本故事内容没有改动" }
+              - { signal: 4, hit: true, reason: "结构合格但现有答案可能没化到最简" }
+              - { signal: 5, hit: false, reason: "求倒数的漏项已由 US-05 的审查员确认关闭" }
+              - { signal: 6, hit: false, reason: "指纹与审查时一致" }
+          loop_control:
+            round: 2
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance:
+            reviewer_mode: fresh-subagent
+            runtime: claude-code
+            fallback: none
+        - unit_id: US-04
+          subject_fingerprint: "sha256:0d0ac2f3cfe4"
+          state: satisfied
+          trigger_trace:
+            signals: [1, 2, 3]
+            decision: evaluate
+            signal_trace:
+              - { signal: 1, hit: true, reason: "故事和验收标准已写完" }
+              - { signal: 2, hit: true, reason: "依据写到什么程度需要统一口径" }
+              - { signal: 3, hit: true, reason: "复审后补充了三角函数混合运算的要求" }
+              - { signal: 4, hit: false, reason: "例子已与源码取值范围核对" }
+              - { signal: 5, hit: false, reason: "没有重复失败" }
+              - { signal: 6, hit: false, reason: "指纹与审查时一致" }
+          loop_control:
+            round: 3
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance:
+            reviewer_mode: fresh-subagent
+            runtime: claude-code
+            fallback: none
+        - unit_id: US-05
+          subject_fingerprint: "sha256:962368a284bc"
+          state: satisfied
+          trigger_trace:
+            signals: [1, 2, 3, 5]
+            decision: evaluate
+            signal_trace:
+              - { signal: 1, hit: true, reason: "故事和验收标准已写完" }
+              - { signal: 2, hit: true, reason: "题型清单可能不完整，并影响 US-03 和 US-04" }
+              - { signal: 3, hit: true, reason: "范围从 5 种题型扩大到 14 种" }
+              - { signal: 4, hit: false, reason: "写法已逐条核对数学正确性" }
+              - { signal: 5, hit: true, reason: "清单两次漏项，已改为全量扫描找齐" }
+              - { signal: 6, hit: false, reason: "指纹与审查时一致" }
+          loop_control:
+            round: 2
+            consecutive_no_progress: 0
+            root_cause_studied: true
+          evaluation_provenance:
+            reviewer_mode: fresh-subagent
+            runtime: claude-code
+            fallback: none
+      node_closure:
+        state: satisfied
+        round: 1
+        subject_fingerprint: "sha256:c91533b95d2c"
+  pending:
+    - id: us02-min-font-size
+      raised_at_gate: g1
+      owner: design
+      unit_id: US-02
+      pointer: sdlc/backlog/feat-answer-explanation/stories.md
+      action: revise
+      blocking: false
+      settlements: {}
 ---
 
 # 答案增加详解选项（详细步骤 + 所用定理或公式）
@@ -20,7 +154,7 @@ impact_analysis:
 **slug**：feat-answer-explanation
 **优先级**：P1（2026-12-26 确认）
 **类型**：新功能，跨三个 Feature（cross-feature）
-**状态**：triaged
+**状态**：ready
 **创建于**：2026-12-26
 **更新于**：2026-12-26
 
@@ -125,7 +259,37 @@ impact_analysis:
 - 需求来源：用户自己想到的新功能（非使用者反馈，非返工）。
 - 负责人：暂不分派。
 - 「详解」默认不勾选，不勾选时答案文档与现在一致（2026-12-26 用户确认）。
+- 留给设计阶段：为放下题号缩小字号时，最小能到多少（US-02 AC-7）。现有字号为 9.5pt（80 题及以上）和 11pt；审查员粗略估算，最长题型加 5 位题号可能要降到约 8pt，未用 Word 实际验证。
 - 产品意图中的 `3x＋5＝20` 只示范详解写法；现有题型不会出这道题，实际的两步方程形如 `3x－5＝10`（七年级下册）。
+
+---
+
+## G1 DoD 检查清单
+
+- [x] 有清晰目标：5 条故事，每条都有可验收的 AC
+- [x] 有业务价值：自学的孩子能看懂过程，答案写法也更规范
+- [x] 有优先级：P1，用户确认
+- [x] 有影响分析：涉及三个 Feature，无未完成的前置依赖
+- [x] 无 Feature 冲突：当前没有进行中的交付
+- [x] 粒度合理：用户确认 57 种题型一条整体做
+- [x] related_features 已锁定：3 个，cross-feature
+- [x] 存量 Backlog 关联扫描已做
+
+---
+
+## Gate Reviews
+
+### G1 Review — 2026-12-26 14:30
+
+**审查结论**：5 条故事均经独立审查，没有必须改的遗留问题；1 条建议（最小字号）留给设计阶段。
+
+**Q1**: 旧答案除已同意的 5 类外，求倒数、小数末尾的 0、三年级分数加减要不要一起修？
+**A**: 甲乙丙都修（AI 推荐只修前两项，用户选择三项都修）
+
+**Q2**: 是否批准「答案增加详解」这条需求开工？范围：五到九年级 57 种题型都有详解；先答案表后逐题讲解；修正 14 种题型的旧答案写法。
+**A**: 批准
+
+**Decision**: passed — 2026-12-26 19:47
 
 ---
 
