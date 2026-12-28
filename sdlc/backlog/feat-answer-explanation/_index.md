@@ -1,6 +1,6 @@
 ---
 slug: feat-answer-explanation
-status: triaged
+status: ready
 priority: P1
 feature_type: cross-feature
 related_features: [question-generation, paper-export, desktop-ui]
@@ -157,7 +157,7 @@ quality_checkpoint:
 **slug**：feat-answer-explanation
 **优先级**：P1（2026-12-26 确认）
 **类型**：新功能，跨三个 Feature（cross-feature）
-**状态**：triaged（US-02 AC-2 改动后待重新批准）
+**状态**：in_delivery（2026-12-28 重新批准后继续原交付）
 **创建于**：2026-12-26
 **更新于**：2026-12-28
 
@@ -293,6 +293,18 @@ quality_checkpoint:
 **A**: 批准
 
 **Decision**: passed — 2026-12-26 19:47
+
+### G1 Review — 2026-12-28 11:51
+
+**审查结论**：只改 US-02 AC-2；独立复核没有必须改的问题，其余 4 条故事内容未变。
+
+**Q1**: 你选了题号每页重新编，但已批准的 US-02 第 2 条写着「题号在整份文档内不重复」，按哪个来？
+**A**: 每页重新编，改需求
+
+**Q2**: 是否批准改后的需求？题号每页都从 1 开始；出多页时，试卷、答案表、详解三处都写明是第几页（页码这句由 AI 补充，因为题号会重复）。
+**A**: 批准
+
+**Decision**: passed — 2026-12-28 11:51
 
 ---
 
