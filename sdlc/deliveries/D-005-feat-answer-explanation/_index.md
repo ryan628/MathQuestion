@@ -17,7 +17,7 @@ features_affected: [question-generation, paper-export, desktop-ui]
 feature_type: cross-feature
 lifecycle: in_progress
 phases:
-  define: in_progress
+  define: done
   define_summary:
     behaviors_generated:
       - sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin#SC-65
@@ -78,11 +78,14 @@ phases:
   deliver: pending
 gates:
   g1: { type: "hard", status: "passed", decided_at: "2026-12-28" }
-  g2: { type: "hard", status: "pending", decided_at: null, review_doc: "gate/gate-review-g2.md" }
+  g2: { type: "hard", status: "passed", decided_at: "2026-12-28T05:37:55.757Z", review_doc: "gate/gate-review-g2.md", pinned_commit: "53bc1ef32ac441e861492df7f3ad64218d0ddf1e", commit: "53bc1ef32ac441e861492df7f3ad64218d0ddf1e", subject_fingerprint: "sha256:89e9184f0c1e" }
   g3: { type: "hard", status: "pending", decided_at: null }
   g4: { type: "hard", status: "pending", decided_at: null }
   g5: { type: "hard", status: "pending", decided_at: null }
 artifacts:
+  gate_events:
+    path: gate-events.md
+    role: 统一 gate 事件账本（正向行机械追加 + 回退向先记账；纯 append-only，行序即时间序）
   scope:
     path: scope.md
     role: 交付范围
@@ -721,3 +724,11 @@ quality_checkpoint:
 | 新增 | [pc-count-input.proposal.html](ui/pc-count-input.proposal.html)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/ui/pc-count-input.proposal.html --> |
 
 <!-- change-ledger:end -->
+<!-- sdlc:gate-receipt gate=g2 review_id=47b3b0600243adfbd4ec5f3d94038ff3abc135b7bbb9a1a3f8a8d9d7cedf3a91 -->
+### G2 Review — 2026-12-28T05:06:45.241Z
+**Q1**: "规格已按你上次的选择改好：题号写成「1.」，每页都从 1 开始；详解分左右两栏；多页时全部答案在前、全部详解在后。因为题号会重复，出多页时试卷、答案表、详解三处都写明是试卷的第几页。其余内容没有变：参数页多一个「详解」勾选项；五到九年级 57 种题型每题都有依据和步骤；14 种题型没化到最简的答案改对。这次影响出题、导出、桌面界面三个功能；不勾「详解」时，除了答案写法改对，文档和现在一样。通过后进入技术设计，仍然不写程序代码。"
+**A**: "通过（推荐）"
+**review_id**: 47b3b0600243adfbd4ec5f3d94038ff3abc135b7bbb9a1a3f8a8d9d7cedf3a91
+**reviewed_commit**: 53bc1ef32ac441e861492df7f3ad64218d0ddf1e
+**Decision**: passed — 2026-12-28T05:37:55.757Z
+<!-- /sdlc:gate-receipt -->
