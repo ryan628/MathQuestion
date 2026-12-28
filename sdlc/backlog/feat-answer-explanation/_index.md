@@ -1,6 +1,6 @@
 ---
 slug: feat-answer-explanation
-status: ready
+status: in_delivery
 priority: P1
 feature_type: cross-feature
 related_features: [question-generation, paper-export, desktop-ui]
