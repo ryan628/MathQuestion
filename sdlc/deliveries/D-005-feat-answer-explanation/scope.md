@@ -24,7 +24,7 @@
 - 七到九年级 33 种题型的详解内容 — 原文出处：`backlog/feat-answer-explanation/stories.md#US-04`
 - 旧答案化到最简，涉及 14 种单项题型及包含它们的综合练习 — 原文出处：`backlog/feat-answer-explanation/stories.md#US-05`
 
-待 G2 确认的样式（stories 写明留给 Define / Design 定）：题号写成 `1.`、整份连续编号；详解分两栏排，多页时按试卷页分组。
+用户已定的样式（2026-12-28）：题号写成 `1.`，每页都从 1 开始，多页时三处都写明是试卷的第几页；详解分两栏排；多页时全部答案在前、全部详解在后，详解按试卷页分组。
 
 ---
 
@@ -48,7 +48,7 @@
 ---
 
 <!-- Delivery：D-005-feat-answer-explanation | Backlog 条目：backlog/feat-answer-explanation/_index.md -->
-<!-- 创建于：2026-12-26 | G1 审查于：2026-12-26 -->
+<!-- 创建于：2026-12-26 | G1 审查于：2026-12-26，2026-12-28 因题号改为每页重新编重新批准 -->
 
 ## 信源清单
 

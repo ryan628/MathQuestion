@@ -15,7 +15,7 @@ phases:
     evidence:
       - artifact: "scope.md"
         assertion: "旧答案化到最简，涉及 14 种单项题型及包含它们的综合练习"
-        source_ref: sdlc/backlog/feat-answer-explanation/stories.md:139
+        source_ref: sdlc/backlog/feat-answer-explanation/stories.md:140
         excerpt: "共 14 种题型的答案没化到最简或小数末尾多 0（清单见 US-05）"
         verdict: "consistent"
         note: "US-05 的 AC-1 ~ AC-5 逐个点名的题型为 1＋5＋1＋1＋6＝14 种，与断言一致"

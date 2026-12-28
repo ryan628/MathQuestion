@@ -51,8 +51,7 @@
 <div class="demo">
   <b>演示操作（黄色框不属于软件界面）</b><br>
   选年级：<span id="gBtns"></span><button id="restart">关闭软件再打开</button><br>
-  题号写法：<span id="nBtns"></span>　详解排版：<span id="cBtns"></span><br>
-  点「确 定」看导出的文档。文档固定用每页 4 题、共 2 页的例子。
+  点「确 定」看导出的文档。文档固定用每页 4 题、共 2 页的例子；题号每页都从 1 开始，靠「第几页」区分。
 </div>
 
 <div class="win">
@@ -192,8 +191,7 @@
       ['(-12)÷4＝','-3','有理数除法法则（异号得负，并把绝对值相除）',[['(-12)÷4＝-(12÷4)','异号得负'],['-(12÷4)＝-3','绝对值相除']]],
       ['(x＋2)²＝','x²＋4x＋4','完全平方公式 (a＋b)²＝a²＋2ab＋b²',[['(x＋2)²＝x²＋2·x·2＋2²','公式中的 a 是 x，b 是 2'],['x²＋2·x·2＋2²＝x²＋4x＋4','逐项计算']]] ] }
   };
-  const NUM = { '1.': n => n + '.', '1、': n => n + '、', '(1)': n => `(${n})` };
-  let grade = '七年级综合', num = '1.', cols = '左右两栏', exportAnswer = false, exportExplanation = false;
+  let grade = '七年级综合', exportAnswer = false, exportExplanation = false;
 
   const supported = () => DATA[grade].year >= 5;
   const math = s => s.replace(/(\d+)\/(\d+)/g, '<span class="fr"><i>$1</i><i>$2</i></span>');
@@ -203,8 +201,6 @@
   }
   function render(){
     group('gBtns', Object.keys(DATA), grade, n => { grade = n; $('docs').innerHTML = ''; render(); });
-    group('nBtns', Object.keys(NUM), num, n => { num = n; render(); if ($('docs').innerHTML) showDocs(); });
-    group('cBtns', ['左右两栏', '一栏'], cols, n => { cols = n; render(); if ($('docs').innerHTML) showDocs(); });
     $('gradeLabel').textContent = grade;
     $('ans').checked = exportAnswer;
     $('exp').checked = supported() && exportExplanation;
@@ -220,17 +216,17 @@
   }
   function showDocs(){
     const q = DATA[grade].q, withExp = supported() && exportAnswer && exportExplanation;
-    const no = i => withExp ? `<span class="no">${NUM[num](i + 1)}</span>` : '';
+    const no = i => withExp ? `<span class="no">${i + 1}.</span>` : ''; // i 是页内序号，每页从 0 开始
     const table = (p, ans) => `<div class="sheet"><h3>${grade}口算题${ans ? '答案' : ''}</h3><div class="sub">全册综合（第 ${p+1} 页 / 共 2 页）</div>`
       + (ans ? '' : '<div class="stu">班级：__________    学号：________    姓名：__________    成绩：__________</div>')
-      + `<div class="grid ${ans ? 'red' : ''}">` + q.slice(p*4, p*4+4).map((x, i) => `<div>${no(p*4+i)}${math(x[0] + (ans ? x[1] : ''))}</div>`).join('') + '</div></div>';
+      + `<div class="grid ${ans ? 'red' : ''}">` + q.slice(p*4, p*4+4).map((x, i) => `<div>${no(i)}${math(x[0] + (ans ? x[1] : ''))}</div>`).join('') + '</div></div>';
     let h = `<div class="docname">📘 ${grade}_口算题.docx</div>` + table(0) + table(1);
     if (exportAnswer) h += `<div class="docname">📗 ${grade}_答案.docx</div>` + table(0, true) + table(1, true);
     if (withExp) {
       h += `<div class="sheet"><h3>${grade}口算题详解</h3>`;
       for (const p of [0, 1]) {
-        h += `<div class="grp">第 ${p+1} 页（第 ${p*4+1} ~ ${p*4+4} 题）</div><div class="exp ${cols === '一栏' ? '' : 'two'}">`
-          + q.slice(p*4, p*4+4).map((x, i) => `<div class="item"><div class="q red">${no(p*4+i)}${math(x[0] + x[1])}</div><div>依据：${math(x[2])}</div>`
+        h += `<div class="grp">第 ${p+1} 页（第 1 ~ 4 题）</div><div class="exp two">`
+          + q.slice(p*4, p*4+4).map((x, i) => `<div class="item"><div class="q red">${no(i)}${math(x[0] + x[1])}</div><div>依据：${math(x[2])}</div>`
             + x[3].map((s, k) => `<div>第 ${k+1} 步：${math(s[0])}（${math(s[1])}）</div>`).join('') + '</div>').join('') + '</div>';
       }
       h += '</div>';

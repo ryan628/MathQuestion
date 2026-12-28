@@ -9,7 +9,7 @@ feature_branch: D-005-feat-answer-explanation
 release_branch: main
 workspace_mode: full
 created: "2026-12-26"
-updated: "2026-12-26"
+updated: "2026-12-28"
 review_format: 2
 ledger_generation: 2
 features: [question-generation, paper-export, desktop-ui]
@@ -77,7 +77,7 @@ phases:
   verify: pending
   deliver: pending
 gates:
-  g1: { type: "hard", status: "passed", decided_at: "2026-12-26" }
+  g1: { type: "hard", status: "passed", decided_at: "2026-12-28" }
   g2: { type: "hard", status: "pending", decided_at: null, review_doc: "gate/gate-review-g2.md" }
   g3: { type: "hard", status: "pending", decided_at: null }
   g4: { type: "hard", status: "pending", decided_at: null }
@@ -124,201 +124,507 @@ quality_checkpoint:
           unit_id: "bh:sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin"
           subject_fingerprint: "sha256:f89d48787d30"
           state: "satisfied"
-          source_ref: { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin", selector: "" }
+          source_ref:
+            path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin"
+            selector: ""
           operation: "added"
           fingerprint_version: 2
           dependencies:
-            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md", selector: "features_affected" }
-            - { path: "sdlc/specs/features/question-generation/_index.md", selector: "" }
+            -
+              path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md"
+              selector: "features_affected"
+            -
+              path: "sdlc/specs/features/question-generation/_index.md"
+              selector: ""
           trigger_trace:
-            signals: [1]
+            signals:
+              - 1
             decision: "evaluate"
             signal_trace:
-              - { signal: 1, hit: true, reason: "对象完成态跃迁：该文件落盘即触发（机械下限）" }
-              - { signal: 2, hit: false, reason: "题型范围与故事逐条对应，没有另外的开放问题" }
-              - { signal: 3, hit: false, reason: "需求批准后上游故事没有改动" }
-              - { signal: 4, hit: false, reason: "例题数值可逐条验算，已随对象评价一并核对" }
-              - { signal: 5, hit: false, reason: "没有同一问题反复出现" }
-              - { signal: 6, hit: false, reason: "五六年级 24 种题型已全部列入，没有覆盖缺口" }
-          loop_control: { round: 3, prev_digest: { count: 1, max_severity: "advisory" }, consecutive_no_progress: 0, root_cause_studied: false }
-          evaluation_provenance: { reviewer_mode: "fresh-subagent", fallback: "none", runtime: "claude-code" }
+              -
+                signal: 1
+                hit: true
+                reason: "对象完成态跃迁：该文件落盘即触发（机械下限）"
+              -
+                signal: 2
+                hit: false
+                reason: "题型范围与故事逐条对应，没有另外的开放问题"
+              -
+                signal: 3
+                hit: false
+                reason: "需求批准后上游故事没有改动"
+              -
+                signal: 4
+                hit: false
+                reason: "例题数值可逐条验算，已随对象评价一并核对"
+              -
+                signal: 5
+                hit: false
+                reason: "没有同一问题反复出现"
+              -
+                signal: 6
+                hit: false
+                reason: "五六年级 24 种题型已全部列入，没有覆盖缺口"
+          loop_control:
+            round: 3
+            prev_digest:
+              count: 1
+              max_severity: "advisory"
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance:
+            reviewer_mode: "fresh-subagent"
+            fallback: "none"
+            runtime: "claude-code"
         -
           unit_id: "bh:sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin"
           subject_fingerprint: "sha256:6f440fd5cb9d"
           state: "satisfied"
-          source_ref: { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "" }
+          source_ref:
+            path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin"
+            selector: ""
           operation: "added"
           fingerprint_version: 2
           dependencies:
-            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md", selector: "features_affected" }
-            - { path: "sdlc/specs/features/question-generation/_index.md", selector: "" }
+            -
+              path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md"
+              selector: "features_affected"
+            -
+              path: "sdlc/specs/features/question-generation/_index.md"
+              selector: ""
           trigger_trace:
-            signals: [1]
+            signals:
+              - 1
             decision: "evaluate"
             signal_trace:
-              - { signal: 1, hit: true, reason: "对象完成态跃迁：该文件落盘即触发（机械下限）" }
-              - { signal: 2, hit: false, reason: "题型范围与故事逐条对应，没有另外的开放问题" }
-              - { signal: 3, hit: false, reason: "需求批准后上游故事没有改动" }
-              - { signal: 4, hit: false, reason: "公式和例题可逐条验算，已随对象评价一并核对" }
-              - { signal: 5, hit: false, reason: "没有同一问题反复出现" }
-              - { signal: 6, hit: false, reason: "七到九年级 33 种题型已全部列入，没有覆盖缺口" }
-          loop_control: { round: 3, prev_digest: { count: 0, max_severity: "advisory" }, consecutive_no_progress: 0, root_cause_studied: false }
-          evaluation_provenance: { reviewer_mode: "fresh-subagent", fallback: "none", runtime: "claude-code" }
+              -
+                signal: 1
+                hit: true
+                reason: "对象完成态跃迁：该文件落盘即触发（机械下限）"
+              -
+                signal: 2
+                hit: false
+                reason: "题型范围与故事逐条对应，没有另外的开放问题"
+              -
+                signal: 3
+                hit: false
+                reason: "需求批准后上游故事没有改动"
+              -
+                signal: 4
+                hit: false
+                reason: "公式和例题可逐条验算，已随对象评价一并核对"
+              -
+                signal: 5
+                hit: false
+                reason: "没有同一问题反复出现"
+              -
+                signal: 6
+                hit: false
+                reason: "七到九年级 33 种题型已全部列入，没有覆盖缺口"
+          loop_control:
+            round: 3
+            prev_digest:
+              count: 0
+              max_severity: "advisory"
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance:
+            reviewer_mode: "fresh-subagent"
+            fallback: "none"
+            runtime: "claude-code"
         -
           unit_id: "bh:sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin"
           subject_fingerprint: "sha256:a64f00624536"
           state: "satisfied"
-          source_ref: { path: "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin", selector: "" }
+          source_ref:
+            path: "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin"
+            selector: ""
           operation: "added"
           fingerprint_version: 2
           dependencies:
-            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md", selector: "features_affected" }
-            - { path: "sdlc/specs/features/question-generation/_index.md", selector: "" }
+            -
+              path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md"
+              selector: "features_affected"
+            -
+              path: "sdlc/specs/features/question-generation/_index.md"
+              selector: ""
           trigger_trace:
-            signals: [1]
+            signals:
+              - 1
             decision: "evaluate"
             signal_trace:
-              - { signal: 1, hit: true, reason: "对象完成态跃迁：该文件落盘即触发（机械下限）" }
-              - { signal: 2, hit: false, reason: "最简写法的标准已由故事逐条给出" }
-              - { signal: 3, hit: false, reason: "需求批准后上游故事没有改动" }
-              - { signal: 4, hit: false, reason: "示例答案可逐条验算，已随对象评价一并核对" }
-              - { signal: 5, hit: false, reason: "没有同一问题反复出现" }
-              - { signal: 6, hit: false, reason: "14 种要修正的单项题型已全部列入" }
-          loop_control: { round: 3, prev_digest: { count: 2, max_severity: "advisory" }, consecutive_no_progress: 0, root_cause_studied: false }
-          evaluation_provenance: { reviewer_mode: "fresh-subagent", fallback: "none", runtime: "claude-code" }
+              -
+                signal: 1
+                hit: true
+                reason: "对象完成态跃迁：该文件落盘即触发（机械下限）"
+              -
+                signal: 2
+                hit: false
+                reason: "最简写法的标准已由故事逐条给出"
+              -
+                signal: 3
+                hit: false
+                reason: "需求批准后上游故事没有改动"
+              -
+                signal: 4
+                hit: false
+                reason: "示例答案可逐条验算，已随对象评价一并核对"
+              -
+                signal: 5
+                hit: false
+                reason: "没有同一问题反复出现"
+              -
+                signal: 6
+                hit: false
+                reason: "14 种要修正的单项题型已全部列入"
+          loop_control:
+            round: 3
+            prev_digest:
+              count: 2
+              max_severity: "advisory"
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance:
+            reviewer_mode: "fresh-subagent"
+            fallback: "none"
+            runtime: "claude-code"
         -
           unit_id: "bh:sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin"
-          subject_fingerprint: "sha256:87aaa0b4118f"
+          subject_fingerprint: "sha256:5f25a9d44b1f"
           state: "satisfied"
-          source_ref: { path: "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin", selector: "" }
+          source_ref:
+            path: "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin"
+            selector: ""
           operation: "added"
           fingerprint_version: 2
           dependencies:
-            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md", selector: "features_affected" }
-            - { path: "sdlc/specs/features/paper-export/_index.md", selector: "" }
+            -
+              path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md"
+              selector: "features_affected"
+            -
+              path: "sdlc/specs/features/paper-export/_index.md"
+              selector: ""
           trigger_trace:
-            signals: [1]
+            signals:
+              - 1
+              - 3
             decision: "evaluate"
             signal_trace:
-              - { signal: 1, hit: true, reason: "对象完成态跃迁：该文件落盘即触发（机械下限）" }
-              - { signal: 2, hit: false, reason: "着色范围已与旧场景对齐，没有遗留的跨文件冲突" }
-              - { signal: 3, hit: false, reason: "需求批准后上游故事没有改动" }
-              - { signal: 4, hit: false, reason: "题数和版式结果都可在文档里直接核对" }
-              - { signal: 5, hit: false, reason: "没有同一问题反复出现" }
-              - { signal: 6, hit: false, reason: "故事的 7 条验收标准都有场景对应" }
-          loop_control: { round: 3, prev_digest: { count: 0, max_severity: "advisory" }, consecutive_no_progress: 0, root_cause_studied: false }
-          evaluation_provenance: { reviewer_mode: "fresh-subagent", fallback: "none", runtime: "claude-code" }
+              -
+                signal: 1
+                hit: true
+                reason: "对象完成态跃迁：该文件落盘即触发（机械下限）"
+              -
+                signal: 2
+                hit: false
+                reason: "着色范围已与旧场景对齐，没有遗留的跨文件冲突"
+              -
+                signal: 3
+                hit: true
+                reason: "US-02 AC-2 改为题号每页重新编并于 2026-12-28 重新批准，SC-30、SC-31、SC-35 随之修改"
+              -
+                signal: 4
+                hit: false
+                reason: "题数和版式结果都可在文档里直接核对"
+              -
+                signal: 5
+                hit: false
+                reason: "没有同一问题反复出现"
+              -
+                signal: 6
+                hit: false
+                reason: "故事的 7 条验收标准都有场景对应"
+          loop_control:
+            round: 4
+            prev_digest:
+              count: 2
+              max_severity: "advisory"
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance:
+            reviewer_mode: "fresh-subagent"
+            fallback: "none"
+            runtime: "claude-code"
         -
           unit_id: "bh:sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin"
           subject_fingerprint: "sha256:a918c5305b60"
           state: "satisfied"
-          source_ref: { path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin", selector: "" }
+          source_ref:
+            path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin"
+            selector: ""
           operation: "added"
           fingerprint_version: 2
           dependencies:
-            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md", selector: "features_affected" }
-            - { path: "sdlc/specs/features/desktop-ui/_index.md", selector: "" }
+            -
+              path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md"
+              selector: "features_affected"
+            -
+              path: "sdlc/specs/features/desktop-ui/_index.md"
+              selector: ""
           trigger_trace:
-            signals: [1]
+            signals:
+              - 1
             decision: "evaluate"
             signal_trace:
-              - { signal: 1, hit: true, reason: "对象完成态跃迁：该文件落盘即触发（机械下限）" }
-              - { signal: 2, hit: false, reason: "勾选的依赖关系已由用户逐项确认" }
-              - { signal: 3, hit: false, reason: "需求批准后上游故事没有改动" }
-              - { signal: 4, hit: false, reason: "勾选状态和文件结果都可直接观察" }
-              - { signal: 5, hit: false, reason: "没有同一问题反复出现" }
-              - { signal: 6, hit: false, reason: "故事的 7 条验收标准都有场景对应" }
-          loop_control: { round: 2, prev_digest: { count: 2, max_severity: "advisory" }, consecutive_no_progress: 0, root_cause_studied: false }
-          evaluation_provenance: { reviewer_mode: "fresh-subagent", fallback: "none", runtime: "claude-code" }
+              -
+                signal: 1
+                hit: true
+                reason: "对象完成态跃迁：该文件落盘即触发（机械下限）"
+              -
+                signal: 2
+                hit: false
+                reason: "勾选的依赖关系已由用户逐项确认"
+              -
+                signal: 3
+                hit: false
+                reason: "需求批准后上游故事没有改动"
+              -
+                signal: 4
+                hit: false
+                reason: "勾选状态和文件结果都可直接观察"
+              -
+                signal: 5
+                hit: false
+                reason: "没有同一问题反复出现"
+              -
+                signal: 6
+                hit: false
+                reason: "故事的 7 条验收标准都有场景对应"
+          loop_control:
+            round: 2
+            prev_digest:
+              count: 2
+              max_severity: "advisory"
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance:
+            reviewer_mode: "fresh-subagent"
+            fallback: "none"
+            runtime: "claude-code"
         -
           unit_id: "ui:sdlc/specs/features/desktop-ui/ui/views/pc-count-input.md"
           subject_fingerprint: "sha256:decfbc17f14d"
           state: "satisfied"
-          source_ref: { path: "sdlc/specs/features/desktop-ui/ui/views/pc-count-input.md", selector: "" }
+          source_ref:
+            path: "sdlc/specs/features/desktop-ui/ui/views/pc-count-input.md"
+            selector: ""
           operation: "modified"
           fingerprint_version: 2
           dependencies:
-            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md", selector: "features_affected" }
-            - { path: "sdlc/specs/features/desktop-ui/_index.md", selector: "" }
-            - { path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin", selector: "SC-58" }
-            - { path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin", selector: "SC-59" }
-            - { path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin", selector: "SC-60" }
-            - { path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin", selector: "SC-61" }
-            - { path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin", selector: "SC-62" }
-            - { path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin", selector: "SC-63" }
-            - { path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin", selector: "SC-64" }
-            - { path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin", selector: "SC-65" }
-            - { path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin", selector: "SC-66" }
-            - { path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin", selector: "SC-51" }
-            - { path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin", selector: "SC-53" }
-            - { path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin", selector: "SC-54" }
-            - { path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin", selector: "SC-55" }
-            - { path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin", selector: "SC-56" }
+            -
+              path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md"
+              selector: "features_affected"
+            -
+              path: "sdlc/specs/features/desktop-ui/_index.md"
+              selector: ""
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin"
+              selector: "SC-58"
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin"
+              selector: "SC-59"
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin"
+              selector: "SC-60"
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin"
+              selector: "SC-61"
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin"
+              selector: "SC-62"
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin"
+              selector: "SC-63"
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin"
+              selector: "SC-64"
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin"
+              selector: "SC-65"
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin"
+              selector: "SC-66"
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin"
+              selector: "SC-51"
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin"
+              selector: "SC-53"
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin"
+              selector: "SC-54"
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin"
+              selector: "SC-55"
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin"
+              selector: "SC-56"
           trigger_trace:
-            signals: [1]
+            signals:
+              - 1
             decision: "evaluate"
             signal_trace:
-              - { signal: 1, hit: true, reason: "对象完成态跃迁：该文件落盘即触发（机械下限）" }
-              - { signal: 2, hit: false, reason: "页面内容逐条来自勾选行为，没有另外的开放问题" }
-              - { signal: 3, hit: false, reason: "需求批准后上游故事没有改动" }
-              - { signal: 4, hit: false, reason: "页面状态都可在原型中直接操作核对" }
-              - { signal: 5, hit: false, reason: "没有同一问题反复出现" }
-              - { signal: 6, hit: false, reason: "新增勾选项的全部状态都已写入页面规格" }
-          loop_control: { round: 3, prev_digest: { count: 0, max_severity: "advisory" }, consecutive_no_progress: 0, root_cause_studied: false }
-          evaluation_provenance: { reviewer_mode: "fresh-subagent", fallback: "none", runtime: "claude-code" }
+              -
+                signal: 1
+                hit: true
+                reason: "对象完成态跃迁：该文件落盘即触发（机械下限）"
+              -
+                signal: 2
+                hit: false
+                reason: "页面内容逐条来自勾选行为，没有另外的开放问题"
+              -
+                signal: 3
+                hit: false
+                reason: "需求批准后上游故事没有改动"
+              -
+                signal: 4
+                hit: false
+                reason: "页面状态都可在原型中直接操作核对"
+              -
+                signal: 5
+                hit: false
+                reason: "没有同一问题反复出现"
+              -
+                signal: 6
+                hit: false
+                reason: "新增勾选项的全部状态都已写入页面规格"
+          loop_control:
+            round: 3
+            prev_digest:
+              count: 0
+              max_severity: "advisory"
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance:
+            reviewer_mode: "fresh-subagent"
+            fallback: "none"
+            runtime: "claude-code"
         -
           unit_id: "ui:sdlc/specs/features/desktop-ui/ui/views/pc-preview-dialog.md"
           subject_fingerprint: "sha256:7b689b9058f6"
           state: "satisfied"
-          source_ref: { path: "sdlc/specs/features/desktop-ui/ui/views/pc-preview-dialog.md", selector: "" }
+          source_ref:
+            path: "sdlc/specs/features/desktop-ui/ui/views/pc-preview-dialog.md"
+            selector: ""
           operation: "modified"
           fingerprint_version: 2
           dependencies:
-            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md", selector: "features_affected" }
-            - { path: "sdlc/specs/features/desktop-ui/_index.md", selector: "" }
-            - { path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin", selector: "SC-67" }
-            - { path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin", selector: "SC-57" }
+            -
+              path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md"
+              selector: "features_affected"
+            -
+              path: "sdlc/specs/features/desktop-ui/_index.md"
+              selector: ""
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin"
+              selector: "SC-67"
+            -
+              path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin"
+              selector: "SC-57"
           trigger_trace:
-            signals: [1]
+            signals:
+              - 1
             decision: "evaluate"
             signal_trace:
-              - { signal: 1, hit: true, reason: "对象完成态跃迁：该文件落盘即触发（机械下限）" }
-              - { signal: 2, hit: false, reason: "只补充答案写法和不显示详解两点说明" }
-              - { signal: 3, hit: false, reason: "需求批准后上游故事没有改动" }
-              - { signal: 4, hit: false, reason: "弹窗内容可直接观察" }
-              - { signal: 5, hit: false, reason: "没有同一问题反复出现" }
-              - { signal: 6, hit: false, reason: "漏列的页签切换操作已补上" }
-          loop_control: { round: 2, prev_digest: { count: 1, max_severity: "advisory" }, consecutive_no_progress: 0, root_cause_studied: false }
-          evaluation_provenance: { reviewer_mode: "fresh-subagent", fallback: "none", runtime: "claude-code" }
+              -
+                signal: 1
+                hit: true
+                reason: "对象完成态跃迁：该文件落盘即触发（机械下限）"
+              -
+                signal: 2
+                hit: false
+                reason: "只补充答案写法和不显示详解两点说明"
+              -
+                signal: 3
+                hit: false
+                reason: "需求批准后上游故事没有改动"
+              -
+                signal: 4
+                hit: false
+                reason: "弹窗内容可直接观察"
+              -
+                signal: 5
+                hit: false
+                reason: "没有同一问题反复出现"
+              -
+                signal: 6
+                hit: false
+                reason: "漏列的页签切换操作已补上"
+          loop_control:
+            round: 2
+            prev_digest:
+              count: 1
+              max_severity: "advisory"
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance:
+            reviewer_mode: "fresh-subagent"
+            fallback: "none"
+            runtime: "claude-code"
         -
           unit_id: "bh:sdlc/specs/features/paper-export/behaviors/docx-math-rendering.gherkin"
           subject_fingerprint: "sha256:740468eeccaa"
           state: "satisfied"
-          source_ref: { path: "sdlc/specs/features/paper-export/behaviors/docx-math-rendering.gherkin", selector: "" }
+          source_ref:
+            path: "sdlc/specs/features/paper-export/behaviors/docx-math-rendering.gherkin"
+            selector: ""
           operation: "modified"
           fingerprint_version: 2
           dependencies:
-            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md", selector: "features_affected" }
-            - { path: "sdlc/specs/features/paper-export/_index.md", selector: "" }
+            -
+              path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md"
+              selector: "features_affected"
+            -
+              path: "sdlc/specs/features/paper-export/_index.md"
+              selector: ""
           trigger_trace:
-            signals: [1, 2]
+            signals:
+              - 1
+              - 2
             decision: "evaluate"
             signal_trace:
-              - { signal: 1, hit: true, reason: "对象完成态跃迁：该文件落盘即触发（机械下限）" }
-              - { signal: 2, hit: true, reason: "旧场景的深红色范围与新增详解的黑色步骤有冲突，需要核对限定后的写法" }
-              - { signal: 3, hit: false, reason: "需求批准后上游故事没有改动" }
-              - { signal: 4, hit: false, reason: "颜色可在导出文档里直接核对" }
-              - { signal: 5, hit: false, reason: "没有同一问题反复出现" }
-              - { signal: 6, hit: false, reason: "只限定着色范围，没有删减原有场景" }
-          loop_control: { round: 1, prev_digest: { count: 2, max_severity: "advisory" }, consecutive_no_progress: 0, root_cause_studied: false }
-          evaluation_provenance: { reviewer_mode: "fresh-subagent", fallback: "none", runtime: "claude-code" }
+              -
+                signal: 1
+                hit: true
+                reason: "对象完成态跃迁：该文件落盘即触发（机械下限）"
+              -
+                signal: 2
+                hit: true
+                reason: "旧场景的深红色范围与新增详解的黑色步骤有冲突，需要核对限定后的写法"
+              -
+                signal: 3
+                hit: false
+                reason: "需求批准后上游故事没有改动"
+              -
+                signal: 4
+                hit: false
+                reason: "颜色可在导出文档里直接核对"
+              -
+                signal: 5
+                hit: false
+                reason: "没有同一问题反复出现"
+              -
+                signal: 6
+                hit: false
+                reason: "只限定着色范围，没有删减原有场景"
+          loop_control:
+            round: 1
+            prev_digest:
+              count: 2
+              max_severity: "advisory"
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance:
+            reviewer_mode: "fresh-subagent"
+            fallback: "none"
+            runtime: "claude-code"
       node_closure:
         state: "satisfied"
-        round: 2
-        subject_fingerprint: "sha256:4827c80585a3"
+        round: 3
+        subject_fingerprint: "sha256:545badaa9650"
         evidence:
           mechanical: "define-checks 单元级 8 个全过、节点级三个功能全过；信源机械校验 13/13 命中"
-          semantic: "首轮格式审查 3 处必改（SC-87 前提、SC-20/21 着色范围、详解交接）均已改正，由 8 份独立复核逐一确认，无 blocking/material；复核后只改了信源段标题写法和导出算法的信源条目，未改行为"
+          semantic: "首轮格式审查 3 处必改（SC-87 前提、SC-20/21 着色范围、详解交接）均已改正，由 8 份独立复核逐一确认，无 blocking/material；复核后只改了信源段标题写法和导出算法的信源条目，未改行为。2026-12-28 题号改为每页重新编，只有带详解的答案文档这一份指纹变化，第 4 轮独立复核通过，2 条建议级；其余 7 份未变，沿用原结论"
           behavioral: "n/a"
         evaluation_provenance:
           reviewer_mode: "fresh-subagent"
@@ -336,7 +642,7 @@ quality_checkpoint:
       settlements: {}
       origin:
         index_path: "sdlc/backlog/feat-answer-explanation/_index.md"
-        approved_commit: "dad6c236b9c44b48fedc58150c2dae12844b6626"
+        approved_commit: "1bfc80638ce79159920349567eb726e9b98d25ae"
         source_id: "us02-min-font-size"
 ---
 
@@ -364,7 +670,7 @@ quality_checkpoint:
 <!-- change-ledger:begin -->
 ## 本交付变更清单
 
-> `14d47b1...f3bc110` @ 2026-12-26 · 机械派生，手工编辑会被覆盖
+> `7282300...35cf859` @ 2026-12-28 · 机械派生，手工编辑会被覆盖
 
 **specs 变更**：
 
@@ -383,9 +689,9 @@ quality_checkpoint:
 | 修改 | [_index.md](../../specs/features/paper-export/_index.md) <!-- sdlc/specs/features/paper-export/_index.md --> |
 | 修改 | [algorithms.md](../../specs/features/paper-export/algorithms.md) <!-- sdlc/specs/features/paper-export/algorithms.md --> |
 | 修改 | [_index.md](../../specs/features/paper-export/behaviors/_index.md) <!-- sdlc/specs/features/paper-export/behaviors/_index.md --> |
-| 新增 | [answer-explanation-export.gherkin](../../specs/features/paper-export/behaviors/answer-explanation-export.gherkin) <!-- sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin --> |
+| 新增 | [answer-explanation-export.gherkin](../../specs/features/paper-export/behaviors/answer-explanation-export.gherkin)（未提交） <!-- sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin --> |
 | 修改 | [docx-math-rendering.gherkin](../../specs/features/paper-export/behaviors/docx-math-rendering.gherkin) <!-- sdlc/specs/features/paper-export/behaviors/docx-math-rendering.gherkin --> |
-| 修改 | [contracts.md](../../specs/features/paper-export/contracts.md) <!-- sdlc/specs/features/paper-export/contracts.md --> |
+| 修改 | [contracts.md](../../specs/features/paper-export/contracts.md)（未提交） <!-- sdlc/specs/features/paper-export/contracts.md --> |
 | 修改 | [_index.md](../../specs/features/question-generation/_index.md) <!-- sdlc/specs/features/question-generation/_index.md --> |
 | 修改 | [algorithms.md](../../specs/features/question-generation/algorithms.md) <!-- sdlc/specs/features/question-generation/algorithms.md --> |
 | 修改 | [_index.md](../../specs/features/question-generation/behaviors/_index.md) <!-- sdlc/specs/features/question-generation/behaviors/_index.md --> |
@@ -403,15 +709,15 @@ quality_checkpoint:
 | 新增 | [branch-base.json](branch-base.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/branch-base.json --> |
 | 新增 | [coverage.md](coverage.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/coverage.md --> |
 | 新增 | [data-testid-audit.md](data-testid-audit.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/data-testid-audit.md --> |
-| 新增 | [design-digest.md](design-digest.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/design-digest.md --> |
+| 新增 | [design-digest.md](design-digest.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/design-digest.md --> |
 | 新增 | [gate-review-g2.html](gate/gate-review-g2.html)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g2.html --> |
 | 新增 | [gate-review-g2.md](gate/gate-review-g2.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g2.md --> |
-| 新增 | [index.html](gate/index.html)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/index.html --> |
-| 新增 | [questions-g2.json](gate/questions-g2.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/questions-g2.json --> |
+| 新增 | [index.html](gate/index.html) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/index.html --> |
+| 新增 | [questions-g2.json](gate/questions-g2.json)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/questions-g2.json --> |
 | 新增 | [ops-checklist.md](ops-checklist.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/ops-checklist.md --> |
-| 新增 | [scope.md](scope.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/scope.md --> |
-| 新增 | [sources-audit.md](sources-audit.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/sources-audit.md --> |
+| 新增 | [scope.md](scope.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/scope.md --> |
+| 新增 | [sources-audit.md](sources-audit.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/sources-audit.md --> |
 | 新增 | [test-coverage-map.md](test-coverage-map.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/test-coverage-map.md --> |
-| 新增 | [pc-count-input.proposal.html](ui/pc-count-input.proposal.html) <!-- sdlc/deliveries/D-005-feat-answer-explanation/ui/pc-count-input.proposal.html --> |
+| 新增 | [pc-count-input.proposal.html](ui/pc-count-input.proposal.html)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/ui/pc-count-input.proposal.html --> |
 
 <!-- change-ledger:end -->
