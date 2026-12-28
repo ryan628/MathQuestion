@@ -1,11 +1,14 @@
 ---
 slug: feat-answer-explanation
-status: ready
+status: in_delivery
 priority: P1
 feature_type: cross-feature
 related_features: [question-generation, paper-export, desktop-ui]
 created_at: 2026-12-26
-updated_at: 2026-12-26
+updated_at: 2026-12-28
+rollback_from: feat-answer-explanation
+rollback_reason: "规格审核时用户选择题号每页重新编，与已批准的 US-02 AC-2（题号在整份文档内不重复）矛盾；只退回重批需求，交付分支和已完成的规格保留"
+rollback_at: 2026-12-28
 intake_skipped: false
 lineage_kind: none
 assigned_to: null
@@ -51,20 +54,20 @@ quality_checkpoint:
             runtime: claude-code
             fallback: none
         - unit_id: US-02
-          subject_fingerprint: "sha256:0e47f7b7760e"
+          subject_fingerprint: "sha256:55a8d57cbe72"
           state: satisfied
           trigger_trace:
             signals: [1, 2, 3]
             decision: evaluate
             signal_trace:
               - { signal: 1, hit: true, reason: "故事和验收标准已写完" }
-              - { signal: 2, hit: true, reason: "加题号与版式不变之间可能冲突" }
-              - { signal: 3, hit: true, reason: "复审后补充了缩小字号和最长题型的要求" }
+              - { signal: 2, hit: true, reason: "题号每页重新编后，多页时要靠页码区分同号的题" }
+              - { signal: 3, hit: true, reason: "用户改选题号每页重新编，AC-2 随之修改" }
               - { signal: 4, hit: false, reason: "版式风险已由信号 2 覆盖" }
               - { signal: 5, hit: false, reason: "每轮意见逐步收窄，没有重复失败" }
               - { signal: 6, hit: false, reason: "指纹与审查时一致" }
           loop_control:
-            round: 3
+            round: 4
             consecutive_no_progress: 0
             root_cause_studied: false
           evaluation_provenance:
@@ -136,8 +139,8 @@ quality_checkpoint:
             fallback: none
       node_closure:
         state: satisfied
-        round: 1
-        subject_fingerprint: "sha256:c91533b95d2c"
+        round: 2
+        subject_fingerprint: "sha256:543fce694431"
   pending:
     - id: us02-min-font-size
       raised_at_gate: g1
@@ -154,9 +157,9 @@ quality_checkpoint:
 **slug**：feat-answer-explanation
 **优先级**：P1（2026-12-26 确认）
 **类型**：新功能，跨三个 Feature（cross-feature）
-**状态**：ready
+**状态**：in_delivery（2026-12-28 重新批准后继续原交付）
 **创建于**：2026-12-26
-**更新于**：2026-12-26
+**更新于**：2026-12-28
 
 ---
 
@@ -249,7 +252,7 @@ quality_checkpoint:
 | 一到四年级怎么显示 | 显示但不能勾，写明「五年级起支持」 |
 | 优先级和范围 | P1，57 种题型一条整体做 |
 | 写法不规范的旧答案 | 共 14 种题型，并入本条目一起修：未约分或未化简 8 种（三年级同分母分数加、减，五年级分数加减混合，六年级分数除法、求倒数、化简比，七年级合并同类项，八年级二次根式乘除），小数末尾多 0 的 6 种 |
-| 题号 | 勾选「详解」时试卷和答案表都加题号，每行 4 题、100 题一页的版式不变 |
+| 题号 | 勾选「详解」时试卷和答案表都加题号，每行 4 题、100 题一页的版式不变；写成「1.」，每页都从 1 开始（2026-12-28 确认） |
 | 是否记住「详解」勾选 | 软件不关闭就记住，与「同时导出答案」一致 |
 
 ---
@@ -259,7 +262,7 @@ quality_checkpoint:
 - 需求来源：用户自己想到的新功能（非使用者反馈，非返工）。
 - 负责人：暂不分派。
 - 「详解」默认不勾选，不勾选时答案文档与现在一致（2026-12-26 用户确认）。
-- 留给设计阶段：为放下题号缩小字号时，最小能到多少（US-02 AC-7）。现有字号为 9.5pt（80 题及以上）和 11pt；审查员粗略估算，最长题型加 5 位题号可能要降到约 8pt，未用 Word 实际验证。
+- 留给设计阶段：为放下题号缩小字号时，最小能到多少（US-02 AC-7）。现有字号为 9.5pt（80 题及以上）和 11pt；题号每页重新编后最多 3 位（每页最多 200 题），需要缩小多少未用 Word 实际验证。
 - 产品意图中的 `3x＋5＝20` 只示范详解写法；现有题型不会出这道题，实际的两步方程形如 `3x－5＝10`（七年级下册）。
 
 ---
@@ -290,6 +293,18 @@ quality_checkpoint:
 **A**: 批准
 
 **Decision**: passed — 2026-12-26 19:47
+
+### G1 Review — 2026-12-28 11:51
+
+**审查结论**：只改 US-02 AC-2；独立复核没有必须改的问题，其余 4 条故事内容未变。
+
+**Q1**: 你选了题号每页重新编，但已批准的 US-02 第 2 条写着「题号在整份文档内不重复」，按哪个来？
+**A**: 每页重新编，改需求
+
+**Q2**: 是否批准改后的需求？题号每页都从 1 开始；出多页时，试卷、答案表、详解三处都写明是第几页（页码这句由 AI 补充，因为题号会重复）。
+**A**: 批准
+
+**Decision**: passed — 2026-12-28 11:51
 
 ---
 
