@@ -11,11 +11,11 @@ phases:
     evidence: []         # 抽查证据条目，schema 见下方「evidence 条目 schema」
   g2:
     state: done
-    audited_at: "2026-12-26T22:14:38+08:00"
+    audited_at: "2026-12-29T15:14:11+08:00"
     evidence:
       - artifact: "scope.md"
         assertion: "旧答案化到最简，涉及 14 种单项题型及包含它们的综合练习"
-        source_ref: sdlc/backlog/feat-answer-explanation/stories.md:140
+        source_ref: sdlc/backlog/feat-answer-explanation/stories.md:141
         excerpt: "共 14 种题型的答案没化到最简或小数末尾多 0（清单见 US-05）"
         verdict: "consistent"
         note: "US-05 的 AC-1 ~ AC-5 逐个点名的题型为 1＋5＋1＋1＋6＝14 种，与断言一致"
@@ -49,6 +49,18 @@ phases:
         excerpt: "# 需求追溯: US-05（SC-81 ~ SC-88）"
         verdict: "consistent"
         note: "该文件实有 SC-81 ~ SC-88 共 8 个场景，编号连续"
+      - artifact: "scope.md"
+        assertion: "**容量约束**：每页 200 题、50 页勾选「详解」能生成，且 WPS 能打开；微软 Word 不在本次验收范围，交付时写明没有验证。"
+        source_ref: sdlc/backlog/feat-answer-explanation/stories.md:54
+        excerpt: "AC-6: 按允许的最大题量（每页 200 题、50 页）勾选「详解」导出，能正常生成且 WPS 能打开；是否能用微软 Word 打开不在本次验收范围，交付时写明没有验证"
+        verdict: "consistent"
+        note: "题量、页数、WPS 和微软 Word 的说法逐项一致；信源清单第 140 行记有 2026-12-29 用户选择「只用 WPS 验收」。answer-explanation-export.gherkin 的 SC-34 也只要求 WPS 能打开，与此一致"
+      - artifact: "scope.md"
+        assertion: "题号写成 `1.`，算式以数字开头时题号后空一格"
+        source_ref: sdlc/backlog/feat-answer-explanation/stories.md:118
+        excerpt: "详解的字号、间距、分栏等版式细节，以及题号的具体样式（Define / Design 阶段定）"
+        verdict: "consistent"
+        note: "依据边界：stories.md 只把题号具体样式留给 Define / Design 定，没有写「空一格」，本条一致仅指不冲突且在授权范围内。空格的选择出自 2026-12-29 用户在终端的答复，scope.md 已标日期，抽查员没有看到原始对话；交付账本 gate-events.md:24 记有「选定算式以数字开头时题号后空一格」，属事后转记。answer-explanation-export.gherkin 的 SC-30 新增句与此一致"
   g3:
     state: todo
     audited_at: null
