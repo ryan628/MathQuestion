@@ -1,14 +1,14 @@
 ---
 slug: feat-answer-explanation
-status: in_delivery
+status: triaged
 priority: P1
 feature_type: cross-feature
 related_features: [question-generation, paper-export, desktop-ui]
 created_at: 2026-12-26
-updated_at: 2026-12-28
+updated_at: 2026-12-29
 rollback_from: feat-answer-explanation
-rollback_reason: "规格审核时用户选择题号每页重新编，与已批准的 US-02 AC-2（题号在整份文档内不重复）矛盾；只退回重批需求，交付分支和已完成的规格保留"
-rollback_at: 2026-12-28
+rollback_reason: "技术设计时发现本机没有微软 Word，用户选择只用 WPS 验收，与已批准的 US-02 AC-6（Word 能打开）不一致；只退回重批需求，交付分支和已完成的规格、设计保留"
+rollback_at: 2026-12-29
 intake_skipped: false
 lineage_kind: none
 assigned_to: null
@@ -54,20 +54,20 @@ quality_checkpoint:
             runtime: claude-code
             fallback: none
         - unit_id: US-02
-          subject_fingerprint: "sha256:55a8d57cbe72"
+          subject_fingerprint: "sha256:35a15f761caf"
           state: satisfied
           trigger_trace:
             signals: [1, 2, 3]
             decision: evaluate
             signal_trace:
               - { signal: 1, hit: true, reason: "故事和验收标准已写完" }
-              - { signal: 2, hit: true, reason: "题号每页重新编后，多页时要靠页码区分同号的题" }
-              - { signal: 3, hit: true, reason: "用户改选题号每页重新编，AC-2 随之修改" }
-              - { signal: 4, hit: false, reason: "版式风险已由信号 2 覆盖" }
-              - { signal: 5, hit: false, reason: "每轮意见逐步收窄，没有重复失败" }
+              - { signal: 2, hit: true, reason: "验收软件只剩 WPS，要与规格和手工用例保持一致" }
+              - { signal: 3, hit: true, reason: "用户选择只用 WPS 验收，AC-6 随之修改" }
+              - { signal: 4, hit: false, reason: "风险已由信号 2 覆盖" }
+              - { signal: 5, hit: false, reason: "每次改动原因不同，没有重复失败" }
               - { signal: 6, hit: false, reason: "指纹与审查时一致" }
           loop_control:
-            round: 4
+            round: 5
             consecutive_no_progress: 0
             root_cause_studied: false
           evaluation_provenance:
@@ -139,8 +139,8 @@ quality_checkpoint:
             fallback: none
       node_closure:
         state: satisfied
-        round: 2
-        subject_fingerprint: "sha256:543fce694431"
+        round: 3
+        subject_fingerprint: "sha256:9de2a10b3a85"
   pending:
     - id: us02-min-font-size
       raised_at_gate: g1
@@ -157,9 +157,9 @@ quality_checkpoint:
 **slug**：feat-answer-explanation
 **优先级**：P1（2026-12-26 确认）
 **类型**：新功能，跨三个 Feature（cross-feature）
-**状态**：in_delivery（2026-12-28 重新批准后继续原交付）
+**状态**：triaged（US-02 AC-6 改动后待重新批准）
 **创建于**：2026-12-26
-**更新于**：2026-12-28
+**更新于**：2026-12-29
 
 ---
 
@@ -254,6 +254,7 @@ quality_checkpoint:
 | 写法不规范的旧答案 | 共 14 种题型，并入本条目一起修：未约分或未化简 8 种（三年级同分母分数加、减，五年级分数加减混合，六年级分数除法、求倒数、化简比，七年级合并同类项，八年级二次根式乘除），小数末尾多 0 的 6 种 |
 | 题号 | 勾选「详解」时试卷和答案表都加题号，每行 4 题、100 题一页的版式不变；写成「1.」，每页都从 1 开始（2026-12-28 确认） |
 | 是否记住「详解」勾选 | 软件不关闭就记住，与「同时导出答案」一致 |
+| 用什么软件验收文档 | 只用 WPS；不取消对微软 Word 的支持，但本次不验收，交付时写明没有验证（2026-12-29 确认） |
 
 ---
 
