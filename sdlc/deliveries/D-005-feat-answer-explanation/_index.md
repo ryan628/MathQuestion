@@ -17,7 +17,7 @@ features_affected: [question-generation, paper-export, desktop-ui]
 feature_type: cross-feature
 lifecycle: in_progress
 phases:
-  define: in_progress
+  define: done
   define_summary:
     behaviors_generated:
       - sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin#SC-65
@@ -78,7 +78,7 @@ phases:
   deliver: pending
 gates:
   g1: { type: "hard", status: "passed", decided_at: "2026-12-29" }
-  g2: { type: "hard", status: "pending", decided_at: null, review_doc: "gate/gate-review-g2.md" }
+  g2: { type: "hard", status: "passed", decided_at: "2026-12-29T10:12:24.384Z", review_doc: "gate/gate-review-g2.md", pinned_commit: "aceb5f7122bc9c0e0028dc37b6fb9883f4f2d315", commit: "aceb5f7122bc9c0e0028dc37b6fb9883f4f2d315", subject_fingerprint: "sha256:4fac6596f30a" }
   g3: { type: "hard", status: "pending", decided_at: null }
   g4: { type: "hard", status: "pending", decided_at: null }
   g5: { type: "hard", status: "pending", decided_at: null }
@@ -733,4 +733,12 @@ quality_checkpoint:
 **review_id**: 47b3b0600243adfbd4ec5f3d94038ff3abc135b7bbb9a1a3f8a8d9d7cedf3a91
 **reviewed_commit**: 53bc1ef32ac441e861492df7f3ad64218d0ddf1e
 **Decision**: passed — 2026-12-28T05:37:55.757Z
+<!-- /sdlc:gate-receipt -->
+<!-- sdlc:gate-receipt gate=g2 review_id=fd296e1e71440ea50938be871d56affbc5a87fa8f8a433847de7c4fe75aaa2df -->
+### G2 Review — 2026-12-29T09:25:44.571Z
+**Q1**: "和你 12 月 28 日通过的那一版相比，只改了两处：一是最大题量的文档改为只用 WPS 验收，微软 Word 不验收，交付时写明没有验证；二是题目以数字开头时题号后空一格，写成「79. 3.82－2.07＝」，避免和小数连在一起。其余内容没有变：题号每页从 1 开始，详解分左右两栏，全部答案在前、全部详解在后；参数页多一个「详解」勾选项；五到九年级 57 种题型每题都有依据和步骤；14 种题型没化到最简的答案改对。这次影响出题、导出、桌面界面三个功能；不勾「详解」时，除了答案写法改对，文档和现在一样。通过后继续技术设计，仍然不写程序代码。"
+**A**: "通过（推荐）"
+**review_id**: fd296e1e71440ea50938be871d56affbc5a87fa8f8a433847de7c4fe75aaa2df
+**reviewed_commit**: aceb5f7122bc9c0e0028dc37b6fb9883f4f2d315
+**Decision**: passed — 2026-12-29T10:12:24.384Z
 <!-- /sdlc:gate-receipt -->
