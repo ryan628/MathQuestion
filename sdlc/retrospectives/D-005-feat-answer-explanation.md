@@ -1,12 +1,12 @@
 ---
 delivery: "D-005-feat-answer-explanation"
 created_at: "2026-12-26"
-phases_appended: [define]
+phases_appended: [define, design]
 # 4 维度状态：待累积 | 已填 | N/A
 dimensions:
   verify_safety_net: 待累积
   spec_gap_test_value: 已填
-  flow_blockage: 待累积
+  flow_blockage: 已填
   experience: 待累积
 ---
 
@@ -34,11 +34,20 @@ dimensions:
 - 期望：补成可验收的场景，并对全部 133 种题型扫描
 - 根因：规格由代码反推得来，没有逐题型核对答案写法
 
-**test-cases 质量贡献**：待累积（implement 阶段填）。
+**[确认是真问题] 题号紧贴数字会被看成小数 → Feature paper-export**
+- 现象：[design] 规格只写题号为 `1.`，样张里第 79 题 `3.82－2.07` 印成 `79.3.82－2.07`
+- 现状：写测试用例时才被提出，需求和行为规格都没有考虑
+- 期望：题目以数字开头时，题号后空一格（用户已选）
+- 根因：定题号样式时只看了文字描述，没有对着小数题看实际效果
+
+**test-cases 质量贡献**：[design] 写用例时找出规格 4 处没写死的地方（化简写几步、倒数写法、负系数括号、根式平方的依据），都在写代码前定了下来；implement 阶段再补。
 
 ## 维度③ 正向流程是否阻塞
 
-待累积。
+**[确认是真问题] 验收条件在本机做不到，到技术设计才发现**
+- 现象：[design] 需求写明「Word 能打开」，但本机只有 WPS；用户改为只用 WPS 验收，需求和规格都要重新审核
+- 期望：需求阶段就确认验收要用的软件本机有没有
+- 根因：`Word.Application` 这个接口实际指向 WPS，容易误以为装了微软 Word
 
 ## 维度④ 经验沉淀（对话中需遗留在项目中的）
 
