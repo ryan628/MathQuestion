@@ -1,6 +1,6 @@
 ---
 slug: feat-answer-explanation
-status: triaged
+status: ready
 priority: P1
 feature_type: cross-feature
 related_features: [question-generation, paper-export, desktop-ui]
@@ -157,7 +157,7 @@ quality_checkpoint:
 **slug**：feat-answer-explanation
 **优先级**：P1（2026-12-26 确认）
 **类型**：新功能，跨三个 Feature（cross-feature）
-**状态**：triaged（US-02 AC-6 改动后待重新批准）
+**状态**：in_delivery（2026-12-29 重新批准后继续原交付）
 **创建于**：2026-12-26
 **更新于**：2026-12-29
 
@@ -306,6 +306,18 @@ quality_checkpoint:
 **A**: 批准
 
 **Decision**: passed — 2026-12-28 11:51
+
+### G1 Review — 2026-12-29 14:00
+
+**审查结论**：只改 US-02 AC-6；独立复核没有必须改的问题，其余 4 条故事内容未变。复核提醒：产品简介和兼容性基线仍写 WPS 与微软 Word 都能打开，本次是不验收微软 Word，不是取消支持。
+
+**Q1**: 这台电脑只有 WPS，没有微软 Word，「能在 Word 中打开」怎么验收？
+**A**: 只用 WPS 验收（AI 推荐由用户用微软 Word 打开看一次，用户选择只用 WPS）
+
+**Q2**: 是否批准改后的需求？最大题量的文档能正常生成且 WPS 能打开；微软 Word 不在本次验收范围，交付时写明没有验证。
+**A**: 批准
+
+**Decision**: passed — 2026-12-29 14:00
 
 ---
 
