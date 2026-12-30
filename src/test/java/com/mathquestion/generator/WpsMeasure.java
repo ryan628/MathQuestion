@@ -6,6 +6,7 @@ import java.io.File;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
@@ -74,6 +75,16 @@ public final class WpsMeasure {
         return bad;
     }
 
+    /** WPS 把公式里的字母读成数学斜体（𝑚、ℎ），还原成普通字母；上标等其他符号不变 */
+    private static String plainLetters(String text) {
+        StringBuilder sb = new StringBuilder();
+        text.codePoints().forEach(c -> {
+            String s = Character.toString(c);
+            sb.append(c >= 0x1D400 && c <= 0x1D7FF || c == 0x210E ? Normalizer.normalize(s, Normalizer.Form.NFKC) : s);
+        });
+        return sb.toString();
+    }
+
     /** 每行 4 题、题目齐全，并且没有有问题的格子 */
     public static void assertCellsFit(File docx, List<Question> page, boolean answer) throws Exception {
         List<String[]> all = run(docx, "cells", 15);
@@ -85,7 +96,7 @@ public final class WpsMeasure {
             Question q = page.get(i);
             // WPS 读公式时不带分数线
             String expected = NumberedTableTest.number(i + 1, q.getExpression()) + (answer ? q.getFullEquation() : q.getExpression()).replace("/", "");
-            assertEquals(expected.replace(" ", ""), cells.get(i)[10].replace(" ", ""));
+            assertEquals(expected.replace(" ", ""), plainLetters(cells.get(i)[10]).replace(" ", ""));
         }
         assertEquals(List.of(), badCells(all), docx.getName());
     }
