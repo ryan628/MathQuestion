@@ -31,7 +31,7 @@ artifacts:
 |------|------|
 | [behaviors/_index.md](behaviors/_index.md) | 5 Rules, 37 Scenarios（导出试卷文档 / 试卷排版与分页 / 分数的数学排版与答案着色 / 可选导出答案文档与按年级命名 / 带详解的答案文档） |
 | [contracts.md](contracts.md) | 8 条契约索引项（Exporter / DocxGenerator 进程内公开 API）+ 公共数据结构 `ExportResult` + 版式常量 |
-| [algorithms.md](algorithms.md) | 2 算法: 多页 DOCX 文档 XML 构建（ALG-001）、单元格数学内容渲染（ALG-002） |
+| [algorithms.md](algorithms.md) | 4 算法: 多页 DOCX 文档 XML 构建（ALG-001）、单元格数学内容渲染（ALG-002）、带题号表格（ALG-003）、详解段（ALG-004） |
 | [ui/views/_index.md](ui/views/_index.md) | 本 Feature 无独立前端页面（占位声明） |
 
 ## Spec Coverage（行为覆盖）
@@ -42,7 +42,7 @@ artifacts:
 | BH-07 ~ BH-16 试卷排版与分页（10） | `contracts.md#DOCX-固定文本与版式常量` + `algorithms.md#ALG-001` + `generator/DocxGenerator.java` |
 | SC-17 ~ SC-21 分数的数学排版与答案着色（5） | `contracts.md#DOCX-固定文本与版式常量` + `algorithms.md#ALG-002` + `generator/DocxGenerator.java` |
 | SC-23 ~ SC-28 可选导出答案文档与按年级命名（6） | `contracts.md#DOCX-固定文本与版式常量` + `generator/Exporter.java`（exportPages 命名前缀 / answerDocx）+ `generator/DocxGenerator.java`（generateAnswerDocxPages） |
-| SC-29 ~ SC-37 带详解的答案文档（9） | `contracts.md#题号与详解段` + `generator/Exporter.java`、`generator/DocxGenerator.java` |
+| SC-29 ~ SC-37 带详解的答案文档（9） | `contracts.md#题号与详解段` + `algorithms.md#ALG-003`、`ALG-004` + `generator/Exporter.java`、`generator/DocxGenerator.java` |
 
 ## 不变量
 
@@ -53,7 +53,7 @@ artifacts:
 | INV-003 | 答案表和详解中的完整等式为深红色 `B22222`（详解的依据和步骤为黑色），答案卷不显示学生信息栏 | technical | `buildCellMathXml` / `appendOmmlRun` / `generateAnswerDocxPages` |
 | INV-004 | 多页导出每页独立标题、页间插入分页符、副标题带页码 | business | `buildMultiPageDocumentXml` |
 | INV-005 | 题目表格固定 4 列无边框，页面为 A4 | technical | `buildMultiPageDocumentXml` 表格与 sectPr |
-| INV-006 | 只有勾选详解时才有题号和详解；同一道题在试卷、答案表、详解三处题号相同 | business | SC-30、SC-33 |
+| INV-006 | 只有勾选详解时才有题号和详解；同一道题在试卷、答案表、详解三处题号相同，多页时三处都写明第几页 | business | SC-30、SC-31、SC-33 |
 
 ## 依赖的其他功能
 

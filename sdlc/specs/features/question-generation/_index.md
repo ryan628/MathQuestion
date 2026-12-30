@@ -31,7 +31,7 @@ artifacts:
 |------|------|
 | [behaviors/_index.md](behaviors/_index.md) | 12 Rules, 88 Scenarios（学期与题型字典 / 按题型生成 / 混合题型随机变式 / 一至九年级随机变式 / 上标符号规范 / 年级综合出题 / 五到九年级详解 / 答案化到最简） |
 | [contracts.md](contracts.md) | 7 条进程内公开 API 契约 + 4 个公共数据结构（Question / 详解 / QuestionType / Grade） |
-| [algorithms.md](algorithms.md) | 2 算法: 题型分发生成（ALG-001）、数学上标字符转换（ALG-002） |
+| [algorithms.md](algorithms.md) | 4 算法: 题型分发生成（ALG-001）、数学上标字符转换（ALG-002）、答案化到最简（ALG-003）、五到九年级详解（ALG-004） |
 | [ui/views/_index.md](ui/views/_index.md) | 本 Feature 无独立前端页面（占位声明） |
 
 ## Spec Coverage（行为覆盖）
@@ -41,15 +41,15 @@ artifacts:
 | BH-01 ~ BH-07 学期与题型字典（7） | `contracts.md#公共数据结构`（Grade / QuestionType）+ `model/Grade.java`、`model/QuestionType.java` |
 | BH-08 ~ BH-16 按题型生成题目（9） | `contracts.md#数据传递契约` + `algorithms.md#ALG-001`、`ALG-002` + `generator/QuestionGenerator.java` |
 | BH-17 ~ BH-24 混合题型随机变式（8） | `contracts.md#数据传递契约` + `algorithms.md#ALG-001` |
-| BH-25 ~ BH-31 一年级口算随机变式（7） | `algorithms.md#ALG-001`（`QuestionGenerator.java:252-499` 对应生成方法） |
-| BH-32 ~ BH-39 二年级乘除与整百加减随机变式（8） | `algorithms.md#ALG-001`（`QuestionGenerator.java:559-761` 对应生成方法） |
-| BH-40 ~ BH-49 小学中高段分数小数运算随机变式（10） | `algorithms.md#ALG-001`（`QuestionGenerator.java:801-1295` 对应生成方法） |
-| BH-50 ~ BH-54 初中代数运算随机变式（5） | `algorithms.md#ALG-001`（`QuestionGenerator.java:1300-1520` 对应生成方法） |
-| SC-60 ~ SC-62 初中综合练习随机抽子题型（3） | `algorithms.md#ALG-001`（`QuestionGenerator.java:1394,1469,1547` 对应生成方法） |
+| BH-25 ~ BH-31 一年级口算随机变式（7） | `algorithms.md#ALG-001`（`generator/QuestionGenerator.java` 的 `gen10*`、`gen20*`、`gen100*`、`genG1T1Comprehensive`、`genG1T2Comprehensive`） |
+| BH-32 ~ BH-39 二年级乘除与整百加减随机变式（8） | `algorithms.md#ALG-001`（`generator/QuestionGenerator.java` 的 `genTable*`、`gen*Mul*`、`gen*Div*`、`genHundreds*`、`genTens*`） |
+| BH-40 ~ BH-49 小学中高段分数小数运算随机变式（10） | `algorithms.md#ALG-001`（`generator/QuestionGenerator.java` 的 `genG3T1_1` ~ `genG6T2_5`） |
+| BH-50 ~ BH-54 初中代数运算随机变式（5） | `algorithms.md#ALG-001`（`generator/QuestionGenerator.java` 的 `genG7T1_1` ~ `genG9T2_4`） |
+| SC-60 ~ SC-62 初中综合练习随机抽子题型（3） | `algorithms.md#ALG-001`（`generator/QuestionGenerator.java` 的 `genG7T1_6`、`genG7T2_7`、`genG8T1_6`、`genG8T2_6`、`genG9T1_4`、`genG9T2_4`） |
 | BH-55 ~ BH-59 数学上标符号规范（5） | `algorithms.md#ALG-002` + `contracts.md#上标字符映射` |
 | SC-63 ~ SC-64 年级综合出题（2） | `generator/QuestionGenerator.java`（generateGradeMixedBatch） |
-| SC-65 ~ SC-80 五到九年级详解（16） | `contracts.md#详解`（实现位置由 Design 确定） |
-| SC-81 ~ SC-88 答案化到最简（8） | `contracts.md#答案写法约定` + `generator/QuestionGenerator.java` |
+| SC-65 ~ SC-80 五到九年级详解（16） | `contracts.md#详解` + `algorithms.md#ALG-004` + `generator/ExplanationBuilder.java`、`generator/QuestionGenerator.java` |
+| SC-81 ~ SC-88 答案化到最简（8） | `contracts.md#答案写法约定` + `algorithms.md#ALG-003` + `generator/QuestionGenerator.java` |
 
 ## 不变量
 
@@ -76,7 +76,7 @@ artifacts:
 | 模型 | `Grade`（18 学期枚举） | 学期（年级 + 上下册 + 学段） | `com.mathquestion.model.Grade` |
 | 模型 | `QuestionType`（133 题型枚举） | 题型（按学期分组） | `com.mathquestion.model.QuestionType` |
 | 模型 | `Question`（算式 + 答案） | 题目 | `com.mathquestion.model.Question` |
-| 模型 | 详解（依据 + 步骤，五到九年级） | 详解 | 内容约定见 contracts.md「详解」，承载形式由 Design 确定 |
+| 模型 | 详解（依据 + 步骤，五到九年级） | 详解 | `Explanation`，由 `Question.getExplanation()` 取得，见 contracts.md「详解」 |
 | API | `QuestionGenerator.generateBatch` / `generateSingle` / `toSuperscript` | 按题型出题 / 上标转换 | 进程内公开方法，契约见 contracts.md |
 
 ### uses（本功能依赖的资源）
