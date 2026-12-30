@@ -42,6 +42,7 @@ public class MainView extends BorderPane {
     private int questionsPerPage = 100; // 默认 100 题
     private int pageCount = 1;          // 默认 1 页
     private boolean exportAnswer = false;
+    private boolean exportExplanation = false; // 答案是否带详解，软件不关闭时保留
     private File outputDirectory = loadSavedOutputDirectory();
     private List<List<Question>> lastGeneratedPages;
     private Exporter.ExportResult lastExportResult;
@@ -405,12 +406,34 @@ public class MainView extends BorderPane {
         CheckBox exportAnswerCheck = new CheckBox("同时导出答案");
         exportAnswerCheck.setSelected(exportAnswer);
         exportAnswerCheck.setStyle("-fx-font-size: 13px; -fx-text-fill: #2D3748;");
-        exportAnswerCheck.selectedProperty().addListener((obs, oldV, newV) -> exportAnswer = newV);
+        boolean explanationSupported = selectedGrade.getYear() >= 5; // 五年级起支持详解
+        CheckBox explanationCheck = new CheckBox("详解");
+        explanationCheck.setSelected(explanationSupported && exportExplanation);
+        explanationCheck.setDisable(!explanationSupported || !exportAnswer);
+        explanationCheck.setStyle("-fx-font-size: 13px; -fx-text-fill: #2D3748;");
+        explanationCheck.selectedProperty().addListener((obs, oldV, newV) -> {
+            if (explanationSupported) exportExplanation = newV;
+        });
+        exportAnswerCheck.selectedProperty().addListener((obs, oldV, newV) -> {
+            exportAnswer = newV;
+            if (!newV) {
+                exportExplanation = false;
+                explanationCheck.setSelected(false);
+            }
+            explanationCheck.setDisable(!explanationSupported || !newV);
+        });
+        HBox answerBox = new HBox(18, exportAnswerCheck, explanationCheck);
+        answerBox.setAlignment(Pos.CENTER_LEFT);
+        if (!explanationSupported) {
+            Label explanationHint = new Label("五年级起支持");
+            explanationHint.setStyle("-fx-font-size: 12px; -fx-text-fill: #718096;");
+            answerBox.getChildren().add(explanationHint);
+        }
 
         rightInput.getChildren().addAll(
                 inputPrompt, countField, chipsBox,
                 pagePrompt, pageField, pageChipsBox,
-                summaryLabel, dirBox, exportAnswerCheck
+                summaryLabel, dirBox, answerBox
         );
 
         mainContent.getChildren().addAll(leftInfo, rightInput);
@@ -522,7 +545,8 @@ public class MainView extends BorderPane {
                 this.lastGeneratedPages.add(pageQs);
             }
 
-            this.lastExportResult = Exporter.exportPages(outputDirectory, selectedGrade, selectedType, lastGeneratedPages, exportAnswer, gradeMixedMode);
+            boolean withExplanation = selectedGrade.getYear() >= 5 && exportAnswer && exportExplanation;
+            this.lastExportResult = Exporter.exportPages(outputDirectory, selectedGrade, selectedType, lastGeneratedPages, exportAnswer, gradeMixedMode, withExplanation);
             showResultPage();
         } catch (Exception ex) {
             showAlert("导出文件失败: " + ex.getMessage());

@@ -23,7 +23,7 @@ import static org.junit.jupiter.api.Assertions.*;
 /**
  * 答案化到最简。验算只看算式、自己计算，不调用产品里的化简方法。
  */
-class SimplestAnswerTest {
+public class SimplestAnswerTest {
 
     private static final long SEED = 81L;
     private static final int BATCH = 5000;
@@ -263,7 +263,7 @@ class SimplestAnswerTest {
     private static final Pattern TERM = Pattern.compile("([＋－×÷]?)(\\d+)(?:/(\\d+))?");
 
     /** 按算式算出最简写法；认不出的算式返回 null */
-    static String solve(String exp) {
+    public static String solve(String exp) {
         Matcher m;
         if ((m = RECIPROCAL.matcher(exp)).matches()) return fraction(num(m, 2), num(m, 1));
         if ((m = RATIO_EXP.matcher(exp)).matches()) {
@@ -344,7 +344,7 @@ class SimplestAnswerTest {
     private static final Pattern G = Pattern.compile("[0-9][eE][+-]?[0-9]");
 
     /** 返回命中的问题类别，没有问题返回空串 */
-    static String notSimplest(String ans) {
+    public static String notSimplest(String ans) {
         StringBuilder sb = new StringBuilder();
         if (hasCommonFactor(A1, ans) || hasCommonFactor(A2, ans)) sb.append('A');
         if (B.matcher(ans).find()) sb.append('B');

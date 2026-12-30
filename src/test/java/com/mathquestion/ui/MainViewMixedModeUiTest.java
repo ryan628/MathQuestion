@@ -112,7 +112,7 @@ class MainViewMixedModeUiTest {
         }
     }
 
-    private static void deleteQuietly(Path dir) {
+    static void deleteQuietly(Path dir) {
         if (dir == null) return;
         try {
             File[] files = dir.toFile().listFiles();
@@ -130,24 +130,24 @@ class MainViewMixedModeUiTest {
     // ---------- 公共辅助方法（后续任务的用例共用） ----------
 
     /** 当前场景里所有按钮 */
-    private static List<Button> allButtons(FxRobot robot) {
+    static List<Button> allButtons(FxRobot robot) {
         Set<Button> set = robot.lookup(".button").queryAllAs(Button.class);
         return set.stream().collect(Collectors.toList());
     }
 
     /** 当前场景里文字完全等于 text 的按钮 */
-    private static List<Button> buttonsWithText(FxRobot robot, String text) {
+    static List<Button> buttonsWithText(FxRobot robot, String text) {
         return allButtons(robot).stream().filter(b -> text.equals(b.getText())).collect(Collectors.toList());
     }
 
     /** 当前场景里文字完全等于 text 的标签 */
-    private static List<Label> labelsWithText(FxRobot robot, String text) {
+    static List<Label> labelsWithText(FxRobot robot, String text) {
         Set<Label> set = robot.lookup(".label").queryAllAs(Label.class);
         return set.stream().filter(l -> text.equals(l.getText())).collect(Collectors.toList());
     }
 
     /** 当前屏幕上的标签与按钮文字清单，断言失败时附在信息里，便于看清停在哪一页 */
-    private static String describeScreen(FxRobot robot) {
+    static String describeScreen(FxRobot robot) {
         String labels = robot.lookup(".label").queryAllAs(Label.class).stream()
                 .map(Label::getText).filter(t -> t != null && !t.isEmpty()).collect(Collectors.joining(" | "));
         String buttons = allButtons(robot).stream()
@@ -156,12 +156,12 @@ class MainViewMixedModeUiTest {
     }
 
     /** 当前页面里是否存在文字等于 text 的标签 */
-    private static boolean hasLabel(FxRobot robot, String text) {
+    static boolean hasLabel(FxRobot robot, String text) {
         return !labelsWithText(robot, text).isEmpty();
     }
 
     /** 轮询等待条件成立（每轮先冲刷界面线程事件），超时返回 false */
-    private static boolean waitUntil(FxRobot robot, BooleanSupplier cond, long timeoutMs) {
+    static boolean waitUntil(FxRobot robot, BooleanSupplier cond, long timeoutMs) {
         long end = System.currentTimeMillis() + timeoutMs;
         while (System.currentTimeMillis() < end) {
             robot.interact(() -> { });
@@ -230,7 +230,7 @@ class MainViewMixedModeUiTest {
      * 点击后等页面切走（卡片标题消失），没切走就重点，最多 3 次——
      * 只用于吸收窗口刚激活时第一下点击被吞的情况，3 次都没切走会明确报错。
      */
-    private static void clickCardButton(FxRobot robot, String gradeName, String btnText) {
+    static void clickCardButton(FxRobot robot, String gradeName, String btnText) {
         for (int attempt = 1; attempt <= 3; attempt++) {
             Button b = cardButton(robot, gradeName, btnText);
             scrollIntoView(robot, b);
@@ -243,7 +243,7 @@ class MainViewMixedModeUiTest {
     }
 
     /** 点击当前页上文字为 text 的唯一按钮（每次按当前页重新查找） */
-    private static void clickButton(FxRobot robot, String text) {
+    static void clickButton(FxRobot robot, String text) {
         List<Button> found = buttonsWithText(robot, text);
         assertEquals(1, found.size(), "当前页应恰好有一个「" + text + "」按钮，实际 " + found.size() + describeScreen(robot));
         robot.clickOn(found.get(0));
@@ -251,7 +251,7 @@ class MainViewMixedModeUiTest {
     }
 
     /** 当前是否在首页（九个年级卡片的标题都在） */
-    private static boolean onHomePage(FxRobot robot) {
+    static boolean onHomePage(FxRobot robot) {
         return hasLabel(robot, "七年级") && buttonsWithText(robot, "年级综合").size() == 9;
     }
 
