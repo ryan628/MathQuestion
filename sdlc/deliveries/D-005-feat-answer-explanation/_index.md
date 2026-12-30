@@ -124,6 +124,9 @@ artifacts:
   sources_audit:
     path: sources-audit.md
     role: 信源抽查记录
+  code_review_report:
+    path: code-review-report.md
+    role: 代码审查报告
   ops_checklist:
     path: ops-checklist.md
     role: 运维侧待办清单
@@ -137,9 +140,9 @@ reverted: false
 knowledge_capture_seeded: true
 verify_code_changes: []
 checkpoint:
-  current_task: "export-max-size"
-  current_phase: "green"
-  completed_tasks: [capture-baseline, simplify-answers, add-explanation-model, explain-grade5-6, explain-grade7, explain-grade8, explain-grade9, number-paper-tables, write-explanation-section, export-with-explanation]
+  current_task: "add-explanation-checkbox"
+  current_phase: "green"  # 代码和预检已完成，等桌面连接后用真实鼠标跑界面用例
+  completed_tasks: [capture-baseline, simplify-answers, add-explanation-model, explain-grade5-6, explain-grade7, explain-grade8, explain-grade9, number-paper-tables, write-explanation-section, export-with-explanation, verify-same-questions, export-max-size]
   blocked_tasks: []
   file_targets:
     - { file: "src/test/java/com/mathquestion/generator/MaxSizeExportTest.java", symbol: "MaxSizeExportTest", lines: null, action: "new file" }
@@ -148,7 +151,8 @@ checkpoint:
     - { file: "src/test/java/com/mathquestion/ui/MainViewExplanationUiTest.java", symbol: "MainViewExplanationUiTest", lines: null, action: "new file" }
   test_command: "mvn -o test"
   env_info: "Java 17, Maven 3.9.6（离线）, JUnit 5.10, TestFX, WPS Office 12.1.0.30321"
-  last_updated: "2026-12-30 18:50"
+  qa_fan_out: "接口线、界面线各派一个子代理，没有按规格分片逐个派；脚本只把用例编号对应到已有 Java 测试"
+  last_updated: "2026-12-30 22:20"
 blockers: []
 quality_checkpoint:
   schema_version: 2
