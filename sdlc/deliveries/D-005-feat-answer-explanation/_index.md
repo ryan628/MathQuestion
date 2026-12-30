@@ -651,6 +651,604 @@ quality_checkpoint:
           reviewer_mode: "fresh-subagent"
           fallback: "none"
           runtime: "claude-code"
+    g3:
+      contract_ref: "design-g3-design"
+      units:
+        - unit_id: "adr:sdlc/deliveries/D-005-feat-answer-explanation/decisions.md#ADR-01"
+          subject_fingerprint: "sha256:7dc99481c4c4"
+          state: "satisfied"
+          source_ref: { path: "sdlc/deliveries/D-005-feat-answer-explanation/decisions.md", selector: "ADR-01" }
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md", selector: "features_affected" }
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/scope.md", selector: "" }
+          trigger_trace:
+            signals: [1]
+            decision: "evaluate"
+            signal_trace:
+              - { signal: 1, hit: true, reason: "详解随题目生成写完即触发" }
+              - { signal: 2, hit: false, reason: "没有遗留的跨文件冲突" }
+              - { signal: 3, hit: false, reason: "所依据的内容没有影响它的改动" }
+              - { signal: 4, hit: false, reason: "结论可逐条核对" }
+              - { signal: 5, hit: false, reason: "详解随题目生成没有反复出现同类问题" }
+              - { signal: 6, hit: false, reason: "详解随题目生成没有覆盖缺口" }
+          loop_control:
+            round: 2
+            prev_digest: { count: 0, max_severity: "advisory" }
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance: { reviewer_mode: "fresh-subagent", fallback: "none", runtime: "claude-code" }
+        - unit_id: "adr:sdlc/deliveries/D-005-feat-answer-explanation/decisions.md#ADR-02"
+          subject_fingerprint: "sha256:788d83e406e3"
+          state: "satisfied"
+          source_ref: { path: "sdlc/deliveries/D-005-feat-answer-explanation/decisions.md", selector: "ADR-02" }
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md", selector: "features_affected" }
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/scope.md", selector: "" }
+          trigger_trace:
+            signals: [1]
+            decision: "evaluate"
+            signal_trace:
+              - { signal: 1, hit: true, reason: "两套排版写完即触发" }
+              - { signal: 2, hit: false, reason: "没有遗留的跨文件冲突" }
+              - { signal: 3, hit: false, reason: "所依据的内容没有影响它的改动" }
+              - { signal: 4, hit: false, reason: "结论可逐条核对" }
+              - { signal: 5, hit: false, reason: "两套排版没有反复出现同类问题" }
+              - { signal: 6, hit: false, reason: "两套排版没有覆盖缺口" }
+          loop_control:
+            round: 2
+            prev_digest: { count: 0, max_severity: "advisory" }
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance: { reviewer_mode: "fresh-subagent", fallback: "none", runtime: "claude-code" }
+        - unit_id: "adr:sdlc/deliveries/D-005-feat-answer-explanation/decisions.md#ADR-03"
+          subject_fingerprint: "sha256:3af8a1b7b22b"
+          state: "satisfied"
+          source_ref: { path: "sdlc/deliveries/D-005-feat-answer-explanation/decisions.md", selector: "ADR-03" }
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md", selector: "features_affected" }
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/scope.md", selector: "" }
+          trigger_trace:
+            signals: [1, 3]
+            decision: "evaluate"
+            signal_trace:
+              - { signal: 1, hit: true, reason: "估算宽度选字号写完即触发" }
+              - { signal: 2, hit: false, reason: "没有遗留的跨文件冲突" }
+              - { signal: 3, hit: true, reason: "正文或依据在审查后改过，已重审" }
+              - { signal: 4, hit: false, reason: "结论可逐条核对" }
+              - { signal: 5, hit: false, reason: "估算宽度选字号没有反复出现同类问题" }
+              - { signal: 6, hit: false, reason: "估算宽度选字号没有覆盖缺口" }
+          loop_control:
+            round: 3
+            prev_digest: { count: 0, max_severity: "advisory" }
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance: { reviewer_mode: "fresh-subagent", fallback: "none", runtime: "claude-code" }
+        - unit_id: "adr:sdlc/deliveries/D-005-feat-answer-explanation/decisions.md#ADR-04"
+          subject_fingerprint: "sha256:4d0191ac07b1"
+          state: "satisfied"
+          source_ref: { path: "sdlc/deliveries/D-005-feat-answer-explanation/decisions.md", selector: "ADR-04" }
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md", selector: "features_affected" }
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/scope.md", selector: "" }
+          trigger_trace:
+            signals: [1, 3]
+            decision: "evaluate"
+            signal_trace:
+              - { signal: 1, hit: true, reason: "分数单独做公式写完即触发" }
+              - { signal: 2, hit: false, reason: "没有遗留的跨文件冲突" }
+              - { signal: 3, hit: true, reason: "正文或依据在审查后改过，已重审" }
+              - { signal: 4, hit: false, reason: "结论可逐条核对" }
+              - { signal: 5, hit: false, reason: "分数单独做公式没有反复出现同类问题" }
+              - { signal: 6, hit: false, reason: "分数单独做公式没有覆盖缺口" }
+          loop_control:
+            round: 4
+            prev_digest: { count: 1, max_severity: "advisory" }
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance: { reviewer_mode: "fresh-subagent", fallback: "none", runtime: "claude-code" }
+        - unit_id: "task:sdlc/deliveries/D-005-feat-answer-explanation/tasks.md#capture-baseline"
+          subject_fingerprint: "sha256:a6957f67b4cb"
+          state: "satisfied"
+          source_ref: { path: "sdlc/deliveries/D-005-feat-answer-explanation/tasks.md", selector: "capture-baseline" }
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md", selector: "features_affected" }
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/scope.md", selector: "" }
+            - { path: "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin", selector: "SC-33" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin", selector: "SC-87" }
+          trigger_trace:
+            signals: [1]
+            decision: "evaluate"
+            signal_trace:
+              - { signal: 1, hit: true, reason: "保存对照写完即触发" }
+              - { signal: 2, hit: false, reason: "没有遗留的跨文件冲突" }
+              - { signal: 3, hit: false, reason: "所依据的内容没有影响它的改动" }
+              - { signal: 4, hit: false, reason: "结论可逐条核对" }
+              - { signal: 5, hit: false, reason: "保存对照没有反复出现同类问题" }
+              - { signal: 6, hit: false, reason: "保存对照没有覆盖缺口" }
+          loop_control:
+            round: 2
+            prev_digest: { count: 0, max_severity: "advisory" }
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance: { reviewer_mode: "fresh-subagent", fallback: "none", runtime: "claude-code" }
+        - unit_id: "task:sdlc/deliveries/D-005-feat-answer-explanation/tasks.md#simplify-answers"
+          subject_fingerprint: "sha256:ee82feeb1629"
+          state: "satisfied"
+          source_ref: { path: "sdlc/deliveries/D-005-feat-answer-explanation/tasks.md", selector: "simplify-answers" }
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md", selector: "features_affected" }
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/scope.md", selector: "" }
+            - { path: "sdlc/specs/features/question-generation/algorithms.md", selector: "alg-003-答案化到最简" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin", selector: "SC-81" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin", selector: "SC-82" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin", selector: "SC-83" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin", selector: "SC-84" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin", selector: "SC-85" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin", selector: "SC-86" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin", selector: "SC-87" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin", selector: "SC-88" }
+          trigger_trace:
+            signals: [1]
+            decision: "evaluate"
+            signal_trace:
+              - { signal: 1, hit: true, reason: "答案最简写完即触发" }
+              - { signal: 2, hit: false, reason: "没有遗留的跨文件冲突" }
+              - { signal: 3, hit: false, reason: "所依据的内容没有影响它的改动" }
+              - { signal: 4, hit: false, reason: "结论可逐条核对" }
+              - { signal: 5, hit: false, reason: "答案最简没有反复出现同类问题" }
+              - { signal: 6, hit: false, reason: "答案最简没有覆盖缺口" }
+          loop_control:
+            round: 2
+            prev_digest: { count: 0, max_severity: "advisory" }
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance: { reviewer_mode: "fresh-subagent", fallback: "none", runtime: "claude-code" }
+        - unit_id: "task:sdlc/deliveries/D-005-feat-answer-explanation/tasks.md#add-explanation-model"
+          subject_fingerprint: "sha256:78c436d94fd4"
+          state: "satisfied"
+          source_ref: { path: "sdlc/deliveries/D-005-feat-answer-explanation/tasks.md", selector: "add-explanation-model" }
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md", selector: "features_affected" }
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/scope.md", selector: "" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin", selector: "SC-66" }
+            - { path: "sdlc/specs/features/question-generation/contracts.md", selector: "详解" }
+          trigger_trace:
+            signals: [1]
+            decision: "evaluate"
+            signal_trace:
+              - { signal: 1, hit: true, reason: "详解数据写完即触发" }
+              - { signal: 2, hit: false, reason: "没有遗留的跨文件冲突" }
+              - { signal: 3, hit: false, reason: "所依据的内容没有影响它的改动" }
+              - { signal: 4, hit: false, reason: "结论可逐条核对" }
+              - { signal: 5, hit: false, reason: "详解数据没有反复出现同类问题" }
+              - { signal: 6, hit: false, reason: "详解数据没有覆盖缺口" }
+          loop_control:
+            round: 2
+            prev_digest: { count: 0, max_severity: "advisory" }
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance: { reviewer_mode: "fresh-subagent", fallback: "none", runtime: "claude-code" }
+        - unit_id: "task:sdlc/deliveries/D-005-feat-answer-explanation/tasks.md#explain-grade5-6"
+          subject_fingerprint: "sha256:4fb56877ae4b"
+          state: "satisfied"
+          source_ref: { path: "sdlc/deliveries/D-005-feat-answer-explanation/tasks.md", selector: "explain-grade5-6" }
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md", selector: "features_affected" }
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/scope.md", selector: "" }
+            - { path: "sdlc/specs/features/question-generation/algorithms.md", selector: "alg-004-五到九年级题目的详解" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin", selector: "SC-65" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin", selector: "SC-66" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin", selector: "SC-67" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin", selector: "SC-68" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin", selector: "SC-69" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin", selector: "SC-70" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-71" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-72" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-73" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-74" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-75" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-76" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-77" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-78" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-79" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-80" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin", selector: "SC-87" }
+          trigger_trace:
+            signals: [1, 3]
+            decision: "evaluate"
+            signal_trace:
+              - { signal: 1, hit: true, reason: "五六年级详解写完即触发" }
+              - { signal: 2, hit: false, reason: "没有遗留的跨文件冲突" }
+              - { signal: 3, hit: true, reason: "正文或依据在审查后改过，已重审" }
+              - { signal: 4, hit: false, reason: "结论可逐条核对" }
+              - { signal: 5, hit: false, reason: "五六年级详解没有反复出现同类问题" }
+              - { signal: 6, hit: false, reason: "五六年级详解没有覆盖缺口" }
+          loop_control:
+            round: 3
+            prev_digest: { count: 1, max_severity: "advisory" }
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance: { reviewer_mode: "fresh-subagent", fallback: "none", runtime: "claude-code" }
+        - unit_id: "task:sdlc/deliveries/D-005-feat-answer-explanation/tasks.md#explain-grade7"
+          subject_fingerprint: "sha256:61a5dedaf2a2"
+          state: "satisfied"
+          source_ref: { path: "sdlc/deliveries/D-005-feat-answer-explanation/tasks.md", selector: "explain-grade7" }
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md", selector: "features_affected" }
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/scope.md", selector: "" }
+            - { path: "sdlc/specs/features/question-generation/algorithms.md", selector: "alg-004-五到九年级题目的详解" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin", selector: "SC-65" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin", selector: "SC-66" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin", selector: "SC-67" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin", selector: "SC-68" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin", selector: "SC-69" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin", selector: "SC-70" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-71" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-72" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-73" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-74" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-75" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-76" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-77" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-78" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-79" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-80" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin", selector: "SC-87" }
+          trigger_trace:
+            signals: [1]
+            decision: "evaluate"
+            signal_trace:
+              - { signal: 1, hit: true, reason: "七年级详解写完即触发" }
+              - { signal: 2, hit: false, reason: "没有遗留的跨文件冲突" }
+              - { signal: 3, hit: false, reason: "所依据的内容没有影响它的改动" }
+              - { signal: 4, hit: false, reason: "结论可逐条核对" }
+              - { signal: 5, hit: false, reason: "七年级详解没有反复出现同类问题" }
+              - { signal: 6, hit: false, reason: "七年级详解没有覆盖缺口" }
+          loop_control:
+            round: 2
+            prev_digest: { count: 0, max_severity: "advisory" }
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance: { reviewer_mode: "fresh-subagent", fallback: "none", runtime: "claude-code" }
+        - unit_id: "task:sdlc/deliveries/D-005-feat-answer-explanation/tasks.md#explain-grade8"
+          subject_fingerprint: "sha256:84d8c824c233"
+          state: "satisfied"
+          source_ref: { path: "sdlc/deliveries/D-005-feat-answer-explanation/tasks.md", selector: "explain-grade8" }
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md", selector: "features_affected" }
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/scope.md", selector: "" }
+            - { path: "sdlc/specs/features/question-generation/algorithms.md", selector: "alg-004-五到九年级题目的详解" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin", selector: "SC-65" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin", selector: "SC-66" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin", selector: "SC-67" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin", selector: "SC-68" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin", selector: "SC-69" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin", selector: "SC-70" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-71" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-72" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-73" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-74" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-75" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-76" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-77" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-78" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-79" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-80" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin", selector: "SC-87" }
+          trigger_trace:
+            signals: [1, 3]
+            decision: "evaluate"
+            signal_trace:
+              - { signal: 1, hit: true, reason: "八年级详解写完即触发" }
+              - { signal: 2, hit: false, reason: "没有遗留的跨文件冲突" }
+              - { signal: 3, hit: true, reason: "正文或依据在审查后改过，已重审" }
+              - { signal: 4, hit: false, reason: "结论可逐条核对" }
+              - { signal: 5, hit: false, reason: "八年级详解没有反复出现同类问题" }
+              - { signal: 6, hit: false, reason: "八年级详解没有覆盖缺口" }
+          loop_control:
+            round: 3
+            prev_digest: { count: 1, max_severity: "advisory" }
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance: { reviewer_mode: "fresh-subagent", fallback: "none", runtime: "claude-code" }
+        - unit_id: "task:sdlc/deliveries/D-005-feat-answer-explanation/tasks.md#explain-grade9"
+          subject_fingerprint: "sha256:c4e4545d031c"
+          state: "satisfied"
+          source_ref: { path: "sdlc/deliveries/D-005-feat-answer-explanation/tasks.md", selector: "explain-grade9" }
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md", selector: "features_affected" }
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/scope.md", selector: "" }
+            - { path: "sdlc/specs/features/question-generation/algorithms.md", selector: "alg-004-五到九年级题目的详解" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin", selector: "SC-65" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin", selector: "SC-66" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin", selector: "SC-67" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin", selector: "SC-68" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin", selector: "SC-69" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin", selector: "SC-70" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-71" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-72" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-73" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-74" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-75" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-76" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-77" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-78" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-79" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin", selector: "SC-80" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin", selector: "SC-87" }
+          trigger_trace:
+            signals: [1, 3]
+            decision: "evaluate"
+            signal_trace:
+              - { signal: 1, hit: true, reason: "九年级详解写完即触发" }
+              - { signal: 2, hit: false, reason: "没有遗留的跨文件冲突" }
+              - { signal: 3, hit: true, reason: "正文或依据在审查后改过，已重审" }
+              - { signal: 4, hit: false, reason: "结论可逐条核对" }
+              - { signal: 5, hit: false, reason: "九年级详解没有反复出现同类问题" }
+              - { signal: 6, hit: false, reason: "九年级详解没有覆盖缺口" }
+          loop_control:
+            round: 3
+            prev_digest: { count: 1, max_severity: "advisory" }
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance: { reviewer_mode: "fresh-subagent", fallback: "none", runtime: "claude-code" }
+        - unit_id: "task:sdlc/deliveries/D-005-feat-answer-explanation/tasks.md#verify-same-questions"
+          subject_fingerprint: "sha256:74a24365c11d"
+          state: "satisfied"
+          source_ref: { path: "sdlc/deliveries/D-005-feat-answer-explanation/tasks.md", selector: "verify-same-questions" }
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md", selector: "features_affected" }
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/scope.md", selector: "" }
+            - { path: "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin", selector: "SC-87" }
+          trigger_trace:
+            signals: [1, 3]
+            decision: "evaluate"
+            signal_trace:
+              - { signal: 1, hit: true, reason: "核对题没变写完即触发" }
+              - { signal: 2, hit: false, reason: "没有遗留的跨文件冲突" }
+              - { signal: 3, hit: true, reason: "正文或依据在审查后改过，已重审" }
+              - { signal: 4, hit: false, reason: "结论可逐条核对" }
+              - { signal: 5, hit: false, reason: "核对题没变没有反复出现同类问题" }
+              - { signal: 6, hit: false, reason: "核对题没变没有覆盖缺口" }
+          loop_control:
+            round: 3
+            prev_digest: { count: 0, max_severity: "advisory" }
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance: { reviewer_mode: "fresh-subagent", fallback: "none", runtime: "claude-code" }
+        - unit_id: "task:sdlc/deliveries/D-005-feat-answer-explanation/tasks.md#number-paper-tables"
+          subject_fingerprint: "sha256:70f06318686f"
+          state: "satisfied"
+          source_ref: { path: "sdlc/deliveries/D-005-feat-answer-explanation/tasks.md", selector: "number-paper-tables" }
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md", selector: "features_affected" }
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/scope.md", selector: "" }
+            - { path: "sdlc/specs/features/paper-export/algorithms.md", selector: "alg-003-带题号表格的字号判断和单元格写法" }
+            - { path: "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin", selector: "SC-30" }
+            - { path: "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin", selector: "SC-33" }
+            - { path: "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin", selector: "SC-35" }
+            - { path: "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin", selector: "SC-36" }
+          trigger_trace:
+            signals: [1, 3]
+            decision: "evaluate"
+            signal_trace:
+              - { signal: 1, hit: true, reason: "带题号表格写完即触发" }
+              - { signal: 2, hit: false, reason: "没有遗留的跨文件冲突" }
+              - { signal: 3, hit: true, reason: "正文或依据在审查后改过，已重审" }
+              - { signal: 4, hit: false, reason: "结论可逐条核对" }
+              - { signal: 5, hit: false, reason: "带题号表格没有反复出现同类问题" }
+              - { signal: 6, hit: false, reason: "带题号表格没有覆盖缺口" }
+          loop_control:
+            round: 3
+            prev_digest: { count: 0, max_severity: "advisory" }
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance: { reviewer_mode: "fresh-subagent", fallback: "none", runtime: "claude-code" }
+        - unit_id: "task:sdlc/deliveries/D-005-feat-answer-explanation/tasks.md#write-explanation-section"
+          subject_fingerprint: "sha256:03a2bebadb1a"
+          state: "satisfied"
+          source_ref: { path: "sdlc/deliveries/D-005-feat-answer-explanation/tasks.md", selector: "write-explanation-section" }
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md", selector: "features_affected" }
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/scope.md", selector: "" }
+            - { path: "sdlc/specs/features/paper-export/algorithms.md", selector: "alg-004-详解段" }
+            - { path: "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin", selector: "SC-29" }
+            - { path: "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin", selector: "SC-30" }
+            - { path: "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin", selector: "SC-31" }
+            - { path: "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin", selector: "SC-32" }
+            - { path: "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin", selector: "SC-34" }
+            - { path: "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin", selector: "SC-37" }
+          trigger_trace:
+            signals: [1, 3]
+            decision: "evaluate"
+            signal_trace:
+              - { signal: 1, hit: true, reason: "详解段写完即触发" }
+              - { signal: 2, hit: false, reason: "没有遗留的跨文件冲突" }
+              - { signal: 3, hit: true, reason: "正文或依据在审查后改过，已重审" }
+              - { signal: 4, hit: false, reason: "结论可逐条核对" }
+              - { signal: 5, hit: false, reason: "详解段没有反复出现同类问题" }
+              - { signal: 6, hit: false, reason: "详解段没有覆盖缺口" }
+          loop_control:
+            round: 3
+            prev_digest: { count: 0, max_severity: "advisory" }
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance: { reviewer_mode: "fresh-subagent", fallback: "none", runtime: "claude-code" }
+        - unit_id: "task:sdlc/deliveries/D-005-feat-answer-explanation/tasks.md#export-with-explanation"
+          subject_fingerprint: "sha256:071565626a0e"
+          state: "satisfied"
+          source_ref: { path: "sdlc/deliveries/D-005-feat-answer-explanation/tasks.md", selector: "export-with-explanation" }
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md", selector: "features_affected" }
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/scope.md", selector: "" }
+            - { path: "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin", selector: "SC-29" }
+            - { path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin", selector: "SC-23" }
+            - { path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin", selector: "SC-24" }
+            - { path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin", selector: "SC-25" }
+            - { path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin", selector: "SC-26" }
+            - { path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin", selector: "SC-27" }
+            - { path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin", selector: "SC-28" }
+            - { path: "sdlc/specs/features/paper-export/contracts.md", selector: "题号与详解段" }
+          trigger_trace:
+            signals: [1]
+            decision: "evaluate"
+            signal_trace:
+              - { signal: 1, hit: true, reason: "带详解导出写完即触发" }
+              - { signal: 2, hit: false, reason: "没有遗留的跨文件冲突" }
+              - { signal: 3, hit: false, reason: "所依据的内容没有影响它的改动" }
+              - { signal: 4, hit: false, reason: "结论可逐条核对" }
+              - { signal: 5, hit: false, reason: "带详解导出没有反复出现同类问题" }
+              - { signal: 6, hit: false, reason: "带详解导出没有覆盖缺口" }
+          loop_control:
+            round: 2
+            prev_digest: { count: 1, max_severity: "advisory" }
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance: { reviewer_mode: "fresh-subagent", fallback: "none", runtime: "claude-code" }
+        - unit_id: "task:sdlc/deliveries/D-005-feat-answer-explanation/tasks.md#export-max-size"
+          subject_fingerprint: "sha256:eb0a851ab1d9"
+          state: "satisfied"
+          source_ref: { path: "sdlc/deliveries/D-005-feat-answer-explanation/tasks.md", selector: "export-max-size" }
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md", selector: "features_affected" }
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/scope.md", selector: "" }
+            - { path: "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin", selector: "SC-34" }
+            - { path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin", selector: "SC-23" }
+            - { path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin", selector: "SC-24" }
+            - { path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin", selector: "SC-25" }
+            - { path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin", selector: "SC-26" }
+            - { path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin", selector: "SC-27" }
+            - { path: "sdlc/specs/features/paper-export/behaviors/answer-export.gherkin", selector: "SC-28" }
+            - { path: "sdlc/specs/features/paper-export/contracts.md", selector: "题号与详解段" }
+          trigger_trace:
+            signals: [1, 3]
+            decision: "evaluate"
+            signal_trace:
+              - { signal: 1, hit: true, reason: "最大题量写完即触发" }
+              - { signal: 2, hit: false, reason: "没有遗留的跨文件冲突" }
+              - { signal: 3, hit: true, reason: "正文或依据在审查后改过，已重审" }
+              - { signal: 4, hit: false, reason: "结论可逐条核对" }
+              - { signal: 5, hit: false, reason: "最大题量没有反复出现同类问题" }
+              - { signal: 6, hit: false, reason: "最大题量没有覆盖缺口" }
+          loop_control:
+            round: 5
+            prev_digest: { count: 1, max_severity: "advisory" }
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance: { reviewer_mode: "fresh-subagent", fallback: "none", runtime: "claude-code" }
+        - unit_id: "task:sdlc/deliveries/D-005-feat-answer-explanation/tasks.md#add-explanation-checkbox"
+          subject_fingerprint: "sha256:9daac7de04e3"
+          state: "satisfied"
+          source_ref: { path: "sdlc/deliveries/D-005-feat-answer-explanation/tasks.md", selector: "add-explanation-checkbox" }
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md", selector: "features_affected" }
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/scope.md", selector: "" }
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/ui/pc-count-input.proposal.html", selector: "" }
+            - { path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin", selector: "SC-58" }
+            - { path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin", selector: "SC-59" }
+            - { path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin", selector: "SC-60" }
+            - { path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin", selector: "SC-61" }
+            - { path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin", selector: "SC-62" }
+            - { path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin", selector: "SC-63" }
+            - { path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin", selector: "SC-64" }
+            - { path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin", selector: "SC-65" }
+            - { path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin", selector: "SC-66" }
+            - { path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin", selector: "SC-51" }
+            - { path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin", selector: "SC-53" }
+            - { path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin", selector: "SC-54" }
+            - { path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin", selector: "SC-55" }
+            - { path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin", selector: "SC-56" }
+            - { path: "sdlc/specs/features/desktop-ui/ui/views/pc-count-input.md", selector: "" }
+          trigger_trace:
+            signals: [1]
+            decision: "evaluate"
+            signal_trace:
+              - { signal: 1, hit: true, reason: "详解勾选写完即触发" }
+              - { signal: 2, hit: false, reason: "没有遗留的跨文件冲突" }
+              - { signal: 3, hit: false, reason: "所依据的内容没有影响它的改动" }
+              - { signal: 4, hit: false, reason: "结论可逐条核对" }
+              - { signal: 5, hit: false, reason: "详解勾选没有反复出现同类问题" }
+              - { signal: 6, hit: false, reason: "详解勾选没有覆盖缺口" }
+          loop_control:
+            round: 2
+            prev_digest: { count: 0, max_severity: "advisory" }
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance: { reviewer_mode: "fresh-subagent", fallback: "none", runtime: "claude-code" }
+        - unit_id: "task:sdlc/deliveries/D-005-feat-answer-explanation/tasks.md#verify-preview"
+          subject_fingerprint: "sha256:3589efb786a3"
+          state: "satisfied"
+          source_ref: { path: "sdlc/deliveries/D-005-feat-answer-explanation/tasks.md", selector: "verify-preview" }
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md", selector: "features_affected" }
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/scope.md", selector: "" }
+            - { path: "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin", selector: "SC-67" }
+            - { path: "sdlc/specs/features/desktop-ui/behaviors/grade-mixed-mode.gherkin", selector: "SC-57" }
+            - { path: "sdlc/specs/features/desktop-ui/ui/views/pc-preview-dialog.md", selector: "" }
+          trigger_trace:
+            signals: [1]
+            decision: "evaluate"
+            signal_trace:
+              - { signal: 1, hit: true, reason: "预览写完即触发" }
+              - { signal: 2, hit: false, reason: "没有遗留的跨文件冲突" }
+              - { signal: 3, hit: false, reason: "所依据的内容没有影响它的改动" }
+              - { signal: 4, hit: false, reason: "结论可逐条核对" }
+              - { signal: 5, hit: false, reason: "预览没有反复出现同类问题" }
+              - { signal: 6, hit: false, reason: "预览没有覆盖缺口" }
+          loop_control:
+            round: 2
+            prev_digest: { count: 0, max_severity: "advisory" }
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance: { reviewer_mode: "fresh-subagent", fallback: "none", runtime: "claude-code" }
+      node_closure:
+        state: "satisfied"
+        round: 1
+        subject_fingerprint: "sha256:5d9edef968f8"
+        evidence:
+          mechanical: "design-checks 18 个单元全过（其中写详解段因检查期间登记产物被打断，单独补查通过），任务先后关系没有循环和断裂；信源机械校验 13/13 命中，26 条依据抽查全部一致"
+          semantic: "18 个单元都由独立审查者看过，无 blocking/material；技术决策第 4 条和最大题量任务在最后一次改文字后又按最终版复核通过。保留 5 条建议级：3 条是详解写法可以更细，1 条是样张日期写法，1 条是勾选框任务没提测量脚本，都写在审核页。复核后只按审查意见改准了样张记录里的一句话（6 处折行只列出 4 条样例），18 个单元的内容都没变"
+          behavioral: "presence-only"
+        evaluation_provenance:
+          reviewer_mode: "fresh-subagent"
+          fallback: "none"
+          runtime: "claude-code"
   pending:
     -
       id: "p-83257878ac0d88a5e741"
@@ -660,7 +1258,32 @@ quality_checkpoint:
       pointer: "sdlc/backlog/feat-answer-explanation/stories.md"
       action: "revise"
       blocking: false
-      settlements: {}
+      settlements:
+        g3:
+          outcome: "done"
+          evidence: "用户 2026-12-29 选定最小字号 9 磅，放得下就不缩小。按这个规则做的 6 份样张在 WPS 里都是 1 页、没有折行，只有顶点坐标题的答案缩到 9 磅；规则已写入导出算法和 ADR-03，最终文件由 export-max-size 任务再查。"
+          basis:
+            version: 1
+            assessed_commit: "0636bf284a027fde364edfc49d2596d6d29b8e91"
+            definition_fingerprint: "sha256:e061a04424accb639f6cd61975b2ac9a2505610404f7e713ddb85bf55b8a5e3b"
+            subjects:
+              -
+                ref:
+                  path: "sdlc/backlog/feat-answer-explanation/stories.md"
+                  selector: ""
+                operation: "unchanged"
+                fingerprint: "sha256:be3ba04e8ab5"
+            evidence_refs:
+              -
+                ref:
+                  path: "sdlc/deliveries/D-005-feat-answer-explanation/attachments/wps-sample-results.md"
+                  selector: ""
+                sha256: "b65a944daa7a36e7cdf27ba17c245e42e6aa9f05407464fb428c686169cd71ec"
+              -
+                ref:
+                  path: "sdlc/deliveries/D-005-feat-answer-explanation/decisions.md"
+                  selector: "ADR-03"
+                sha256: "39fb235cd693145638caf810b9ce2f58e4797fc1edfc1129a3730d9f684cee8e"
       origin:
         index_path: "sdlc/backlog/feat-answer-explanation/_index.md"
         approved_commit: "923406e8d089aa610f4f5e754f0b933444d867f0"
@@ -695,17 +1318,23 @@ quality_checkpoint:
 <!-- change-ledger:begin -->
 ## 本交付变更清单
 
-> `fe99a49...98f91e7` @ 2026-12-29 · 机械派生，手工编辑会被覆盖
+> `fe99a49...0636bf2` @ 2026-12-30 · 机械派生，手工编辑会被覆盖
 
 **specs 变更**：
 
 | 变更 | 文件 |
 |------|------|
+| 修改 | [system.md](../../specs/architecture/system.md) <!-- sdlc/specs/architecture/system.md --> |
 | 修改 | [_index.md](../../specs/features/desktop-ui/_index.md) <!-- sdlc/specs/features/desktop-ui/_index.md --> |
 | 修改 | [_index.md](../../specs/features/desktop-ui/behaviors/_index.md) <!-- sdlc/specs/features/desktop-ui/behaviors/_index.md --> |
 | 新增 | [choose-answer-explanation.gherkin](../../specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin) <!-- sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin --> |
 | 修改 | [contracts.md](../../specs/features/desktop-ui/contracts.md) <!-- sdlc/specs/features/desktop-ui/contracts.md --> |
 | 修改 | [desktop-paper-flow.md](../../specs/features/desktop-ui/storylines/desktop-paper-flow.md) <!-- sdlc/specs/features/desktop-ui/storylines/desktop-paper-flow.md --> |
+| 新增 | [desktop-paper-flow.md](../../specs/features/desktop-ui/storylines/test/desktop-paper-flow.md) <!-- sdlc/specs/features/desktop-ui/storylines/test/desktop-paper-flow.md --> |
+| 新增 | [manual-cases.md](../../specs/features/desktop-ui/test/choose-answer-explanation/manual-cases.md) <!-- sdlc/specs/features/desktop-ui/test/choose-answer-explanation/manual-cases.md --> |
+| 新增 | [review-report.md](../../specs/features/desktop-ui/test/choose-answer-explanation/review-report.md) <!-- sdlc/specs/features/desktop-ui/test/choose-answer-explanation/review-report.md --> |
+| 新增 | [test-cases.md](../../specs/features/desktop-ui/test/choose-answer-explanation/test-cases.md) <!-- sdlc/specs/features/desktop-ui/test/choose-answer-explanation/test-cases.md --> |
+| 新增 | [test-points.md](../../specs/features/desktop-ui/test/choose-answer-explanation/test-points.md) <!-- sdlc/specs/features/desktop-ui/test/choose-answer-explanation/test-points.md --> |
 | 修改 | [scene-registry.md](../../specs/features/desktop-ui/ui/scene-registry.md) <!-- sdlc/specs/features/desktop-ui/ui/scene-registry.md --> |
 | 修改 | [_index.md](../../specs/features/desktop-ui/ui/views/_index.md) <!-- sdlc/specs/features/desktop-ui/ui/views/_index.md --> |
 | 修改 | [pc-count-input.md](../../specs/features/desktop-ui/ui/views/pc-count-input.md) <!-- sdlc/specs/features/desktop-ui/ui/views/pc-count-input.md --> |
@@ -717,6 +1346,17 @@ quality_checkpoint:
 | 新增 | [answer-explanation-export.gherkin](../../specs/features/paper-export/behaviors/answer-explanation-export.gherkin) <!-- sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin --> |
 | 修改 | [docx-math-rendering.gherkin](../../specs/features/paper-export/behaviors/docx-math-rendering.gherkin) <!-- sdlc/specs/features/paper-export/behaviors/docx-math-rendering.gherkin --> |
 | 修改 | [contracts.md](../../specs/features/paper-export/contracts.md) <!-- sdlc/specs/features/paper-export/contracts.md --> |
+| 新增 | [api-test-procedure.md](../../specs/features/paper-export/test/answer-explanation-export/api-test-procedure.md) <!-- sdlc/specs/features/paper-export/test/answer-explanation-export/api-test-procedure.md --> |
+| 新增 | [manual-cases.md](../../specs/features/paper-export/test/answer-explanation-export/manual-cases.md) <!-- sdlc/specs/features/paper-export/test/answer-explanation-export/manual-cases.md --> |
+| 新增 | [review-report.md](../../specs/features/paper-export/test/answer-explanation-export/review-report.md) <!-- sdlc/specs/features/paper-export/test/answer-explanation-export/review-report.md --> |
+| 新增 | [test-cases.md](../../specs/features/paper-export/test/answer-explanation-export/test-cases.md) <!-- sdlc/specs/features/paper-export/test/answer-explanation-export/test-cases.md --> |
+| 新增 | [test-points.md](../../specs/features/paper-export/test/answer-explanation-export/test-points.md) <!-- sdlc/specs/features/paper-export/test/answer-explanation-export/test-points.md --> |
+| 新增 | [ui-test-procedure.md](../../specs/features/paper-export/test/answer-explanation-export/ui-test-procedure.md) <!-- sdlc/specs/features/paper-export/test/answer-explanation-export/ui-test-procedure.md --> |
+| 新增 | [api-test-procedure.md](../../specs/features/paper-export/test/docx-math-rendering/api-test-procedure.md) <!-- sdlc/specs/features/paper-export/test/docx-math-rendering/api-test-procedure.md --> |
+| 新增 | [manual-cases.md](../../specs/features/paper-export/test/docx-math-rendering/manual-cases.md) <!-- sdlc/specs/features/paper-export/test/docx-math-rendering/manual-cases.md --> |
+| 新增 | [review-report.md](../../specs/features/paper-export/test/docx-math-rendering/review-report.md) <!-- sdlc/specs/features/paper-export/test/docx-math-rendering/review-report.md --> |
+| 新增 | [test-cases.md](../../specs/features/paper-export/test/docx-math-rendering/test-cases.md) <!-- sdlc/specs/features/paper-export/test/docx-math-rendering/test-cases.md --> |
+| 新增 | [test-points.md](../../specs/features/paper-export/test/docx-math-rendering/test-points.md) <!-- sdlc/specs/features/paper-export/test/docx-math-rendering/test-points.md --> |
 | 修改 | [_index.md](../../specs/features/question-generation/_index.md) <!-- sdlc/specs/features/question-generation/_index.md --> |
 | 修改 | [algorithms.md](../../specs/features/question-generation/algorithms.md) <!-- sdlc/specs/features/question-generation/algorithms.md --> |
 | 修改 | [_index.md](../../specs/features/question-generation/behaviors/_index.md) <!-- sdlc/specs/features/question-generation/behaviors/_index.md --> |
@@ -724,6 +1364,21 @@ quality_checkpoint:
 | 新增 | [explain-answers-grade7-9.gherkin](../../specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin) <!-- sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin --> |
 | 新增 | [simplest-form-answers.gherkin](../../specs/features/question-generation/behaviors/simplest-form-answers.gherkin) <!-- sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin --> |
 | 修改 | [contracts.md](../../specs/features/question-generation/contracts.md) <!-- sdlc/specs/features/question-generation/contracts.md --> |
+| 新增 | [api-test-procedure.md](../../specs/features/question-generation/test/explain-answers-grade5-6/api-test-procedure.md) <!-- sdlc/specs/features/question-generation/test/explain-answers-grade5-6/api-test-procedure.md --> |
+| 新增 | [manual-cases.md](../../specs/features/question-generation/test/explain-answers-grade5-6/manual-cases.md) <!-- sdlc/specs/features/question-generation/test/explain-answers-grade5-6/manual-cases.md --> |
+| 新增 | [review-report.md](../../specs/features/question-generation/test/explain-answers-grade5-6/review-report.md) <!-- sdlc/specs/features/question-generation/test/explain-answers-grade5-6/review-report.md --> |
+| 新增 | [test-cases.md](../../specs/features/question-generation/test/explain-answers-grade5-6/test-cases.md) <!-- sdlc/specs/features/question-generation/test/explain-answers-grade5-6/test-cases.md --> |
+| 新增 | [test-points.md](../../specs/features/question-generation/test/explain-answers-grade5-6/test-points.md) <!-- sdlc/specs/features/question-generation/test/explain-answers-grade5-6/test-points.md --> |
+| 新增 | [api-test-procedure.md](../../specs/features/question-generation/test/explain-answers-grade7-9/api-test-procedure.md) <!-- sdlc/specs/features/question-generation/test/explain-answers-grade7-9/api-test-procedure.md --> |
+| 新增 | [manual-cases.md](../../specs/features/question-generation/test/explain-answers-grade7-9/manual-cases.md) <!-- sdlc/specs/features/question-generation/test/explain-answers-grade7-9/manual-cases.md --> |
+| 新增 | [review-report.md](../../specs/features/question-generation/test/explain-answers-grade7-9/review-report.md) <!-- sdlc/specs/features/question-generation/test/explain-answers-grade7-9/review-report.md --> |
+| 新增 | [test-cases.md](../../specs/features/question-generation/test/explain-answers-grade7-9/test-cases.md) <!-- sdlc/specs/features/question-generation/test/explain-answers-grade7-9/test-cases.md --> |
+| 新增 | [test-points.md](../../specs/features/question-generation/test/explain-answers-grade7-9/test-points.md) <!-- sdlc/specs/features/question-generation/test/explain-answers-grade7-9/test-points.md --> |
+| 新增 | [api-test-procedure.md](../../specs/features/question-generation/test/simplest-form-answers/api-test-procedure.md) <!-- sdlc/specs/features/question-generation/test/simplest-form-answers/api-test-procedure.md --> |
+| 新增 | [manual-cases.md](../../specs/features/question-generation/test/simplest-form-answers/manual-cases.md) <!-- sdlc/specs/features/question-generation/test/simplest-form-answers/manual-cases.md --> |
+| 新增 | [review-report.md](../../specs/features/question-generation/test/simplest-form-answers/review-report.md) <!-- sdlc/specs/features/question-generation/test/simplest-form-answers/review-report.md --> |
+| 新增 | [test-cases.md](../../specs/features/question-generation/test/simplest-form-answers/test-cases.md) <!-- sdlc/specs/features/question-generation/test/simplest-form-answers/test-cases.md --> |
+| 新增 | [test-points.md](../../specs/features/question-generation/test/simplest-form-answers/test-points.md) <!-- sdlc/specs/features/question-generation/test/simplest-form-answers/test-points.md --> |
 | 修改 | [paper-generation-flow.md](../../specs/storylines/paper-generation-flow.md) <!-- sdlc/specs/storylines/paper-generation-flow.md --> |
 | 修改 | [paper-generation-flow.md](../../specs/storylines/test/paper-generation-flow.md) <!-- sdlc/specs/storylines/test/paper-generation-flow.md --> |
 
@@ -731,19 +1386,26 @@ quality_checkpoint:
 
 | 变更 | 文件 |
 |------|------|
+| 新增 | [wps-sample-results.md](attachments/wps-sample-results.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/wps-sample-results.md --> |
 | 新增 | [branch-base.json](branch-base.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/branch-base.json --> |
 | 新增 | [coverage.md](coverage.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/coverage.md --> |
 | 新增 | [data-testid-audit.md](data-testid-audit.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/data-testid-audit.md --> |
-| 新增 | [design-digest.md](design-digest.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/design-digest.md --> |
+| 新增 | [decisions.md](decisions.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/decisions.md --> |
+| 新增 | [design-digest.md](design-digest.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/design-digest.md --> |
+| 新增 | [flow-diagrams.md](flow-diagrams.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/flow-diagrams.md --> |
 | 新增 | [gate-events.md](gate-events.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate-events.md --> |
-| 新增 | [gate-review-g2.html](gate/gate-review-g2.html)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g2.html --> |
+| 新增 | [gate-review-g2.html](gate/gate-review-g2.html) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g2.html --> |
 | 新增 | [gate-review-g2.md](gate/gate-review-g2.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g2.md --> |
-| 新增 | [index.html](gate/index.html)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/index.html --> |
+| 新增 | [gate-review-g3.md](gate/gate-review-g3.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g3.md --> |
+| 新增 | [index.html](gate/index.html) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/index.html --> |
 | 新增 | [questions-g2.json](gate/questions-g2.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/questions-g2.json --> |
+| 新增 | [questions-g3.json](gate/questions-g3.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/questions-g3.json --> |
 | 新增 | [D-005-feat-answer-explanation-g2-r2.json](gate/receipts/D-005-feat-answer-explanation-g2-r2.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/receipts/D-005-feat-answer-explanation-g2-r2.json --> |
+| 新增 | [D-005-feat-answer-explanation-g2-r4.json](gate/receipts/D-005-feat-answer-explanation-g2-r4.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/receipts/D-005-feat-answer-explanation-g2-r4.json --> |
 | 新增 | [ops-checklist.md](ops-checklist.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/ops-checklist.md --> |
 | 新增 | [scope.md](scope.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/scope.md --> |
 | 新增 | [sources-audit.md](sources-audit.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/sources-audit.md --> |
+| 新增 | [tasks.md](tasks.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/tasks.md --> |
 | 新增 | [test-coverage-map.md](test-coverage-map.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/test-coverage-map.md --> |
 | 新增 | [pc-count-input.proposal.html](ui/pc-count-input.proposal.html) <!-- sdlc/deliveries/D-005-feat-answer-explanation/ui/pc-count-input.proposal.html --> |
 
