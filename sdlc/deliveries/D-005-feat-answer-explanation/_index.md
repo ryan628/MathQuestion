@@ -1240,10 +1240,10 @@ quality_checkpoint:
       node_closure:
         state: "satisfied"
         round: 1
-        subject_fingerprint: "sha256:5d9edef968f8"
+        subject_fingerprint: "sha256:d4251333906d"
         evidence:
           mechanical: "design-checks 18 个单元全过（其中写详解段因检查期间登记产物被打断，单独补查通过），任务先后关系没有循环和断裂；信源机械校验 13/13 命中，26 条依据抽查全部一致"
-          semantic: "18 个单元都由独立审查者看过，无 blocking/material；技术决策第 4 条和最大题量任务在最后一次改文字后又按最终版复核通过。保留 5 条建议级：3 条是详解写法可以更细，1 条是样张日期写法，1 条是勾选框任务没提测量脚本，都写在审核页。复核后只按审查意见改准了样张记录里的一句话（6 处折行只列出 4 条样例），18 个单元的内容都没变"
+          semantic: "18 个单元都由独立审查者看过，无 blocking/material；技术决策第 4 条和最大题量任务在最后一次改文字后又按最终版复核通过。保留 5 条建议级：3 条是详解写法可以更细，1 条是样张日期写法，1 条是勾选框任务没提测量脚本，都写在审核页。复核后只按审查意见改准了样张记录里的一句话（6 处折行只列出 4 条样例），并把依据抽查记录里 3 处引用改成能打开的位置，18 个单元的内容都没变"
           behavioral: "presence-only"
         evaluation_provenance:
           reviewer_mode: "fresh-subagent"
@@ -1318,7 +1318,7 @@ quality_checkpoint:
 <!-- change-ledger:begin -->
 ## 本交付变更清单
 
-> `fe99a49...0636bf2` @ 2026-12-30 · 机械派生，手工编辑会被覆盖
+> `fe99a49...d66fdb8` @ 2026-12-30 · 机械派生，手工编辑会被覆盖
 
 **specs 变更**：
 
@@ -1396,7 +1396,7 @@ quality_checkpoint:
 | 新增 | [gate-events.md](gate-events.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate-events.md --> |
 | 新增 | [gate-review-g2.html](gate/gate-review-g2.html) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g2.html --> |
 | 新增 | [gate-review-g2.md](gate/gate-review-g2.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g2.md --> |
-| 新增 | [gate-review-g3.md](gate/gate-review-g3.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g3.md --> |
+| 新增 | [gate-review-g3.md](gate/gate-review-g3.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g3.md --> |
 | 新增 | [index.html](gate/index.html) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/index.html --> |
 | 新增 | [questions-g2.json](gate/questions-g2.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/questions-g2.json --> |
 | 新增 | [questions-g3.json](gate/questions-g3.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/questions-g3.json --> |
@@ -1404,7 +1404,7 @@ quality_checkpoint:
 | 新增 | [D-005-feat-answer-explanation-g2-r4.json](gate/receipts/D-005-feat-answer-explanation-g2-r4.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/receipts/D-005-feat-answer-explanation-g2-r4.json --> |
 | 新增 | [ops-checklist.md](ops-checklist.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/ops-checklist.md --> |
 | 新增 | [scope.md](scope.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/scope.md --> |
-| 新增 | [sources-audit.md](sources-audit.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/sources-audit.md --> |
+| 新增 | [sources-audit.md](sources-audit.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/sources-audit.md --> |
 | 新增 | [tasks.md](tasks.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/tasks.md --> |
 | 新增 | [test-coverage-map.md](test-coverage-map.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/test-coverage-map.md --> |
 | 新增 | [pc-count-input.proposal.html](ui/pc-count-input.proposal.html) <!-- sdlc/deliveries/D-005-feat-answer-explanation/ui/pc-count-input.proposal.html --> |

@@ -79,10 +79,10 @@ phases:
         note: "首轮不符：原文写按 9 磅显示成约 6 磅，而显示 6 磅的那行写的是 8.5 磅。改后与我从 frac.pdf 内容流读到的一致：8.5 磅→120÷20＝6，9 磅→130÷20＝6.5，12 磅→170÷20＝8.5；12 磅的依据在附件 72 行"
       - artifact: "decisions.md"
         assertion: '原列宽加上题号后，WPS 实测 200 题的答案有 6 处折行'
-        source_ref: 'C:/Users/Administrator/AppData/Local/Temp/claude/s/244321246155/scratchpad/probe/a200.pdf:1'
-        excerpt: '顶点＝'
+        source_ref: sdlc/deliveries/D-005-feat-answer-explanation/attachments/wps-sample-results.md:41
+        excerpt: "a200 pages=2 open=38s cells=200 wrapped=6"
         verdict: "consistent"
-        note: "PDF 没有行号，1 指第 1 页。提取全部 2 页文字：6 道顶点坐标题的「顶点＝」都在行末，坐标 (1,3) 或 (3,5) 落到下一行，共 6 处。a200.docx 有 200 个单元格，表宽 9026，是原列宽"
+        note: "原先引用临时样张 a200.pdf，入库后改引附件里的原始输出，复查时已与会话记录逐字核对。另外提取了 PDF 全部 2 页文字：6 道顶点坐标题的「顶点＝」都在行末，坐标 (1,3) 或 (3,5) 落到下一行，共 6 处。a200.docx 有 200 个单元格，表宽 9026，是原列宽"
       - artifact: "tasks.md"
         assertion: '已验证（同样题量的样张共 620 页，能在 WPS 12.1 中打开，原始输出见 [样张实测记录](attachments/wps-sample-results.md)；样张的答案表是旧列宽、没有题号，最终代码生成的文档由本任务再验一次。'
         source_ref: sdlc/deliveries/D-005-feat-answer-explanation/attachments/wps-sample-results.md:57
@@ -91,10 +91,10 @@ phases:
         note: "首轮无法追溯，原因同 decisions.md 的 620 页。复查时与主会话记录 2026-12-29T06:21:44.566Z 的输出逐字相同；同一段输出写明程序路径为 WPS Office 12.1.0.30321（附件 9 行）"
       - artifact: "tasks.md"
         assertion: '已验证（6 份样张在 WPS 12.1 中没有折行；'
-        source_ref: 'C:/Users/Administrator/AppData/Local/Temp/claude/s/244321246155/scratchpad/probe/gap-79-vertex.pdf:1'
-        excerpt: '79.y＝(x－5)²＋5 顶点＝(5,5)'
+        source_ref: sdlc/deliveries/D-005-feat-answer-explanation/attachments/wps-sample-results.md:29
+        excerpt: "gap-79-vertex pages=1 open=0s cells=12 wrapped=0"
         verdict: "consistent"
-        note: "PDF 没有行号，1 指第 1 页。gap-*.pdf 共 6 份，逐份提取文字：都是 1 页，没有算式断到下一行。版本号的依据是本机现装 WPS Office 12.1.0.30321，PDF 里没有写明生成软件"
+        note: "原先引用临时样张 gap-79-vertex.pdf，入库后改引附件里的原始输出（6 份在附件 26 到 31 行），复查时已与会话记录逐字核对。另外看了 PDF：gap-*.pdf 共 6 份，逐份提取文字：都是 1 页，没有算式断到下一行。版本号的依据是本机现装 WPS Office 12.1.0.30321，PDF 里没有写明生成软件"
       - artifact: "tasks.md"
         assertion: 'SC-65 ~ SC-88、SC-29 ~ SC-37、SC-58 ~ SC-67 共 43 条都有任务'
         source_ref: sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin:4
@@ -172,7 +172,7 @@ phases:
         source_ref: sdlc/deliveries/D-005-feat-answer-explanation/decisions.md:6
         excerpt: "新增 `Explanation`（详解内容）和 `ExplanationBuilder`（拼详解的工具类），模块划分不变"
         verdict: "consistent"
-        note: "system.md:55 的出题引擎一行也加了 ExplanationBuilder，与决策一致"
+        note: "sdlc/specs/architecture/system.md:55 的出题引擎一行也加了 ExplanationBuilder，与决策一致"
       - artifact: "sdlc/specs/features/question-generation/test/simplest-form-answers/test-cases.md"
         assertion: '先用 SC-81 ~ SC-85 的 22 道示例检查验算方法本身'
         source_ref: sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin:4
