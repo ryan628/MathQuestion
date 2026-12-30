@@ -197,24 +197,25 @@ class ExplanationSectionTest {
         assertEquals(List.of("w:type", "w:pgSz", "w:pgMar", "w:cols"), NumberedTableTest.children(sections.get(1)));
     }
 
-    /** 没有详解的题只写等式并记日志（ALG-004 3.5） */
+    /** covers: (EXT) */
     @Test
-    @DisplayName("没有详解的题只写题号和等式")
-    void missingExplanationOnlyWritesEquation() throws Exception {
+    @DisplayName("TC-API-EXCEPTION-001 某道题没有详解时仍能导出/paper-export/answer-explanation-export")
+    void questionWithoutExplanationKeepsEquation() throws Exception {
         PrintStream old = System.err;
         ByteArrayOutputStream log = new ByteArrayOutputStream();
         Document doc;
         try {
             System.setErr(new PrintStream(log, true, StandardCharsets.UTF_8));
-            doc = answer("none", QuestionType.G5T1_2, List.of(List.of(new Question("3＋5＝", "8"), THREE_STEPS)));
+            doc = answer("none", QuestionType.G5T1_2, List.of(List.of(THREE_STEPS, new Question("3＋5＝", "8"), THREE_STEPS)));
         } finally {
             System.setErr(old);
         }
         List<Detail> details = details(doc);
-        assertEquals("1. 3＋5＝8", details.get(0).equation());
-        assertEquals(1, details.get(0).paragraphs().size());
-        assertNull(first(details.get(0).paragraphs().get(0), "w:keepNext"));
-        assertEquals(5, details.get(1).paragraphs().size());
+        assertEquals(List.of("1. 12×3＝36", "2. 3＋5＝8", "3. 12×3＝36"), details.stream().map(Detail::equation).toList());
+        assertEquals(List.of(5, 1, 5), details.stream().map(d -> d.paragraphs().size()).toList());
+        assertNull(first(details.get(1).paragraphs().get(0), "w:keepNext"));
+        List<Element> cells = all(first(doc.getDocumentElement(), "w:tbl"), "w:tc");
+        for (int i = 0; i < 3; i++) assertTrue(text(cells.get(i)).startsWith((i + 1) + ". "));
         assertTrue(log.toString(StandardCharsets.UTF_8).contains("3＋5＝"));
     }
 }

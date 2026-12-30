@@ -12,6 +12,7 @@ import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 
 import java.io.File;
+import java.io.IOException;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -186,6 +187,18 @@ class ExportWithExplanationTest {
         DocxGenerator.generateAnswerDocxPages(x, g, t, pages, false);
         DocxGenerator.generateAnswerDocxPages(y, g, t, pages, false, false);
         assertEquals(BaselineCompareTest.documentXml(x), BaselineCompareTest.documentXml(y));
+    }
+
+    /** covers: (EXT) */
+    @Test
+    @DisplayName("TC-API-EXCEPTION-002 带详解导出时目录建不了/paper-export/answer-explanation-export")
+    void reportsDirectoryFailure() throws Exception {
+        File file = dir.resolve("plain.txt").toFile();
+        assertTrue(file.createNewFile());
+        File target = new File(file, "sub");
+        IOException e = assertThrows(IOException.class, () -> Exporter.exportPages(target, Grade.GRADE5_TERM1, QuestionType.G5T1_2, explained(20, 1), true, false, true));
+        assertEquals("无法创建输出目录: " + target.getAbsolutePath(), e.getMessage());
+        assertArrayEquals(new String[]{"plain.txt"}, dir.toFile().list());
     }
 
     // ---------- 颜色（docx-math-rendering 分片） ----------

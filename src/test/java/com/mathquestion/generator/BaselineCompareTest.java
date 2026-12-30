@@ -112,6 +112,31 @@ class BaselineCompareTest {
         }
     }
 
+    /** covers: SC-87；出题没有「详解」开关，勾选只在导出时传入，所以每次出题后接着导出 */
+    @Test
+    @DisplayName("TC-API-FUNCTIONAL-010 比较带详解与不带详解的题目/question-generation/simplest-form-answers")
+    void explanationChoiceDoesNotChangeQuestions(@TempDir Path tmp) throws Exception {
+        int types = 0;
+        for (QuestionType type : QuestionType.values()) {
+            if (type.getGrade().getYear() < 5) continue;
+            types++;
+            List<List<String>> with = questionsAroundExport(tmp, type, true), without = questionsAroundExport(tmp, type, false);
+            assertEquals(with, without, type.name());
+        }
+        assertEquals(57, types);
+    }
+
+    /** 出 100 道、导出、再出 100 道；返回导出前、导出后、再出的三组完整等式 */
+    private static List<List<String>> questionsAroundExport(Path tmp, QuestionType type, boolean explanation) throws Exception {
+        QuestionGenerator gen = new QuestionGenerator(87L);
+        List<Question> questions = gen.generateBatch(type, 100);
+        List<String> before = questions.stream().map(q -> q.getExpression() + "|" + q.getAnswer()).toList();
+        Exporter.exportPages(tmp.toFile(), type.getGrade(), type, List.of(questions), true, false, explanation);
+        List<String> after = questions.stream().map(q -> q.getExpression() + "|" + q.getAnswer()).toList();
+        assertEquals(before, after, type + " 导出后题目变了");
+        return List.of(before, after, gen.generateBatch(type, 100).stream().map(q -> q.getExpression() + "|" + q.getAnswer()).toList());
+    }
+
     /** 按页循环使用固定题目 */
     static List<List<Question>> fixedPages(int perPage, int pageCount) {
         List<List<Question>> pages = new ArrayList<>();
