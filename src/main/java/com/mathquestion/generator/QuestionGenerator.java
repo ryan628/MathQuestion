@@ -3,6 +3,7 @@ package com.mathquestion.generator;
 import com.mathquestion.model.Question;
 import com.mathquestion.model.QuestionType;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -823,8 +824,7 @@ public class QuestionGenerator {
         int m1 = 1 + random.nextInt(d - 1);
         int m2 = 1 + random.nextInt(d - m1);
         int sum = m1 + m2;
-        String ans = (sum == d) ? "1" : sum + "/" + d;
-        return new Question(m1 + "/" + d + "＋" + m2 + "/" + d + "＝", ans);
+        return new Question(m1 + "/" + d + "＋" + m2 + "/" + d + "＝", simplestFraction(sum, d));
     }
 
     private Question genG3T1_6() { // 同分母分数减法口算
@@ -832,12 +832,12 @@ public class QuestionGenerator {
         if (random.nextBoolean()) {
             int m = 1 + random.nextInt(d - 1);
             int diff = d - m;
-            return new Question("1－" + m + "/" + d + "＝", diff + "/" + d);
+            return new Question("1－" + m + "/" + d + "＝", simplestFraction(diff, d));
         } else {
             int m1 = 2 + random.nextInt(d - 1);
             int m2 = 1 + random.nextInt(m1);
             int diff = m1 - m2;
-            return new Question(m1 + "/" + d + "－" + m2 + "/" + d + "＝", diff + "/" + d);
+            return new Question(m1 + "/" + d + "－" + m2 + "/" + d + "＝", simplestFraction(diff, d));
         }
     }
 
@@ -868,7 +868,7 @@ public class QuestionGenerator {
         double d1 = a / 10.0;
         double d2 = b / 10.0;
         double sum = Math.round((d1 + d2) * 10.0) / 10.0;
-        return new Question(String.format("%.1f＋%.1f＝", d1, d2), String.valueOf(sum));
+        return new Question(String.format("%.1f＋%.1f＝", d1, d2), simplestDecimal(sum));
     }
 
     private Question genG3T2_3() { // 一位小数减法口算
@@ -877,7 +877,7 @@ public class QuestionGenerator {
         double d1 = a / 10.0;
         double d2 = b / 10.0;
         double diff = Math.round((d1 - d2) * 10.0) / 10.0;
-        return new Question(String.format("%.1f－%.1f＝", d1, d2), String.valueOf(diff));
+        return new Question(String.format("%.1f－%.1f＝", d1, d2), simplestDecimal(diff));
     }
 
     private Question genG3T2_4() { // 乘加乘减两步口算
@@ -1031,7 +1031,7 @@ public class QuestionGenerator {
         double d1 = a / 100.0;
         double d2 = b / 100.0;
         double sum = Math.round((d1 + d2) * 100.0) / 100.0;
-        return new Question(String.format("%.2f＋%.2f＝", d1, d2), String.valueOf(sum));
+        return new Question(String.format("%.2f＋%.2f＝", d1, d2), simplestDecimal(sum));
     }
 
     private Question genG5T1_3() { // 两位小数减法口算
@@ -1040,7 +1040,7 @@ public class QuestionGenerator {
         double d1 = a / 100.0;
         double d2 = b / 100.0;
         double diff = Math.round((d1 - d2) * 100.0) / 100.0;
-        return new Question(String.format("%.2f－%.2f＝", d1, d2), String.valueOf(diff));
+        return new Question(String.format("%.2f－%.2f＝", d1, d2), simplestDecimal(diff));
     }
 
     private Question genG5T1_4() { // 小数乘法口算
@@ -1065,10 +1065,10 @@ public class QuestionGenerator {
         int factor = random.nextBoolean() ? 10 : 100;
         if (random.nextBoolean()) {
             double res = Math.round(val * factor * 100.0) / 100.0;
-            return new Question(val + "×" + factor + "＝", String.valueOf(res));
+            return new Question(val + "×" + factor + "＝", simplestDecimal(res));
         } else {
             double res = Math.round((val / factor) * 10000.0) / 10000.0;
-            return new Question(val + "÷" + factor + "＝", String.valueOf(res));
+            return new Question(val + "÷" + factor + "＝", simplestDecimal(res));
         }
     }
 
@@ -1143,7 +1143,7 @@ public class QuestionGenerator {
             int m1 = 1 + random.nextInt(d - 2);
             int m2 = 1 + random.nextInt(d - 1 - m1);
             int rem = d - m1 - m2;
-            return new Question("1－" + m1 + "/" + d + "－" + m2 + "/" + d + "＝", rem + "/" + d);
+            return new Question("1－" + m1 + "/" + d + "－" + m2 + "/" + d + "＝", simplestFraction(rem, d));
         } else if (mode == 1) {
             int a = random.nextBoolean() ? 1 : 3;
             return new Question(a + "/4＋1/2－1/4＝", (a == 1 ? "1/2" : "1"));
@@ -1159,7 +1159,7 @@ public class QuestionGenerator {
             int m2 = 1 + random.nextInt(3);
             int m3 = 1;
             int num = m1 + m2 - m3;
-            return new Question(m1 + "/" + d + "＋" + m2 + "/" + d + "－" + m3 + "/" + d + "＝", num + "/" + d);
+            return new Question(m1 + "/" + d + "＋" + m2 + "/" + d + "－" + m3 + "/" + d + "＝", simplestFraction(num, d));
         } else {
             return new Question("3/4－1/2＋1/4＝", "1/2");
         }
@@ -1211,7 +1211,7 @@ public class QuestionGenerator {
         int a = 2 + random.nextInt(8);
         int b = 2 + random.nextInt(8);
         while (a == b) b = 2 + random.nextInt(8);
-        return new Question(a + "/" + b + "的倒数＝", b + "/" + a);
+        return new Question(a + "/" + b + "的倒数＝", simplestFraction(b, a));
     }
 
     private Question genG6T1_4() { // 分数除法口算
@@ -1221,10 +1221,7 @@ public class QuestionGenerator {
             int b = 2 + random.nextInt(5);
             int c = 2 + random.nextInt(4);
             int a = c * (1 + random.nextInt(3));
-            int num = a / c;
-            int den = b;
-            int g = gcd(num, den);
-            return new Question(a + "/" + b + "÷" + c + "＝", (num / g) + "/" + (den / g));
+            return new Question(a + "/" + b + "÷" + c + "＝", simplestFraction(a / c, b));
         } else if (type == 1) {
             // 整数除以分数
             int b = 1 + random.nextInt(3);
@@ -1254,7 +1251,8 @@ public class QuestionGenerator {
         int a = 1 + random.nextInt(4);
         int b = 1 + random.nextInt(4);
         while (a == b) b = 1 + random.nextInt(4);
-        return new Question((a * g) + " : " + (b * g) + " 化简＝", a + ":" + b);
+        int common = gcd(a, b);
+        return new Question((a * g) + " : " + (b * g) + " 化简＝", (a / common) + ":" + (b / common));
     }
 
     private Question genG6T1_6() { // 六年级上综合
@@ -1273,7 +1271,7 @@ public class QuestionGenerator {
     // ==========================================
     private Question genG6T2_1() { // 百分数与小数分数互化
         int pct = (1 + random.nextInt(19)) * 5; // 5%..95%
-        return new Question(pct + "%化为小数＝", String.format("%.2f", pct / 100.0));
+        return new Question(pct + "%化为小数＝", simplestDecimal(pct / 100.0));
     }
 
     private Question genG6T2_2() { // 求一个数的百分之几
@@ -1360,7 +1358,7 @@ public class QuestionGenerator {
         int a = random.nextInt(15) - 7;
         int b = random.nextInt(15) - 7;
         while (a + b == 0) b = 2 + random.nextInt(5);
-        return new Question(a + "a＋" + b + "a＝", (a + b) + "a");
+        return new Question(a + "a＋" + b + "a＝", simplestTerm(a + b, "a"));
     }
 
     private Question genG7T1_6() { // 七年级上综合
@@ -1519,7 +1517,7 @@ public class QuestionGenerator {
         int a = 2 + random.nextInt(4);
         int b = 2 + random.nextInt(4);
         int prod = a * b;
-        return new Question("√" + a + "×√" + b + "＝", "√" + prod);
+        return new Question("√" + a + "×√" + b + "＝", simplestRadical(prod));
     }
 
     private Question genG8T2_3() { // 二次根式加减混合口算
@@ -1671,6 +1669,35 @@ public class QuestionGenerator {
             a = t;
         }
         return a;
+    }
+
+    /** 最简分数：能整除写整数，结果为 0 写 0（d 大于 0） */
+    private String simplestFraction(int n, int d) {
+        if (n == 0) return "0";
+        int g = gcd(Math.abs(n), d);
+        return d == g ? String.valueOf(n / g) : (n / g) + "/" + (d / g);
+    }
+
+    /** 小数去掉末尾多余的 0，整数不带小数点，不用科学计数法 */
+    private String simplestDecimal(double value) {
+        return BigDecimal.valueOf(value).stripTrailingZeros().toPlainString();
+    }
+
+    /** 一次项：系数 1 省略，-1 只写负号（k 不为 0） */
+    private String simplestTerm(int k, String letter) {
+        if (k == 1) return letter;
+        return k == -1 ? "-" + letter : k + letter;
+    }
+
+    /** 根式 √n：把完全平方因数开出来（n 大于 0） */
+    private String simplestRadical(int n) {
+        int out = 1;
+        for (int s = 2; s * s <= n; s++) {
+            if (n % (s * s) == 0) out = s;
+        }
+        int in = n / (out * out);
+        if (in == 1) return String.valueOf(out);
+        return (out == 1 ? "" : String.valueOf(out)) + "√" + in;
     }
 
     /**
