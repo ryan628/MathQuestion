@@ -53,6 +53,42 @@ final class ExplanationBuilder {
     static final Basis ORDER_BRACKET = new Basis("四则混合运算的顺序", "（先算括号里面的）");
     static final Basis ORDER_MUL_FIRST = new Basis("四则混合运算的顺序", "（先算乘法，再算加法）");
 
+    // 七年级
+    static final Basis RATIONAL_SUB = new Basis("有理数减法法则", "：减去一个数，等于加这个数的相反数");
+    static final Basis RATIONAL_MUL = new Basis("有理数乘法法则", "（同号得正，异号得负，并把绝对值相乘）");
+    static final Basis RATIONAL_DIV = new Basis("有理数除法法则", "（同号得正，异号得负，并把绝对值相除）");
+    static final Basis POWER = new Basis("乘方的意义", "（几个相同因数相乘）");
+    static final Basis POWER_SIGN = new Basis("乘方的符号规律", "（负数的奇次幂是负数，负数的偶次幂是正数）");
+    static final Basis LIKE_TERMS = new Basis("合并同类项法则", "（系数相加，字母和字母的指数不变）");
+    static final Basis POWER_MUL = new Basis("同底数幂的乘法", " aᵐ·aⁿ＝aᵐ⁺ⁿ");
+    static final Basis POWER_DIV = new Basis("同底数幂的除法", " aᵐ÷aⁿ＝aᵐ⁻ⁿ（a≠0）");
+    static final Basis POWER_OF_POWER = new Basis("幂的乘方", "（底数不变，指数相乘）");
+    static final Basis MONOMIAL_MUL = new Basis("单项式乘单项式法则", "（系数、同底数幂分别相乘）");
+    static final Basis SQUARE_DIFFERENCE = new Basis("平方差公式", " (a＋b)(a－b)＝a²－b²");
+    static final Basis PERFECT_SQUARE = new Basis("完全平方公式", " (a＋b)²＝a²＋2ab＋b²");
+
+    // 八年级
+    static final Basis SQRT = new Basis("算术平方根的定义", "（一个正数的平方等于 a，这个正数就是 a 的算术平方根）");
+    static final Basis SQUARE_ROOT = new Basis("平方根的定义", "（平方等于 a 的数是 a 的平方根，正数有两个平方根）");
+    static final Basis CUBE_ROOT = new Basis("立方根的定义", "（立方等于 a 的数是 a 的立方根）");
+    static final Basis SURD_DISTRIBUTIVE = new Basis("乘法分配律", "（被开方数相同的二次根式，系数相加）");
+    static final Basis NEGATIVE_POWER = new Basis("负整数指数幂", "（a⁻ⁿ 等于 aⁿ 的倒数，a≠0）");
+    static final Basis ZERO_POWER = new Basis("零指数幂", " a⁰＝1（a≠0）");
+    static final Basis SQRT_PRODUCT = new Basis("积的算术平方根", " √ab＝√a×√b（a≥0，b≥0）");
+    static final Basis SQRT_MUL = new Basis("二次根式的乘法", " √a×√b＝√ab（a≥0，b≥0）");
+    static final Basis SURD_ADD = new Basis("二次根式加减法则", "（合并被开方数相同的二次根式）");
+    static final Basis FRACTION_REDUCE = new Basis("分式的基本性质", "（分子、分母同时除以不为 0 的公因式）");
+    static final Basis COMMON_FACTOR = new Basis("提公因式法", "（把各项的公因式提到括号外）");
+    static final Basis ALGEBRAIC_DIV = new Basis("分式除法法则", "（除以一个分式，等于乘它的倒数）");
+    static final Basis ALGEBRAIC_MUL = new Basis("分式乘法法则", "（分子相乘的积作分子，分母相乘的积作分母）");
+
+    // 九年级
+    static final Basis ZERO_PRODUCT = new Basis("如果两个因式的积是 0，那么至少有一个因式是 0", "");
+    static final Basis TRIG = new Basis("锐角三角函数的定义", "");
+    static final Basis ORDER = new Basis("四则混合运算的顺序", "");
+    static final Basis VERTEX = new Basis("顶点式", " y＝a(x－h)²＋k 的顶点是 (h,k)");
+    static final Basis ABSOLUTE = new Basis("绝对值的意义", "（负数的绝对值是它的相反数）");
+
     private final String problem; // 本题算式，不含末尾的「＝」
     private final List<String> bases = new ArrayList<>();
     private final List<Explanation.Step> steps = new ArrayList<>();
@@ -130,6 +166,22 @@ final class ExplanationBuilder {
                 new Basis("异号相加的法则", "（取绝对值较大的数的符号，并用较大的绝对值减去较小的绝对值）"));
     }
 
+    /** 七到九年级的有理数相加 */
+    ExplanationBuilder rationalSum(int a, int b) {
+        Basis basis = rationalAdd(a, b);
+        return sum(a, b, basis, basis, basis, basis);
+    }
+
+    /** 有理数加法法则，括号里写本题情况 */
+    static Basis rationalAdd(int a, int b) {
+        String note;
+        if (a == 0 || b == 0) note = "（一个数同 0 相加仍得这个数）";
+        else if (a + b == 0) note = "（互为相反数的两个数相加得 0）";
+        else if (a > 0 == b > 0) note = "（同号两数相加，取相同的符号，并把绝对值相加）";
+        else note = "（异号两数相加，取绝对值较大的数的符号，并用较大的绝对值减去较小的绝对值）";
+        return new Basis("有理数加法法则", note);
+    }
+
     private ExplanationBuilder sum(int a, int b, Basis zero, Basis opposite, Basis same, Basis different) {
         int x = Math.abs(a), y = Math.abs(b);
         String total = String.valueOf(a + b);
@@ -139,6 +191,31 @@ final class ExplanationBuilder {
         if (a < 0 && b < 0) return then(same, "-(" + x + "＋" + y + ")").then(same, total);
         String minus = Math.max(x, y) + "－" + Math.min(x, y);
         return then(different, a + b > 0 ? minus : "-(" + minus + ")").then(different, total);
+    }
+
+    /** 各项已求出值：先代入本题算式，再算出结果 */
+    ExplanationBuilder substitute(Basis basis, String values, String total) {
+        return problem(basis, "", values).then(basis, total);
+    }
+
+    /** 特殊角函数值一步：写明来历，来历也列入依据 */
+    ExplanationBuilder trig(String function) {
+        String right = "等腰直角三角形两条直角边为 1 时，斜边为 √2";
+        String half = "30° 角的对边为 1 时，斜边为 2，邻边为 √3";
+        return switch (function) {
+            case "sin30°" -> trig(function, "直角三角形中，30° 角所对的直角边是斜边的一半", "1/2");
+            case "cos60°" -> trig(function, "60° 角的邻边就是 30° 角的对边，是斜边的一半", "1/2");
+            case "tan45°" -> trig(function, "等腰直角三角形的两条直角边相等", "1");
+            case "sin45°", "cos45°" -> trig(function, right, "1/√2＝√2/2");
+            case "cos30°" -> trig(function, half, "√3/2");
+            case "tan60°" -> trig(function, "60° 角的邻边为 1 时，斜边为 2，对边为 √3", "√3");
+            case "tan30°" -> trig(function, half, "1/√3＝√3/3");
+            default -> throw new IllegalArgumentException("没有这个特殊角: " + function);
+        };
+    }
+
+    private ExplanationBuilder trig(String function, String origin, String value) {
+        return equal(TRIG, origin + "，所以 " + function, value).basis(new Basis(origin, ""));
     }
 
     /** 从小到大列出因数，如 "1、2、4" */

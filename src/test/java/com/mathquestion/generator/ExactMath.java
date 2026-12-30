@@ -195,7 +195,7 @@ final class ExactMath {
             Val v = term();
             while (true) {
                 if (eat('＋')) v = v.plus(term());
-                else if (eat('－')) v = v.plus(term().negate());
+                else if (eat('－') || eat('-')) v = v.plus(term().negate());
                 else return v;
             }
         }

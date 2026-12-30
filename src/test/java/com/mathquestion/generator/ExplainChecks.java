@@ -60,7 +60,37 @@ final class ExplainChecks {
             "比的基本性质（前项和后项同时除以相同的不为 0 的数，比值不变）", "百分数化小数的方法（去掉百分号，小数点向左移动两位）",
             "求一个数的百分之几是多少，用乘法计算", "比例的基本性质（两个外项的积等于两个内项的积）",
             "四则混合运算的顺序（同级运算从左往右）", "四则混合运算的顺序（先算括号里面的）", "四则混合运算的顺序（先算乘法，再算加法）",
-            "乘法分配律");
+            "乘法分配律",
+            // 七到九年级
+            "有理数加法法则（一个数同 0 相加仍得这个数）", "有理数加法法则（互为相反数的两个数相加得 0）",
+            "有理数加法法则（同号两数相加，取相同的符号，并把绝对值相加）",
+            "有理数加法法则（异号两数相加，取绝对值较大的数的符号，并用较大的绝对值减去较小的绝对值）",
+            "有理数减法法则：减去一个数，等于加这个数的相反数",
+            "有理数乘法法则（同号得正，异号得负，并把绝对值相乘）", "有理数除法法则（同号得正，异号得负，并把绝对值相除）",
+            "乘方的意义（几个相同因数相乘）", "乘方的符号规律（负数的奇次幂是负数，负数的偶次幂是正数）",
+            "合并同类项法则（系数相加，字母和字母的指数不变）", "同底数幂的乘法 aᵐ·aⁿ＝aᵐ⁺ⁿ", "同底数幂的除法 aᵐ÷aⁿ＝aᵐ⁻ⁿ（a≠0）",
+            "幂的乘方（底数不变，指数相乘）", "单项式乘单项式法则（系数、同底数幂分别相乘）",
+            "平方差公式 (a＋b)(a－b)＝a²－b²", "完全平方公式 (a＋b)²＝a²＋2ab＋b²",
+            "算术平方根的定义（一个正数的平方等于 a，这个正数就是 a 的算术平方根）",
+            "平方根的定义（平方等于 a 的数是 a 的平方根，正数有两个平方根）", "立方根的定义（立方等于 a 的数是 a 的立方根）",
+            "乘法分配律（被开方数相同的二次根式，系数相加）", "负整数指数幂（a⁻ⁿ 等于 aⁿ 的倒数，a≠0）", "零指数幂 a⁰＝1（a≠0）",
+            "积的算术平方根 √ab＝√a×√b（a≥0，b≥0）", "二次根式的乘法 √a×√b＝√ab（a≥0，b≥0）",
+            "二次根式加减法则（合并被开方数相同的二次根式）", "分式的基本性质（分子、分母同时除以不为 0 的公因式）",
+            "提公因式法（把各项的公因式提到括号外）", "分式除法法则（除以一个分式，等于乘它的倒数）",
+            "分式乘法法则（分子相乘的积作分子，分母相乘的积作分母）",
+            "如果两个因式的积是 0，那么至少有一个因式是 0", "锐角三角函数的定义", "四则混合运算的顺序",
+            "顶点式 y＝a(x－h)²＋k 的顶点是 (h,k)", "绝对值的意义（负数的绝对值是它的相反数）");
+
+    /** 特殊角函数值的来历，抄自规格 SC-79 */
+    static final Map<String, String> ORIGINS = Map.of(
+            "sin30°", "直角三角形中，30° 角所对的直角边是斜边的一半",
+            "cos60°", "60° 角的邻边就是 30° 角的对边，是斜边的一半",
+            "tan45°", "等腰直角三角形的两条直角边相等",
+            "sin45°", "等腰直角三角形两条直角边为 1 时，斜边为 √2",
+            "cos45°", "等腰直角三角形两条直角边为 1 时，斜边为 √2",
+            "cos30°", "30° 角的对边为 1 时，斜边为 2，邻边为 √3",
+            "tan60°", "60° 角的邻边为 1 时，斜边为 2，对边为 √3",
+            "tan30°", "30° 角的对边为 1 时，斜边为 2，邻边为 √3");
 
     // ---------- 取题 ----------
 
@@ -147,6 +177,20 @@ final class ExplainChecks {
     }
 
     private static void checkBases(String exp, Explanation e, TypeSpec spec) {
+        // 有理数加法法则括号里的情况要与两个加数相符
+        for (String b : e.bases()) {
+            if (!b.startsWith("有理数加法法则")) continue;
+            Matcher m = e.steps().stream().filter(s -> s.basis().equals("有理数加法法则"))
+                    .map(s -> match("\\(?(-?\\d+)\\)?(/2)?＋\\(?(-?\\d+)\\)?(/2)?", left(s.text()))).filter(x -> x != null).findFirst().orElseThrow();
+            long x = n(m, 1), y = n(m, 3);
+            assertTrue(b.contains(x == 0 || y == 0 ? "0 相加" : x + y == 0 ? "互为相反数" : x > 0 == y > 0 ? "同号两数相加" : "异号两数相加"), "法则的情况不符: " + b);
+        }
+        // 特殊角题型：依据里还有来历，must 就是完整的依据列表
+        if (spec.may() == null) {
+            assertEquals(spec.must().apply(exp), e.bases());
+            for (Explanation.Step s : e.steps()) assertTrue(e.bases().stream().anyMatch(b -> matches(b, s.basis())), s.basis());
+            return;
+        }
         List<String> used = new ArrayList<>(new LinkedHashSet<>(e.steps().stream().map(Explanation.Step::basis).toList()));
         assertEquals(used.size(), e.bases().size(), "依据列表与步骤用到的依据数量不同");
         for (int i = 0; i < used.size(); i++) assertTrue(matches(e.bases().get(i), used.get(i)), "依据对不上: " + e.bases().get(i));
@@ -234,6 +278,19 @@ final class ExplainChecks {
         };
     }
 
+    /** 先逐项求值，再代入本题算式，然后相接 */
+    static final BiConsumer<String, List<String>> EVALUATED = (exp, texts) -> {
+        String values = body(exp);
+        int i = 0;
+        for (; !left(texts.get(i)).equals(body(exp)); i++) {
+            String item = left(texts.get(i));
+            assertTrue(exp.contains(item), "求值的不是本题里的项: " + item);
+            values = values.replace(item, "(" + right(texts.get(i)) + ")");
+        }
+        assertTrue(ExactMath.same(values, right(texts.get(i))), "代入的值不对");
+        linked(texts, i + 1);
+    };
+
     // ---------- 独立验算 ----------
 
     private static Matcher match(String regex, String s) {
@@ -282,6 +339,16 @@ final class ExplainChecks {
             return ExactMath.eval(m.group(1) + "×" + answer).equals(Val.of(1));
         }
         if (exp.endsWith(" 化简＝") && exp.contains(" : ")) return ratioRight(body(exp), answer);
+        if ((m = match("√(\\d+) 化简＝", exp)) != null) return ExactMath.same("√" + m.group(1), answer);
+        if ((m = match("±√(\\d+)＝|x²＝(\\d+), x＝", exp)) != null) {
+            Matcher a = match("±(\\d+)", answer);
+            return a != null && n(a, 1) > 0 && n(a, 1) * n(a, 1) == Long.parseLong(m.group(1) != null ? m.group(1) : m.group(2));
+        }
+        if ((m = match("x\\(x－(\\d+)\\)＝0, x＝", exp)) != null) return answer.equals("0或" + m.group(1)) && n(m, 1) != 0;
+        if ((m = match("(y＝.+) 顶点＝", exp)) != null) {
+            Matcher a = match("\\((\\d+),(\\d+)\\)", answer);
+            return a != null && vertexRight(m.group(1), n(a, 1), n(a, 2));
+        }
         if (exp.endsWith("%化为小数＝")) return ExactMath.same(exp.replace("化为小数＝", ""), answer);
         if (exp.endsWith(", x＝")) return solve(exp).equals(ExactMath.eval(answer).rational());
         return ExactMath.same(body(exp), answer);
@@ -290,6 +357,14 @@ final class ExplainChecks {
     private static boolean ratioRight(String problem, String answer) {
         Matcher p = match("(\\d+) : (\\d+) 化简", problem), a = match("(\\d+):(\\d+)", answer);
         return p != null && a != null && divisor(n(a, 1), n(a, 2)) == 1 && n(p, 1) * n(a, 2) == n(p, 2) * n(a, 1);
+    }
+
+    /** x＝h 时的值等于 k，且左右两边对称、更大 */
+    private static boolean vertexRight(String curve, long h, long k) {
+        String f = curve.substring(2);
+        Val at = ExactMath.eval(f, Map.of('x', Frac.of(h, 1)));
+        Val l = ExactMath.eval(f, Map.of('x', Frac.of(h - 1, 1))), r = ExactMath.eval(f, Map.of('x', Frac.of(h + 1, 1)));
+        return at.equals(Val.of(k)) && l.equals(r) && !l.equals(at);
     }
 
     /** 核对一步是否成立；认不出的写法算不成立 */
@@ -346,6 +421,42 @@ final class ExplainChecks {
         }
         if ((m = match("去掉 (\\d+)% 的百分号，把 (\\d+) 的小数点向左移动两位，得 (\\d+)%＝(.+)", text)) != null) {
             return m.group(1).equals(m.group(2)) && m.group(1).equals(m.group(3)) && chain(formula(text));
+        }
+        if ((m = match("底数 (.+) 不等于 0，所以 \\((.+)\\)⁰＝1", text)) != null) {
+            return m.group(1).equals(m.group(2)) && !ExactMath.eval(m.group(1)).isZero();
+        }
+        if ((m = match("底数 a 不变，指数是 (\\d)×(\\d)，得 (.+)", text)) != null) {
+            return chain(m.group(3)) && ExactMath.same(right(text), "a" + QuestionGenerator.toSuperscript((int) (n(m, 1) * n(m, 2))))
+                    && left(text).equals("(a" + QuestionGenerator.toSuperscript(m.group(1)) + ")" + QuestionGenerator.toSuperscript(m.group(2)));
+        }
+        if ((m = match("公式中的 a 是 x、b 是 (\\d+)，得 (.+)", text)) != null) {
+            return chain(m.group(2)) && m.group(2).startsWith("(x＋" + m.group(1) + ")");
+        }
+        if ((m = match("因为 (\\d+)([²³])＝(\\d+)(?:，\\((-\\d+)\\)²＝(\\d+))?，所以 (.+)＝(.+)", text)) != null) {
+            long r = n(m, 1), c = n(m, 3);
+            boolean square = m.group(2).equals("²");
+            if ((square ? r * r : r * r * r) != c) return false;
+            if (m.group(4) != null && (n(m, 4) != -r || n(m, 5) != c)) return false;
+            String of = m.group(6), v = m.group(7);
+            if (of.equals("√" + c)) return square && m.group(4) == null && v.equals("" + r);
+            if (of.equals("∛" + c)) return !square && m.group(4) == null && v.equals("" + r);
+            return square && m.group(4) != null && v.equals("±" + r) && (of.equals("±√" + c) || (of.equals("x") && exp.equals("x²＝" + c + ", x＝")));
+        }
+        if ((m = match("分子、分母同时除以 (.+)，得 (.+)÷(.+)＝(.+)", text)) != null) {
+            String by = "÷(" + m.group(1) + ")";
+            return ExactMath.same(m.group(2) + by, m.group(4)) && ExactMath.same(m.group(3) + by, "1") && chain(formula(text));
+        }
+        if ((m = match("由 x\\(x－(\\d+)\\)＝0，得 x＝0 或 x－(\\d+)＝0", text)) != null) {
+            return exp.startsWith("x(x－" + m.group(1) + ")＝0") && m.group(1).equals(m.group(2));
+        }
+        if ((m = match("由 x－(\\d+)＝0 得 x＝(\\d+)，所以 x＝0或(\\d+)", text)) != null) {
+            return exp.startsWith("x(x－" + m.group(1) + ")＝0") && m.group(1).equals(m.group(2)) && m.group(1).equals(m.group(3));
+        }
+        if ((m = match("对照顶点式，h 是 (\\d+)、k 是 (\\d+)，所以 (y＝.+) 顶点＝\\((\\d+),(\\d+)\\)", text)) != null) {
+            return vertexRight(m.group(3), n(m, 1), n(m, 2)) && n(m, 1) == n(m, 4) && n(m, 2) == n(m, 5);
+        }
+        if ((m = match("(.+)，所以 ((?:sin|cos|tan)\\d\\d°)＝(.+)", text)) != null) {
+            return m.group(1).equals(ORIGINS.get(m.group(2))) && chain(m.group(2) + "＝" + m.group(3));
         }
         return chain(text);
     }
