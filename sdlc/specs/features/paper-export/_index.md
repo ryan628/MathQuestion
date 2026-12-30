@@ -31,7 +31,7 @@ artifacts:
 |------|------|
 | [behaviors/_index.md](behaviors/_index.md) | 5 Rules, 37 Scenarios（导出试卷文档 / 试卷排版与分页 / 分数的数学排版与答案着色 / 可选导出答案文档与按年级命名 / 带详解的答案文档） |
 | [contracts.md](contracts.md) | 8 条契约索引项（Exporter / DocxGenerator 进程内公开 API）+ 公共数据结构 `ExportResult` + 版式常量 |
-| [algorithms.md](algorithms.md) | 4 算法: 多页 DOCX 文档 XML 构建（ALG-001）、单元格数学内容渲染（ALG-002）、带题号表格（ALG-003）、详解段（ALG-004） |
+| [algorithms.md](algorithms.md) | 2 算法: 多页 DOCX 文档 XML 构建（ALG-001）、单元格数学内容渲染（ALG-002） |
 | [ui/views/_index.md](ui/views/_index.md) | 本 Feature 无独立前端页面（占位声明） |
 
 ## Spec Coverage（行为覆盖）
