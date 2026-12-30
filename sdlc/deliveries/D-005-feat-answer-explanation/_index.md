@@ -73,7 +73,7 @@ phases:
       - sdlc/specs/features/paper-export/behaviors/docx-math-rendering.gherkin#SC-20
       - sdlc/specs/features/paper-export/behaviors/docx-math-rendering.gherkin#SC-21
     has_ui: true
-  design: pending
+  design: done
   implement: pending
   verify: pending
   deliver: pending
@@ -82,8 +82,10 @@ gates:
   g2: { type: "hard", status: "passed", decided_at: "2026-12-29T10:12:24.384Z", review_doc: "gate/gate-review-g2.md", pinned_commit: "aceb5f7122bc9c0e0028dc37b6fb9883f4f2d315", commit: "aceb5f7122bc9c0e0028dc37b6fb9883f4f2d315", subject_fingerprint: "sha256:4fac6596f30a" }
   g3:
     type: "hard"
-    status: "pending"
-    decided_at: null
+    status: "passed"
+    decided_at: "2026-12-30T07:10:37.474Z"
+    pinned_commit: "203a0eda1b7d93bfa6fbb642e999df46aada0ac0"
+    commit: "203a0eda1b7d93bfa6fbb642e999df46aada0ac0"
     review_doc: "gate/gate-review-g3.md"
     storylines_touched: [sdlc/specs/storylines/test/paper-generation-flow.md, sdlc/specs/features/desktop-ui/storylines/test/desktop-paper-flow.md]
   g4: { type: "hard", status: "pending", decided_at: null }
@@ -1426,4 +1428,12 @@ quality_checkpoint:
 **review_id**: fd296e1e71440ea50938be871d56affbc5a87fa8f8a433847de7c4fe75aaa2df
 **reviewed_commit**: aceb5f7122bc9c0e0028dc37b6fb9883f4f2d315
 **Decision**: passed — 2026-12-29T10:12:24.384Z
+<!-- /sdlc:gate-receipt -->
+<!-- sdlc:gate-receipt gate=g3 review_id=99479537893a10a221270f6308ce0e361edcd237a1bfa218db6a5bef8683949e -->
+### G3 Review — 2026-12-30T06:52:27.520Z
+**Q1**: "和你上次答复的那一版相比，只把两个功能的目录说明还原成了你批准的规格版本，写程序时再补上；任务、做法和风险都没有变。规格你已经通过，这次确认的是怎么做。做法是：出题时用同一组数字把依据和步骤写好，跟着题目走；导出时勾了「详解」才写进文档，没勾就走原来的排版。勾了「详解」时，试卷和答案表带题号，表格左右各宽约 5 毫米；某一页有题放不下，这一页才缩到 9 磅。工作分成 14 个任务：先保存改动前的题目和文档作对照，再改答案、写详解、改排版和界面，最后用真实导出的文件在 WPS 里检查。通过后开始写程序代码。"
+**A**: "通过（推荐）"
+**review_id**: 99479537893a10a221270f6308ce0e361edcd237a1bfa218db6a5bef8683949e
+**reviewed_commit**: 203a0eda1b7d93bfa6fbb642e999df46aada0ac0
+**Decision**: passed — 2026-12-30T07:10:37.474Z
 <!-- /sdlc:gate-receipt -->
