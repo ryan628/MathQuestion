@@ -41,7 +41,7 @@ gap-79-vertexq pages=1 open=0s cells=12 wrapped=0 sample=[] tableEndPage=1
 a200 pages=2 open=38s cells=200 wrapped=6 sample=[200.y＝(x－1)²＋3 顶点＝(1,3) ; 200.y＝(x－3)²＋5 顶点＝(3,5) ; 200.y＝(x－1)²＋3 顶点＝(1,3) ; 200.y＝(x－3)²＋5 顶点＝(3,5)] tableEndPage=2
 ```
 
-结论：6 处折行，都是顶点坐标题，所以要加宽表格。
+结论：6 处折行，脚本列出的 4 条样例都是顶点坐标题（另外 2 条没有列出），所以要加宽表格。
 
 ## 100 题的答案文档
 
