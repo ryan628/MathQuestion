@@ -1,5 +1,6 @@
 package com.mathquestion.generator;
 
+import com.mathquestion.model.Explanation;
 import com.mathquestion.model.Grade;
 import com.mathquestion.model.Question;
 import com.mathquestion.model.QuestionType;
@@ -35,6 +36,9 @@ public class DocxGenerator {
     private static final double NUMBERED_CELL_WIDTH = 118.95;
     /** 带题号时放不下所用的最小字号（半磅） */
     private static final int MIN_FONT_SIZE = 18;
+
+    /** 详解里的分数，分母可以有根号，如 1/√2 */
+    private static final Pattern EXPLANATION_FRACTION_PATTERN = Pattern.compile("([\\d\\w√±²³⁴⁵⁶⁷⁸⁹⁺⁻]+)/([\\d\\w√²³⁴⁵⁶⁷⁸⁹⁺⁻]+)");
 
     private static final Pattern FRACTION_PATTERN = Pattern.compile("([\\d\\w√±²³⁴⁵⁶⁷⁸⁹⁺⁻]+)/([\\d\\w²³⁴⁵⁶⁷⁸⁹⁺⁻]+)");
 
@@ -169,7 +173,7 @@ public class DocxGenerator {
     /**
      * 构建多页 word/document.xml (可指定是否带详解)
      *
-     * @param withExplanation true 时表格带题号；false 时表宽、列宽、字号与原来相同
+     * @param withExplanation true 时表格带题号，答案卷在表格后写详解；false 时表宽、列宽、字号与原来相同
      */
     public static String buildMultiPageDocumentXml(String mainTitle, String baseSubTitle, String studentInfo, List<List<Question>> pages, boolean isAnswer, boolean withExplanation) {
         StringBuilder sb = new StringBuilder();
@@ -347,10 +351,15 @@ public class DocxGenerator {
             sb.append("    </w:tbl>\n");
         }
 
+        boolean hasSection = isAnswer && withExplanation;
+        if (hasSection) appendExplanations(sb, pages);
+
         // 5. 页面设置：标准 A4 (11906 x 16838 twip)，上下 800 twip (约 14mm)，左右 1134 twip (约 20mm)
         sb.append("    <w:sectPr>\n");
+        if (hasSection) sb.append("      <w:type w:val=\"nextPage\"/>\n");
         sb.append("      <w:pgSz w:w=\"11906\" w:h=\"16838\"/>\n");
         sb.append("      <w:pgMar w:top=\"800\" w:right=\"1134\" w:bottom=\"800\" w:left=\"1134\" w:header=\"720\" w:footer=\"720\" w:gutter=\"0\"/>\n");
+        if (hasSection) sb.append("      <w:cols w:num=\"2\" w:space=\"400\" w:sep=\"1\"/>\n");
         sb.append("    </w:sectPr>\n");
 
         sb.append("  </w:body>\n");
@@ -444,6 +453,70 @@ public class DocxGenerator {
         }
         if (lastIdx < text.length()) appendMathRun(sb, text.substring(lastIdx), fontSize, isAnswer, false);
         sb.append("            </m:oMath></m:oMathPara>\n");
+    }
+
+    /**
+     * 详解段：先用一个很矮的空段落结束答案表那一节，再逐题写等式、依据和步骤
+     */
+    private static void appendExplanations(StringBuilder sb, List<List<Question>> pages) {
+        sb.append("    <w:p><w:pPr><w:spacing w:before=\"0\" w:after=\"0\" w:line=\"20\" w:lineRule=\"exact\"/><w:sectPr>");
+        sb.append("<w:pgSz w:w=\"11906\" w:h=\"16838\"/>");
+        sb.append("<w:pgMar w:top=\"800\" w:right=\"1134\" w:bottom=\"800\" w:left=\"1134\" w:header=\"720\" w:footer=\"720\" w:gutter=\"0\"/>");
+        sb.append("</w:sectPr></w:pPr></w:p>\n");
+        for (int p = 0; p < pages.size(); p++) {
+            List<Question> questions = pages.get(p);
+            if (pages.size() > 1 && !questions.isEmpty()) {
+                startParagraph(sb, true, 60, 0);
+                appendTextRun(sb, "第 " + (p + 1) + " 页，第 1 ~ " + questions.size() + " 题", 21, false, true);
+                sb.append("    </w:p>\n");
+            }
+            for (int i = 0; i < questions.size(); i++) {
+                appendExplanation(sb, numberText(i + 1, questions.get(i)), questions.get(i));
+            }
+        }
+    }
+
+    /** 一道题的详解；除最后一段外都与下段同页，整题不拆开 */
+    private static void appendExplanation(StringBuilder sb, String number, Question q) {
+        Explanation e = q.getExplanation();
+        startParagraph(sb, e != null, 60, 0);
+        appendMixedText(sb, number + q.getFullEquation(), 19, true);
+        sb.append("    </w:p>\n");
+        if (e == null) {
+            System.err.println("这道题没有详解，只写等式: " + q.getExpression());
+            return;
+        }
+        startParagraph(sb, !e.steps().isEmpty(), 0, 200);
+        appendMixedText(sb, "依据：" + String.join("；", e.bases()), 18, false);
+        sb.append("    </w:p>\n");
+        for (int i = 0; i < e.steps().size(); i++) {
+            Explanation.Step step = e.steps().get(i);
+            startParagraph(sb, i < e.steps().size() - 1, 0, 200);
+            appendMixedText(sb, (char) ('①' + i) + " " + step.text() + "（" + step.basis() + "）", 18, false);
+            sb.append("    </w:p>\n");
+        }
+    }
+
+    private static void startParagraph(StringBuilder sb, boolean keepNext, int before, int indent) {
+        sb.append("    <w:p><w:pPr>");
+        if (keepNext) sb.append("<w:keepNext/>");
+        sb.append("<w:keepLines/><w:spacing w:before=\"").append(before).append("\" w:after=\"0\"/>");
+        if (indent > 0) sb.append("<w:ind w:left=\"").append(indent).append("\"/>");
+        sb.append("</w:pPr>\n");
+    }
+
+    /** 中文夹算式：文字照常换行，只把每个分数做成小公式；分子分母写大一些，WPS 会缩小行内分数 */
+    private static void appendMixedText(StringBuilder sb, String text, int fontSize, boolean red) {
+        Matcher m = EXPLANATION_FRACTION_PATTERN.matcher(text);
+        int lastIdx = 0;
+        while (m.find()) {
+            if (m.start() > lastIdx) appendTextRun(sb, text.substring(lastIdx, m.start()), fontSize, red, false);
+            sb.append("            <m:oMath>\n");
+            appendFraction(sb, m.group(1), m.group(2), 24, red, true);
+            sb.append("            </m:oMath>\n");
+            lastIdx = m.end();
+        }
+        if (lastIdx < text.length()) appendTextRun(sb, text.substring(lastIdx), fontSize, red, false);
     }
 
     private static void appendFraction(StringBuilder sb, String num, String den, int fontSize, boolean red, boolean upright) {
