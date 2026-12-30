@@ -76,7 +76,7 @@ public final class WpsMeasure {
     }
 
     /** WPS 把公式里的字母读成数学斜体（𝑚、ℎ），还原成普通字母；上标等其他符号不变 */
-    private static String plainLetters(String text) {
+    static String plainLetters(String text) {
         StringBuilder sb = new StringBuilder();
         text.codePoints().forEach(c -> {
             String s = Character.toString(c);

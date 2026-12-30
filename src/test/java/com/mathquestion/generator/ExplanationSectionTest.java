@@ -203,10 +203,13 @@ class ExplanationSectionTest {
     void questionWithoutExplanationKeepsEquation() throws Exception {
         PrintStream old = System.err;
         ByteArrayOutputStream log = new ByteArrayOutputStream();
-        Document doc;
+        Document doc, paper;
         try {
             System.setErr(new PrintStream(log, true, StandardCharsets.UTF_8));
-            doc = answer("none", QuestionType.G5T1_2, List.of(List.of(THREE_STEPS, new Question("3＋5＝", "8"), THREE_STEPS)));
+            Exporter.ExportResult r = Exporter.exportPages(dir.resolve("none").toFile(), QuestionType.G5T1_2.getGrade(), QuestionType.G5T1_2,
+                    List.of(List.of(THREE_STEPS, new Question("3＋5＝", "8"), THREE_STEPS)), true, false, true);
+            doc = parse(r.answerDocx());
+            paper = parse(r.questionDocx());
         } finally {
             System.setErr(old);
         }
@@ -214,8 +217,10 @@ class ExplanationSectionTest {
         assertEquals(List.of("1. 12×3＝36", "2. 3＋5＝8", "3. 12×3＝36"), details.stream().map(Detail::equation).toList());
         assertEquals(List.of(5, 1, 5), details.stream().map(d -> d.paragraphs().size()).toList());
         assertNull(first(details.get(1).paragraphs().get(0), "w:keepNext"));
-        List<Element> cells = all(first(doc.getDocumentElement(), "w:tbl"), "w:tc");
-        for (int i = 0; i < 3; i++) assertTrue(text(cells.get(i)).startsWith((i + 1) + ". "));
+        for (Document d : List.of(paper, doc)) {
+            List<Element> cells = all(first(d.getDocumentElement(), "w:tbl"), "w:tc");
+            for (int i = 0; i < 3; i++) assertTrue(text(cells.get(i)).startsWith((i + 1) + ". "));
+        }
         assertTrue(log.toString(StandardCharsets.UTF_8).contains("3＋5＝"));
     }
 }

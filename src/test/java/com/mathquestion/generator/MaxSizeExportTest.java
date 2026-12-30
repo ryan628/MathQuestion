@@ -37,6 +37,8 @@ class MaxSizeExportTest {
 
     /** 最大题量的文件生成一次，两个用例共用 */
     private static Exporter.ExportResult big;
+    /** 最后一页最后一题的题号和算式 */
+    private static String lastQuestion;
 
     private static synchronized Exporter.ExportResult big() throws Exception {
         if (big != null) return big;
@@ -48,6 +50,8 @@ class MaxSizeExportTest {
             for (int i = 0; i < 200; i++) page.add(gen.generateSingle(types.get((p * 200 + i) % types.size())));
             pages.add(page);
         }
+        Question last = pages.get(49).get(199);
+        lastQuestion = NumberedTableTest.number(200, last.getExpression()) + last.getExpression();
         return big = export("big", QuestionType.G9T1_3, pages);
     }
 
@@ -145,7 +149,10 @@ class MaxSizeExportTest {
     void maxSizeDocumentsOpenInWps() throws Exception {
         Exporter.ExportResult r = big();
         String paper = WpsMeasure.rows(WpsMeasure.run(r.questionDocx(), "open", 40), "tail").get(0)[1];
-        assertTrue(paper.contains("200."), "读不到试卷最后一题");
+        // WPS 读公式时不带分数线
+        String expected = lastQuestion.replace("/", "").replace(" ", "");
+        String end = WpsMeasure.plainLetters(paper).replace(" ", "");
+        assertTrue(end.endsWith(expected), "试卷最后一题应是 " + expected + "，实际结尾 " + end.substring(Math.max(0, end.length() - 60)));
         String answer = WpsMeasure.rows(WpsMeasure.run(r.answerDocx(), "open", 40), "tail").get(0)[1];
         int title = answer.lastIndexOf("第 50 页，第 1 ~ 200 题");
         assertTrue(title >= 0, "读不到第 50 组的标题");
@@ -263,13 +270,16 @@ class MaxSizeExportTest {
 
     private static void checkSize(String name, List<Question> page, int paperSize, int answerSize) throws Exception {
         Exporter.ExportResult r = export(name, QuestionType.G9T2_2, List.of(page));
-        assertEquals(paperSize, firstSize(r.questionDocx()));
-        assertEquals(answerSize, firstSize(r.answerDocx()));
+        assertTableSize(r.questionDocx(), page.size(), paperSize);
+        assertTableSize(r.answerDocx(), page.size(), answerSize);
         WpsMeasure.assertCellsFit(r.questionDocx(), page, false);
         WpsMeasure.assertCellsFit(r.answerDocx(), page, true);
     }
 
-    private static int firstSize(File docx) throws Exception {
-        return DocxReader.runs(DocxReader.first(DocxReader.parse(docx).getDocumentElement(), "w:tbl")).get(0).size();
+    /** 整张表的字号都是 size 半磅，分数的分子分母小半磅 */
+    private static void assertTableSize(File docx, int count, int size) throws Exception {
+        List<DocxReader.Run> runs = DocxReader.runs(DocxReader.first(DocxReader.parse(docx).getDocumentElement(), "w:tbl"));
+        assertTrue(runs.size() >= count, docx.getName());
+        for (DocxReader.Run r : runs) assertEquals(NumberedTableTest.inFraction(r) ? size - 1 : size, r.size(), r.text());
     }
 }

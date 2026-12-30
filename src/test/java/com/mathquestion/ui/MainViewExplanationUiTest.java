@@ -644,7 +644,9 @@ class MainViewExplanationUiTest {
         open(robot, "五年级", "下 册", "异分母分数加法口算");
         checkBoth(robot);
         generate(robot, "20", "1");
-        for (Detail d : DocxReader.details(DocxReader.parse(file("五年级下册_答案.docx")))) {
+        List<Detail> fractions = DocxReader.details(DocxReader.parse(file("五年级下册_答案.docx")));
+        assertEquals(20, fractions.size());
+        for (Detail d : fractions) {
             assertTrue(d.paragraphs().stream().skip(1).anyMatch(p -> DocxReader.first(p, "m:f") != null), d.equation());
             for (Element p : d.paragraphs()) {
                 for (Run r : DocxReader.runs(p)) assertFalse(!r.math() && r.text().matches(".*\\d/\\d.*"), r.text());
@@ -653,7 +655,9 @@ class MainViewExplanationUiTest {
         backHome(robot);
         open(robot, "七年级", "上 册", "有理数乘方口算");
         generate(robot, 30_000);
-        for (Detail d : DocxReader.details(DocxReader.parse(file("七年级上册_答案.docx")))) {
+        List<Detail> powers = DocxReader.details(DocxReader.parse(file("七年级上册_答案.docx")));
+        assertEquals(20, powers.size());
+        for (Detail d : powers) {
             String steps = String.join("", d.steps());
             assertTrue(steps.matches(".*[²³⁴⁵⁶⁷⁸⁹].*"), d.equation() + steps);
             assertFalse(steps.contains("^"));
@@ -681,6 +685,7 @@ class MainViewExplanationUiTest {
     }
 
     private static void assertColors(Detail d) {
+        assertTrue(d.paragraphs().size() >= 3, "应有等式、依据和步骤: " + d.equation());
         for (Run r : DocxReader.runs(d.paragraphs().get(0))) assertEquals("B22222", r.color());
         for (Element p : d.paragraphs().subList(1, d.paragraphs().size())) {
             for (Run r : DocxReader.runs(p)) assertTrue(r.black(), r.text());
