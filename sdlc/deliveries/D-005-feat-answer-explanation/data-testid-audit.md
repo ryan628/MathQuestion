@@ -20,12 +20,12 @@ phases:
           fixed_files: [specs/features/desktop-ui/ui/views/pc-preview-dialog.md]
           remaining_findings_count: 0
   design:
-    state: todo
-    audited_at: null
+    state: done
+    audited_at: "2026-12-30T09:41:09+08:00"
     evidence:
       naming_violations: []   # 命名合规深检：kebab-case / ASCII / 同作用域唯一性
       contract_entity_consistency:
-        passed: null           # boolean；ui/views ↔ contracts/entities 一致性
+        passed: true           # boolean；ui/views ↔ contracts 一致；entities 不存在，不适用
         violations: []         # 列具体页面 + 字段 + 不一致点
       findings: []
       auto_fix_trace: []
@@ -100,6 +100,20 @@ phases:
 | `contract_entity_consistency` | `ui/views/` 标注的 data-testid 与 contracts.md endpoint / entities.md 字段映射一致性（如 testid 暗含的字段名 ≠ entities 字段 → 标违规） |
 | `findings` | 漏点清单 + 一致性违规清单 |
 | `auto_fix_trace` | 同 Define |
+
+**本次审计结果**（只数两个页面的「操作」主表）：
+
+| 页面 | 非 `-` | 写 `-` | 留空 |
+|------|--------|--------|------|
+| `pc-count-input.md`（119~128 行） | 0 | 10 | 0 |
+| `pc-preview-dialog.md`（71~73 行） | 0 | 3 | 0 |
+| **合计** | **0** | **13** | **0** |
+
+- **命名**：没有实际标注值，无命名违规。
+- **与 contracts.md 的一致性**：通过。「同时导出答案」「详解」「五年级起支持」的文字、`exportAnswer` 和 `exportExplanation` 的默认值与保留清除规则、可勾选条件、预览弹窗标题和页签文字都一致；`withExplanation` 两边都是「五到九年级，且 `exportAnswer` 与 `exportExplanation` 都为 true」。
+- **与 entities 的一致性**：不适用，desktop-ui 没有 entities 文件。
+- **测试定位方式**：`test/choose-answer-explanation/` 的用例按控件文字定位，所用文字都能在页面规格里找到（首页、题型选择页、结果页的控件在各自页面规格里）。测试代码尚未编写，这里只核对了用例文档。
+- **漏点**：无。
 
 ### Implement 阶段（G4 前 sub-agent 审计）
 

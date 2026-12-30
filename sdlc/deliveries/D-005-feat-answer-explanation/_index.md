@@ -8,8 +8,9 @@ branch: D-005-feat-answer-explanation
 feature_branch: D-005-feat-answer-explanation
 release_branch: main
 workspace_mode: full
+flow_diagrams_produced: flow-diagrams.md
 created: "2026-12-26"
-updated: "2026-12-29"
+updated: "2026-12-30"
 review_format: 2
 ledger_generation: 2
 features: [question-generation, paper-export, desktop-ui]
@@ -79,7 +80,12 @@ phases:
 gates:
   g1: { type: "hard", status: "passed", decided_at: "2026-12-29" }
   g2: { type: "hard", status: "passed", decided_at: "2026-12-29T10:12:24.384Z", review_doc: "gate/gate-review-g2.md", pinned_commit: "aceb5f7122bc9c0e0028dc37b6fb9883f4f2d315", commit: "aceb5f7122bc9c0e0028dc37b6fb9883f4f2d315", subject_fingerprint: "sha256:4fac6596f30a" }
-  g3: { type: "hard", status: "pending", decided_at: null }
+  g3:
+    type: "hard"
+    status: "pending"
+    decided_at: null
+    review_doc: "gate/gate-review-g3.md"
+    storylines_touched: [sdlc/specs/storylines/test/paper-generation-flow.md, sdlc/specs/features/desktop-ui/storylines/test/desktop-paper-flow.md]
   g4: { type: "hard", status: "pending", decided_at: null }
   g5: { type: "hard", status: "pending", decided_at: null }
 artifacts:
@@ -98,6 +104,18 @@ artifacts:
   design_digest:
     path: design-digest.md
     role: 交付级设计摘要
+  decisions:
+    path: decisions.md
+    role: 技术决策
+  tasks:
+    path: tasks.md
+    role: 任务计划
+  flow_diagrams:
+    path: flow-diagrams.md
+    role: 从勾选到生成文件的流程图
+  sample_results:
+    path: attachments/wps-sample-results.md
+    role: 临时样张在 WPS 里的实测输出
   data_testid_audit:
     path: data-testid-audit.md
     role: 界面元素测试标识审计
@@ -665,6 +683,10 @@ quality_checkpoint:
 - [coverage.md](coverage.md) — 影响面核验
 - [test-coverage-map.md](test-coverage-map.md) — 覆盖账本
 - [design-digest.md](design-digest.md) — 设计摘要
+- [decisions.md](decisions.md) — 技术决策
+- [tasks.md](tasks.md) — 任务计划
+- [flow-diagrams.md](flow-diagrams.md) — 流程图
+- [attachments/wps-sample-results.md](attachments/wps-sample-results.md) — 样张实测输出
 - [data-testid-audit.md](data-testid-audit.md) — 界面测试标识审计
 - [ops-checklist.md](ops-checklist.md) — 运维侧待办清单
 

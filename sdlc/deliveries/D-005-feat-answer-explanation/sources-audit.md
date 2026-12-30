@@ -62,9 +62,165 @@ phases:
         verdict: "consistent"
         note: "依据边界：stories.md 只把题号具体样式留给 Define / Design 定，没有写「空一格」，本条一致仅指不冲突且在授权范围内。空格的选择出自 2026-12-29 用户在终端的答复，scope.md 已标日期，抽查员没有看到原始对话；交付账本 gate-events.md:24 记有「选定算式以数字开头时题号后空一格」，属事后转记。answer-explanation-export.gherkin 的 SC-30 新增句与此一致"
   g3:
-    state: todo
-    audited_at: null
-    evidence: []
+    state: done
+    audited_at: "2026-12-30T11:02:49+08:00"
+    evidence:
+      - artifact: "decisions.md"
+        assertion: '最大题量（每页 200 题、50 页）的样张共 620 页，WPS 能打开，用了 258 秒；当时电脑很忙，空闲时没有测。样张的答案表是旧列宽、没有题号，最终代码要重测。'
+        source_ref: sdlc/deliveries/D-005-feat-answer-explanation/attachments/wps-sample-results.md:57
+        excerpt: "finalbig pages=620 open=258s"
+        verdict: "consistent"
+        note: "首轮无法追溯：样张目录没有留运行输出。复查时直接读主会话记录，2026-12-29T06:21:44.566Z 的工具输出与摘录逐字相同。「电脑很忙」的依据是同一会话 06:22:41Z 的当时记述（满载时用了 258 秒），测量期间没有记下处理器占用率，附件已写明。旧列宽、没有题号已从 finalbig.docx 核实"
+      - artifact: "decisions.md"
+        assertion: 'WPS 会自动缩小行内分数，按 9 磅写只显示成 6.5 磅，设 12 磅后显示为 8.5 磅，才看得清。'
+        source_ref: sdlc/deliveries/D-005-feat-answer-explanation/attachments/wps-sample-results.md:71
+        excerpt: "| 9 磅 | 6.5 磅 |"
+        verdict: "consistent"
+        note: "首轮不符：原文写按 9 磅显示成约 6 磅，而显示 6 磅的那行写的是 8.5 磅。改后与我从 frac.pdf 内容流读到的一致：8.5 磅→120÷20＝6，9 磅→130÷20＝6.5，12 磅→170÷20＝8.5；12 磅的依据在附件 72 行"
+      - artifact: "decisions.md"
+        assertion: '原列宽加上题号后，WPS 实测 200 题的答案有 6 处折行'
+        source_ref: 'C:/Users/Administrator/AppData/Local/Temp/claude/s/244321246155/scratchpad/probe/a200.pdf:1'
+        excerpt: '顶点＝'
+        verdict: "consistent"
+        note: "PDF 没有行号，1 指第 1 页。提取全部 2 页文字：6 道顶点坐标题的「顶点＝」都在行末，坐标 (1,3) 或 (3,5) 落到下一行，共 6 处。a200.docx 有 200 个单元格，表宽 9026，是原列宽"
+      - artifact: "tasks.md"
+        assertion: '已验证（同样题量的样张共 620 页，能在 WPS 12.1 中打开，原始输出见 [样张实测记录](attachments/wps-sample-results.md)；样张的答案表是旧列宽、没有题号，最终代码生成的文档由本任务再验一次。'
+        source_ref: sdlc/deliveries/D-005-feat-answer-explanation/attachments/wps-sample-results.md:57
+        excerpt: "finalbig pages=620 open=258s"
+        verdict: "consistent"
+        note: "首轮无法追溯，原因同 decisions.md 的 620 页。复查时与主会话记录 2026-12-29T06:21:44.566Z 的输出逐字相同；同一段输出写明程序路径为 WPS Office 12.1.0.30321（附件 9 行）"
+      - artifact: "tasks.md"
+        assertion: '已验证（6 份样张在 WPS 12.1 中没有折行；'
+        source_ref: 'C:/Users/Administrator/AppData/Local/Temp/claude/s/244321246155/scratchpad/probe/gap-79-vertex.pdf:1'
+        excerpt: '79.y＝(x－5)²＋5 顶点＝(5,5)'
+        verdict: "consistent"
+        note: "PDF 没有行号，1 指第 1 页。gap-*.pdf 共 6 份，逐份提取文字：都是 1 页，没有算式断到下一行。版本号的依据是本机现装 WPS Office 12.1.0.30321，PDF 里没有写明生成软件"
+      - artifact: "tasks.md"
+        assertion: 'SC-65 ~ SC-88、SC-29 ~ SC-37、SC-58 ~ SC-67 共 43 条都有任务'
+        source_ref: sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin:4
+        excerpt: "# 需求追溯: US-02（SC-29 ~ SC-37）"
+        verdict: "consistent"
+        note: "24＋9＋10＝43；用脚本数五个 gherkin 的场景为 6＋10＋8＋9＋10＝43；各任务「覆盖场景」合起来包含这 43 个编号，没有缺漏"
+      - artifact: "design-digest.md"
+        assertion: '620 页的样张用了 258 秒，当时电脑很忙，空闲时没有测；样张和最终版式不完全相同，见 [样张实测记录](attachments/wps-sample-results.md)。'
+        source_ref: sdlc/deliveries/D-005-feat-answer-explanation/attachments/wps-sample-results.md:57
+        excerpt: "finalbig pages=620 open=258s"
+        verdict: "consistent"
+        note: "首轮无法追溯，原因同 decisions.md 的 620 页。复查时与主会话记录 2026-12-29T06:21:44.566Z 的输出逐字相同；「电脑很忙」的依据和局限见 decisions.md 那一条"
+      - artifact: "design-digest.md"
+        assertion: '不到 80 题时，小学总复习的长题离放不下只差约 0.6 磅'
+        source_ref: sdlc/specs/features/paper-export/algorithms.md:158
+        excerpt: "3. 可用宽度 = (2409 - 30) / 20 = 118.95 磅"
+        verdict: "consistent"
+        note: "最宽的 79. 24×3/4＋24×1/4＝24 在 11 磅下估算 118.36 磅，118.95－118.36＝0.59；重跑样张程序 Gap.java 得到的最宽值为 118.4，与此相符"
+      - artifact: "design-digest.md"
+        assertion: '每页 80 题起改用更小的字号'
+        source_ref: src/main/java/com/mathquestion/generator/DocxGenerator.java:178
+        excerpt: "int fontSize = isDense ? 19 : 22;"
+        verdict: "consistent"
+        note: "isDense 在 170 行定义为 qCount >= 80；19 和 22 是半磅值，即 9.5 磅和 11 磅"
+      - artifact: "flow-diagrams.md"
+        assertion: '80 题起：9.5 磅'
+        source_ref: src/main/java/com/mathquestion/generator/DocxGenerator.java:178
+        excerpt: "int fontSize = isDense ? 19 : 22;"
+        verdict: "consistent"
+        note: "19÷2＝9.5；同图「不到 80 题：11 磅」为 22÷2＝11"
+      - artifact: "flow-diagrams.md"
+        assertion: '试卷按算式算，答案表按完整等式算'
+        source_ref: src/main/java/com/mathquestion/generator/DocxGenerator.java:275
+        excerpt: "String text = isAnswer ? q.getFullEquation() : q.getExpression();"
+        verdict: "consistent"
+        note: "试卷写算式、答案表写完整等式，估算宽度用的文字与实际写入的一致"
+      - artifact: "flow-diagrams.md"
+        assertion: '提示「导出文件失败」'
+        source_ref: src/main/java/com/mathquestion/ui/MainView.java:528
+        excerpt: 'showAlert("导出文件失败: " + ex.getMessage());'
+        verdict: "consistent"
+        note: null
+      - artifact: "test-coverage-map.md"
+        assertion: '| 1 | 后端表 L24 | 同分母分数加法答案 | `generator/QuestionGenerator.java:826` | 纳入 | simplest-form-answers：TC-API-FUNCTIONAL-002, TC-API-FUNCTIONAL-006, TC-UI-FUNCTIONAL-001 |'
+        source_ref: sdlc/deliveries/D-005-feat-answer-explanation/coverage.md:24
+        excerpt: "和小于分母时直接写 `和/分母`，不约分（`generator/QuestionGenerator.java:826`）"
+        verdict: "consistent"
+        note: "行号、名称、代码位置一致。用脚本核对整张表挂的 102 处用例编号，在对应 test-cases.md 主表里都存在；全表 30 行＝coverage.md 的进程内 25 个＋前端 5 个"
+      - artifact: "sdlc/specs/features/question-generation/algorithms.md"
+        assertion: '`src/main/java/com/mathquestion/generator/QuestionGenerator.java:1019`（1019 ~ 1656，各题型的算式形式，只用来核对会出现哪些情况）'
+        source_ref: src/main/java/com/mathquestion/generator/QuestionGenerator.java:1019
+        excerpt: "private Question genG5T1_1() { // 正负数与相反数口算"
+        verdict: "consistent"
+        note: "1019 行是五年级第一个题型的方法，1656 行是九年级最后一个单项题型方法的结尾"
+      - artifact: "sdlc/specs/features/question-generation/algorithms.md"
+        assertion: '`被除数和除数同时乘 10，得 4.50÷0.5＝45÷5`；`45÷5＝9`'
+        source_ref: src/main/java/com/mathquestion/generator/QuestionGenerator.java:1060
+        excerpt: 'return new Question(String.format("%.2f÷%.1f＝", d1, d2), String.valueOf(q));'
+        verdict: "consistent"
+        note: "算式形式是两位小数除以一位小数；4.50×10＝45，0.5×10＝5，45÷5＝9"
+      - artifact: "sdlc/specs/features/question-generation/contracts.md"
+        assertion: '一到四年级题目没有详解。'
+        source_ref: sdlc/backlog/feat-answer-explanation/stories.md:114
+        excerpt: "- 一到四年级的详解"
+        verdict: "consistent"
+        note: "该行在需求的「不在范围」清单里"
+      - artifact: "sdlc/specs/features/desktop-ui/contracts.md"
+        assertion: '详解不支持说明 | 五年级起支持（仅一到四年级显示，covers: SC-62）'
+        source_ref: sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin:45
+        excerpt: "And 旁边写明「五年级起支持」"
+        verdict: "consistent"
+        note: null
+      - artifact: "sdlc/specs/architecture/system.md"
+        assertion: '`Grade`、`QuestionType`、`Question`、`Explanation`'
+        source_ref: sdlc/deliveries/D-005-feat-answer-explanation/decisions.md:6
+        excerpt: "新增 `Explanation`（详解内容）和 `ExplanationBuilder`（拼详解的工具类），模块划分不变"
+        verdict: "consistent"
+        note: "system.md:55 的出题引擎一行也加了 ExplanationBuilder，与决策一致"
+      - artifact: "sdlc/specs/features/question-generation/test/simplest-form-answers/test-cases.md"
+        assertion: '先用 SC-81 ~ SC-85 的 22 道示例检查验算方法本身'
+        source_ref: sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin:4
+        excerpt: "# 需求追溯: US-05（SC-81 ~ SC-88）"
+        verdict: "consistent"
+        note: "逐个数该文件 SC-81 ~ SC-85 的示例：1＋10＋2＋3＋6＝22"
+      - artifact: "sdlc/specs/features/question-generation/test/explain-answers-grade5-6/test-cases.md"
+        assertion: '题型合计 24 种，其中名称含「综合练习」的 4 种'
+        source_ref: sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin:12
+        excerpt: "Given 五、六年级共 24 种题型，含各学期综合练习"
+        verdict: "consistent"
+        note: "同文件 34 行写除综合练习外 20 种，24－20＝4"
+      - artifact: "sdlc/specs/features/question-generation/test/explain-answers-grade7-9/test-cases.md"
+        assertion: '正好是除综合练习和两种三角函数题型外的 25 种'
+        source_ref: sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin:34
+        excerpt: "Given 七到九年级除综合练习外的 27 种题型"
+        verdict: "consistent"
+        note: "27－2＝25"
+      - artifact: "sdlc/specs/features/paper-export/test/answer-explanation-export/test-cases.md"
+        assertion: '第 100 ~ 200 题在 9.5 磅下估算 123.88 磅，超过 118.95；在 9 磅下为 117.36 磅'
+        source_ref: sdlc/specs/features/paper-export/algorithms.md:158
+        excerpt: "3. 可用宽度 = (2409 - 30) / 20 = 118.95 磅"
+        verdict: "consistent"
+        note: "按同文件的字宽表，该题字宽 13.04：13.04×9.5＝123.88，13.04×9＝117.36；(2409－30)÷20＝118.95"
+      - artifact: "sdlc/specs/features/paper-export/test/docx-math-rendering/test-cases.md"
+        assertion: '`＋` 和 `＝` 字号 = 19，分子分母字号 = 18'
+        source_ref: src/main/java/com/mathquestion/generator/DocxGenerator.java:353
+        excerpt: "appendOmmlRun(sb, num, fontSize - 1, isAnswer);"
+        verdict: "consistent"
+        note: "80 题时 178 行取 fontSize＝19，分子分母为 19－1＝18"
+      - artifact: "sdlc/specs/features/desktop-ui/test/choose-answer-explanation/test-cases.md"
+        assertion: '一、二、三、四年级：「详解」灰色且未勾选，显示「五年级起支持」'
+        source_ref: sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin:44
+        excerpt: "Then 「详解」始终显示为灰色且未勾选"
+        verdict: "consistent"
+        note: "说明文字的依据在同文件 45 行"
+      - artifact: "sdlc/specs/storylines/test/paper-generation-flow.md"
+        assertion: '分「第 1 页，第 1 ~ 20 题」「第 2 页，第 1 ~ 20 题」两组，共 40 道'
+        source_ref: sdlc/specs/features/paper-export/algorithms.md:202
+        excerpt: "2. 页数 > 1 时，每组开头写一段「第 X 页，第 1 ~ N 题」（21 半磅、加粗），并与下一段同页"
+        verdict: "consistent"
+        note: "2 页×20 题＝40；另用脚本核对该文件 158 处行为编号引用，都存在"
+      - artifact: "sdlc/specs/features/desktop-ui/storylines/test/desktop-paper-flow.md"
+        assertion: '答案文字为深红色 `#C00000`'
+        source_ref: sdlc/specs/features/desktop-ui/storylines/desktop-paper-flow.md:72
+        excerpt: "- 预览中分数以分子在上、分母在下的上下结构呈现；答案文字深红 `#C00000`。"
+        verdict: "consistent"
+        note: "这是预览弹窗的颜色；另用脚本核对该文件 84 处行为编号引用，都存在"
   g4:
     state: todo
     audited_at: null

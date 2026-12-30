@@ -51,8 +51,8 @@
 
 | 模块 | 对应 Feature | 核心职责 | 关键组件 |
 |------|-------------|---------|---------|
-| model（数据模型） | question-generation | 学期枚举、题型枚举、题目值对象 | `Grade`、`QuestionType`、`Question` |
-| generator（出题引擎） | question-generation | 按题型随机生成口算题（算式 + 答案） | `QuestionGenerator`（generateSingle/generateBatch/toSuperscript 等） |
+| model（数据模型） | question-generation | 学期枚举、题型枚举、题目值对象、详解值对象 | `Grade`、`QuestionType`、`Question`、`Explanation` |
+| generator（出题引擎） | question-generation | 按题型随机生成口算题（算式 + 答案），五到九年级附依据和步骤 | `QuestionGenerator`（generateSingle/generateBatch/toSuperscript 等）、`ExplanationBuilder` |
 | generator（试卷导出） | paper-export | 试卷分页排版与 DOCX 写入 | `Exporter`、`DocxGenerator` |
 | ui（桌面界面） | desktop-ui | 学期/题型选择、参数输入、生成结果、预览弹窗 | `MainView`、`App`、`Launcher`、`style.css` |
 | util（开发期工具） | —（不属产品 Feature） | 一次性图标转换 | `IconConverter` |

@@ -36,20 +36,36 @@
 ## 3. 核心改法 `[design]`
 <!-- review-section: approach -->
 
-<!-- placeholder:design — 按用户操作或执行步骤讲做法、理由、谁得到收益和谁承担代价、依赖是否可用及怎样验证，派生自 decisions.md + tasks.md。必要的 SQL/API/字段名说明与本次选择的关系；具体待选项只在 Gate 题集中维护 -->
+1. **先留对照**：改代码前，用固定的随机种子保存一批算式和不带详解的文档，用来证明出的题没变，不勾详解时的文档除答案写法外也没变。
+2. **修正答案**：14 种题型的答案化到最简，所有年级生效，不改随机数的取用顺序。
+3. **出题时写好详解**：五到九年级每道题用自己的数字写出依据和步骤，跟着题目走。这样不用从算式文字里反推；代价是不勾「详解」时也会多花一点计算和内存。
+4. **导出时才用上**：勾了「详解」，试卷和答案表加题号，答案表后另起一页，分两栏写详解；没勾就走原来的排版。代价是带题号的表格左右各宽约 5 毫米，另有一套宽度和字号要维护。
+5. **字号按页判断**：先估算每道题的宽度，某一页有题放不下，这一页才缩到 9 磅。现有题型里只有顶点坐标题的答案会缩小。宽度是估算的，以后加更长的题型要重新核对。
+6. **怎样验证**：每种题型随机出 5000 道，逐步核对算得对不对；导出的真实文件在 WPS 里检查折行、裁切、两栏和页数；界面在真实窗口里操作。
+
+选择理由和没有采用的做法见 [decisions.md](decisions.md)。
 
 ## 4. 修改位置与任务 `[design]`
 <!-- review-section: implementation -->
 
-<!-- placeholder:design — 仅在详情阅读。填写涉及部分 / 文件 / 修改内容 / 对应任务；派生自 tasks.md。文件和任务用具名链接，默认核心改法须已说清步骤和影响，不让审核人靠表格拼出方案 -->
-
 | 涉及部分 | 文件 | 修改内容 | 对应任务 |
 |---|---|---|---|
+| 出题 | [QuestionGenerator.java](../../../src/main/java/com/mathquestion/generator/QuestionGenerator.java) | 14 种答案化到最简；五到九年级写详解 | [simplify-answers、explain-grade5-6、explain-grade7、explain-grade8、explain-grade9](tasks.md) |
+| 题目数据 | [Question.java](../../../src/main/java/com/mathquestion/model/Question.java) | 题目能带上依据和步骤 | [add-explanation-model](tasks.md) |
+| 文档排版 | [DocxGenerator.java](../../../src/main/java/com/mathquestion/generator/DocxGenerator.java) | 题号、字号判断和两栏详解 | [number-paper-tables、write-explanation-section](tasks.md) |
+| 导出 | [Exporter.java](../../../src/main/java/com/mathquestion/generator/Exporter.java) | 能选择带不带详解，原来的调用方式不变 | [export-with-explanation](tasks.md) |
+| 参数输入页 | [MainView.java](../../../src/main/java/com/mathquestion/ui/MainView.java) | 「详解」勾选和「五年级起支持」说明 | [add-explanation-checkbox](tasks.md) |
+| 只做检查 | 不改产品代码 | 保存对照、核对题没变、最大题量和 WPS 版面、预览弹窗 | [capture-baseline、verify-same-questions、export-max-size、verify-preview](tasks.md) |
 
 ## 5. 实施前需确认的事 `[design]`
 <!-- review-section: open-items -->
 
-<!-- placeholder:design — 还缺什么证据、可能影响什么、谁如何补齐；影响当前决定的项同时写入 Gate 正文的可见风险段，不藏在详情 -->
+没有必须先解决才能动手的事。下面几点还没有证据或有余量风险，由开发时补齐：
+
+- **真实文件还没查过版面**：现在的 WPS 结论来自临时样张。最终代码写完后，用真实导出的文件再查一次。
+- **最宽的题余量小**：不到 80 题时，小学总复习的长题离放不下只差约 0.6 磅。同样长度的样张在 WPS 12.1 中没有折行；换别的软件或字体可能折行。
+- **最大题量打开较慢**：620 页的样张用了 258 秒，当时电脑很忙，空闲时没有测；样张和最终版式不完全相同，见 [样张实测记录](attachments/wps-sample-results.md)。
+- **微软 Word 没有验证**：用户选定只用 WPS 验收，交付时写明。
 
 ## 6. 本次不做 `[define 初版 → design 定稿]`
 <!-- review-section: scope -->
@@ -58,6 +74,7 @@
 - 预览弹窗里显示题号或详解
 - 单独的详解文档
 - 改变出题方式或数字范围
+- 用微软 Word 验收
 
 ## 7. 验证结论 `[verify]`
 <!-- review-section: verification -->

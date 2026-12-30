@@ -76,7 +76,12 @@
 
 ### 详解
 
-一道五到九年级题目的说明，与题目的算式和答案对应。一到四年级题目没有详解。取得详解的方法签名由 Design 确定。
+一道五到九年级题目的说明，与题目的算式和答案对应。一到四年级题目没有详解。
+
+- 取得方式：`Question.getExplanation()` 返回 `Explanation`；没有详解时返回 null。
+- 类型：`Explanation(List<String> bases, List<Step> steps)`，`Explanation.Step(String text, String basis)`，都是不可变记录，与 `Question` 同在 `com.mathquestion.model`。
+- 构造：`Question(String expression, String answer, Explanation explanation)`；原两参构造器保留，等价于没有详解。
+- 内容规则见 [algorithms.md](algorithms.md) 的 ALG-004。
 
 | 内容 | 类型 | 说明 |
 |------|------|------|
