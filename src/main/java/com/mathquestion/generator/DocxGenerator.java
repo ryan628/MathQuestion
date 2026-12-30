@@ -31,6 +31,11 @@ public class DocxGenerator {
     /** 年级综合模式的副标题固定文案 */
     private static final String MIXED_SUB_TITLE = "全册综合";
 
+    /** 带题号表格每格可用宽度（磅）= (列宽 2409 - 左边距 30) / 20 */
+    private static final double NUMBERED_CELL_WIDTH = 118.95;
+    /** 带题号时放不下所用的最小字号（半磅） */
+    private static final int MIN_FONT_SIZE = 18;
+
     private static final Pattern FRACTION_PATTERN = Pattern.compile("([\\d\\w√±²³⁴⁵⁶⁷⁸⁹⁺⁻]+)/([\\d\\w²³⁴⁵⁶⁷⁸⁹⁺⁻]+)");
 
     /**
@@ -70,11 +75,20 @@ public class DocxGenerator {
      * @param gradeMixed true 时标题为「X年级综合口算题」、副标题为「全册综合」，不读取 type
      */
     public static void generateQuestionDocxPages(File outputFile, Grade grade, QuestionType type, List<List<Question>> pages, boolean gradeMixed) throws IOException {
+        generateQuestionDocxPages(outputFile, grade, type, pages, gradeMixed, false);
+    }
+
+    /**
+     * 生成口算题目 DOCX 文档 (可指定是否带详解)
+     *
+     * @param withExplanation true 时试卷带题号
+     */
+    public static void generateQuestionDocxPages(File outputFile, Grade grade, QuestionType type, List<List<Question>> pages, boolean gradeMixed, boolean withExplanation) throws IOException {
         String mainTitle = gradeMixed ? grade.getMixedName() + "口算题" : grade.getTitleName() + "口算题";
         String baseSubTitle = gradeMixed ? MIXED_SUB_TITLE : type.getName();
         String studentInfo = "班级：__________    学号：________    姓名：__________    成绩：__________";
 
-        String documentXml = buildMultiPageDocumentXml(mainTitle, baseSubTitle, studentInfo, pages, false);
+        String documentXml = buildMultiPageDocumentXml(mainTitle, baseSubTitle, studentInfo, pages, false, withExplanation);
         writeDocxZip(outputFile, documentXml);
     }
 
@@ -97,10 +111,19 @@ public class DocxGenerator {
      * @param gradeMixed true 时标题为「X年级综合口算题答案」、副标题为「全册综合」，不读取 type
      */
     public static void generateAnswerDocxPages(File outputFile, Grade grade, QuestionType type, List<List<Question>> pages, boolean gradeMixed) throws IOException {
+        generateAnswerDocxPages(outputFile, grade, type, pages, gradeMixed, false);
+    }
+
+    /**
+     * 生成口算题答案 DOCX 文档 (可指定是否带详解)
+     *
+     * @param withExplanation true 时答案表带题号，表后写详解
+     */
+    public static void generateAnswerDocxPages(File outputFile, Grade grade, QuestionType type, List<List<Question>> pages, boolean gradeMixed, boolean withExplanation) throws IOException {
         String mainTitle = gradeMixed ? grade.getMixedName() + "口算题答案" : grade.getTitleName() + "口算题答案";
         String baseSubTitle = gradeMixed ? MIXED_SUB_TITLE : type.getName();
 
-        String documentXml = buildMultiPageDocumentXml(mainTitle, baseSubTitle, null, pages, true);
+        String documentXml = buildMultiPageDocumentXml(mainTitle, baseSubTitle, null, pages, true, withExplanation);
         writeDocxZip(outputFile, documentXml);
     }
 
@@ -140,6 +163,15 @@ public class DocxGenerator {
      * 构建多页 word/document.xml
      */
     public static String buildMultiPageDocumentXml(String mainTitle, String baseSubTitle, String studentInfo, List<List<Question>> pages, boolean isAnswer) {
+        return buildMultiPageDocumentXml(mainTitle, baseSubTitle, studentInfo, pages, isAnswer, false);
+    }
+
+    /**
+     * 构建多页 word/document.xml (可指定是否带详解)
+     *
+     * @param withExplanation true 时表格带题号；false 时表宽、列宽、字号与原来相同
+     */
+    public static String buildMultiPageDocumentXml(String mainTitle, String baseSubTitle, String studentInfo, List<List<Question>> pages, boolean isAnswer, boolean withExplanation) {
         StringBuilder sb = new StringBuilder();
         sb.append("<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n");
         sb.append("<w:document xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"\n");
@@ -176,6 +208,8 @@ public class DocxGenerator {
             int trHeight = isDense ? 500 : 540;
             // 题目标题字号与算式字号适配 (19 half-points = 9.5pt 五号字，确保初中与小学较长算式 4 列绝不折行)
             int fontSize = isDense ? 19 : 22;
+            if (withExplanation) fontSize = fitFontSize(pageQuestions, fontSize, isAnswer);
+            int colWidth = withExplanation ? 2409 : 2256;
 
             // 1. 主标题 (SimHei)
             sb.append("    <w:p>\n");
@@ -238,7 +272,7 @@ public class DocxGenerator {
             // 4. 4 列表格主体
             sb.append("    <w:tbl>\n");
             sb.append("      <w:tblPr>\n");
-            sb.append("        <w:tblW w:w=\"9026\" w:type=\"dxa\"/>\n");
+            sb.append("        <w:tblW w:w=\"").append(withExplanation ? 9636 : 9026).append("\" w:type=\"dxa\"/>\n");
             sb.append("        <w:jc w:val=\"center\"/>\n");
             sb.append("        <w:tblBorders>\n");
             sb.append("          <w:top w:val=\"none\"/>\n");
@@ -248,18 +282,18 @@ public class DocxGenerator {
             sb.append("          <w:insideH w:val=\"none\"/>\n");
             sb.append("          <w:insideV w:val=\"none\"/>\n");
             sb.append("        </w:tblBorders>\n");
+            if (withExplanation) sb.append("        <w:tblLayout w:type=\"fixed\"/>\n");
             sb.append("        <w:tblCellMar>\n");
             sb.append("          <w:top w:w=\"10\" w:type=\"dxa\"/>\n");
             sb.append("          <w:bottom w:w=\"10\" w:type=\"dxa\"/>\n");
             sb.append("          <w:left w:w=\"30\" w:type=\"dxa\"/>\n");
-            sb.append("          <w:right w:w=\"30\" w:type=\"dxa\"/>\n");
+            sb.append("          <w:right w:w=\"").append(withExplanation ? 0 : 30).append("\" w:type=\"dxa\"/>\n");
             sb.append("        </w:tblCellMar>\n");
             sb.append("      </w:tblPr>\n");
             sb.append("      <w:tblGrid>\n");
-            sb.append("        <w:gridCol w:w=\"2256\"/>\n");
-            sb.append("        <w:gridCol w:w=\"2256\"/>\n");
-            sb.append("        <w:gridCol w:w=\"2256\"/>\n");
-            sb.append("        <w:gridCol w:w=\"2256\"/>\n");
+            for (int c = 0; c < 4; c++) {
+                sb.append("        <w:gridCol w:w=\"").append(colWidth).append("\"/>\n");
+            }
             sb.append("      </w:tblGrid>\n");
 
             int colCount = 4;
@@ -276,9 +310,14 @@ public class DocxGenerator {
 
                 sb.append("        <w:tc>\n");
                 sb.append("          <w:tcPr>\n");
-                sb.append("            <w:tcW w:w=\"2256\" w:type=\"dxa\"/>\n");
-                sb.append("            <w:vAlign w:val=\"center\"/>\n");
-                sb.append("            <w:noWrap/>\n");
+                sb.append("            <w:tcW w:w=\"").append(colWidth).append("\" w:type=\"dxa\"/>\n");
+                if (withExplanation) {
+                    sb.append("            <w:noWrap/>\n");
+                    sb.append("            <w:vAlign w:val=\"center\"/>\n");
+                } else {
+                    sb.append("            <w:vAlign w:val=\"center\"/>\n");
+                    sb.append("            <w:noWrap/>\n");
+                }
                 sb.append("          </w:tcPr>\n");
                 sb.append("          <w:p>\n");
                 sb.append("            <w:pPr>\n");
@@ -286,7 +325,8 @@ public class DocxGenerator {
                 sb.append("            </w:pPr>\n");
 
                 // 规范排版：分数渲染为上下真分式 (OMML)，其余算式采用 Times New Roman + 宋体
-                buildCellMathXml(sb, text, fontSize, isAnswer);
+                if (withExplanation) appendNumberedCell(sb, numberText(i + 1, q), text, fontSize, isAnswer);
+                else buildCellMathXml(sb, text, fontSize, isAnswer);
 
                 sb.append("          </w:p>\n");
                 sb.append("        </w:tc>\n");
@@ -295,7 +335,7 @@ public class DocxGenerator {
                     if (i == qCount - 1 && i % colCount != colCount - 1) {
                         for (int fill = 0; fill < (colCount - 1 - (i % colCount)); fill++) {
                             sb.append("        <w:tc>\n");
-                            sb.append("          <w:tcPr><w:tcW w:w=\"2256\" w:type=\"dxa\"/><w:noWrap/></w:tcPr>\n");
+                            sb.append("          <w:tcPr><w:tcW w:w=\"" + colWidth + "\" w:type=\"dxa\"/><w:noWrap/></w:tcPr>\n");
                             sb.append("          <w:p/>\n");
                             sb.append("        </w:tc>\n");
                         }
@@ -378,6 +418,106 @@ public class DocxGenerator {
         sb.append("                </w:rPr>\n");
         sb.append("                <m:t xml:space=\"preserve\">").append(escapeXml(text)).append("</m:t>\n");
         sb.append("              </m:r>\n");
+    }
+
+    /** 题号，如 "12."；算式以数字开头时后面空一格，免得和算式连在一起 */
+    private static String numberText(int number, Question q) {
+        String expression = q.getExpression();
+        boolean digit = !expression.isEmpty() && expression.charAt(0) >= '0' && expression.charAt(0) <= '9';
+        return number + (digit ? ". " : ".");
+    }
+
+    /** 带题号的单元格：题号和算式靠左，题号为正体 */
+    private static void appendNumberedCell(StringBuilder sb, String number, String text, int fontSize, boolean isAnswer) {
+        if (!text.contains("/")) {
+            appendTextRun(sb, number + text, fontSize, isAnswer, false);
+            return;
+        }
+        sb.append("            <m:oMathPara><m:oMathParaPr><m:jc m:val=\"left\"/></m:oMathParaPr><m:oMath>\n");
+        appendMathRun(sb, number, fontSize, isAnswer, true);
+        Matcher m = FRACTION_PATTERN.matcher(text);
+        int lastIdx = 0;
+        while (m.find()) {
+            if (m.start() > lastIdx) appendMathRun(sb, text.substring(lastIdx, m.start()), fontSize, isAnswer, false);
+            appendFraction(sb, m.group(1), m.group(2), fontSize - 1, isAnswer, false);
+            lastIdx = m.end();
+        }
+        if (lastIdx < text.length()) appendMathRun(sb, text.substring(lastIdx), fontSize, isAnswer, false);
+        sb.append("            </m:oMath></m:oMathPara>\n");
+    }
+
+    private static void appendFraction(StringBuilder sb, String num, String den, int fontSize, boolean red, boolean upright) {
+        sb.append("              <m:f><m:fPr><m:type m:val=\"bar\"/></m:fPr><m:num>\n");
+        appendMathRun(sb, num, fontSize, red, upright);
+        sb.append("              </m:num><m:den>\n");
+        appendMathRun(sb, den, fontSize, red, upright);
+        sb.append("              </m:den></m:f>\n");
+    }
+
+    /** 普通文字 */
+    private static void appendTextRun(StringBuilder sb, String text, int fontSize, boolean red, boolean bold) {
+        sb.append("            <w:r>");
+        appendRunProperties(sb, fontSize, red, bold);
+        sb.append("<w:t xml:space=\"preserve\">").append(escapeXml(text)).append("</w:t></w:r>\n");
+    }
+
+    /** 公式里的文字，upright 为 true 时用正体 */
+    private static void appendMathRun(StringBuilder sb, String text, int fontSize, boolean red, boolean upright) {
+        sb.append("                <m:r>");
+        if (upright) sb.append("<m:rPr><m:nor/></m:rPr>");
+        appendRunProperties(sb, fontSize, red, false);
+        sb.append("<m:t xml:space=\"preserve\">").append(escapeXml(text)).append("</m:t></m:r>\n");
+    }
+
+    private static void appendRunProperties(StringBuilder sb, int fontSize, boolean red, boolean bold) {
+        sb.append("<w:rPr><w:rFonts w:ascii=\"Times New Roman\" w:eastAsia=\"SimSun\" w:hAnsi=\"Times New Roman\" w:cs=\"Times New Roman\"/>");
+        if (bold) sb.append("<w:b/>");
+        if (red) sb.append("<w:color w:val=\"B22222\"/>");
+        sb.append("<w:sz w:val=\"").append(fontSize).append("\"/><w:szCs w:val=\"").append(fontSize).append("\"/></w:rPr>");
+    }
+
+    /** 这一页最宽的一题放得下就用原字号，放不下整页用最小字号 */
+    private static int fitFontSize(List<Question> questions, int baseSize, boolean isAnswer) {
+        double widest = 0;
+        for (int i = 0; i < questions.size(); i++) {
+            Question q = questions.get(i);
+            widest = Math.max(widest, textWidth(numberText(i + 1, q) + (isAnswer ? q.getFullEquation() : q.getExpression())));
+        }
+        // 0.0001 用来抵消小数相加的误差
+        return widest * baseSize / 2 <= NUMBERED_CELL_WIDTH + 0.0001 ? baseSize : MIN_FONT_SIZE;
+    }
+
+    /** 估算文字宽度，单位是一个汉字宽；分数按分子、分母中较宽的一个算 */
+    private static double textWidth(String text) {
+        Matcher m = FRACTION_PATTERN.matcher(text);
+        double width = 0;
+        int lastIdx = 0;
+        while (m.find()) {
+            width += plainWidth(text.substring(lastIdx, m.start())) + Math.max(plainWidth(m.group(1)), plainWidth(m.group(2)));
+            lastIdx = m.end();
+        }
+        width += plainWidth(text.substring(lastIdx));
+        if (text.contains("/")) {
+            // 公式里运算符两侧有间隔
+            for (int i = 0; i < text.length(); i++) {
+                if ("＋－×÷＝·".indexOf(text.charAt(i)) >= 0) width += 0.5;
+            }
+        }
+        return width;
+    }
+
+    private static double plainWidth(String text) {
+        double width = 0;
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (c >= 0x2E80) width += 1;
+            else if (" .,:|it".indexOf(c) >= 0) width += 0.28;
+            else if ("()[]s⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁽⁾ᵐⁿˣʸ".indexOf(c) >= 0) width += 0.34;
+            else if ("×÷±√∛·°".indexOf(c) >= 0) width += 0.6;
+            else if (c == 'm' || c == '%') width += 0.84;
+            else width += 0.5;
+        }
+        return width;
     }
 
     private static String buildContentTypesXml() {
