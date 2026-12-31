@@ -49,7 +49,7 @@ confidence_filter:
 | 依赖（未声明/循环/版本锁定） | PASS：没有新增依赖 | — | — |
 | 架构一致性（分层/模块边界/依赖方向） | PASS | — | — |
 | 代码质量（命名/复杂度/重复/SOLID） | PASS | — | — |
-| 测试质量（覆盖率/Mock/边界 Case/Scenario 绑定） | PASS，有一项未完成：两条界面加 WPS 的用例还没跑成，见下方「尚未验证」 | — | — |
+| 测试质量（覆盖率/Mock/边界 Case/Scenario 绑定） | PASS：用例全部有通过记录，见下方「测试结果」；覆盖率没有测量 | — | — |
 
 ## 3. Engineering-Traps（5 类陷阱）
 
@@ -71,7 +71,9 @@ confidence_filter:
 
 **界面用例的失败记录**：2026-12-31 第一次运行时，`MainViewExplanationUiTest` 有 10 条失败，当时另有两组逻辑测试同时在跑。没有改代码，单独重跑 23 条全部通过，推断是同时运行时争抢资源、点击没有生效；没有做进一步的对照实验。界面用例应单独运行。
 
-**尚未验证**：`MainViewExplanationUiTest#uiExported*` 两条（界面导出后在 WPS 里测量，SC-35、SC-36）没有跑成，运行时远程桌面断开，点击没有生效，还没走到导出。同样的版面要求已由 MaxSizeExportTest 在 WPS 中通过，但不能代替这两条界面用例。微软 Word 没有验证，用户已确定只用 WPS 验收。
+**界面导出后在 WPS 里测量**：`MainViewExplanationUiTest#uiExported*` 两条（SC-35、SC-36）2026-12-31 22:01 全部通过，用时 137 秒。此前一次没跑成，是因为远程桌面断开、点击没有生效，还没走到导出。
+
+**不在验证范围**：微软 Word 没有验证，用户已确定只用 WPS 验收。
 
 ---
 

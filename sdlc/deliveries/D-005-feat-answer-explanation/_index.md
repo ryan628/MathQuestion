@@ -74,8 +74,8 @@ phases:
       - sdlc/specs/features/paper-export/behaviors/docx-math-rendering.gherkin#SC-21
     has_ui: true
   design: done
-  implement: in_progress
-  verify: pending
+  implement: done
+  verify: in_progress
   deliver: pending
 gates:
   g1: { type: "hard", status: "passed", decided_at: "2026-12-29" }
@@ -141,7 +141,7 @@ knowledge_capture_seeded: true
 verify_code_changes: []
 checkpoint:
   current_task: "verify-preview"
-  current_phase: "done"  # 14 个任务都已完成；阶段收尾还差 MainViewExplanationUiTest#uiExported* 两条（要鼠标和 WPS，远程桌面断开没跑成）
+  current_phase: "done"  # 14 个任务都已完成，用例全部有通过记录
   completed_tasks: [capture-baseline, simplify-answers, add-explanation-model, explain-grade5-6, explain-grade7, explain-grade8, explain-grade9, number-paper-tables, write-explanation-section, export-with-explanation, verify-same-questions, export-max-size, add-explanation-checkbox, verify-preview]
   blocked_tasks: []
   file_targets:
@@ -152,7 +152,13 @@ checkpoint:
   test_command: "mvn -o test"
   env_info: "Java 17, Maven 3.9.6（离线）, JUnit 5.10, TestFX, WPS Office 12.1.0.30321"
   qa_fan_out: "接口线、界面线各派一个子代理，没有按规格分片逐个派；脚本只把用例编号对应到已有 Java 测试"
-  last_updated: "2026-12-31 18:45"
+  last_updated: "2026-12-31 22:10"
+implementation:
+  unit_tests: { total: 188, passed: 188, failed: 0 }  # 逻辑 103、WPS 与最大题量 7、真实鼠标界面 78；分几次运行，界面用例首次并行运行曾失败 10 条，单独重跑通过
+  coverage: "未测量"  # 项目没有接覆盖率工具
+  files_changed: 42  # src/ 与 tests/ 下的文件数
+  behaviors_covered: ["question-generation SC-65 ~ SC-88", "paper-export SC-17 ~ SC-21", "paper-export SC-29 ~ SC-37", "desktop-ui SC-58 ~ SC-67"]
+  code_review: { antipatterns: "10/10", dimensions: "8/8", traps: "5/5", critical: 0, report_path: code-review-report.md }
 blockers: []
 quality_checkpoint:
   schema_version: 2
