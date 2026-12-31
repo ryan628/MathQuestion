@@ -30,8 +30,8 @@ phases:
       findings: []
       auto_fix_trace: []
   implement:
-    state: todo
-    audited_at: null
+    state: done
+    audited_at: "2026-12-31T18:45:34+08:00"
     evidence:
       vue_landings: []         # Vue 元素 data-testid 落地清单：{file, line, testid, transparent_layer}
       transparent_layer_breakdown:
@@ -40,7 +40,7 @@ phases:
         wrapped: 0             # 第三方包裹/回退层
       playwright_consumption:
         testid_selectors: 0    # 按 testid 选择的断言数
-        fallback_selectors: 0  # 按 role/text/business name 兜底的断言数
+        fallback_selectors: 30 # 按 role/text/business name 兜底的断言数；此处为 TestFX 定位调用处数：文字 26 + 样式类 4，口径见正文
       findings: []
       auto_fix_trace: []
 ---
@@ -124,6 +124,20 @@ phases:
 | `playwright_consumption` | playwright 选择器对 data-testid 的消费率（按 testid 选择 vs 按 role/text/business name 兜底） |
 | `findings` | 漏点清单（Vue 元素漏 data-testid / 透传层断链 / playwright 选择器漂移） |
 | `auto_fix_trace` | 同 Define |
+
+**本次审计结果**（只数两个页面的「操作」主表；落地看 `MainView.java`）：
+
+| 页面 | 非 `-` | 写 `-` | 留空 | 代码中有对应控件或按键处理 |
+|------|--------|--------|------|------|
+| `pc-count-input.md`（119~128 行） | 0 | 10 | 0 | 10 |
+| `pc-preview-dialog.md`（71~73 行） | 0 | 3 | 0 | 3 |
+| **合计** | **0** | **13** | **0** | **13** |
+
+- **豁免**：没有 Vue、FXML 或内嵌网页控件，也没有 playwright 配置；13 行都写 `-`，所以没有标识需要落地，`vue_landings` 和三层透传计数为空或 0。
+- **测试定位方式**：只数 `MainViewExplanationUiTest.java` 里的定位调用处，不数循环次数，公用方法内部的查找不重复计。按标识 0 处；按文字 26 处（按钮 19、勾选框 2、标签 4、窗口标题 1）；只按样式类 4 处（136、345、505、531 行）。另有 1 处按弹窗类型找提示框（467 行），不计入。
+- **文字一致性**：测试所用文字与代码一致，没有选择器漂移。「确定」「返回」两个按钮，代码和测试的两字之间是 2 个空格，页面规格写 1 个空格；测试按代码的写法定位，不影响运行，不算标识漏点，页面规格未改。
+- **测试没有直接操作的行**：「更改目录...」（系统选择框）和键盘 ENTER 没有界面测试操作；预览弹窗的页码、页签和关闭由测试直接调用控件或窗口完成，没有模拟鼠标点击。这属于测试覆盖情况，不算标识漏点。
+- **漏点**：无。
 
 ---
 

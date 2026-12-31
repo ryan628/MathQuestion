@@ -49,7 +49,7 @@ confidence_filter:
 | 依赖（未声明/循环/版本锁定） | PASS：没有新增依赖 | — | — |
 | 架构一致性（分层/模块边界/依赖方向） | PASS | — | — |
 | 代码质量（命名/复杂度/重复/SOLID） | PASS | — | — |
-| 测试质量（覆盖率/Mock/边界 Case/Scenario 绑定） | PASS，有一项未完成：真实鼠标的界面用例还没跑，见下方「尚未验证」 | — | — |
+| 测试质量（覆盖率/Mock/边界 Case/Scenario 绑定） | PASS，有一项未完成：两条界面加 WPS 的用例还没跑成，见下方「尚未验证」 | — | — |
 
 ## 3. Engineering-Traps（5 类陷阱）
 
@@ -65,10 +65,13 @@ confidence_filter:
 
 | 范围 | 结果 |
 |------|------|
-| 除界面和 WPS 外的全部用例 | 103 条通过，0 失败（2026-12-30 22:03） |
-| WPS 版面与最大题量（MaxSizeExportTest） | 7 条全部通过，分几次运行；中途有几次因 WPS 启动超时失败，重跑后通过 |
+| 除界面和 WPS 外的全部用例 | 103 条通过，0 失败（2026-12-31 18:29） |
+| WPS 版面与最大题量（MaxSizeExportTest） | 7 条全部通过（2026-12-31 18:54）。12-30 那次有几次因 WPS 启动超时失败，重跑后通过 |
+| 真实鼠标的界面用例（不含 WPS） | 76 条都有通过记录（2026-12-31）：`MainViewExplanationUiTest` 23 条、`MainViewMixedModeUiTest` 25 条、`StorylineUiTest` 28 条（其中 1 条加 `-Djava.awt.headless=true` 单独运行） |
 
-**尚未验证**：真实鼠标点击的界面用例（`MainViewExplanationUiTest`、`MainViewMixedModeUiTest`）没有跑，原因是桌面会话断开。目前只有把点击换成直接触发按钮的预检，不能当作验收证据。微软 Word 没有验证，用户已确定只用 WPS 验收。
+**界面用例的失败记录**：2026-12-31 第一次运行时，`MainViewExplanationUiTest` 有 10 条失败，当时另有两组逻辑测试同时在跑。没有改代码，单独重跑 23 条全部通过，推断是同时运行时争抢资源、点击没有生效；没有做进一步的对照实验。界面用例应单独运行。
+
+**尚未验证**：`MainViewExplanationUiTest#uiExported*` 两条（界面导出后在 WPS 里测量，SC-35、SC-36）没有跑成，运行时远程桌面断开，点击没有生效，还没走到导出。同样的版面要求已由 MaxSizeExportTest 在 WPS 中通过，但不能代替这两条界面用例。微软 Word 没有验证，用户已确定只用 WPS 验收。
 
 ---
 

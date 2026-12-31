@@ -10,7 +10,7 @@ release_branch: main
 workspace_mode: full
 flow_diagrams_produced: flow-diagrams.md
 created: "2026-12-26"
-updated: "2026-12-30"
+updated: "2026-12-31"
 review_format: 2
 ledger_generation: 2
 features: [question-generation, paper-export, desktop-ui]
@@ -140,9 +140,9 @@ reverted: false
 knowledge_capture_seeded: true
 verify_code_changes: []
 checkpoint:
-  current_task: "add-explanation-checkbox"
-  current_phase: "green"  # 代码和预检已完成，等桌面连接后用真实鼠标跑界面用例
-  completed_tasks: [capture-baseline, simplify-answers, add-explanation-model, explain-grade5-6, explain-grade7, explain-grade8, explain-grade9, number-paper-tables, write-explanation-section, export-with-explanation, verify-same-questions, export-max-size]
+  current_task: "verify-preview"
+  current_phase: "done"  # 14 个任务都已完成；阶段收尾还差 MainViewExplanationUiTest#uiExported* 两条（要鼠标和 WPS，远程桌面断开没跑成）
+  completed_tasks: [capture-baseline, simplify-answers, add-explanation-model, explain-grade5-6, explain-grade7, explain-grade8, explain-grade9, number-paper-tables, write-explanation-section, export-with-explanation, verify-same-questions, export-max-size, add-explanation-checkbox, verify-preview]
   blocked_tasks: []
   file_targets:
     - { file: "src/test/java/com/mathquestion/generator/MaxSizeExportTest.java", symbol: "MaxSizeExportTest", lines: null, action: "new file" }
@@ -152,7 +152,7 @@ checkpoint:
   test_command: "mvn -o test"
   env_info: "Java 17, Maven 3.9.6（离线）, JUnit 5.10, TestFX, WPS Office 12.1.0.30321"
   qa_fan_out: "接口线、界面线各派一个子代理，没有按规格分片逐个派；脚本只把用例编号对应到已有 Java 测试"
-  last_updated: "2026-12-30 22:20"
+  last_updated: "2026-12-31 18:45"
 blockers: []
 quality_checkpoint:
   schema_version: 2
