@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mathquestion.generator.ExportWithExplanationTest" tests="16" failures="0" errors="0" skipped="0">
+  <testcase name="TC-API-BOUNDARY-004 原签名等价于不带详解/paper-export/answer-explanation-export" classname="com.mathquestion.generator.ExportWithExplanationTest" time="0.526"></testcase>
+  <testcase name="TC-API-EXCEPTION-002 带详解导出时目录建不了/paper-export/answer-explanation-export" classname="com.mathquestion.generator.ExportWithExplanationTest" time="0.141"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-006 凭页码和题号只能找到一道题/paper-export/answer-explanation-export" classname="com.mathquestion.generator.ExportWithExplanationTest" time="1.151"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-004 每页题号从 1 开始，三处都写明第几页/paper-export/answer-explanation-export" classname="com.mathquestion.generator.ExportWithExplanationTest" time="1.296"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-005 每页题号从 1 开始，三处都写明第几页/paper-export/answer-explanation-export" classname="com.mathquestion.generator.ExportWithExplanationTest" time="1.296"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-001 普通算式为文本，分数为上下分式，顺序不变/paper-export/docx-math-rendering" classname="com.mathquestion.generator.ExportWithExplanationTest" time="0.15"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-002 普通算式为文本，分数为上下分式，顺序不变/paper-export/docx-math-rendering" classname="com.mathquestion.generator.ExportWithExplanationTest" time="0.15"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-003 普通算式为文本，分数为上下分式，顺序不变/paper-export/docx-math-rendering" classname="com.mathquestion.generator.ExportWithExplanationTest" time="0.15"></testcase>
+  <testcase name="TC-API-BOUNDARY-003 只传详解不导答案时没有题号/paper-export/answer-explanation-export" classname="com.mathquestion.generator.ExportWithExplanationTest" time="0.136"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-002 仍是一个答案文件且文件名不变/paper-export/answer-explanation-export" classname="com.mathquestion.generator.ExportWithExplanationTest" time="0.149"></testcase>
+  <testcase name="TC-API-BOUNDARY-001 紧凑排版下一题两个分数/paper-export/docx-math-rendering" classname="com.mathquestion.generator.ExportWithExplanationTest" time="0.247"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-004 普通等式深红，依据和步骤黑色/paper-export/docx-math-rendering" classname="com.mathquestion.generator.ExportWithExplanationTest" time="0.148"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-005 普通等式深红，依据和步骤黑色/paper-export/docx-math-rendering" classname="com.mathquestion.generator.ExportWithExplanationTest" time="0.148"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-006 分子分母的颜色，混排时互不影响/paper-export/docx-math-rendering" classname="com.mathquestion.generator.ExportWithExplanationTest" time="0.195"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-007 分子分母的颜色，混排时互不影响/paper-export/docx-math-rendering" classname="com.mathquestion.generator.ExportWithExplanationTest" time="0.195"></testcase>
+  <testcase name="TC-API-BOUNDARY-002 分子分母的颜色，混排时互不影响/paper-export/docx-math-rendering" classname="com.mathquestion.generator.ExportWithExplanationTest" time="0.195"></testcase>
+</testsuite>

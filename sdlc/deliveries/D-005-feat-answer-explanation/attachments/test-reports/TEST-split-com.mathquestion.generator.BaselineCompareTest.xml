@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mathquestion.generator.BaselineCompareTest" tests="2" failures="0" errors="0" skipped="0">
+  <testcase name="TC-API-FUNCTIONAL-009 比较算式与修改前的对照/question-generation/simplest-form-answers" classname="com.mathquestion.generator.BaselineCompareTest" time="4.108"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-010 比较带详解与不带详解的题目/question-generation/simplest-form-answers" classname="com.mathquestion.generator.BaselineCompareTest" time="9.486"></testcase>
+</testsuite>

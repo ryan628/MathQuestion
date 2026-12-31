@@ -222,9 +222,57 @@ phases:
         verdict: "consistent"
         note: "这是预览弹窗的颜色；另用脚本核对该文件 84 处行为编号引用，都存在"
   g4:
-    state: todo
-    audited_at: null
-    evidence: []
+    state: done
+    audited_at: "2026-12-31T23:23:20+08:00"
+    evidence:
+      - artifact: "validation-report-local-20261231-2315.md"
+        assertion: '三个功能的行为规格共有 192 条场景：'
+        source_ref: sdlc/specs/features/desktop-ui/behaviors/app-startup.gherkin:10
+        excerpt: "Scenario: BH-43 启动显示主窗口标题与尺寸"
+        verdict: "consistent"
+        note: "首轮不符：原文写共有 70 条场景，只数了 SC- 编号的，漏了 122 条 BH- 编号的（摘录是其中一条）。复查：用脚本重数三个功能 behaviors 下全部 gherkin，SC- 70 条（20＋21＋29）、BH- 122 条（47＋16＋59），合计 192，与断言及其下表格的 70、122 一致；从追溯矩阵按「功能 + 编号」去重，有用例的 SC- 场景为 64 条，也一致。122 条 BH- 场景各自有没有测试，报告写明没有逐条对应，本次也没有逐条核对"
+      - artifact: "validation-report-local-20261231-2315.md"
+        assertion: '| desktop-ui SC-49 | 打开文件出错时提示打开失败 | 有测，没挂编号：`StorylineUiTest` 移走文件后点打开，核对提示和手动访问路径 |'
+        source_ref: src/test/java/com/mathquestion/ui/StorylineUiTest.java:305
+        excerpt: 'assertTrue(text.startsWith("打开失败: "), text);'
+        verdict: "consistent"
+        note: "首轮不符：原文写「原有缺口，没有用例」，其实有测试，只是没挂 SC-49 编号。复查：assertOpens（298 ~ 311 行）先移走试卷再点「在 Word 中打开试卷」，305、306 行核对「打开失败」和手动访问路径，与改后说法一致；681、750、896、1182 行调用它，所在流程用例在归档报告里没有失败。同一张表的 SC-60 ~ SC-62 也已改为有测，依据是 ExplainChecks.java:147 要求各子题型全部抽到，ExplainGrade7Test、ExplainGrade8Test 对含综合练习在内的每种题型各出 5000 道，一致"
+      - artifact: "validation-report-local-20261231-2315.md"
+        assertion: '不勾「详解」时，用固定题目导出的 6 份文档正文与改动前保存的样本完全相同（`BaselineCompareTest`、`NumberedTableTest`）。比较的是文档正文，不含样式和设置文件；样本用 20 道写死的题，都按五年级上册导出。'
+        source_ref: src/test/java/com/mathquestion/generator/BaselineCompareTest.java:80
+        excerpt: 'assertEquals(readBaseline(docFile(g, "paper")), documentXml(r.questionDocx()), "试卷与对照不同: " + docFile(g, "paper"));'
+        verdict: "consistent"
+        note: "三组题量各有试卷和答案，共 6 份；81 行同样比较答案。样本提交 e61c914（12-30 15:53）早于本分支第一次改产品代码 f4fb183（16:13）。两个测试类的归档报告都是 0 失败。措辞改过后重新比对：documentXml（164 ~ 168 行）只读 word/document.xml，确实不含样式和设置文件；FIXED（42 ~ 48 行）写死 20 道题；79 行用 GRADE5_TERM1（五年级上册）导出，都一致。局限：比较前样本的换行统一成 LF"
+      - artifact: "design-digest.md"
+        assertion: '通过。试卷 100 页，5 秒打开；答案 597 页，23 秒打开'
+        source_ref: sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.MaxSizeExportTest.xml:153
+        excerpt: "[WPS] 九年级上册_答案.docx open 页数=597 打开用时=23秒"
+        verdict: "consistent"
+        note: "同文件 152 行为试卷 页数=100 打开用时=5秒，四个数字都相符；所在用例是 TC-API-FUNCTIONAL-013，没有失败。只代表九年级上册这一份样本在本机的一次测量"
+      - artifact: "design-digest.md"
+        assertion: '规格共 192 条场景，其中 122 条早期整理的原有场景没有和测试逐条对应，不知道具体有多少条没测。已知没测的有：非 Windows 系统上的默认目录和打开文件、软件启动、按回车提交、选择目录的系统窗口、成功打开试卷和文件夹。这些地方以后被改坏时，测试可能不会提醒。'
+        source_ref: src/test/java/com/mathquestion/ui/StorylineUiTest.java:594
+        excerpt: "/** covers: S1 ~ S7；「更改目录」的系统选择框和真正打开 Word 不在本用例内 */"
+        verdict: "consistent"
+        note: "首轮不符：原文写 6 条原有场景没有用例，以后被改坏时测试不会提醒；其中 4 条其实有测试（打开文件出错的提示见 StorylineUiTest.java:305，初中三个学期的综合练习抽题见 ExplainChecks.java:147）。复查：4 条已从没测的清单里去掉；192 和 122 与脚本重数结果相同。摘录直接支撑选择目录的系统窗口和成功打开试卷两项，1131 行写明打开文件夹也没有验证。其余几项靠在测试代码里查关键词：没有启动 App 或 Launcher、没有按回车键、没有改系统类型或读非 Windows 默认目录的测试。局限：关键词查找只能说明没找到，122 条原有场景没有逐条核对"
+      - artifact: "design-digest.md"
+        assertion: '7 个代码文件与行为场景、接口约定没有发现不一致；一份概念说明的颜色写法过时，已改正；有 1 处契约没写清楚「详解构造出错时怎么办」，软件行为与算法说明一致。'
+        source_ref: sdlc/deliveries/D-005-feat-answer-explanation/attachments/spec-sync-audit.json:195
+        excerpt: '"drift": 0,'
+        verdict: "consistent"
+        note: "措辞改过、附件行号也变了，已重新比对：同文件 covered 列了 7 个产品源码文件，197 行 spec-absent 为 1；附件 notes 记有 concepts/paper.md 的颜色写法与代码不符，该文件现在的第 39 行已改正。局限：只核对了摘要与附件的数字，没有重做附件里的 87 条判定；附件说明全部判定来自静态阅读和手算"
+      - artifact: "sdlc/specs/concepts/paper.md"
+        assertion: '带题号且这一页有题放不下时，这一页的算式用 18 半磅'
+        source_ref: sdlc/specs/features/paper-export/contracts.md:105
+        excerpt: "这一页有题放不下时，这一页用 18 半磅（9 磅），这是最小字号。"
+        verdict: "consistent"
+        note: "摘录是该行中的一句。代码一致：DocxGenerator.java:38 的 MIN_FONT_SIZE＝18，215 行只在带详解（即带题号）时判断，560 行放不下时整页用它。试卷和答案表分别判断，概念文档没有写这一点，不冲突"
+      - artifact: "sdlc/specs/concepts/paper.md"
+        assertion: '答案卷的题号和完整等式（含真分式分子分母）为深红色 `B22222`，详解的依据和步骤为黑色；答案卷不显示学生信息栏'
+        source_ref: sdlc/specs/features/paper-export/contracts.md:115
+        excerpt: "| 详解颜色 | 题号和完整等式 `B22222`，依据和步骤黑色（covers: SC-37） |"
+        verdict: "consistent"
+        note: "answer-explanation-export.gherkin:77 说法相同。代码一致：DocxGenerator.java:483 写等式时 red 为 true，490、495 行写依据和步骤时为 false，不设颜色即默认黑色；130 行答案卷的学生信息传 null"
   g5:
     state: todo
     audited_at: null

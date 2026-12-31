@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mathquestion.generator.NumberedTableTest" tests="9" failures="0" errors="0" skipped="0">
+  <testcase name="TC-API-BOUNDARY-001 分数题的题号为正体并靠左/paper-export/answer-explanation-export" classname="com.mathquestion.generator.NumberedTableTest" time="0.855"></testcase>
+  <testcase name="TC-API-BOUNDARY-005 顶点坐标题只缩小它所在那一页的答案表/paper-export/answer-explanation-export" classname="com.mathquestion.generator.NumberedTableTest" time="1.043"></testcase>
+  <testcase name="TC-API-BOUNDARY-011 顶点坐标题只缩小它所在那一页的答案表/paper-export/answer-explanation-export" classname="com.mathquestion.generator.NumberedTableTest" time="1.043"></testcase>
+  <testcase name="TC-API-BOUNDARY-008 其他最长的题型不缩小/paper-export/answer-explanation-export" classname="com.mathquestion.generator.NumberedTableTest" time="0.465"></testcase>
+  <testcase name="TC-API-BOUNDARY-007 二百题仍是每行四题/paper-export/answer-explanation-export" classname="com.mathquestion.generator.NumberedTableTest" time="0.28"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-014 一百题沿用紧凑排版/paper-export/answer-explanation-export" classname="com.mathquestion.generator.NumberedTableTest" time="0.195"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-010 不带详解时与改动前完全相同/paper-export/answer-explanation-export" classname="com.mathquestion.generator.NumberedTableTest" time="0.372"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-011 不带详解时与改动前完全相同/paper-export/answer-explanation-export" classname="com.mathquestion.generator.NumberedTableTest" time="0.372"></testcase>
+  <testcase name="TC-API-BOUNDARY-006 宽度刚好放得下和刚好放不下/paper-export/answer-explanation-export" classname="com.mathquestion.generator.NumberedTableTest" time="0.37"></testcase>
+</testsuite>

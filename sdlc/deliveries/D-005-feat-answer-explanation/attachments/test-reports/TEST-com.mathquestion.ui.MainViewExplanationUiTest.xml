@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://maven.apache.org/surefire/maven-surefire-plugin/xsd/surefire-test-report-3.0.xsd" version="3.0" name="com.mathquestion.ui.MainViewExplanationUiTest" time="333.475" tests="25" errors="0" skipped="0" failures="0">
+  <properties>
+    <property name="java.specification.version" value="17"/>
+    <property name="javafx.runtime.version" value="17.0.2-ea+3"/>
+    <property name="sun.cpu.isalist" value="amd64"/>
+    <property name="sun.jnu.encoding" value="GBK"/>
+    <property name="java.class.path" value="D:\projects\MathQuestion\.sdlc\worktrees\D-005-feat-answer-explanation\target\test-classes;D:\projects\MathQuestion\.sdlc\worktrees\D-005-feat-answer-explanation\target\classes;C:\Users\Administrator\.m2\repository\org\openjfx\javafx-controls\17.0.2\javafx-controls-17.0.2.jar;C:\Users\Administrator\.m2\repository\org\openjfx\javafx-controls\17.0.2\javafx-controls-17.0.2-win.jar;C:\Users\Administrator\.m2\repository\org\openjfx\javafx-fxml\17.0.2\javafx-fxml-17.0.2.jar;C:\Users\Administrator\.m2\repository\org\openjfx\javafx-fxml\17.0.2\javafx-fxml-17.0.2-win.jar;C:\Users\Administrator\.m2\repository\org\openjfx\javafx-graphics\17.0.2\javafx-graphics-17.0.2.jar;C:\Users\Administrator\.m2\repository\org\openjfx\javafx-graphics\17.0.2\javafx-graphics-17.0.2-win.jar;C:\Users\Administrator\.m2\repository\org\openjfx\javafx-base\17.0.2\javafx-base-17.0.2.jar;C:\Users\Administrator\.m2\repository\org\openjfx\javafx-base\17.0.2\javafx-base-17.0.2-win.jar;C:\Users\Administrator\.m2\repository\org\openjfx\javafx-swing\17.0.2\javafx-swing-17.0.2.jar;C:\Users\Administrator\.m2\repository\org\openjfx\javafx-swing\17.0.2\javafx-swing-17.0.2-win.jar;C:\Users\Administrator\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.0\junit-jupiter-5.10.0.jar;C:\Users\Administrator\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.0\junit-jupiter-api-5.10.0.jar;C:\Users\Administrator\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\Administrator\.m2\repository\org\junit\platform\junit-platform-commons\1.10.0\junit-platform-commons-1.10.0.jar;C:\Users\Administrator\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\Administrator\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.0\junit-jupiter-params-5.10.0.jar;C:\Users\Administrator\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.0\junit-jupiter-engine-5.10.0.jar;C:\Users\Administrator\.m2\repository\org\junit\platform\junit-platform-engine\1.10.0\junit-platform-engine-1.10.0.jar;C:\Users\Administrator\.m2\repository\org\testfx\testfx-junit5\4.0.18\testfx-junit5-4.0.18.jar;C:\Users\Administrator\.m2\repository\org\testfx\testfx-core\4.0.18\testfx-core-4.0.18.jar;C:\Users\Administrator\.m2\repository\org\osgi\org.osgi.core\6.0.0\org.osgi.core-6.0.0.jar;C:\Users\Administrator\.m2\repository\org\hamcrest\hamcrest\2.1\hamcrest-2.1.jar;C:\Users\Administrator\.m2\repository\org\assertj\assertj-core\3.13.2\assertj-core-3.13.2.jar;"/>
+    <property name="java.vm.vendor" value="Oracle Corporation"/>
+    <property name="sun.arch.data.model" value="64"/>
+    <property name="user.variant" value=""/>
+    <property name="java.vendor.url" value="https://java.oracle.com/"/>
+    <property name="user.timezone" value="Asia/Shanghai"/>
+    <property name="javafx.version" value="17.0.2-ea"/>
+    <property name="os.name" value="Windows 11"/>
+    <property name="java.vm.specification.version" value="17"/>
+    <property name="sun.java.launcher" value="SUN_STANDARD"/>
+    <property name="user.country" value="CN"/>
+    <property name="sun.boot.library.path" value="C:\Users\Administrator\AppData\Local\Programs\jdk-17\bin"/>
+    <property name="sun.java.command" value="C:\Users\Administrator\AppData\Local\Temp\surefire17354150978627094227\surefirebooter-20261231222012592_3.jar C:\Users\Administrator\AppData\Local\Temp\surefire17354150978627094227 2026-12-31T22-20-10_659-jvmRun1 surefire-20261231222012592_1tmp surefire_0-20261231222012592_2tmp"/>
+    <property name="jdk.debug" value="release"/>
+    <property name="test" value="MainViewExplanationUiTest"/>
+    <property name="surefire.test.class.path" value="D:\projects\MathQuestion\.sdlc\worktrees\D-005-feat-answer-explanation\target\test-classes;D:\projects\MathQuestion\.sdlc\worktrees\D-005-feat-answer-explanation\target\classes;C:\Users\Administrator\.m2\repository\org\openjfx\javafx-controls\17.0.2\javafx-controls-17.0.2.jar;C:\Users\Administrator\.m2\repository\org\openjfx\javafx-controls\17.0.2\javafx-controls-17.0.2-win.jar;C:\Users\Administrator\.m2\repository\org\openjfx\javafx-fxml\17.0.2\javafx-fxml-17.0.2.jar;C:\Users\Administrator\.m2\repository\org\openjfx\javafx-fxml\17.0.2\javafx-fxml-17.0.2-win.jar;C:\Users\Administrator\.m2\repository\org\openjfx\javafx-graphics\17.0.2\javafx-graphics-17.0.2.jar;C:\Users\Administrator\.m2\repository\org\openjfx\javafx-graphics\17.0.2\javafx-graphics-17.0.2-win.jar;C:\Users\Administrator\.m2\repository\org\openjfx\javafx-base\17.0.2\javafx-base-17.0.2.jar;C:\Users\Administrator\.m2\repository\org\openjfx\javafx-base\17.0.2\javafx-base-17.0.2-win.jar;C:\Users\Administrator\.m2\repository\org\openjfx\javafx-swing\17.0.2\javafx-swing-17.0.2.jar;C:\Users\Administrator\.m2\repository\org\openjfx\javafx-swing\17.0.2\javafx-swing-17.0.2-win.jar;C:\Users\Administrator\.m2\repository\org\junit\jupiter\junit-jupiter\5.10.0\junit-jupiter-5.10.0.jar;C:\Users\Administrator\.m2\repository\org\junit\jupiter\junit-jupiter-api\5.10.0\junit-jupiter-api-5.10.0.jar;C:\Users\Administrator\.m2\repository\org\opentest4j\opentest4j\1.3.0\opentest4j-1.3.0.jar;C:\Users\Administrator\.m2\repository\org\junit\platform\junit-platform-commons\1.10.0\junit-platform-commons-1.10.0.jar;C:\Users\Administrator\.m2\repository\org\apiguardian\apiguardian-api\1.1.2\apiguardian-api-1.1.2.jar;C:\Users\Administrator\.m2\repository\org\junit\jupiter\junit-jupiter-params\5.10.0\junit-jupiter-params-5.10.0.jar;C:\Users\Administrator\.m2\repository\org\junit\jupiter\junit-jupiter-engine\5.10.0\junit-jupiter-engine-5.10.0.jar;C:\Users\Administrator\.m2\repository\org\junit\platform\junit-platform-engine\1.10.0\junit-platform-engine-1.10.0.jar;C:\Users\Administrator\.m2\repository\org\testfx\testfx-junit5\4.0.18\testfx-junit5-4.0.18.jar;C:\Users\Administrator\.m2\repository\org\testfx\testfx-core\4.0.18\testfx-core-4.0.18.jar;C:\Users\Administrator\.m2\repository\org\osgi\org.osgi.core\6.0.0\org.osgi.core-6.0.0.jar;C:\Users\Administrator\.m2\repository\org\hamcrest\hamcrest\2.1\hamcrest-2.1.jar;C:\Users\Administrator\.m2\repository\org\assertj\assertj-core\3.13.2\assertj-core-3.13.2.jar;"/>
+    <property name="sun.cpu.endian" value="little"/>
+    <property name="user.home" value="C:\Users\Administrator"/>
+    <property name="user.language" value="zh"/>
+    <property name="java.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.version.date" value="2022-01-18"/>
+    <property name="java.home" value="C:\Users\Administrator\AppData\Local\Programs\jdk-17"/>
+    <property name="file.separator" value="\"/>
+    <property name="basedir" value="D:\projects\MathQuestion\.sdlc\worktrees\D-005-feat-answer-explanation"/>
+    <property name="java.vm.compressedOopsMode" value="32-bit"/>
+    <property name="line.separator" value="&#10;"/>
+    <property name="java.vm.specification.vendor" value="Oracle Corporation"/>
+    <property name="java.specification.name" value="Java Platform API Specification"/>
+    <property name="surefire.real.class.path" value="C:\Users\Administrator\AppData\Local\Temp\surefire17354150978627094227\surefirebooter-20261231222012592_3.jar"/>
+    <property name="user.script" value=""/>
+    <property name="sun.management.compiler" value="HotSpot 64-Bit Tiered Compilers"/>
+    <property name="java.runtime.version" value="17.0.2+8-86"/>
+    <property name="user.name" value="Administrator"/>
+    <property name="path.separator" value=";"/>
+    <property name="os.version" value="10.0"/>
+    <property name="java.runtime.name" value="OpenJDK Runtime Environment"/>
+    <property name="file.encoding" value="GBK"/>
+    <property name="java.vm.name" value="OpenJDK 64-Bit Server VM"/>
+    <property name="localRepository" value="C:\Users\Administrator\.m2\repository"/>
+    <property name="java.vendor.url.bug" value="https://bugreport.java.com/bugreport/"/>
+    <property name="java.io.tmpdir" value="C:\Users\ADMINI~1\AppData\Local\Temp\"/>
+    <property name="java.version" value="17.0.2"/>
+    <property name="user.dir" value="D:\projects\MathQuestion\.sdlc\worktrees\D-005-feat-answer-explanation"/>
+    <property name="os.arch" value="amd64"/>
+    <property name="java.vm.specification.name" value="Java Virtual Machine Specification"/>
+    <property name="sun.os.patch.level" value=""/>
+    <property name="native.encoding" value="GBK"/>
+    <property name="java.library.path" value="C:\Users\Administrator\AppData\Local\Programs\jdk-17\bin;C:\Windows\Sun\Java\bin;C:\Windows\system32;C:\Windows;C:\Windows\system32;C:\Windows;C:\Windows\System32\Wbem;C:\Windows\System32\WindowsPowerShell\v1.0\;C:\Windows\System32\OpenSSH\;C:\Users\Administrator\AppData\Local\Programs\maven\bin;C:\Users\Administrator\AppData\Local\Programs\jdk-17\bin;C:\Users\Administrator\AppData\Local\Atlassian\SourceTree\git_local\mingw64\bin;C:\Users\Administrator\AppData\Local\Atlassian\SourceTree\git_local\cmd;C:\Users\Administrator\AppData\Local\Programs\nodejs;C:\Users\Administrator\.local\bin;C:\Users\Administrator\AppData\Local\Microsoft\WindowsApps;."/>
+    <property name="java.vm.info" value="mixed mode, sharing"/>
+    <property name="java.vendor" value="Oracle Corporation"/>
+    <property name="java.vm.version" value="17.0.2+8-86"/>
+    <property name="sun.io.unicode.encoding" value="UnicodeLittle"/>
+    <property name="java.class.version" value="61.0"/>
+  </properties>
+  <testcase name="TC-UI-FUNCTIONAL-011 预览只显示完整等式和最简答案/desktop-ui/choose-answer-explanation" classname="com.mathquestion.ui.MainViewExplanationUiTest" time="25.263">
+    <system-err><![CDATA[12月 31, 2026 10:20:17 下午 com.sun.javafx.application.PlatformImpl startup
+警告: Unsupported JavaFX configuration: classes were loaded from 'unnamed module @7b69c6ba'
+]]></system-err>
+  </testcase>
+  <testcase name="TC-UI-FUNCTIONAL-005 IDEMPOTENT-001 重新勾选答案后详解仍未勾选，反复操作结果相同/desktop-ui/choose-answer-explanation" classname="com.mathquestion.ui.MainViewExplanationUiTest" time="5.877"/>
+  <testcase name="TC-UI-FUNCTIONAL-006 界面导出后查看详解/paper-export/answer-explanation-export" classname="com.mathquestion.ui.MainViewExplanationUiTest" time="4.929"/>
+  <testcase name="TC-UI-FUNCTIONAL-006 007 换题型、换年级仍记住勾选/desktop-ui/choose-answer-explanation" classname="com.mathquestion.ui.MainViewExplanationUiTest" time="8.027"/>
+  <testcase name="TC-UI-EXCEPTION-001 题量填错后两项勾选不变/desktop-ui/choose-answer-explanation" classname="com.mathquestion.ui.MainViewExplanationUiTest" time="6.082"/>
+  <testcase name="TC-UI-BOUNDARY-003 界面导出一百题/paper-export/answer-explanation-export" classname="com.mathquestion.ui.MainViewExplanationUiTest" time="25.576">
+    <system-out><![CDATA[[WPS] 七年级下册_口算题.docx pages 页数=2 打开用时=1秒
+]]></system-out>
+  </testcase>
+  <testcase name="TC-UI-FUNCTIONAL-001 002 003 界面导出三页和一页的详解/paper-export/answer-explanation-export" classname="com.mathquestion.ui.MainViewExplanationUiTest" time="8.515"/>
+  <testcase name="TC-UI-BOUNDARY-002 四年级始终不能勾选详解/desktop-ui/choose-answer-explanation" classname="com.mathquestion.ui.MainViewExplanationUiTest" time="4.828"/>
+  <testcase name="TC-UI-FUNCTIONAL-001 查看单独练习的预览答案/question-generation/simplest-form-answers" classname="com.mathquestion.ui.MainViewExplanationUiTest" time="24.636"/>
+  <testcase name="TC-UI-FUNCTIONAL-013 只勾答案时没有题号和详解/desktop-ui/choose-answer-explanation；TC-UI-FUNCTIONAL-005 不勾详解导出/paper-export/answer-explanation-export" classname="com.mathquestion.ui.MainViewExplanationUiTest" time="7.412"/>
+  <testcase name="TC-UI-FUNCTIONAL-008 重新构造界面后详解未勾选/desktop-ui/choose-answer-explanation" classname="com.mathquestion.ui.MainViewExplanationUiTest" time="7.224"/>
+  <testcase name="TC-UI-BOUNDARY-002 界面导出最长题型/paper-export/answer-explanation-export" classname="com.mathquestion.ui.MainViewExplanationUiTest" time="98.375">
+    <system-out><![CDATA[[WPS] 六年级下册_口算题.docx cells 页数=2 打开用时=1秒
+[WPS] 六年级下册_答案.docx cells 页数=20 打开用时=2秒
+[WPS] 九年级下册_口算题.docx cells 页数=2 打开用时=1秒
+[WPS] 九年级下册_答案.docx cells 页数=9 打开用时=1秒
+]]></system-out>
+  </testcase>
+  <testcase name="TC-UI-FUNCTIONAL-009 010 改选四年级不带详解，改回后恢复/desktop-ui/choose-answer-explanation" classname="com.mathquestion.ui.MainViewExplanationUiTest" time="10.817"/>
+  <testcase name="TC-UI-FUNCTIONAL-001 002 003 界面导出普通题型和分数题型/paper-export/docx-math-rendering" classname="com.mathquestion.ui.MainViewExplanationUiTest" time="7.267"/>
+  <testcase name="TC-UI-FUNCTIONAL-004 005 界面勾选详解后的颜色/paper-export/docx-math-rendering" classname="com.mathquestion.ui.MainViewExplanationUiTest" time="8.046"/>
+  <testcase name="TC-UI-BOUNDARY-003 一到九年级综合逐个核对能否勾选/desktop-ui/choose-answer-explanation" classname="com.mathquestion.ui.MainViewExplanationUiTest" time="19.393"/>
+  <testcase name="TC-UI-BOUNDARY-004 在四年级取消答案会清除详解勾选/desktop-ui/choose-answer-explanation" classname="com.mathquestion.ui.MainViewExplanationUiTest" time="9.937"/>
+  <testcase name="TC-UI-FUNCTIONAL-012 再出一组题仍带详解/desktop-ui/choose-answer-explanation" classname="com.mathquestion.ui.MainViewExplanationUiTest" time="5.123"/>
+  <testcase name="TC-UI-BOUNDARY-001 界面按最大题量导出/paper-export/answer-explanation-export" classname="com.mathquestion.ui.MainViewExplanationUiTest" time="12.769"/>
+  <testcase name="TC-UI-FUNCTIONAL-004 界面导出分数题和乘方题/paper-export/answer-explanation-export" classname="com.mathquestion.ui.MainViewExplanationUiTest" time="8.232"/>
+  <testcase name="TC-UI-FUNCTIONAL-001 002 首次未勾选，勾选后答案文档带详解/desktop-ui/choose-answer-explanation" classname="com.mathquestion.ui.MainViewExplanationUiTest" time="4.366"/>
+  <testcase name="TC-UI-BOUNDARY-001 未勾选答案时点详解没有反应/desktop-ui/choose-answer-explanation" classname="com.mathquestion.ui.MainViewExplanationUiTest" time="3.283"/>
+  <testcase name="TC-UI-FUNCTIONAL-003 九年级综合勾选详解后答案文档带详解/desktop-ui/choose-answer-explanation" classname="com.mathquestion.ui.MainViewExplanationUiTest" time="3.542"/>
+  <testcase name="TC-UI-FUNCTIONAL-002 查看综合出题的预览答案/question-generation/simplest-form-answers" classname="com.mathquestion.ui.MainViewExplanationUiTest" time="9.077"/>
+  <testcase name="TC-UI-FUNCTIONAL-004 取消答案后详解变灰且只生成试卷/desktop-ui/choose-answer-explanation" classname="com.mathquestion.ui.MainViewExplanationUiTest" time="4.613"/>
+</testsuite>

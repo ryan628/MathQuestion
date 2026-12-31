@@ -88,7 +88,7 @@ gates:
     commit: "203a0eda1b7d93bfa6fbb642e999df46aada0ac0"
     review_doc: "gate/gate-review-g3.md"
     storylines_touched: [sdlc/specs/storylines/test/paper-generation-flow.md, sdlc/specs/features/desktop-ui/storylines/test/desktop-paper-flow.md]
-  g4: { type: "hard", status: "pending", decided_at: null }
+  g4: { type: "hard", status: "pending", decided_at: null, review_doc: "gate/gate-review-g4.md", subject_fingerprint: "sha256:56f44322647f" }
   g5: { type: "hard", status: "pending", decided_at: null }
 artifacts:
   gate_events:
@@ -130,6 +130,24 @@ artifacts:
   ops_checklist:
     path: ops-checklist.md
     role: 运维侧待办清单
+  validation_report:
+    path: validation-report-local-20261231-2315.md
+    role: 验收报告
+  spec_sync_audit:
+    path: attachments/spec-sync-audit.json
+    role: 产品源码与规格的逐条核对明细
+  test_plan:
+    path: test-plan.md
+    role: 应跑的用例清单（163 条）
+  test_report:
+    path: test-report.md
+    role: 用例逐条对账（脚本生成）
+  test_run_log:
+    path: test-run-log.jsonl
+    role: 测试运行记账
+  test_reports_archive:
+    path: attachments/test-reports/
+    role: 本轮测试报告归档
   gate_questions:
     path: gate/
     role: 各 Gate 题集
@@ -159,6 +177,98 @@ implementation:
   files_changed: 42  # src/ 与 tests/ 下的文件数
   behaviors_covered: ["question-generation SC-65 ~ SC-88", "paper-export SC-17 ~ SC-21", "paper-export SC-29 ~ SC-37", "desktop-ui SC-58 ~ SC-67"]
   code_review: { antipatterns: "10/10", dimensions: "8/8", traps: "5/5", critical: 0, report_path: code-review-report.md }
+verification:
+  cross_feature_regression:
+    features_checked: 3
+    cases_run: 188
+    failed: 0
+  traceability:
+    behaviors_total: 192  # SC- 编号 70 条 + BH- 编号 122 条
+    behaviors_covered: 64  # 有带编号用例的，都是 SC-；其余多为没挂编号，不等于没测，见验收报告
+    extension_tc_total: 13
+    extension_tc_run: 13
+    excess_code: false
+    spec_sync:
+      status: partial
+      base_suspect: []
+      base_ref: "fe99a4929a6e50784b1e0fe3c88a650cc1cff5ec"
+      unit_total: null
+      counts: null
+      closed: null
+      coverage_closed: false
+      detail_ref: attachments/spec-sync-audit.json  # 改动清单、逐条判定、未覆盖文件都在这里
+      degrade_reason: "只逐条核对了产品源码；规格文档、测试和交付记录没有逐条核对"
+      covered: ["src/main/java 下本次改动的全部 7 个文件"]
+      uncovered_scope: "其余改动文件，完整路径见 detail_ref 的 uncovered_paths"
+      note: "已核对部分 87 条：已同步 84、漂移 0、无需同步 2、规格缺失 1（未处置，待 G4 决定）"
+  loop_count: 0
+  loop_history: []
+  flaky: []
+  archived_reports_dir: attachments/test-reports/
+  archived_reports:
+    - attachments/test-reports/TEST-com.mathquestion.generator.AllFeaturesVerificationTest.xml
+    - attachments/test-reports/TEST-com.mathquestion.generator.BaselineCompareTest.xml
+    - attachments/test-reports/TEST-com.mathquestion.generator.ExplainGrade5To6Test.xml
+    - attachments/test-reports/TEST-com.mathquestion.generator.ExplainGrade7Test.xml
+    - attachments/test-reports/TEST-com.mathquestion.generator.ExplainGrade8Test.xml
+    - attachments/test-reports/TEST-com.mathquestion.generator.ExplainGrade9Test.xml
+    - attachments/test-reports/TEST-com.mathquestion.generator.ExplanationSectionTest.xml
+    - attachments/test-reports/TEST-com.mathquestion.generator.ExportWithExplanationTest.xml
+    - attachments/test-reports/TEST-com.mathquestion.generator.ExporterTest.xml
+    - attachments/test-reports/TEST-com.mathquestion.generator.GradeMixedQuizTest.xml
+    - attachments/test-reports/TEST-com.mathquestion.generator.MaxSizeExportTest.xml
+    - attachments/test-reports/TEST-com.mathquestion.generator.NumberedTableTest.xml
+    - attachments/test-reports/TEST-com.mathquestion.generator.QuestionGeneratorTest.xml
+    - attachments/test-reports/TEST-com.mathquestion.generator.SimplestAnswerTest.xml
+    - attachments/test-reports/TEST-com.mathquestion.model.ExplanationModelTest.xml
+    - attachments/test-reports/TEST-com.mathquestion.model.GradeTest.xml
+    - attachments/test-reports/TEST-com.mathquestion.ui.MainViewExplanationUiTest.xml
+    - attachments/test-reports/TEST-com.mathquestion.ui.MainViewMixedModeUiTest.xml
+    - attachments/test-reports/TEST-com.mathquestion.ui.StorylineUiTest-headless.xml
+    - attachments/test-reports/TEST-com.mathquestion.ui.StorylineUiTest.xml
+    - attachments/test-reports/TEST-split-com.mathquestion.generator.BaselineCompareTest.xml
+    - attachments/test-reports/TEST-split-com.mathquestion.generator.ExplainGrade5To6Test.xml
+    - attachments/test-reports/TEST-split-com.mathquestion.generator.ExplainGrade7Test.xml
+    - attachments/test-reports/TEST-split-com.mathquestion.generator.ExplainGrade8Test.xml
+    - attachments/test-reports/TEST-split-com.mathquestion.generator.ExplainGrade9Test.xml
+    - attachments/test-reports/TEST-split-com.mathquestion.generator.ExplanationSectionTest.xml
+    - attachments/test-reports/TEST-split-com.mathquestion.generator.ExportWithExplanationTest.xml
+    - attachments/test-reports/TEST-split-com.mathquestion.generator.ExporterTest.xml
+    - attachments/test-reports/TEST-split-com.mathquestion.generator.GradeMixedQuizTest.xml
+    - attachments/test-reports/TEST-split-com.mathquestion.generator.MaxSizeExportTest.xml
+    - attachments/test-reports/TEST-split-com.mathquestion.generator.NumberedTableTest.xml
+    - attachments/test-reports/TEST-split-com.mathquestion.generator.QuestionGeneratorTest.xml
+    - attachments/test-reports/TEST-split-com.mathquestion.generator.SimplestAnswerTest.xml
+    - attachments/test-reports/TEST-split-com.mathquestion.model.ExplanationModelTest.xml
+    - attachments/test-reports/TEST-split-com.mathquestion.model.GradeTest.xml
+    - attachments/test-reports/TEST-split-com.mathquestion.ui.MainViewExplanationUiTest.xml
+    - attachments/test-reports/TEST-split-com.mathquestion.ui.MainViewMixedModeUiTest.xml
+    - attachments/test-reports/test-run-log.jsonl
+  stages:
+    - stage: 1
+      env: local
+      api_pass_rate: "103/103"
+      ui_pass_rate: "60/60"
+      released: true
+      release_reason: null
+      cross_feature_pass: "188/188"
+      na_reasons: { api: null, ui: null, cross_feature: null }
+      report_paths:
+        api: "attachments/test-reports/TEST-com.mathquestion.generator.*.xml"
+        ui: "attachments/test-reports/TEST-com.mathquestion.ui.*.xml"
+        cross_feature: "attachments/test-reports/"
+    - stage: 2
+      env: tf
+      api_pass_rate: "N/A"
+      ui_pass_rate: "N/A"
+      released: false  # 等用户在 G4 单独确认
+      release_reason: null
+      cross_feature_pass: "N/A"
+      na_reasons:
+        api: "桌面软件，没有 TF 环境"
+        ui: "桌面软件，没有 TF 环境"
+        cross_feature: "没有 TF 环境；回归已在本机完成"
+      report_paths: { api: null, ui: null, cross_feature: null }
 blockers: []
 quality_checkpoint:
   schema_version: 2
@@ -1274,6 +1384,46 @@ quality_checkpoint:
           reviewer_mode: "fresh-subagent"
           fallback: "none"
           runtime: "claude-code"
+    g4:
+      contract_ref: "verify-g4-validation"
+      units:
+        - unit_id: "verification:validation-report-local-20261231-2315.md"
+          subject_fingerprint: "sha256:56f44322647f"
+          state: "satisfied"
+          source_ref: { path: "sdlc/deliveries/D-005-feat-answer-explanation/validation-report-local-20261231-2315.md", selector: "" }
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/_index.md", selector: "features_affected" }
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/test-report.md", selector: "" }
+          trigger_trace:
+            signals: [1]
+            decision: "evaluate"
+            signal_trace:
+              - { signal: 1, hit: true, reason: "验收报告写完即触发" }
+              - { signal: 2, hit: false, reason: "没有遗留的跨文件冲突" }
+              - { signal: 3, hit: false, reason: "所依据的测试结果没有变化" }
+              - { signal: 4, hit: false, reason: "结论可逐条核对" }
+              - { signal: 5, hit: false, reason: "同类问题没有反复出现" }
+              - { signal: 6, hit: false, reason: "没测的范围已写明" }
+          loop_control:
+            round: 2
+            prev_digest: { count: 4, max_severity: "blocking" }
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance: { reviewer_mode: "fresh-subagent", fallback: "none", runtime: "claude-code" }
+      node_closure:
+        state: "satisfied"
+        round: 2
+        subject_fingerprint: "sha256:56f44322647f"
+        evidence:
+          mechanical: "测试 188 条、用例 163 条与归档报告逐项一致；缺凭据固定段校验通过；依据抽查 8 条全部一致，摘录已复核"
+          semantic: "独立审查者首轮提出 1 条必须改、3 条应改，第二轮确认全部改好，三条判据都满足。第二轮后按其建议改了报告里两处措辞（没有改「产品」代码；WPS 超时与重试的先后），这两处没有再送审。题集的 2 条应改意见也已改，改后没有再送审"
+          behavioral: "2026-12-31 本机全部重跑，没有失败"
+        evaluation_provenance:
+          reviewer_mode: "fresh-subagent"
+          fallback: "none"
+          runtime: "claude-code"
   pending:
     -
       id: "p-83257878ac0d88a5e741"
@@ -1343,13 +1493,15 @@ quality_checkpoint:
 <!-- change-ledger:begin -->
 ## 本交付变更清单
 
-> `fe99a49...2c2d710` @ 2026-12-30 · 机械派生，手工编辑会被覆盖
+> `f6b8ef7...2065c79` @ 2026-12-31 · 机械派生，手工编辑会被覆盖
 
 **specs 变更**：
 
 | 变更 | 文件 |
 |------|------|
 | 修改 | [system.md](../../specs/architecture/system.md) <!-- sdlc/specs/architecture/system.md --> |
+| 修改 | [paper.md](../../specs/concepts/paper.md)（未提交） <!-- sdlc/specs/concepts/paper.md --> |
+| 修改 | [question.md](../../specs/concepts/question.md) <!-- sdlc/specs/concepts/question.md --> |
 | 修改 | [_index.md](../../specs/features/desktop-ui/_index.md) <!-- sdlc/specs/features/desktop-ui/_index.md --> |
 | 修改 | [_index.md](../../specs/features/desktop-ui/behaviors/_index.md) <!-- sdlc/specs/features/desktop-ui/behaviors/_index.md --> |
 | 新增 | [choose-answer-explanation.gherkin](../../specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin) <!-- sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin --> |
@@ -1365,7 +1517,7 @@ quality_checkpoint:
 | 修改 | [pc-count-input.md](../../specs/features/desktop-ui/ui/views/pc-count-input.md) <!-- sdlc/specs/features/desktop-ui/ui/views/pc-count-input.md --> |
 | 修改 | [pc-count-input.prototype.html](../../specs/features/desktop-ui/ui/views/pc-count-input.prototype.html) <!-- sdlc/specs/features/desktop-ui/ui/views/pc-count-input.prototype.html --> |
 | 修改 | [pc-preview-dialog.md](../../specs/features/desktop-ui/ui/views/pc-preview-dialog.md) <!-- sdlc/specs/features/desktop-ui/ui/views/pc-preview-dialog.md --> |
-| 修改 | [_index.md](../../specs/features/paper-export/_index.md)（未提交） <!-- sdlc/specs/features/paper-export/_index.md --> |
+| 修改 | [_index.md](../../specs/features/paper-export/_index.md) <!-- sdlc/specs/features/paper-export/_index.md --> |
 | 修改 | [algorithms.md](../../specs/features/paper-export/algorithms.md) <!-- sdlc/specs/features/paper-export/algorithms.md --> |
 | 修改 | [_index.md](../../specs/features/paper-export/behaviors/_index.md) <!-- sdlc/specs/features/paper-export/behaviors/_index.md --> |
 | 新增 | [answer-explanation-export.gherkin](../../specs/features/paper-export/behaviors/answer-explanation-export.gherkin) <!-- sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin --> |
@@ -1382,7 +1534,7 @@ quality_checkpoint:
 | 新增 | [review-report.md](../../specs/features/paper-export/test/docx-math-rendering/review-report.md) <!-- sdlc/specs/features/paper-export/test/docx-math-rendering/review-report.md --> |
 | 新增 | [test-cases.md](../../specs/features/paper-export/test/docx-math-rendering/test-cases.md) <!-- sdlc/specs/features/paper-export/test/docx-math-rendering/test-cases.md --> |
 | 新增 | [test-points.md](../../specs/features/paper-export/test/docx-math-rendering/test-points.md) <!-- sdlc/specs/features/paper-export/test/docx-math-rendering/test-points.md --> |
-| 修改 | [_index.md](../../specs/features/question-generation/_index.md)（未提交） <!-- sdlc/specs/features/question-generation/_index.md --> |
+| 修改 | [_index.md](../../specs/features/question-generation/_index.md) <!-- sdlc/specs/features/question-generation/_index.md --> |
 | 修改 | [algorithms.md](../../specs/features/question-generation/algorithms.md) <!-- sdlc/specs/features/question-generation/algorithms.md --> |
 | 修改 | [_index.md](../../specs/features/question-generation/behaviors/_index.md) <!-- sdlc/specs/features/question-generation/behaviors/_index.md --> |
 | 新增 | [explain-answers-grade5-6.gherkin](../../specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin) <!-- sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin --> |
@@ -1411,29 +1563,39 @@ quality_checkpoint:
 
 | 变更 | 文件 |
 |------|------|
+| 新增 | [spec-sync-audit.json](attachments/spec-sync-audit.json)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/spec-sync-audit.json --> |
+| 新增 | [](attachments/test-reports)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/ --> |
 | 新增 | [wps-sample-results.md](attachments/wps-sample-results.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/wps-sample-results.md --> |
 | 新增 | [branch-base.json](branch-base.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/branch-base.json --> |
+| 新增 | [code-review-report.md](code-review-report.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/code-review-report.md --> |
 | 新增 | [coverage.md](coverage.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/coverage.md --> |
 | 新增 | [data-testid-audit.md](data-testid-audit.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/data-testid-audit.md --> |
 | 新增 | [decisions.md](decisions.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/decisions.md --> |
-| 新增 | [design-digest.md](design-digest.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/design-digest.md --> |
+| 新增 | [design-digest.md](design-digest.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/design-digest.md --> |
 | 新增 | [flow-diagrams.md](flow-diagrams.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/flow-diagrams.md --> |
 | 新增 | [gate-events.md](gate-events.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate-events.md --> |
 | 新增 | [gate-review-g2.html](gate/gate-review-g2.html) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g2.html --> |
 | 新增 | [gate-review-g2.md](gate/gate-review-g2.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g2.md --> |
-| 新增 | [gate-review-g3.html](gate/gate-review-g3.html)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g3.html --> |
-| 新增 | [gate-review-g3.md](gate/gate-review-g3.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g3.md --> |
-| 新增 | [index.html](gate/index.html)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/index.html --> |
+| 新增 | [gate-review-g3.html](gate/gate-review-g3.html) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g3.html --> |
+| 新增 | [gate-review-g3.md](gate/gate-review-g3.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g3.md --> |
+| 新增 | [gate-review-g4.md](gate/gate-review-g4.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g4.md --> |
+| 新增 | [index.html](gate/index.html) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/index.html --> |
 | 新增 | [questions-g2.json](gate/questions-g2.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/questions-g2.json --> |
-| 新增 | [questions-g3.json](gate/questions-g3.json)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/questions-g3.json --> |
+| 新增 | [questions-g3.json](gate/questions-g3.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/questions-g3.json --> |
+| 新增 | [questions-g4.json](gate/questions-g4.json)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/questions-g4.json --> |
 | 新增 | [D-005-feat-answer-explanation-g2-r2.json](gate/receipts/D-005-feat-answer-explanation-g2-r2.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/receipts/D-005-feat-answer-explanation-g2-r2.json --> |
 | 新增 | [D-005-feat-answer-explanation-g2-r4.json](gate/receipts/D-005-feat-answer-explanation-g2-r4.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/receipts/D-005-feat-answer-explanation-g2-r4.json --> |
+| 新增 | [D-005-feat-answer-explanation-g3-r2.json](gate/receipts/D-005-feat-answer-explanation-g3-r2.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/receipts/D-005-feat-answer-explanation-g3-r2.json --> |
 | 新增 | [ops-checklist.md](ops-checklist.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/ops-checklist.md --> |
 | 新增 | [scope.md](scope.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/scope.md --> |
-| 新增 | [sources-audit.md](sources-audit.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/sources-audit.md --> |
+| 新增 | [sources-audit.md](sources-audit.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/sources-audit.md --> |
 | 新增 | [tasks.md](tasks.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/tasks.md --> |
 | 新增 | [test-coverage-map.md](test-coverage-map.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/test-coverage-map.md --> |
+| 新增 | [test-plan.md](test-plan.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/test-plan.md --> |
+| 新增 | [test-report.md](test-report.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/test-report.md --> |
+| 新增 | [test-run-log.jsonl](test-run-log.jsonl)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/test-run-log.jsonl --> |
 | 新增 | [pc-count-input.proposal.html](ui/pc-count-input.proposal.html) <!-- sdlc/deliveries/D-005-feat-answer-explanation/ui/pc-count-input.proposal.html --> |
+| 新增 | [validation-report-local-20261231-2315.md](validation-report-local-20261231-2315.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/validation-report-local-20261231-2315.md --> |
 
 <!-- change-ledger:end -->
 <!-- sdlc:gate-receipt gate=g2 review_id=47b3b0600243adfbd4ec5f3d94038ff3abc135b7bbb9a1a3f8a8d9d7cedf3a91 -->

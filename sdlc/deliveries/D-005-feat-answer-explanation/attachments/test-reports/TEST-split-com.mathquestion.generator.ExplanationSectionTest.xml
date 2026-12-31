@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mathquestion.generator.ExplanationSectionTest" tests="10" failures="0" errors="0" skipped="0">
+  <testcase name="TC-API-FUNCTIONAL-007 三页时按页分组/paper-export/answer-explanation-export" classname="com.mathquestion.generator.ExplanationSectionTest" time="1.661"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-009 详解里的乘方用上标/paper-export/answer-explanation-export" classname="com.mathquestion.generator.ExplanationSectionTest" time="0.155"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-001 答案表在前、详解在后/paper-export/answer-explanation-export" classname="com.mathquestion.generator.ExplanationSectionTest" time="0.152"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-008 详解里的分数上下排/paper-export/answer-explanation-export" classname="com.mathquestion.generator.ExplanationSectionTest" time="0.178"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-017 详解分两栏/paper-export/answer-explanation-export" classname="com.mathquestion.generator.ExplanationSectionTest" time="0.214"></testcase>
+  <testcase name="TC-API-BOUNDARY-002 只有一页时不写组标题/paper-export/answer-explanation-export" classname="com.mathquestion.generator.ExplanationSectionTest" time="0.294"></testcase>
+  <testcase name="TC-API-EXCEPTION-001 某道题没有详解时仍能导出/paper-export/answer-explanation-export" classname="com.mathquestion.generator.ExplanationSectionTest" time="0.2"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-015 等式、依据、步骤依次排列，颜色和段落设置正确/paper-export/answer-explanation-export" classname="com.mathquestion.generator.ExplanationSectionTest" time="0.149"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-016 等式、依据、步骤依次排列，颜色和段落设置正确/paper-export/answer-explanation-export" classname="com.mathquestion.generator.ExplanationSectionTest" time="0.149"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-018 等式、依据、步骤依次排列，颜色和段落设置正确/paper-export/answer-explanation-export" classname="com.mathquestion.generator.ExplanationSectionTest" time="0.149"></testcase>
+</testsuite>

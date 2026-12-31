@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mathquestion.generator.MaxSizeExportTest" tests="7" failures="0" errors="0" skipped="0">
+  <testcase name="TC-API-BOUNDARY-012 不到 80 题时原字号也不折行/paper-export/answer-explanation-export" classname="com.mathquestion.generator.MaxSizeExportTest" time="81.469"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-018 先左后右，一题不拆开/paper-export/answer-explanation-export" classname="com.mathquestion.generator.MaxSizeExportTest" time="25.603"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-013 最大题量的文档能在 WPS 打开/paper-export/answer-explanation-export" classname="com.mathquestion.generator.MaxSizeExportTest" time="146.486"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-003 WPS 中详解从新的一页开始/paper-export/answer-explanation-export" classname="com.mathquestion.generator.MaxSizeExportTest" time="32.799"></testcase>
+  <testcase name="TC-API-BOUNDARY-010 一百题的试卷正好一页/paper-export/answer-explanation-export" classname="com.mathquestion.generator.MaxSizeExportTest" time="37.519"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-012 一万道详解能生成/paper-export/answer-explanation-export" classname="com.mathquestion.generator.MaxSizeExportTest" time="6.452"></testcase>
+  <testcase name="TC-API-BOUNDARY-009 二百题在 WPS 里不折行不裁切/paper-export/answer-explanation-export" classname="com.mathquestion.generator.MaxSizeExportTest" time="154.293"></testcase>
+</testsuite>

@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mathquestion.generator.QuestionGeneratorTest" tests="1" failures="0" errors="0" skipped="0">
+  <testcase name="TC-API-BOUNDARY-001 年级综合出题数量有效且拒绝非法年级/question-generation/grade-mixed-quiz" classname="com.mathquestion.generator.QuestionGeneratorTest" time="0.054"></testcase>
+</testsuite>
