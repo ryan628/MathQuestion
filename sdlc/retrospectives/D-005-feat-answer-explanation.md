@@ -1,10 +1,10 @@
 ---
 delivery: "D-005-feat-answer-explanation"
 created_at: "2026-12-26"
-phases_appended: [define, design, implement]
+phases_appended: [define, design, implement, verify]
 # 4 维度状态：待累积 | 已填 | N/A
 dimensions:
-  verify_safety_net: 待累积
+  verify_safety_net: 已填
   spec_gap_test_value: 已填
   flow_blockage: 已填
   experience: 待累积
@@ -16,7 +16,19 @@ dimensions:
 
 ## 维度① 执行 verify 遇到的问题（正向防护网）
 
-待累积。
+[verify] 188 条自动测试全部重跑，没有失败，验证阶段没有发现软件缺陷。暴露的是对账方式的两个问题：
+
+**[确认是真问题] 场景编号在不同功能之间重复，对账脚本漏报没测的场景 → Feature question-generation、desktop-ui**
+- 现象：[verify] SC-60 ~ SC-67 在界面和出题两个功能里各有一条。对账脚本只看编号，把出题功能没有用例的 SC-60 ~ SC-62 显示成「有用例且全部通过」
+- 现状：按「功能 + 编号」重新核对后写进验收报告；编号没有改
+- 期望：新场景的编号在整个项目内不重复，或对账脚本带上功能名
+- 根因：本次给界面功能编号时，没有检查出题功能是否已经用过
+
+**[确认是真问题] 一个测试方法覆盖多个用例编号时，对账脚本只认一个 → 测试脚本**
+- 现象：[verify] 部分用例被判为「没有执行」，实际已经跑过
+- 现状：用 `tests/reports/split-tc-cases.js` 按编号展开结果后再对账，结果照搬，没有改测试
+- 期望：写测试时就按「一个名称只带一个编号」起名
+- 根因：写测试前没有查对账脚本认哪种名称
 
 ## 维度② specs 缺失的内容 + test-cases 是否提高 implement 质量
 
@@ -60,6 +72,8 @@ dimensions:
 - 现象：[implement] CPU 占满时 WPS 多次启动失败，后台还会残留 WPS 进程
 - 期望：WPS 用例单独跑，不和其他测试并行
 - 根因：WPS 没能在系统规定的时间内启动完；测量脚本已加重试
+
+[verify] 没有返工，也没有阻塞。界面测试和 WPS 测试都单独运行，没有再出现点击无效或 WPS 启动超时。
 
 ## 维度④ 经验沉淀（对话中需遗留在项目中的）
 
