@@ -24,7 +24,7 @@
     "key": "explanation_quality",
     "title": "详解写得好不好懂，你是否认可",
     "blocking": true,
-    "text": "自动测试只能证明依据和步骤算得对，不能判断孩子看不看得懂，这一点还没有人看过。五到九年级各准备了一份样卷，每份 20 题，从第二页开始是详解，位置是 D:\\projects\\MathQuestion\\.sdlc\\worktrees\\D-005-feat-answer-explanation\\sdlc\\deliveries\\D-005-feat-answer-explanation\\attachments\\samples 。样卷是随机抽题，不一定包含每一种题型。请先打开看看，再回答。",
+    "text": "自动测试只能证明依据和步骤算得对，不能判断孩子看不看得懂，这一点还没有人看过。五到九年级各准备了一份样卷，每份 20 题，从第二页开始是详解，位置是 D:\\projects\\MathQuestion\\.sdlc\\worktrees\\D-005-feat-answer-explanation\\sdlc\\deliveries\\D-005-feat-answer-explanation\\attachments\\samples 。样卷是随机抽题，不一定包含每一种题型。另外，详解和你早先看过的原型有几处不同：没有「口算题详解」大标题；等式没有加粗；步骤写成「① …」，不是「第 1 步：…」；步骤括号里多是法则名称，如「有理数减法法则」，原型里多是具体解释，如「-5 的相反数是 5」；分组标题没有横线，两栏中间多一条分隔线。这些符合你批准的规格，但当时没有逐项指出，请看样卷时一起确认。",
     "recommend": "看过样卷后，觉得清楚就选「看过样卷，认可现在的写法」（推荐）：算得对不对已由测试核对，只剩读起来是否清楚，需要你来判断。接受的代价是样卷没有包含的题型，写法问题要等使用时才会发现。",
     "multiSelect": false,
     "options": [
