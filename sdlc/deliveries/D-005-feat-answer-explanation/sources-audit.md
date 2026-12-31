@@ -236,7 +236,7 @@ phases:
         source_ref: src/test/java/com/mathquestion/ui/StorylineUiTest.java:305
         excerpt: 'assertTrue(text.startsWith("打开失败: "), text);'
         verdict: "consistent"
-        note: "首轮不符：原文写「原有缺口，没有用例」，其实有测试，只是没挂 SC-49 编号。复查：assertOpens（298 ~ 311 行）先移走试卷再点「在 Word 中打开试卷」，305、306 行核对「打开失败」和手动访问路径，与改后说法一致；681、750、896、1182 行调用它，所在流程用例在归档报告里没有失败。同一张表的 SC-60 ~ SC-62 也已改为有测，依据是 ExplainChecks.java:147 要求各子题型全部抽到，ExplainGrade7Test、ExplainGrade8Test 对含综合练习在内的每种题型各出 5000 道，一致"
+        note: "首轮不符：原文写「原有缺口，没有用例」，其实有测试，只是没挂 SC-49 编号。复查：assertOpens（298 ~ 311 行）先移走试卷再点「在 Word 中打开试卷」，305、306 行核对「打开失败」和手动访问路径，与改后说法一致；681、750、896、1182 行调用它，所在流程用例在归档报告里没有失败。同一张表的 SC-60 ~ SC-62 也已改为有测，依据是 src/test/java/com/mathquestion/generator/ExplainChecks.java:147 要求各子题型全部抽到，ExplainGrade7Test、ExplainGrade8Test 对含综合练习在内的每种题型各出 5000 道，一致"
       - artifact: "validation-report-local-20261231-2315.md"
         assertion: '不勾「详解」时，用固定题目导出的 6 份文档正文与改动前保存的样本完全相同（`BaselineCompareTest`、`NumberedTableTest`）。比较的是文档正文，不含样式和设置文件；样本用 20 道写死的题，都按五年级上册导出。'
         source_ref: src/test/java/com/mathquestion/generator/BaselineCompareTest.java:80
@@ -254,7 +254,7 @@ phases:
         source_ref: src/test/java/com/mathquestion/ui/StorylineUiTest.java:594
         excerpt: "/** covers: S1 ~ S7；「更改目录」的系统选择框和真正打开 Word 不在本用例内 */"
         verdict: "consistent"
-        note: "首轮不符：原文写 6 条原有场景没有用例，以后被改坏时测试不会提醒；其中 4 条其实有测试（打开文件出错的提示见 StorylineUiTest.java:305，初中三个学期的综合练习抽题见 ExplainChecks.java:147）。复查：4 条已从没测的清单里去掉；192 和 122 与脚本重数结果相同。摘录直接支撑选择目录的系统窗口和成功打开试卷两项，1131 行写明打开文件夹也没有验证。其余几项靠在测试代码里查关键词：没有启动 App 或 Launcher、没有按回车键、没有改系统类型或读非 Windows 默认目录的测试。局限：关键词查找只能说明没找到，122 条原有场景没有逐条核对"
+        note: "首轮不符：原文写 6 条原有场景没有用例，以后被改坏时测试不会提醒；其中 4 条其实有测试（打开文件出错的提示见 src/test/java/com/mathquestion/ui/StorylineUiTest.java:305，初中三个学期的综合练习抽题见 src/test/java/com/mathquestion/generator/ExplainChecks.java:147）。复查：4 条已从没测的清单里去掉；192 和 122 与脚本重数结果相同。摘录直接支撑选择目录的系统窗口和成功打开试卷两项，1131 行写明打开文件夹也没有验证。其余几项靠在测试代码里查关键词：没有启动 App 或 Launcher、没有按回车键、没有改系统类型或读非 Windows 默认目录的测试。局限：关键词查找只能说明没找到，122 条原有场景没有逐条核对"
       - artifact: "design-digest.md"
         assertion: '7 个代码文件与行为场景、接口约定没有发现不一致；一份概念说明的颜色写法过时，已改正；有 1 处契约没写清楚「详解构造出错时怎么办」，软件行为与算法说明一致。'
         source_ref: sdlc/deliveries/D-005-feat-answer-explanation/attachments/spec-sync-audit.json:195
@@ -266,13 +266,13 @@ phases:
         source_ref: sdlc/specs/features/paper-export/contracts.md:105
         excerpt: "这一页有题放不下时，这一页用 18 半磅（9 磅），这是最小字号。"
         verdict: "consistent"
-        note: "摘录是该行中的一句。代码一致：DocxGenerator.java:38 的 MIN_FONT_SIZE＝18，215 行只在带详解（即带题号）时判断，560 行放不下时整页用它。试卷和答案表分别判断，概念文档没有写这一点，不冲突"
+        note: "摘录是该行中的一句。代码一致：src/main/java/com/mathquestion/generator/DocxGenerator.java:38 的 MIN_FONT_SIZE＝18，215 行只在带详解（即带题号）时判断，560 行放不下时整页用它。试卷和答案表分别判断，概念文档没有写这一点，不冲突"
       - artifact: "sdlc/specs/concepts/paper.md"
         assertion: '答案卷的题号和完整等式（含真分式分子分母）为深红色 `B22222`，详解的依据和步骤为黑色；答案卷不显示学生信息栏'
         source_ref: sdlc/specs/features/paper-export/contracts.md:115
         excerpt: "| 详解颜色 | 题号和完整等式 `B22222`，依据和步骤黑色（covers: SC-37） |"
         verdict: "consistent"
-        note: "answer-explanation-export.gherkin:77 说法相同。代码一致：DocxGenerator.java:483 写等式时 red 为 true，490、495 行写依据和步骤时为 false，不设颜色即默认黑色；130 行答案卷的学生信息传 null"
+        note: "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin:77 说法相同。代码一致：src/main/java/com/mathquestion/generator/DocxGenerator.java:483 写等式时 red 为 true，490、495 行写依据和步骤时为 false，不设颜色即默认黑色；130 行答案卷的学生信息传 null"
   g5:
     state: todo
     audited_at: null

@@ -1493,14 +1493,14 @@ quality_checkpoint:
 <!-- change-ledger:begin -->
 ## 本交付变更清单
 
-> `f6b8ef7...2065c79` @ 2026-12-31 · 机械派生，手工编辑会被覆盖
+> `f6b8ef7...afce6f8` @ 2026-12-31 · 机械派生，手工编辑会被覆盖
 
 **specs 变更**：
 
 | 变更 | 文件 |
 |------|------|
 | 修改 | [system.md](../../specs/architecture/system.md) <!-- sdlc/specs/architecture/system.md --> |
-| 修改 | [paper.md](../../specs/concepts/paper.md)（未提交） <!-- sdlc/specs/concepts/paper.md --> |
+| 修改 | [paper.md](../../specs/concepts/paper.md) <!-- sdlc/specs/concepts/paper.md --> |
 | 修改 | [question.md](../../specs/concepts/question.md) <!-- sdlc/specs/concepts/question.md --> |
 | 修改 | [_index.md](../../specs/features/desktop-ui/_index.md) <!-- sdlc/specs/features/desktop-ui/_index.md --> |
 | 修改 | [_index.md](../../specs/features/desktop-ui/behaviors/_index.md) <!-- sdlc/specs/features/desktop-ui/behaviors/_index.md --> |
@@ -1563,26 +1563,63 @@ quality_checkpoint:
 
 | 变更 | 文件 |
 |------|------|
-| 新增 | [spec-sync-audit.json](attachments/spec-sync-audit.json)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/spec-sync-audit.json --> |
-| 新增 | [](attachments/test-reports)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/ --> |
+| 新增 | [spec-sync-audit.json](attachments/spec-sync-audit.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/spec-sync-audit.json --> |
+| 新增 | [TEST-com.mathquestion.generator.AllFeaturesVerificationTest.xml](attachments/test-reports/TEST-com.mathquestion.generator.AllFeaturesVerificationTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.AllFeaturesVerificationTest.xml --> |
+| 新增 | [TEST-com.mathquestion.generator.BaselineCompareTest.xml](attachments/test-reports/TEST-com.mathquestion.generator.BaselineCompareTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.BaselineCompareTest.xml --> |
+| 新增 | [TEST-com.mathquestion.generator.ExplainGrade5To6Test.xml](attachments/test-reports/TEST-com.mathquestion.generator.ExplainGrade5To6Test.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.ExplainGrade5To6Test.xml --> |
+| 新增 | [TEST-com.mathquestion.generator.ExplainGrade7Test.xml](attachments/test-reports/TEST-com.mathquestion.generator.ExplainGrade7Test.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.ExplainGrade7Test.xml --> |
+| 新增 | [TEST-com.mathquestion.generator.ExplainGrade8Test.xml](attachments/test-reports/TEST-com.mathquestion.generator.ExplainGrade8Test.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.ExplainGrade8Test.xml --> |
+| 新增 | [TEST-com.mathquestion.generator.ExplainGrade9Test.xml](attachments/test-reports/TEST-com.mathquestion.generator.ExplainGrade9Test.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.ExplainGrade9Test.xml --> |
+| 新增 | [TEST-com.mathquestion.generator.ExplanationSectionTest.xml](attachments/test-reports/TEST-com.mathquestion.generator.ExplanationSectionTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.ExplanationSectionTest.xml --> |
+| 新增 | [TEST-com.mathquestion.generator.ExporterTest.xml](attachments/test-reports/TEST-com.mathquestion.generator.ExporterTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.ExporterTest.xml --> |
+| 新增 | [TEST-com.mathquestion.generator.ExportWithExplanationTest.xml](attachments/test-reports/TEST-com.mathquestion.generator.ExportWithExplanationTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.ExportWithExplanationTest.xml --> |
+| 新增 | [TEST-com.mathquestion.generator.GradeMixedQuizTest.xml](attachments/test-reports/TEST-com.mathquestion.generator.GradeMixedQuizTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.GradeMixedQuizTest.xml --> |
+| 新增 | [TEST-com.mathquestion.generator.MaxSizeExportTest.xml](attachments/test-reports/TEST-com.mathquestion.generator.MaxSizeExportTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.MaxSizeExportTest.xml --> |
+| 新增 | [TEST-com.mathquestion.generator.NumberedTableTest.xml](attachments/test-reports/TEST-com.mathquestion.generator.NumberedTableTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.NumberedTableTest.xml --> |
+| 新增 | [TEST-com.mathquestion.generator.QuestionGeneratorTest.xml](attachments/test-reports/TEST-com.mathquestion.generator.QuestionGeneratorTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.QuestionGeneratorTest.xml --> |
+| 新增 | [TEST-com.mathquestion.generator.SimplestAnswerTest.xml](attachments/test-reports/TEST-com.mathquestion.generator.SimplestAnswerTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.SimplestAnswerTest.xml --> |
+| 新增 | [TEST-com.mathquestion.model.ExplanationModelTest.xml](attachments/test-reports/TEST-com.mathquestion.model.ExplanationModelTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.model.ExplanationModelTest.xml --> |
+| 新增 | [TEST-com.mathquestion.model.GradeTest.xml](attachments/test-reports/TEST-com.mathquestion.model.GradeTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.model.GradeTest.xml --> |
+| 新增 | [TEST-com.mathquestion.ui.MainViewExplanationUiTest.xml](attachments/test-reports/TEST-com.mathquestion.ui.MainViewExplanationUiTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.ui.MainViewExplanationUiTest.xml --> |
+| 新增 | [TEST-com.mathquestion.ui.MainViewMixedModeUiTest.xml](attachments/test-reports/TEST-com.mathquestion.ui.MainViewMixedModeUiTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.ui.MainViewMixedModeUiTest.xml --> |
+| 新增 | [TEST-com.mathquestion.ui.StorylineUiTest-headless.xml](attachments/test-reports/TEST-com.mathquestion.ui.StorylineUiTest-headless.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.ui.StorylineUiTest-headless.xml --> |
+| 新增 | [TEST-com.mathquestion.ui.StorylineUiTest.xml](attachments/test-reports/TEST-com.mathquestion.ui.StorylineUiTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.ui.StorylineUiTest.xml --> |
+| 新增 | [test-run-log.jsonl](attachments/test-reports/test-run-log.jsonl) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/test-run-log.jsonl --> |
+| 新增 | [TEST-split-com.mathquestion.generator.BaselineCompareTest.xml](attachments/test-reports/TEST-split-com.mathquestion.generator.BaselineCompareTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.BaselineCompareTest.xml --> |
+| 新增 | [TEST-split-com.mathquestion.generator.ExplainGrade5To6Test.xml](attachments/test-reports/TEST-split-com.mathquestion.generator.ExplainGrade5To6Test.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.ExplainGrade5To6Test.xml --> |
+| 新增 | [TEST-split-com.mathquestion.generator.ExplainGrade7Test.xml](attachments/test-reports/TEST-split-com.mathquestion.generator.ExplainGrade7Test.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.ExplainGrade7Test.xml --> |
+| 新增 | [TEST-split-com.mathquestion.generator.ExplainGrade8Test.xml](attachments/test-reports/TEST-split-com.mathquestion.generator.ExplainGrade8Test.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.ExplainGrade8Test.xml --> |
+| 新增 | [TEST-split-com.mathquestion.generator.ExplainGrade9Test.xml](attachments/test-reports/TEST-split-com.mathquestion.generator.ExplainGrade9Test.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.ExplainGrade9Test.xml --> |
+| 新增 | [TEST-split-com.mathquestion.generator.ExplanationSectionTest.xml](attachments/test-reports/TEST-split-com.mathquestion.generator.ExplanationSectionTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.ExplanationSectionTest.xml --> |
+| 新增 | [TEST-split-com.mathquestion.generator.ExporterTest.xml](attachments/test-reports/TEST-split-com.mathquestion.generator.ExporterTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.ExporterTest.xml --> |
+| 新增 | [TEST-split-com.mathquestion.generator.ExportWithExplanationTest.xml](attachments/test-reports/TEST-split-com.mathquestion.generator.ExportWithExplanationTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.ExportWithExplanationTest.xml --> |
+| 新增 | [TEST-split-com.mathquestion.generator.GradeMixedQuizTest.xml](attachments/test-reports/TEST-split-com.mathquestion.generator.GradeMixedQuizTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.GradeMixedQuizTest.xml --> |
+| 新增 | [TEST-split-com.mathquestion.generator.MaxSizeExportTest.xml](attachments/test-reports/TEST-split-com.mathquestion.generator.MaxSizeExportTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.MaxSizeExportTest.xml --> |
+| 新增 | [TEST-split-com.mathquestion.generator.NumberedTableTest.xml](attachments/test-reports/TEST-split-com.mathquestion.generator.NumberedTableTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.NumberedTableTest.xml --> |
+| 新增 | [TEST-split-com.mathquestion.generator.QuestionGeneratorTest.xml](attachments/test-reports/TEST-split-com.mathquestion.generator.QuestionGeneratorTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.QuestionGeneratorTest.xml --> |
+| 新增 | [TEST-split-com.mathquestion.generator.SimplestAnswerTest.xml](attachments/test-reports/TEST-split-com.mathquestion.generator.SimplestAnswerTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.SimplestAnswerTest.xml --> |
+| 新增 | [TEST-split-com.mathquestion.model.ExplanationModelTest.xml](attachments/test-reports/TEST-split-com.mathquestion.model.ExplanationModelTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.model.ExplanationModelTest.xml --> |
+| 新增 | [TEST-split-com.mathquestion.model.GradeTest.xml](attachments/test-reports/TEST-split-com.mathquestion.model.GradeTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.model.GradeTest.xml --> |
+| 新增 | [TEST-split-com.mathquestion.ui.MainViewExplanationUiTest.xml](attachments/test-reports/TEST-split-com.mathquestion.ui.MainViewExplanationUiTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.ui.MainViewExplanationUiTest.xml --> |
+| 新增 | [TEST-split-com.mathquestion.ui.MainViewMixedModeUiTest.xml](attachments/test-reports/TEST-split-com.mathquestion.ui.MainViewMixedModeUiTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.ui.MainViewMixedModeUiTest.xml --> |
 | 新增 | [wps-sample-results.md](attachments/wps-sample-results.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/wps-sample-results.md --> |
 | 新增 | [branch-base.json](branch-base.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/branch-base.json --> |
 | 新增 | [code-review-report.md](code-review-report.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/code-review-report.md --> |
 | 新增 | [coverage.md](coverage.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/coverage.md --> |
 | 新增 | [data-testid-audit.md](data-testid-audit.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/data-testid-audit.md --> |
 | 新增 | [decisions.md](decisions.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/decisions.md --> |
-| 新增 | [design-digest.md](design-digest.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/design-digest.md --> |
+| 新增 | [design-digest.md](design-digest.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/design-digest.md --> |
 | 新增 | [flow-diagrams.md](flow-diagrams.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/flow-diagrams.md --> |
 | 新增 | [gate-events.md](gate-events.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate-events.md --> |
 | 新增 | [gate-review-g2.html](gate/gate-review-g2.html) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g2.html --> |
 | 新增 | [gate-review-g2.md](gate/gate-review-g2.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g2.md --> |
 | 新增 | [gate-review-g3.html](gate/gate-review-g3.html) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g3.html --> |
 | 新增 | [gate-review-g3.md](gate/gate-review-g3.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g3.md --> |
-| 新增 | [gate-review-g4.md](gate/gate-review-g4.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g4.md --> |
+| 新增 | [gate-review-g4.md](gate/gate-review-g4.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g4.md --> |
 | 新增 | [index.html](gate/index.html) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/index.html --> |
 | 新增 | [questions-g2.json](gate/questions-g2.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/questions-g2.json --> |
 | 新增 | [questions-g3.json](gate/questions-g3.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/questions-g3.json --> |
-| 新增 | [questions-g4.json](gate/questions-g4.json)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/questions-g4.json --> |
+| 新增 | [questions-g4.json](gate/questions-g4.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/questions-g4.json --> |
 | 新增 | [D-005-feat-answer-explanation-g2-r2.json](gate/receipts/D-005-feat-answer-explanation-g2-r2.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/receipts/D-005-feat-answer-explanation-g2-r2.json --> |
 | 新增 | [D-005-feat-answer-explanation-g2-r4.json](gate/receipts/D-005-feat-answer-explanation-g2-r4.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/receipts/D-005-feat-answer-explanation-g2-r4.json --> |
 | 新增 | [D-005-feat-answer-explanation-g3-r2.json](gate/receipts/D-005-feat-answer-explanation-g3-r2.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/receipts/D-005-feat-answer-explanation-g3-r2.json --> |
@@ -1591,11 +1628,11 @@ quality_checkpoint:
 | 新增 | [sources-audit.md](sources-audit.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/sources-audit.md --> |
 | 新增 | [tasks.md](tasks.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/tasks.md --> |
 | 新增 | [test-coverage-map.md](test-coverage-map.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/test-coverage-map.md --> |
-| 新增 | [test-plan.md](test-plan.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/test-plan.md --> |
-| 新增 | [test-report.md](test-report.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/test-report.md --> |
-| 新增 | [test-run-log.jsonl](test-run-log.jsonl)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/test-run-log.jsonl --> |
+| 新增 | [test-plan.md](test-plan.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/test-plan.md --> |
+| 新增 | [test-report.md](test-report.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/test-report.md --> |
+| 新增 | [test-run-log.jsonl](test-run-log.jsonl) <!-- sdlc/deliveries/D-005-feat-answer-explanation/test-run-log.jsonl --> |
 | 新增 | [pc-count-input.proposal.html](ui/pc-count-input.proposal.html) <!-- sdlc/deliveries/D-005-feat-answer-explanation/ui/pc-count-input.proposal.html --> |
-| 新增 | [validation-report-local-20261231-2315.md](validation-report-local-20261231-2315.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/validation-report-local-20261231-2315.md --> |
+| 新增 | [validation-report-local-20261231-2315.md](validation-report-local-20261231-2315.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/validation-report-local-20261231-2315.md --> |
 
 <!-- change-ledger:end -->
 <!-- sdlc:gate-receipt gate=g2 review_id=47b3b0600243adfbd4ec5f3d94038ff3abc135b7bbb9a1a3f8a8d9d7cedf3a91 -->
