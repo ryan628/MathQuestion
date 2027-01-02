@@ -89,7 +89,7 @@ gates:
     review_doc: "gate/gate-review-g3.md"
     storylines_touched: [sdlc/specs/storylines/test/paper-generation-flow.md, sdlc/specs/features/desktop-ui/storylines/test/desktop-paper-flow.md]
   g4: { type: "hard", status: "passed", decided_at: "2027-01-02T04:21:07.601Z", pinned_commit: "2e6fc5535bc687dd2200f641e013c11fb2c66270", review_doc: "gate/gate-review-g4.md", subject_fingerprint: "sha256:56f44322647f" }
-  g5: { type: "hard", status: "pending", decided_at: null, review_doc: "gate/gate-review-g5.md" }
+  g5: { type: "hard", status: "passed", decided_at: "2027-01-02T05:27:18.771Z", pinned_commit: "5e77aaec6477de0b3ba756c89bf4baf902983895", review_doc: "gate/gate-review-g5.md" }
 artifacts:
   gate_events:
     path: gate-events.md
@@ -1735,4 +1735,12 @@ quality_checkpoint:
 **review_id**: d99876226a4c0a70f7edfde8df7285fc3a282d3a350959362532b4dce15cc57b
 **reviewed_commit**: 2e6fc5535bc687dd2200f641e013c11fb2c66270
 **Decision**: passed — 2027-01-02T04:21:07.601Z
+<!-- /sdlc:gate-receipt -->
+<!-- sdlc:gate-receipt gate=g5 review_id=eb06a1e426cc5dc397b5cfec3bfbe4590afd99b2454250088515ad1534f9d4da -->
+### G5 Review — 2027-01-02T05:10:39.818Z
+**Q1**: "你已验收通过，这次决定要不要上线。你同意后，我会把改动合入主线 main 并推送，登记你同意的两条待办，归档需求条目，标记交付完成，并删除这次用的临时工作目录。这些操作要在项目主目录里做。临时工作目录里的样卷不在代码库里，删除前我会先把它们复制到主目录的 release-backup 文件夹。把你正在用的软件换成新版不在其中，由你之后按发布计划做：先关软件，备份主目录 target 里的 jar 和免安装版 dist 文件夹，再打包。顺序不能反，因为桌面快捷方式打开的就是 target 里的 jar，打包命令会先清空整个 target。免安装版 exe、dmg 和 GitHub 发布页这次不更新。已在临时副本演练：合并没有冲突，新版能打包、能打开窗口，旧版能换回，撤销后代码与合并前完全相同。仍没有验证：微软 Word、其他电脑和 WPS 版本、非 Windows 系统。"
+**A**: "决定上线，合入主线（推荐）"
+**review_id**: eb06a1e426cc5dc397b5cfec3bfbe4590afd99b2454250088515ad1534f9d4da
+**reviewed_commit**: 5e77aaec6477de0b3ba756c89bf4baf902983895
+**Decision**: passed — 2027-01-02T05:27:18.771Z
 <!-- /sdlc:gate-receipt -->
