@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mathquestion.generator.ExplainGrade7Test" tests="15" failures="0" errors="0" skipped="0">
+  <testcase name="TC-API-BOUNDARY-001 核对四道特殊数字题/question-generation/explain-answers-grade7-9" classname="com.mathquestion.generator.ExplainGrade7Test" time="0.152"></testcase>
+  <testcase name="TC-API-IDEMPOTENT-001 核对同一种子两次的详解相同（七年级）/question-generation/explain-answers-grade7-9" classname="com.mathquestion.generator.ExplainGrade7Test" time="0.304"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-006 核对七年级固定题目的依据和步骤/question-generation/explain-answers-grade7-9" classname="com.mathquestion.generator.ExplainGrade7Test" time="0.129"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-002 核对 3－(-5) 的详解/question-generation/explain-answers-grade7-9" classname="com.mathquestion.generator.ExplainGrade7Test" time="0.036"></testcase>
+  <testcase name="TC-API-BOUNDARY-003 核对步数与本题情况对应（七年级）/question-generation/explain-answers-grade7-9" classname="com.mathquestion.generator.ExplainGrade7Test" time="0.089"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-001 七年级 13 种题型各 5000 道的详解/question-generation/explain-answers-grade7-9" classname="com.mathquestion.generator.ExplainGrade7Test" time="49.242"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-003 七年级 13 种题型各 5000 道的详解/question-generation/explain-answers-grade7-9" classname="com.mathquestion.generator.ExplainGrade7Test" time="49.242"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-004 七年级 13 种题型各 5000 道的详解/question-generation/explain-answers-grade7-9" classname="com.mathquestion.generator.ExplainGrade7Test" time="49.242"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-007 七年级 13 种题型各 5000 道的详解/question-generation/explain-answers-grade7-9" classname="com.mathquestion.generator.ExplainGrade7Test" time="49.242"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-008 七年级 13 种题型各 5000 道的详解/question-generation/explain-answers-grade7-9" classname="com.mathquestion.generator.ExplainGrade7Test" time="49.242"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-010 七年级 13 种题型各 5000 道的详解/question-generation/explain-answers-grade7-9" classname="com.mathquestion.generator.ExplainGrade7Test" time="49.242"></testcase>
+  <testcase name="TC-API-BOUNDARY-002 七年级 13 种题型各 5000 道的详解/question-generation/explain-answers-grade7-9" classname="com.mathquestion.generator.ExplainGrade7Test" time="49.242"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-008 核对公式题先写公式再代入/question-generation/explain-answers-grade7-9" classname="com.mathquestion.generator.ExplainGrade7Test" time="0.008"></testcase>
+  <testcase name="TC-API-BOUNDARY-002 检查方法能分出对错（七年级）/question-generation/explain-answers-grade7-9" classname="com.mathquestion.generator.ExplainGrade7Test" time="0.029"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-009 核对 3x－5＝10 的详解/question-generation/explain-answers-grade7-9" classname="com.mathquestion.generator.ExplainGrade7Test" time="0.035"></testcase>
+</testsuite>

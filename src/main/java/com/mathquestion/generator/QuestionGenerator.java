@@ -3,9 +3,13 @@ package com.mathquestion.generator;
 import com.mathquestion.model.Question;
 import com.mathquestion.model.QuestionType;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Random;
+
+import static com.mathquestion.generator.ExplanationBuilder.*;
 
 /**
  * 口算题目生成引擎
@@ -823,8 +827,7 @@ public class QuestionGenerator {
         int m1 = 1 + random.nextInt(d - 1);
         int m2 = 1 + random.nextInt(d - m1);
         int sum = m1 + m2;
-        String ans = (sum == d) ? "1" : sum + "/" + d;
-        return new Question(m1 + "/" + d + "＋" + m2 + "/" + d + "＝", ans);
+        return new Question(m1 + "/" + d + "＋" + m2 + "/" + d + "＝", simplestFraction(sum, d));
     }
 
     private Question genG3T1_6() { // 同分母分数减法口算
@@ -832,12 +835,12 @@ public class QuestionGenerator {
         if (random.nextBoolean()) {
             int m = 1 + random.nextInt(d - 1);
             int diff = d - m;
-            return new Question("1－" + m + "/" + d + "＝", diff + "/" + d);
+            return new Question("1－" + m + "/" + d + "＝", simplestFraction(diff, d));
         } else {
             int m1 = 2 + random.nextInt(d - 1);
             int m2 = 1 + random.nextInt(m1);
             int diff = m1 - m2;
-            return new Question(m1 + "/" + d + "－" + m2 + "/" + d + "＝", diff + "/" + d);
+            return new Question(m1 + "/" + d + "－" + m2 + "/" + d + "＝", simplestFraction(diff, d));
         }
     }
 
@@ -868,7 +871,7 @@ public class QuestionGenerator {
         double d1 = a / 10.0;
         double d2 = b / 10.0;
         double sum = Math.round((d1 + d2) * 10.0) / 10.0;
-        return new Question(String.format("%.1f＋%.1f＝", d1, d2), String.valueOf(sum));
+        return new Question(String.format("%.1f＋%.1f＝", d1, d2), simplestDecimal(sum));
     }
 
     private Question genG3T2_3() { // 一位小数减法口算
@@ -877,7 +880,7 @@ public class QuestionGenerator {
         double d1 = a / 10.0;
         double d2 = b / 10.0;
         double diff = Math.round((d1 - d2) * 10.0) / 10.0;
-        return new Question(String.format("%.1f－%.1f＝", d1, d2), String.valueOf(diff));
+        return new Question(String.format("%.1f－%.1f＝", d1, d2), simplestDecimal(diff));
     }
 
     private Question genG3T2_4() { // 乘加乘减两步口算
@@ -1022,7 +1025,7 @@ public class QuestionGenerator {
         int sum = a + b;
         String aStr = a < 0 ? "(" + a + ")" : String.valueOf(a);
         String bStr = b < 0 ? "(" + b + ")" : String.valueOf(b);
-        return new Question(aStr + "＋" + bStr + "＝", String.valueOf(sum));
+        return explain(aStr + "＋" + bStr + "＝", String.valueOf(sum), e -> e.signedSum(a, b));
     }
 
     private Question genG5T1_2() { // 两位小数加法口算
@@ -1031,7 +1034,9 @@ public class QuestionGenerator {
         double d1 = a / 100.0;
         double d2 = b / 100.0;
         double sum = Math.round((d1 + d2) * 100.0) / 100.0;
-        return new Question(String.format("%.2f＋%.2f＝", d1, d2), String.valueOf(sum));
+        BigDecimal exact = BigDecimal.valueOf(a + b, 2);
+        return explain(String.format("%.2f＋%.2f＝", d1, d2), simplestDecimal(sum),
+                e -> e.then(DECIMAL_ADD, exact.toPlainString()).dropZero(exact));
     }
 
     private Question genG5T1_3() { // 两位小数减法口算
@@ -1040,7 +1045,9 @@ public class QuestionGenerator {
         double d1 = a / 100.0;
         double d2 = b / 100.0;
         double diff = Math.round((d1 - d2) * 100.0) / 100.0;
-        return new Question(String.format("%.2f－%.2f＝", d1, d2), String.valueOf(diff));
+        BigDecimal exact = BigDecimal.valueOf(a - b, 2);
+        return explain(String.format("%.2f－%.2f＝", d1, d2), simplestDecimal(diff),
+                e -> e.then(DECIMAL_SUB, exact.toPlainString()).dropZero(exact));
     }
 
     private Question genG5T1_4() { // 小数乘法口算
@@ -1049,7 +1056,10 @@ public class QuestionGenerator {
         double d1 = a / 10.0;
         double d2 = b / 10.0;
         double p = Math.round((d1 * d2) * 100.0) / 100.0;
-        return new Question(String.format("%.1f×%.1f＝", d1, d2), String.valueOf(p));
+        BigDecimal exact = BigDecimal.valueOf(a * b, 2);
+        return explain(String.format("%.1f×%.1f＝", d1, d2), String.valueOf(p),
+                e -> e.say(DECIMAL_MUL, "先按整数乘，" + a + "×" + b + "＝" + (a * b))
+                        .problem(DECIMAL_MUL, "因数共有 2 位小数，得 ", exact.toPlainString()).dropZero(exact));
     }
 
     private Question genG5T1_5() { // 小数除法口算
@@ -1057,7 +1067,8 @@ public class QuestionGenerator {
         int b = 1 + random.nextInt(9);
         double d2 = b / 10.0;
         double d1 = Math.round((d2 * q) * 100.0) / 100.0;
-        return new Question(String.format("%.2f÷%.1f＝", d1, d2), String.valueOf(q));
+        return explain(String.format("%.2f÷%.1f＝", d1, d2), String.valueOf(q),
+                e -> e.problem(SAME_QUOTIENT, "被除数和除数同时乘 10，得 ", (b * q) + "÷" + b).then(DIVIDE_BY_INT, String.valueOf(q)));
     }
 
     private Question genG5T1_6() { // 小数移动小数点
@@ -1065,10 +1076,12 @@ public class QuestionGenerator {
         int factor = random.nextBoolean() ? 10 : 100;
         if (random.nextBoolean()) {
             double res = Math.round(val * factor * 100.0) / 100.0;
-            return new Question(val + "×" + factor + "＝", String.valueOf(res));
+            return explain(val + "×" + factor + "＝", simplestDecimal(res),
+                    e -> e.problem(MOVE_POINT, "把 " + val + " 的小数点向右移动 " + (factor == 10 ? 1 : 2) + " 位，得 ", simplestDecimal(res)));
         } else {
             double res = Math.round((val / factor) * 10000.0) / 10000.0;
-            return new Question(val + "÷" + factor + "＝", String.valueOf(res));
+            return explain(val + "÷" + factor + "＝", simplestDecimal(res),
+                    e -> e.problem(MOVE_POINT, "把 " + val + " 的小数点向左移动 " + (factor == 10 ? 1 : 2) + " 位，得 ", simplestDecimal(res)));
         }
     }
 
@@ -1093,9 +1106,14 @@ public class QuestionGenerator {
         int gcd = gcd(a, b);
         int lcm = (a * b) / gcd;
         if (random.nextBoolean()) {
-            return new Question("(" + a + ", " + b + ")最大公因数＝", String.valueOf(gcd));
+            return explain("(" + a + ", " + b + ")最大公因数＝", String.valueOf(gcd),
+                    e -> e.say(GCD, a + " 的因数有 " + factors(a) + "，" + b + " 的因数有 " + factors(b))
+                            .problem(GCD, "公有的因数中最大的是 " + gcd + "，所以 ", String.valueOf(gcd)));
         } else {
-            return new Question("[" + a + ", " + b + "]最小公倍数＝", String.valueOf(lcm));
+            int big = Math.max(a, b);
+            return explain("[" + a + ", " + b + "]最小公倍数＝", String.valueOf(lcm),
+                    e -> e.say(LCM, big + " 的倍数有 " + multiples(big, lcm))
+                            .problem(LCM, "其中最先是 " + Math.min(a, b) + " 的倍数的是 " + lcm + "，所以 ", String.valueOf(lcm)));
         }
     }
 
@@ -1112,7 +1130,7 @@ public class QuestionGenerator {
         num /= g;
         den /= g;
         String ans = (num % den == 0) ? String.valueOf(num / den) : (num + "/" + den);
-        return new Question(m1 + "/" + d1 + "＋" + m2 + "/" + d2 + "＝", ans);
+        return differentDenominators(m1, d1, "＋", m2, d2, ans, FRACTION_ADD);
     }
 
     private Question genG5T2_3() { // 简单的异分母分数减法
@@ -1133,7 +1151,7 @@ public class QuestionGenerator {
         num /= g;
         den /= g;
         String ans = (num == 0) ? "0" : (num % den == 0 ? String.valueOf(num / den) : (num + "/" + den));
-        return new Question(m1 + "/" + d1 + "－" + m2 + "/" + d2 + "＝", ans);
+        return differentDenominators(m1, d1, "－", m2, d2, ans, FRACTION_SUB);
     }
 
     private Question genG5T2_4() { // 分数加减混合运算 (真随机 3 项)
@@ -1143,25 +1161,27 @@ public class QuestionGenerator {
             int m1 = 1 + random.nextInt(d - 2);
             int m2 = 1 + random.nextInt(d - 1 - m1);
             int rem = d - m1 - m2;
-            return new Question("1－" + m1 + "/" + d + "－" + m2 + "/" + d + "＝", rem + "/" + d);
+            return explain("1－" + m1 + "/" + d + "－" + m2 + "/" + d + "＝", simplestFraction(rem, d),
+                    e -> threeFractions(e, FRACTION_AS_DIVISION, d, d, -m1, -m2));
         } else if (mode == 1) {
             int a = random.nextBoolean() ? 1 : 3;
-            return new Question(a + "/4＋1/2－1/4＝", (a == 1 ? "1/2" : "1"));
+            return explain(a + "/4＋1/2－1/4＝", (a == 1 ? "1/2" : "1"), e -> threeFractions(e, FRACTION_PROPERTY, 4, a, 2, -1));
         } else if (mode == 2) {
             int a = 1 + random.nextInt(3);
             int sumNum = 3 + a;
             int g = gcd(sumNum, 6);
             String ans = (sumNum == 6) ? "1" : ((sumNum / g) + "/" + (6 / g));
-            return new Question("1/3＋1/6＋" + a + "/6＝", ans);
+            return explain("1/3＋1/6＋" + a + "/6＝", ans, e -> threeFractions(e, FRACTION_PROPERTY, 6, 2, 1, a));
         } else if (mode == 3) {
             int d = 5 + random.nextInt(5);
             int m1 = 1 + random.nextInt(3);
             int m2 = 1 + random.nextInt(3);
             int m3 = 1;
             int num = m1 + m2 - m3;
-            return new Question(m1 + "/" + d + "＋" + m2 + "/" + d + "－" + m3 + "/" + d + "＝", num + "/" + d);
+            return explain(m1 + "/" + d + "＋" + m2 + "/" + d + "－" + m3 + "/" + d + "＝", simplestFraction(num, d),
+                    e -> threeFractions(e, null, d, m1, m2, -m3));
         } else {
-            return new Question("3/4－1/2＋1/4＝", "1/2");
+            return explain("3/4－1/2＋1/4＝", "1/2", e -> threeFractions(e, FRACTION_PROPERTY, 4, 3, -2, 1));
         }
     }
 
@@ -1169,10 +1189,12 @@ public class QuestionGenerator {
         int ans = 2 + random.nextInt(15);
         if (random.nextBoolean()) {
             int b = 5 + random.nextInt(30);
-            return new Question("x＋" + b + "＝" + (ans + b) + ", x＝", String.valueOf(ans));
+            return explain("x＋" + b + "＝" + (ans + b) + ", x＝", String.valueOf(ans),
+                    e -> e.say(EQUATION, "两边同时减 " + b + "，得 x＝" + ans));
         } else {
             int k = 2 + random.nextInt(8);
-            return new Question(k + "x＝" + (k * ans) + ", x＝", String.valueOf(ans));
+            return explain(k + "x＝" + (k * ans) + ", x＝", String.valueOf(ans),
+                    e -> e.say(EQUATION, "两边同时除以 " + k + "，得 x＝" + ans));
         }
     }
 
@@ -1187,6 +1209,24 @@ public class QuestionGenerator {
         };
     }
 
+    /** 异分母分数加减：通分到最小公分母，算出结果再化简 */
+    private Question differentDenominators(int m1, int d1, String op, int m2, int d2, String ans, Basis basis) {
+        int d = d1 * d2 / gcd(d1, d2);
+        int n1 = m1 * (d / d1);
+        int n2 = m2 * (d / d2);
+        int n = "＋".equals(op) ? n1 + n2 : n1 - n2;
+        return explain(m1 + "/" + d1 + op + m2 + "/" + d2 + "＝", ans,
+                e -> e.then(FRACTION_PROPERTY, n1 + "/" + d + op + n2 + "/" + d).then(basis, n + "/" + d).simplify(n, d));
+    }
+
+    /** 三个分数加减：n1/d、n2/d、n3/d 是化成同分母后的三项（减去的为负），convert 为空表示不用化 */
+    private void threeFractions(ExplanationBuilder e, Basis convert, int d, int n1, int n2, int n3) {
+        String last = (n3 < 0 ? "－" : "＋") + Math.abs(n3) + "/" + d;
+        if (convert != null) e.then(convert, n1 + "/" + d + (n2 < 0 ? "－" : "＋") + Math.abs(n2) + "/" + d + last);
+        e.then(FRACTION_ORDER, (n1 + n2) + "/" + d + last)
+                .then(SAME_DENOMINATOR, (n1 + n2 + n3) + "/" + d).simplify(n1 + n2 + n3, d);
+    }
+
     // ==========================================
     // 六年级第一学期 (苏教版)
     // ==========================================
@@ -1196,7 +1236,8 @@ public class QuestionGenerator {
         int mul = den * k;
         int num = 1 + random.nextInt(den - 1);
         int ans = num * k;
-        return new Question(num + "/" + den + "×" + mul + "＝", String.valueOf(ans));
+        return explain(num + "/" + den + "×" + mul + "＝", String.valueOf(ans),
+                e -> e.then(FRACTION_MUL_INT, (num * mul) + "/" + den).simplify(num * mul, den));
     }
 
     private Question genG6T1_2() { // 分数乘分数
@@ -1204,14 +1245,17 @@ public class QuestionGenerator {
         int den1 = 2 + random.nextInt(4);
         int num2 = 1;
         int den2 = 2 + random.nextInt(4);
-        return new Question(num1 + "/" + den1 + "×" + num2 + "/" + den2 + "＝", "1/" + (den1 * den2));
+        return explain(num1 + "/" + den1 + "×" + num2 + "/" + den2 + "＝", "1/" + (den1 * den2),
+                e -> e.then(FRACTION_MUL_FRACTION, "1/" + (den1 * den2)));
     }
 
     private Question genG6T1_3() { // 求倒数
         int a = 2 + random.nextInt(8);
         int b = 2 + random.nextInt(8);
         while (a == b) b = 2 + random.nextInt(8);
-        return new Question(a + "/" + b + "的倒数＝", b + "/" + a);
+        int num = a, den = b;
+        return explain(num + "/" + den + "的倒数＝", simplestFraction(den, num),
+                e -> e.problem(RECIPROCAL, "交换 " + num + "/" + den + " 的分子和分母，得 ", den + "/" + num).simplify(den, num));
     }
 
     private Question genG6T1_4() { // 分数除法口算
@@ -1221,17 +1265,23 @@ public class QuestionGenerator {
             int b = 2 + random.nextInt(5);
             int c = 2 + random.nextInt(4);
             int a = c * (1 + random.nextInt(3));
-            int num = a / c;
-            int den = b;
-            int g = gcd(num, den);
-            return new Question(a + "/" + b + "÷" + c + "＝", (num / g) + "/" + (den / g));
+            return explain(a + "/" + b + "÷" + c + "＝", simplestFraction(a / c, b),
+                    e -> e.then(FRACTION_DIV, a + "/" + b + "×1/" + c)
+                            .then(FRACTION_MUL, a + "/" + (b * c)).simplify(a, b * c));
         } else if (type == 1) {
             // 整数除以分数
             int b = 1 + random.nextInt(3);
             int c = 2 + random.nextInt(5);
             int k = 1 + random.nextInt(4);
             int a = b * k;
-            return new Question(a + "÷" + b + "/" + c + "＝", String.valueOf(k * c));
+            return explain(a + "÷" + b + "/" + c + "＝", String.valueOf(k * c), e -> {
+                if (b == 1) {
+                    e.then(FRACTION_DIV, a + "×" + c).then(FRACTION_DIV, String.valueOf(a * c));
+                } else {
+                    e.then(FRACTION_DIV, a + "×" + c + "/" + b)
+                            .then(FRACTION_MUL_INT, (a * c) + "/" + b).simplify(a * c, b);
+                }
+            });
         } else {
             // 分数除以分数
             int[] dPool = {2, 3, 4, 5, 6};
@@ -1241,11 +1291,9 @@ public class QuestionGenerator {
             int n2 = 1 + random.nextInt(d2 - 1);
             int num = n1 * d2;
             int den = d1 * n2;
-            int g = gcd(num, den);
-            num /= g;
-            den /= g;
-            String ans = (num % den == 0) ? String.valueOf(num / den) : (num + "/" + den);
-            return new Question(n1 + "/" + d1 + "÷" + n2 + "/" + d2 + "＝", ans);
+            return explain(n1 + "/" + d1 + "÷" + n2 + "/" + d2 + "＝", simplestFraction(num, den),
+                    e -> e.then(FRACTION_DIV, n1 + "/" + d1 + "×" + (n2 == 1 ? String.valueOf(d2) : d2 + "/" + n2))
+                            .then(n2 == 1 ? FRACTION_MUL_INT : FRACTION_MUL, num + "/" + den).simplify(num, den));
         }
     }
 
@@ -1254,7 +1302,10 @@ public class QuestionGenerator {
         int a = 1 + random.nextInt(4);
         int b = 1 + random.nextInt(4);
         while (a == b) b = 1 + random.nextInt(4);
-        return new Question((a * g) + " : " + (b * g) + " 化简＝", a + ":" + b);
+        int common = gcd(a, b);
+        String ans = (a / common) + ":" + (b / common);
+        return explain((a * g) + " : " + (b * g) + " 化简＝", ans,
+                e -> e.problem(RATIO, "前项和后项同时除以 " + (g * common) + "，得 ", ans));
     }
 
     private Question genG6T1_6() { // 六年级上综合
@@ -1273,21 +1324,27 @@ public class QuestionGenerator {
     // ==========================================
     private Question genG6T2_1() { // 百分数与小数分数互化
         int pct = (1 + random.nextInt(19)) * 5; // 5%..95%
-        return new Question(pct + "%化为小数＝", String.format("%.2f", pct / 100.0));
+        BigDecimal exact = BigDecimal.valueOf(pct, 2);
+        return explain(pct + "%化为小数＝", simplestDecimal(pct / 100.0),
+                e -> e.say(PERCENT, "去掉 " + pct + "% 的百分号，把 " + pct + " 的小数点向左移动两位，得 " + pct + "%＝" + exact.toPlainString())
+                        .dropZero(exact));
     }
 
     private Question genG6T2_2() { // 求一个数的百分之几
         int base = (1 + random.nextInt(10)) * 20; // 20, 40..200
         int pct = (1 + random.nextInt(5)) * 10;   // 10%..50%
         int ans = base * pct / 100;
-        return new Question(base + "的" + pct + "%＝", String.valueOf(ans));
+        return explain(base + "的" + pct + "%＝", String.valueOf(ans),
+                e -> e.then(PERCENT_OF, base + "×" + pct + "/100").then(PERCENT_OF, String.valueOf(ans)));
     }
 
     private Question genG6T2_3() { // 解比例
         int a = 1 + random.nextInt(6);
         int b = 2 + random.nextInt(6);
         int k = 2 + random.nextInt(4);
-        return new Question("x : " + b + " ＝ " + (a * k) + " : " + (b * k) + ", x＝", String.valueOf(a));
+        return explain("x : " + b + " ＝ " + (a * k) + " : " + (b * k) + ", x＝", String.valueOf(a),
+                e -> e.say(PROPORTION, "外项的积等于内项的积，得 " + (b * k) + "x＝" + (b * a * k))
+                        .say(EQUATION, "两边同时除以 " + (b * k) + "，得 x＝" + a));
     }
 
     private Question genG6T2_4() { // 小学总复习计算综合
@@ -1296,19 +1353,29 @@ public class QuestionGenerator {
             case 0 -> {
                 int a = 12 + random.nextInt(30);
                 int b = 2 + random.nextInt(4);
-                yield new Question(a + "×" + (b * 2) + "÷" + b + "＝", String.valueOf(a * 2));
+                yield explain(a + "×" + (b * 2) + "÷" + b + "＝", String.valueOf(a * 2),
+                        e -> e.then(ORDER_LEFT, (a * b * 2) + "÷" + b).then(ORDER_LEFT, String.valueOf(a * 2)));
             }
             case 1 -> {
                 int a = 10 + random.nextInt(40);
-                yield new Question(a + "×3/4＋" + a + "×1/4＝", String.valueOf(a));
+                yield explain(a + "×3/4＋" + a + "×1/4＝", String.valueOf(a),
+                        e -> e.then(DISTRIBUTIVE, a + "×(3/4＋1/4)")
+                                .equal(SAME_DENOMINATOR, "3/4＋1/4", "4/4").simplify(4, 4)
+                                .equal(ORDER_BRACKET, a + "×(3/4＋1/4)", a + "×1").then(ORDER_BRACKET, String.valueOf(a)));
             }
             case 2 -> {
                 int m = 1 + random.nextInt(5);
-                yield new Question("1/2＋" + m + "×1/2＝", (m + 1) % 2 == 0 ? String.valueOf((m + 1) / 2) : (m + 1) + "/2");
+                yield explain("1/2＋" + m + "×1/2＝", (m + 1) % 2 == 0 ? String.valueOf((m + 1) / 2) : (m + 1) + "/2",
+                        e -> e.equal(FRACTION_MUL_INT, m + "×1/2", m + "/2")
+                                .problem(ORDER_MUL_FIRST, "", "1/2＋" + m + "/2")
+                                .then(SAME_DENOMINATOR, (m + 1) + "/2").simplify(m + 1, 2));
             }
             default -> {
                 int k = 2 + random.nextInt(6);
-                yield new Question("(1/2＋1/4)×" + (k * 4) + "＝", String.valueOf(3 * k));
+                yield explain("(1/2＋1/4)×" + (k * 4) + "＝", String.valueOf(3 * k),
+                        e -> e.equal(FRACTION_PROPERTY, "1/2＋1/4", "2/4＋1/4").then(FRACTION_ADD, "3/4")
+                                .problem(ORDER_BRACKET, "", "3/4×" + (k * 4))
+                                .then(FRACTION_MUL_INT, (12 * k) + "/4").simplify(12 * k, 4));
             }
         };
     }
@@ -1329,23 +1396,27 @@ public class QuestionGenerator {
     private Question genG7T1_1() { // 有理数加法（含负数）
         int a = -(2 + random.nextInt(15));
         int b = 1 + random.nextInt(15);
-        return new Question("(" + a + ")＋" + b + "＝", String.valueOf(a + b));
+        return explain("(" + a + ")＋" + b + "＝", String.valueOf(a + b),
+                e -> e.rationalSum(a, b));
     }
 
     private Question genG7T1_2() { // 有理数减法（含负数）
         int a = random.nextInt(20) - 10;
         int b = -(1 + random.nextInt(15));
-        return new Question(a + "－(" + b + ")＝", String.valueOf(a - b));
+        return explain(a + "－(" + b + ")＝", String.valueOf(a - b),
+                e -> e.then(RATIONAL_SUB, a + "＋" + (-b)).rationalSum(a, -b));
     }
 
     private Question genG7T1_3() { // 有理数乘除法
         int a = -(2 + random.nextInt(9));
         int b = 2 + random.nextInt(9);
         if (random.nextBoolean()) {
-            return new Question("(" + a + ")×" + b + "＝", String.valueOf(a * b));
+            return explain("(" + a + ")×" + b + "＝", String.valueOf(a * b),
+                    e -> e.then(RATIONAL_MUL, "-(" + (-a) + "×" + b + ")").then(RATIONAL_MUL, String.valueOf(a * b)));
         } else {
             int prod = a * b;
-            return new Question("(" + prod + ")÷(" + a + ")＝", String.valueOf(b));
+            return explain("(" + prod + ")÷(" + a + ")＝", String.valueOf(b),
+                    e -> e.then(RATIONAL_DIV, (-prod) + "÷" + (-a)).then(RATIONAL_DIV, String.valueOf(b)));
         }
     }
 
@@ -1353,14 +1424,18 @@ public class QuestionGenerator {
         int base = -(2 + random.nextInt(3)); // -2, -3, -4
         int exp = 2 + random.nextInt(3);     // 2, 3, 4
         int res = (int) Math.pow(base, exp);
-        return new Question("(" + base + ")" + toSuperscript(exp) + "＝", String.valueOf(res));
+        return explain("(" + base + ")" + toSuperscript(exp) + "＝", String.valueOf(res),
+                e -> e.then(POWER, String.join("×", Collections.nCopies(exp, "(" + base + ")"))).then(POWER_SIGN, String.valueOf(res)));
     }
 
     private Question genG7T1_5() { // 合并同类项
         int a = random.nextInt(15) - 7;
         int b = random.nextInt(15) - 7;
         while (a + b == 0) b = 2 + random.nextInt(5);
-        return new Question(a + "a＋" + b + "a＝", (a + b) + "a");
+        int c1 = a, c2 = b;
+        String ans = simplestTerm(c1 + c2, "a");
+        return explain(c1 + "a＋" + c2 + "a＝", ans,
+                e -> e.then(LIKE_TERMS, "(" + c1 + "＋" + (c2 < 0 ? "(" + c2 + ")" : c2) + ")a").then(LIKE_TERMS, ans));
     }
 
     private Question genG7T1_6() { // 七年级上综合
@@ -1381,40 +1456,49 @@ public class QuestionGenerator {
         int m = 2 + random.nextInt(5);
         int n = 2 + random.nextInt(5);
         if (random.nextBoolean()) {
-            return new Question("a" + toSuperscript(m) + "·a" + toSuperscript(n) + "＝", "a" + toSuperscript(m + n));
+            return explain("a" + toSuperscript(m) + "·a" + toSuperscript(n) + "＝", "a" + toSuperscript(m + n),
+                    e -> e.then(POWER_MUL, "a" + toSuperscript(m + "+" + n)).then(POWER_MUL, "a" + toSuperscript(m + n)));
         } else {
             int total = m + n;
-            return new Question("x" + toSuperscript(total) + "÷x" + toSuperscript(m) + "＝", "x" + toSuperscript(n));
+            return explain("x" + toSuperscript(total) + "÷x" + toSuperscript(m) + "＝", "x" + toSuperscript(n),
+                    e -> e.then(POWER_DIV, "x" + toSuperscript(total + "-" + m)).then(POWER_DIV, "x" + toSuperscript(n)));
         }
     }
 
     private Question genG7T2_2() { // 幂的乘方与积的乘方
         int m = 2 + random.nextInt(4);
         int n = 2 + random.nextInt(4);
-        return new Question("(a" + toSuperscript(m) + ")" + toSuperscript(n) + "＝", "a" + toSuperscript(m * n));
+        return explain("(a" + toSuperscript(m) + ")" + toSuperscript(n) + "＝", "a" + toSuperscript(m * n),
+                e -> e.problem(POWER_OF_POWER, "底数 a 不变，指数是 " + m + "×" + n + "，得 ", "a" + toSuperscript(m * n)));
     }
 
     private Question genG7T2_3() { // 单项式乘除整式
         int c1 = 2 + random.nextInt(5);
         int c2 = 2 + random.nextInt(5);
-        return new Question(c1 + "x·" + c2 + "x²＝", (c1 * c2) + "x³");
+        return explain(c1 + "x·" + c2 + "x²＝", (c1 * c2) + "x³",
+                e -> e.then(MONOMIAL_MUL, "(" + c1 + "×" + c2 + ")·(x·x²)").then(MONOMIAL_MUL, (c1 * c2) + "x³"));
     }
 
     private Question genG7T2_4() { // 平方差公式口算
         int a = 1 + random.nextInt(6);
-        return new Question("(x＋" + a + ")(x－" + a + ")＝", "x²－" + (a * a));
+        return explain("(x＋" + a + ")(x－" + a + ")＝", "x²－" + (a * a),
+                e -> e.problem(SQUARE_DIFFERENCE, "公式中的 a 是 x、b 是 " + a + "，得 ", "x²－" + a + "²").then(POWER, "x²－" + (a * a)));
     }
 
     private Question genG7T2_5() { // 完全平方公式口算
         int a = 1 + random.nextInt(5);
-        return new Question("(x＋" + a + ")²＝", "x²＋" + (2 * a) + "x＋" + (a * a));
+        return explain("(x＋" + a + ")²＝", "x²＋" + (2 * a) + "x＋" + (a * a),
+                e -> e.problem(PERFECT_SQUARE, "公式中的 a 是 x、b 是 " + a + "，得 ", "x²＋2·x·" + a + "＋" + a + "²")
+                        .then(POWER, "x²＋" + (2 * a) + "x＋" + (a * a)));
     }
 
     private Question genG7T2_6() { // 一元一次方程口算
         int ans = random.nextInt(15) - 5;
         int k = 2 + random.nextInt(4);
         int b = 1 + random.nextInt(10);
-        return new Question(k + "x－" + b + "＝" + (k * ans - b) + ", x＝", String.valueOf(ans));
+        return explain(k + "x－" + b + "＝" + (k * ans - b) + ", x＝", String.valueOf(ans),
+                e -> e.say(EQUATION, "两边同时加 " + b + "，得 " + k + "x＝" + (k * ans))
+                        .say(EQUATION, "两边同时除以 " + k + "，得 x＝" + ans));
     }
 
     private Question genG7T2_7() { // 七年级下综合
@@ -1434,30 +1518,37 @@ public class QuestionGenerator {
     // ==========================================
     private Question genG8T1_1() { // 算术平方根口算
         int base = 2 + random.nextInt(15); // 2..16
-        return new Question("√" + (base * base) + "＝", String.valueOf(base));
+        return explain("√" + (base * base) + "＝", String.valueOf(base),
+                e -> e.problem(SQRT, "因为 " + base + "²＝" + (base * base) + "，所以 ", String.valueOf(base)));
     }
 
     private Question genG8T1_2() { // 平方根与立方根口算
         if (random.nextBoolean()) {
             int b = 2 + random.nextInt(10);
-            return new Question("±√" + (b * b) + "＝", "±" + b);
+            return explain("±√" + (b * b) + "＝", "±" + b,
+                    e -> e.problem(SQUARE_ROOT, "因为 " + b + "²＝" + (b * b) + "，(-" + b + ")²＝" + (b * b) + "，所以 ", "±" + b));
         } else {
             int b = 2 + random.nextInt(5);
-            return new Question("∛" + (b * b * b) + "＝", String.valueOf(b));
+            return explain("∛" + (b * b * b) + "＝", String.valueOf(b),
+                    e -> e.problem(CUBE_ROOT, "因为 " + b + "³＝" + (b * b * b) + "，所以 ", String.valueOf(b)));
         }
     }
 
     private Question genG8T1_3() { // 实数简单加减口算
         int a = 1 + random.nextInt(6);
         int b = 1 + random.nextInt(6);
-        return new Question(a + "√3＋" + b + "√3＝", (a + b) + "√3");
+        return explain(a + "√3＋" + b + "√3＝", (a + b) + "√3",
+                e -> e.then(SURD_DISTRIBUTIVE, "(" + a + "＋" + b + ")√3").then(SURD_DISTRIBUTIVE, (a + b) + "√3"));
     }
 
     private Question genG8T1_4() { // 负整数指数幂口算
         int base = 2 + random.nextInt(3);
         int exp = 1 + random.nextInt(3);
         int val = (int) Math.pow(base, exp);
-        return new Question(base + toSuperscript("-" + exp) + "＝", "1/" + val);
+        return explain(base + toSuperscript("-" + exp) + "＝", "1/" + val, e -> {
+            if (exp > 1) e.then(NEGATIVE_POWER, "1/" + base + toSuperscript(exp)).then(POWER, "1/" + val);
+            else e.then(NEGATIVE_POWER, "1/" + val);
+        });
     }
 
     private Question genG8T1_5() { // 零指数幂与乘方综合口算
@@ -1465,29 +1556,37 @@ public class QuestionGenerator {
         return switch (type) {
             case 0 -> {
                 int val = random.nextBoolean() ? (2 + random.nextInt(98)) : -(2 + random.nextInt(98));
-                yield new Question("(" + val + ")⁰＝", "1");
+                yield explain("(" + val + ")⁰＝", "1",
+                        e -> e.problem(ZERO_POWER, "底数 " + val + " 不等于 0，所以 ", "1"));
             }
             case 1 -> {
                 String[] bases = {"π－3.14", "π－3", "√2－1", "√3－2", "2024", "1/3"};
                 String b = bases[random.nextInt(bases.length)];
-                yield new Question("(" + b + ")⁰＝", "1");
+                yield explain("(" + b + ")⁰＝", "1",
+                        e -> e.problem(ZERO_POWER, "底数 " + b + " 不等于 0，所以 ", "1"));
             }
             case 2 -> {
                 int p = 1 + random.nextInt(4);
-                yield new Question("2⁰＋" + p + "²＝", String.valueOf(1 + p * p));
+                yield explain("2⁰＋" + p + "²＝", String.valueOf(1 + p * p),
+                        e -> e.equal(ZERO_POWER, "2⁰", "1").equal(POWER, p + "²", String.valueOf(p * p))
+                                .substitute(rationalAdd(1, p * p), "1＋" + (p * p), String.valueOf(1 + p * p)));
             }
             case 3 -> {
                 int b = 1 + random.nextInt(6);
-                yield new Question("(-5)⁰－(" + (-b) + ")＝", String.valueOf(1 + b));
+                yield explain("(-5)⁰－(" + (-b) + ")＝", String.valueOf(1 + b),
+                        e -> e.equal(ZERO_POWER, "(-5)⁰", "1").problem(RATIONAL_SUB, "", "1＋" + b).rationalSum(1, b));
             }
             case 4 -> {
                 int exp = random.nextBoolean() ? 3 : 4;
                 int ans = (exp == 3) ? 0 : 2;
-                yield new Question("3⁰＋(-1)" + toSuperscript(exp) + "＝", String.valueOf(ans));
+                yield explain("3⁰＋(-1)" + toSuperscript(exp) + "＝", String.valueOf(ans),
+                        e -> e.equal(ZERO_POWER, "3⁰", "1").equal(POWER, "(-1)" + toSuperscript(exp), String.valueOf(ans - 1))
+                                .substitute(rationalAdd(1, ans - 1), "1＋" + (exp == 3 ? "(-1)" : "1"), String.valueOf(ans)));
             }
             default -> {
                 int b = 2 + random.nextInt(5);
-                yield new Question("(-" + b + ")⁰＋√4＝", "3");
+                yield explain("(-" + b + ")⁰＋√4＝", "3",
+                        e -> e.equal(ZERO_POWER, "(-" + b + ")⁰", "1").equal(SQRT, "√4", "2").substitute(rationalAdd(1, 2), "1＋2", "3"));
             }
         };
     }
@@ -1512,14 +1611,26 @@ public class QuestionGenerator {
         int o = out[random.nextInt(out.length)];
         int i = in[random.nextInt(in.length)];
         int total = o * o * i;
-        return new Question("√" + total + " 化简＝", o + "√" + i);
+        return explain("√" + total + " 化简＝", o + "√" + i,
+                e -> e.equal(SQRT_PRODUCT, "√" + total, "√" + (o * o) + "×√" + i).then(SQRT, o + "√" + i));
     }
 
     private Question genG8T2_2() { // 二次根式乘除法口算
         int a = 2 + random.nextInt(4);
         int b = 2 + random.nextInt(4);
         int prod = a * b;
-        return new Question("√" + a + "×√" + b + "＝", "√" + prod);
+        String ans = simplestRadical(prod);
+        return explain("√" + a + "×√" + b + "＝", ans, e -> {
+            e.then(SQRT_MUL, "√" + prod);
+            if (!ans.contains("√")) {
+                e.then(SQRT, ans);
+            } else if (!ans.startsWith("√")) {
+                int out = Integer.parseInt(ans.substring(0, ans.indexOf('√')));
+                // 第一个因数就是 √4 时写成 √(2²)，免得又写回原题
+                String square = a == out * out ? "√(" + out + "²)" : "√" + (out * out);
+                e.then(SQRT_PRODUCT, square + "×" + ans.substring(ans.indexOf('√'))).then(SQRT, ans);
+            }
+        });
     }
 
     private Question genG8T2_3() { // 二次根式加减混合口算
@@ -1529,7 +1640,8 @@ public class QuestionGenerator {
         if (random.nextBoolean()) {
             String s1 = (c1 == 1) ? "√" + radical : c1 + "√" + radical;
             String s2 = (c2 == 1) ? "√" + radical : c2 + "√" + radical;
-            return new Question(s1 + "＋" + s2 + "＝", (c1 + c2) + "√" + radical);
+            return explain(s1 + "＋" + s2 + "＝", (c1 + c2) + "√" + radical,
+                    e -> e.then(SURD_ADD, "(" + c1 + "＋" + c2 + ")√" + radical).then(SURD_ADD, (c1 + c2) + "√" + radical));
         } else {
             int maxC = Math.max(c1, c2) + 1;
             int minC = Math.min(c1, c2);
@@ -1537,7 +1649,8 @@ public class QuestionGenerator {
             String s1 = maxC + "√" + radical;
             String s2 = (minC == 1) ? "√" + radical : minC + "√" + radical;
             String ans = (diff == 1) ? "√" + radical : diff + "√" + radical;
-            return new Question(s1 + "－" + s2 + "＝", ans);
+            return explain(s1 + "－" + s2 + "＝", ans,
+                    e -> e.then(SURD_ADD, "(" + maxC + "－" + minC + ")√" + radical).then(SURD_ADD, ans));
         }
     }
 
@@ -1545,11 +1658,14 @@ public class QuestionGenerator {
         int k = 2 + random.nextInt(4);
         int varChoice = random.nextInt(3);
         if (varChoice == 0) {
-            return new Question((k * 2) + "a²b÷(" + k + "ab)＝", "2a");
+            return explain((k * 2) + "a²b÷(" + k + "ab)＝", "2a",
+                    e -> e.problem(FRACTION_REDUCE, "分子、分母同时除以 " + k + "ab，得 ", "2a"));
         } else if (varChoice == 1) {
-            return new Question((k * 3) + "xy²÷(" + k + "xy)＝", "3y");
+            return explain((k * 3) + "xy²÷(" + k + "xy)＝", "3y",
+                    e -> e.problem(FRACTION_REDUCE, "分子、分母同时除以 " + k + "xy，得 ", "3y"));
         } else {
-            return new Question("(a²－ab)÷a＝", "a－b");
+            return explain("(a²－ab)÷a＝", "a－b",
+                    e -> e.equal(COMMON_FACTOR, "a²－ab", "a(a－b)").problem(FRACTION_REDUCE, "分子、分母同时除以 a，得 ", "a－b"));
         }
     }
 
@@ -1558,15 +1674,20 @@ public class QuestionGenerator {
         return switch (type) {
             case 0 -> {
                 int k = 2 + random.nextInt(4);
-                yield new Question("(a/b)·(" + k + "b/a)＝", String.valueOf(k));
+                yield explain("(a/b)·(" + k + "b/a)＝", String.valueOf(k),
+                        e -> e.then(ALGEBRAIC_MUL, k + "ab/ab").then(FRACTION_REDUCE, String.valueOf(k)));
             }
-            case 1 -> new Question("(x/y)·(y²/x)＝", "y");
-            case 2 -> new Question("(a²/b)÷(a/b)＝", "a");
+            case 1 -> explain("(x/y)·(y²/x)＝", "y",
+                        e -> e.then(ALGEBRAIC_MUL, "xy²/xy").then(FRACTION_REDUCE, "y"));
+            case 2 -> explain("(a²/b)÷(a/b)＝", "a",
+                        e -> e.then(ALGEBRAIC_DIV, "(a²/b)·(b/a)").then(ALGEBRAIC_MUL, "a²b/ab").then(FRACTION_REDUCE, "a"));
             case 3 -> {
                 int k = 2 + random.nextInt(3);
-                yield new Question("(" + k + "x/y)÷(x/y)＝", String.valueOf(k));
+                yield explain("(" + k + "x/y)÷(x/y)＝", String.valueOf(k),
+                        e -> e.then(ALGEBRAIC_DIV, "(" + k + "x/y)·(y/x)").then(ALGEBRAIC_MUL, k + "xy/xy").then(FRACTION_REDUCE, String.valueOf(k)));
             }
-            default -> new Question("(m/n)·(n/p)＝", "m/p");
+            default -> explain("(m/n)·(n/p)＝", "m/p",
+                        e -> e.then(ALGEBRAIC_MUL, "mn/np").then(FRACTION_REDUCE, "m/p"));
         };
     }
 
@@ -1586,19 +1707,23 @@ public class QuestionGenerator {
     // ==========================================
     private Question genG9T1_1() { // 一元二次方程直接开平方法
         int a = 2 + random.nextInt(9);
-        return new Question("x²＝" + (a * a) + ", x＝", "±" + a);
+        return explain("x²＝" + (a * a) + ", x＝", "±" + a,
+                e -> e.say(SQUARE_ROOT, "因为 " + a + "²＝" + (a * a) + "，(-" + a + ")²＝" + (a * a) + "，所以 x＝±" + a));
     }
 
     private Question genG9T1_2() { // 一元二次方程因式分解求根
         int a = 1 + random.nextInt(6);
-        return new Question("x(x－" + a + ")＝0, x＝", "0或" + a);
+        return explain("x(x－" + a + ")＝0, x＝", "0或" + a,
+                e -> e.say(ZERO_PRODUCT, "由 x(x－" + a + ")＝0，得 x＝0 或 x－" + a + "＝0")
+                        .say(EQUATION, "由 x－" + a + "＝0 得 x＝" + a + "，所以 x＝0或" + a));
     }
 
     private Question genG9T1_3() { // 特殊角三角函数口算
         String[] qArr = {"sin30°＝", "cos60°＝", "tan45°＝", "sin45°＝", "cos30°＝", "tan60°＝", "cos45°＝", "tan30°＝"};
         String[] aArr = {"1/2", "1/2", "1", "√2/2", "√3/2", "√3", "√2/2", "√3/3"};
         int idx = random.nextInt(qArr.length);
-        return new Question(qArr[idx], aArr[idx]);
+        return explain(qArr[idx], aArr[idx],
+                e -> e.trig(qArr[idx].replace("＝", "")));
     }
 
     private Question genG9T1_4() { // 九年级上综合
@@ -1616,19 +1741,27 @@ public class QuestionGenerator {
     private Question genG9T2_1() { // 特殊角三角函数混合运算
         int type = random.nextInt(6);
         return switch (type) {
-            case 0 -> new Question("2sin30°＋tan45°＝", "2");
-            case 1 -> new Question("2cos60°－1＝", "0");
-            case 2 -> new Question("tan45°＋cos60°＝", "3/2");
-            case 3 -> new Question("4sin30°－tan45°＝", "1");
-            case 4 -> new Question("√3tan30°＋1＝", "2");
-            default -> new Question("2sin30°×tan45°＝", "1");
+            case 0 -> explain("2sin30°＋tan45°＝", "2",
+                        e -> e.trig("sin30°").trig("tan45°").substitute(ORDER, "2×1/2＋1", "2"));
+            case 1 -> explain("2cos60°－1＝", "0",
+                        e -> e.trig("cos60°").substitute(ORDER, "2×1/2－1", "0"));
+            case 2 -> explain("tan45°＋cos60°＝", "3/2",
+                        e -> e.trig("tan45°").trig("cos60°").substitute(ORDER, "1＋1/2", "3/2"));
+            case 3 -> explain("4sin30°－tan45°＝", "1",
+                        e -> e.trig("sin30°").trig("tan45°").substitute(ORDER, "4×1/2－1", "1"));
+            case 4 -> explain("√3tan30°＋1＝", "2",
+                        e -> e.trig("tan30°").problem(ORDER, "", "√3×√3/3＋1").then(SQRT, "3/3＋1")
+                                .then(FRACTION_AS_DIVISION, "1＋1").then(ORDER, "2"));
+            default -> explain("2sin30°×tan45°＝", "1",
+                        e -> e.trig("sin30°").trig("tan45°").substitute(ORDER, "2×1/2×1", "1"));
         };
     }
 
     private Question genG9T2_2() { // 二次函数顶点坐标口算
         int h = 1 + random.nextInt(5);
         int k = 1 + random.nextInt(5);
-        return new Question("y＝(x－" + h + ")²＋" + k + " 顶点＝", "(" + h + "," + k + ")");
+        return explain("y＝(x－" + h + ")²＋" + k + " 顶点＝", "(" + h + "," + k + ")",
+                e -> e.problem(VERTEX, "对照顶点式，h 是 " + h + "、k 是 " + k + "，所以 ", "(" + h + "," + k + ")"));
     }
 
     private Question genG9T2_3() { // 中考代数式计算综合
@@ -1636,22 +1769,32 @@ public class QuestionGenerator {
         return switch (type) {
             case 0 -> {
                 int a = 1 + random.nextInt(5);
-                yield new Question("|-" + a + "|＋(π-1)⁰＝", String.valueOf(a + 1));
+                yield explain("|-" + a + "|＋(π-1)⁰＝", String.valueOf(a + 1),
+                        e -> e.equal(ABSOLUTE, "|-" + a + "|", String.valueOf(a)).equal(ZERO_POWER, "(π-1)⁰", "1")
+                                .substitute(rationalAdd(a, 1), a + "＋1", String.valueOf(a + 1)));
             }
             case 1 -> {
                 int a = 2 + random.nextInt(3);
-                yield new Question("√" + (a * a) + "＋(-1)⁰＝", String.valueOf(a + 1));
+                yield explain("√" + (a * a) + "＋(-1)⁰＝", String.valueOf(a + 1),
+                        e -> e.equal(SQRT, "√" + (a * a), String.valueOf(a)).equal(ZERO_POWER, "(-1)⁰", "1")
+                                .substitute(rationalAdd(a, 1), a + "＋1", String.valueOf(a + 1)));
             }
-            case 2 -> new Question("2⁻¹＋1/2＝", "1");
+            case 2 -> explain("2⁻¹＋1/2＝", "1",
+                        e -> e.equal(NEGATIVE_POWER, "2⁻¹", "1/2").substitute(rationalAdd(1, 1), "1/2＋1/2", "1"));
             case 3 -> {
                 int a = 2 + random.nextInt(3);
-                yield new Question("(-" + a + ")²－√" + (a * a) + "＝", String.valueOf(a * a - a));
+                yield explain("(-" + a + ")²－√" + (a * a) + "＝", String.valueOf(a * a - a),
+                        e -> e.equal(POWER, "(-" + a + ")²", String.valueOf(a * a)).equal(SQRT, "√" + (a * a), String.valueOf(a))
+                                .substitute(RATIONAL_SUB, (a * a) + "－" + a, String.valueOf(a * a - a)));
             }
             case 4 -> {
                 int a = 2 + random.nextInt(4);
-                yield new Question("(√" + a + ")²－2⁰＝", String.valueOf(a - 1));
+                yield explain("(√" + a + ")²－2⁰＝", String.valueOf(a - 1),
+                        e -> e.equal(SQRT, "(√" + a + ")²", String.valueOf(a)).equal(ZERO_POWER, "2⁰", "1")
+                                .substitute(RATIONAL_SUB, a + "－1", String.valueOf(a - 1)));
             }
-            default -> new Question("|-3|－(-2)＝", "5");
+            default -> explain("|-3|－(-2)＝", "5",
+                        e -> e.equal(ABSOLUTE, "|-3|", "3").problem(RATIONAL_SUB, "", "3＋2").rationalSum(3, 2));
         };
     }
 
@@ -1664,13 +1807,42 @@ public class QuestionGenerator {
         };
     }
 
-    private int gcd(int a, int b) {
+    static int gcd(int a, int b) {
         while (b != 0) {
             int t = b;
             b = a % b;
             a = t;
         }
         return a;
+    }
+
+    /** 最简分数：能整除写整数，结果为 0 写 0（d 大于 0） */
+    private String simplestFraction(int n, int d) {
+        if (n == 0) return "0";
+        int g = gcd(Math.abs(n), d);
+        return d == g ? String.valueOf(n / g) : (n / g) + "/" + (d / g);
+    }
+
+    /** 小数去掉末尾多余的 0，整数不带小数点，不用科学计数法 */
+    private String simplestDecimal(double value) {
+        return BigDecimal.valueOf(value).stripTrailingZeros().toPlainString();
+    }
+
+    /** 一次项：系数 1 省略，-1 只写负号（k 不为 0） */
+    private String simplestTerm(int k, String letter) {
+        if (k == 1) return letter;
+        return k == -1 ? "-" + letter : k + letter;
+    }
+
+    /** 根式 √n：把完全平方因数开出来（n 大于 0） */
+    private String simplestRadical(int n) {
+        int out = 1;
+        for (int s = 2; s * s <= n; s++) {
+            if (n % (s * s) == 0) out = s;
+        }
+        int in = n / (out * out);
+        if (in == 1) return String.valueOf(out);
+        return (out == 1 ? "" : String.valueOf(out)) + "√" + in;
     }
 
     /**

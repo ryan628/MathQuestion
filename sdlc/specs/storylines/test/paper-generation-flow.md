@@ -35,6 +35,12 @@ source_storyline: sdlc/specs/storylines/paper-generation-flow.md
 - 同交付文档（交付 fix-grade-mixed-mode）：`decisions.md`、`tasks.md`
 - 分片测试产物（只读，用于对照边界与 TC 编号）：`sdlc/specs/features/desktop-ui/test/grade-mixed-mode/{test-cases,manual-cases}.md`、`sdlc/specs/features/paper-export/test/answer-export/test-cases.md`、`sdlc/specs/features/question-generation/test/grade-mixed-quiz/test-cases.md`
 - 规则与模板：`plugins/sdlc/knowledge/test/storyline-coverage-rules.md`、`plugins/sdlc/templates/specs/storylines/test/storyline-cases.md`
+
+### feat-answer-explanation @ 2026-12-29
+
+- specs：`sdlc/specs/storylines/paper-generation-flow.md#步骤`（步骤 3 ~ 6、不带详解的情况、导出产物）
+- specs：`sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-58`（SC-58 ~ SC-67）、`sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-29`（SC-29 ~ SC-33）
+- specs：`sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-81`、`sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin#SC-65`、`sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-79`
 <!-- sources-manifest:end -->
 
 ---
@@ -43,7 +49,8 @@ source_storyline: sdlc/specs/storylines/paper-generation-flow.md
 
 | STC-ID | 维度 | covers | refs (BH) | Title | Priority |
 |--------|------|--------|-----------|-------|----------|
-| STC-MAIN-001 | MAIN | S1,S2,S3,S4,S5,S6,S7,S5→S6,S6→S7 | question-generation/grade-term-catalog#BH-01, desktop-ui/select-grade-term#BH-01, desktop-ui/select-grade-term#BH-03, question-generation/grade-term-catalog#BH-04, desktop-ui/select-question-type#BH-05, desktop-ui/select-question-type#BH-06, desktop-ui/input-count-pages-and-dir#BH-09, desktop-ui/input-count-pages-and-dir#BH-12, desktop-ui/output-directory-preference#BH-42, question-generation/generate-question-by-type#BH-08, question-generation/generate-question-by-type#BH-10, question-generation/question-type-random-variants#BH-17, paper-export/export-paper-docx#BH-01, paper-export/docx-layout-and-pagination#BH-07, paper-export/docx-layout-and-pagination#BH-12, paper-export/docx-math-rendering#BH-18, desktop-ui/generate-result-page#BH-22, desktop-ui/preview-questions#BH-30, desktop-ui/preview-questions#BH-32, desktop-ui/preview-questions#BH-35, desktop-ui/generate-result-page#BH-25, desktop-ui/grade-mixed-mode#SC-55 | 单学期：选学期→选题型→设参数→生成→导出→预览→打开 Word 全程走通 | P0 |
+| STC-MAIN-001 | MAIN | S1,S2,S3,S4,S5,S6,S7,S5→S6,S6→S7 | question-generation/grade-term-catalog#BH-01, desktop-ui/select-grade-term#BH-01, desktop-ui/select-grade-term#BH-03, question-generation/grade-term-catalog#BH-04, desktop-ui/select-question-type#BH-05, desktop-ui/select-question-type#BH-06, desktop-ui/input-count-pages-and-dir#BH-09, desktop-ui/input-count-pages-and-dir#BH-12, desktop-ui/output-directory-preference#BH-42, question-generation/generate-question-by-type#BH-08, question-generation/generate-question-by-type#BH-10, question-generation/question-type-random-variants#BH-17, paper-export/export-paper-docx#BH-01, paper-export/docx-layout-and-pagination#BH-07, paper-export/docx-layout-and-pagination#BH-12, paper-export/docx-math-rendering#SC-18, desktop-ui/generate-result-page#BH-22, desktop-ui/preview-questions#BH-30, desktop-ui/preview-questions#BH-32, desktop-ui/preview-questions#BH-35, desktop-ui/generate-result-page#BH-25, desktop-ui/grade-mixed-mode#SC-55 | 单学期：选学期→选题型→设参数→生成→导出→预览→打开 Word 全程走通 | P0 |
+| STC-MAIN-002 | MAIN | S1,S2,S3,S4,S5,S6,S7,S5→S6,S6→S7 | question-generation/grade-term-catalog#BH-01, desktop-ui/select-grade-term#BH-03, desktop-ui/select-question-type#BH-06, desktop-ui/choose-answer-explanation#SC-58, desktop-ui/choose-answer-explanation#SC-59, question-generation/simplest-form-answers#SC-81, question-generation/explain-answers-grade5-6#SC-65, question-generation/explain-answers-grade7-9#SC-71, paper-export/answer-explanation-export#SC-29, paper-export/answer-explanation-export#SC-30, paper-export/docx-math-rendering#SC-18, desktop-ui/generate-result-page#BH-22, desktop-ui/preview-questions#BH-30, desktop-ui/choose-answer-explanation#SC-67, desktop-ui/generate-result-page#BH-25 | 带详解：六年级和九年级各出一份，试卷、答案表、详解、预览对得上 | P0 |
 | STC-ALT-001 | ALT | A1 | desktop-ui/input-count-pages-and-dir#BH-14 | 题量超过 200 弹窗并停留在输入页 | P0 |
 | STC-ALT-002 | ALT | A1 | desktop-ui/input-count-pages-and-dir#BH-15 | 页数超过 50 弹窗并停留在输入页 | P0 |
 | STC-ALT-003 | ALT | A1 | desktop-ui/input-count-pages-and-dir#BH-16 | 题量或页数输入非数字弹窗并停留在输入页 | P0 |
@@ -51,14 +58,16 @@ source_storyline: sdlc/specs/storylines/paper-generation-flow.md
 | STC-ALT-005 | ALT | A3 | desktop-ui/generate-result-page#BH-28 | 结果页「再出一组题」重新生成 | P1 |
 | STC-ALT-006 | ALT | A3 | desktop-ui/generate-result-page#BH-29 | 结果页「返回主菜单」回首页 | P1 |
 | STC-ALT-007 | ALT | A3 | desktop-ui/select-question-type#BH-07, desktop-ui/select-question-type#BH-08, desktop-ui/input-count-pages-and-dir#BH-18 | 单学期各页返回 / ESC 逐级回上一级 | P1 |
-| STC-ALT-008 | ALT | A4,S1,S3,S4,S5,S6,S7 | desktop-ui/grade-mixed-mode#SC-50, desktop-ui/grade-mixed-mode#SC-51, desktop-ui/grade-mixed-mode#SC-52, paper-export/answer-export#SC-25, paper-export/answer-export#SC-26, paper-export/answer-export#SC-27, question-generation/grade-mixed-quiz#SC-63, desktop-ui/grade-mixed-mode#SC-57 | 年级综合变体：跳过题型选择，标签、文件名、标题、预览全程按综合呈现 | P0 |
-| STC-ALT-009 | ALT | A4 | desktop-ui/grade-mixed-mode#SC-53, desktop-ui/grade-mixed-mode#SC-54, question-generation/grade-mixed-quiz#SC-64 | 点「关闭年级综合」回首页，之后重选按单学期单题型出题 | P0 |
-| STC-ALT-010 | ALT | A4 | desktop-ui/grade-mixed-mode#SC-56 | 综合输入页点「返 回」或按 ESC 回首页并关闭综合 | P0 |
-| STC-ALT-011 | ALT | A4 | desktop-ui/grade-mixed-mode#SC-55, paper-export/answer-export#SC-28 | 单学期模式标签、文件名、标题保持原样（综合改动不外溢） | P0 |
-| STC-RULE-001 | RULE | R1 | paper-export/docx-math-rendering#BH-18, desktop-ui/preview-questions#BH-35 | 题面答案无「^」且含分数的算式在试卷与预览中都是上下真分式 | P0 |
+| STC-ALT-008 | ALT | A5,S1,S3,S4,S5,S6,S7 | desktop-ui/grade-mixed-mode#SC-50, desktop-ui/grade-mixed-mode#SC-51, desktop-ui/grade-mixed-mode#SC-52, paper-export/answer-export#SC-25, paper-export/answer-export#SC-26, paper-export/answer-export#SC-27, question-generation/grade-mixed-quiz#SC-63, desktop-ui/grade-mixed-mode#SC-57 | 年级综合变体：跳过题型选择，标签、文件名、标题、预览全程按综合呈现 | P0 |
+| STC-ALT-009 | ALT | A5 | desktop-ui/grade-mixed-mode#SC-53, desktop-ui/grade-mixed-mode#SC-54, question-generation/grade-mixed-quiz#SC-64 | 点「关闭年级综合」回首页，之后重选按单学期单题型出题 | P0 |
+| STC-ALT-010 | ALT | A5 | desktop-ui/grade-mixed-mode#SC-56 | 综合输入页点「返 回」或按 ESC 回首页并关闭综合 | P0 |
+| STC-ALT-011 | ALT | A5 | desktop-ui/grade-mixed-mode#SC-55, paper-export/answer-export#SC-28 | 单学期模式标签、文件名、标题保持原样（综合改动不外溢） | P0 |
+| STC-ALT-012 | ALT | A4 | desktop-ui/choose-answer-explanation#SC-60, desktop-ui/choose-answer-explanation#SC-62, desktop-ui/choose-answer-explanation#SC-65, paper-export/answer-explanation-export#SC-33 | 没勾答案或一到四年级时不带详解，文档没有题号 | P0 |
+| STC-RULE-001 | RULE | R1 | paper-export/docx-math-rendering#SC-18, desktop-ui/preview-questions#BH-35 | 题面答案无「^」且含分数的算式在试卷与预览中都是上下真分式 | P0 |
 | STC-RULE-002 | RULE | R1 | paper-export/docx-layout-and-pagination#BH-07, paper-export/answer-export#SC-26, paper-export/answer-export#SC-27, paper-export/answer-export#SC-28 | 试卷主副标题按模式取值：单学期取学期标题与题型名，综合取「X年级综合口算题」与「全册综合」 | P0 |
 | STC-RULE-003 | RULE | R1 | question-generation/generate-question-by-type#BH-10 | 一、二年级题目答案为非负整数 | P1 |
 | STC-RULE-004 | RULE | R2 | paper-export/answer-export#SC-23, paper-export/answer-export#SC-24, paper-export/answer-export#SC-27, desktop-ui/preview-questions#BH-30 | 答案文件仅在勾选「同时导出答案」时生成，预览里的参考答案不受影响 | P0 |
+| STC-RULE-005 | RULE | R2 | paper-export/answer-explanation-export#SC-29, desktop-ui/choose-answer-explanation#SC-67 | 详解只写进答案文档，不另生成文件，预览不显示题号和详解 | P0 |
 
 > 维度列闭集：MAIN / ALT / RULE（见 SSoT §1；hand-off 折进 MAIN，不单独成维）
 > Priority 闭集：P0 / P1
@@ -71,7 +80,7 @@ source_storyline: sdlc/specs/storylines/paper-generation-flow.md
 
 - **Title**：单学期：选学期→选题型→设参数→生成→导出→预览→打开 Word 全程走通
 - **covers**：S1, S2, S3, S4, S5, S6, S7（含 hand-off 衔接 S5→S6、S6→S7）
-- **refs (BH)**：question-generation/grade-term-catalog#BH-01, desktop-ui/select-grade-term#BH-01, desktop-ui/select-grade-term#BH-03, question-generation/grade-term-catalog#BH-04, desktop-ui/select-question-type#BH-05, desktop-ui/select-question-type#BH-06, desktop-ui/input-count-pages-and-dir#BH-09, desktop-ui/input-count-pages-and-dir#BH-12, desktop-ui/output-directory-preference#BH-42, question-generation/generate-question-by-type#BH-08, question-generation/generate-question-by-type#BH-10, question-generation/question-type-random-variants#BH-17, paper-export/export-paper-docx#BH-01, paper-export/docx-layout-and-pagination#BH-07, paper-export/docx-layout-and-pagination#BH-12, paper-export/docx-math-rendering#BH-18, desktop-ui/generate-result-page#BH-22, desktop-ui/preview-questions#BH-30, desktop-ui/preview-questions#BH-32, desktop-ui/preview-questions#BH-35, desktop-ui/generate-result-page#BH-25, desktop-ui/grade-mixed-mode#SC-55
+- **refs (BH)**：question-generation/grade-term-catalog#BH-01, desktop-ui/select-grade-term#BH-01, desktop-ui/select-grade-term#BH-03, question-generation/grade-term-catalog#BH-04, desktop-ui/select-question-type#BH-05, desktop-ui/select-question-type#BH-06, desktop-ui/input-count-pages-and-dir#BH-09, desktop-ui/input-count-pages-and-dir#BH-12, desktop-ui/output-directory-preference#BH-42, question-generation/generate-question-by-type#BH-08, question-generation/generate-question-by-type#BH-10, question-generation/question-type-random-variants#BH-17, paper-export/export-paper-docx#BH-01, paper-export/docx-layout-and-pagination#BH-07, paper-export/docx-layout-and-pagination#BH-12, paper-export/docx-math-rendering#SC-18, desktop-ui/generate-result-page#BH-22, desktop-ui/preview-questions#BH-30, desktop-ui/preview-questions#BH-32, desktop-ui/preview-questions#BH-35, desktop-ui/generate-result-page#BH-25, desktop-ui/grade-mixed-mode#SC-55
 - **Preconditions**：应用刚启动，位于首页，之前没有使用过「年级综合」；保存目录指向一个空目录；走查用「三年级上册」+ 题型「整十整百数乘一位数」，每页题量 20、页数 2、勾选「同时导出答案」（页数取 2 是为了核对多页页码与预览切页）。
 - **流程与逐步断言**（每个 step 一个断言检查点，铁律 §4）：
   1. **[S1] 选择年级学期**：操作 在首页点击「三年级」卡片的「上 册」 → 断言 首页有 9 张年级卡片且卡片显示该年级题型总数；点击后进入题型选择页，页面对应「三年级第一学期」，不是别的学期。
@@ -83,6 +92,23 @@ source_storyline: sdlc/specs/storylines/paper-generation-flow.md
   7. **[S7] 打开试卷文档**：操作 点击「在 Word 中打开试卷」，再回结果页点「打开文件所在文件夹」 → 断言 默认程序打开的就是 `三年级上册_口算题.docx`（不是答案文件，也不是别的目录里的旧文件），文件夹窗口定位到保存目录。**hand-off S6→S7（user→system）**：用户在结果页点按钮后，系统打开的是结果页上显示的那个路径。
 - **端到端最终态断言**：整条走完后保存目录里恰有 `三年级上册_口算题.docx` 与 `三年级上册_答案.docx` 两个文件；回到结果页仍显示「三年级第一学期」+「整十整百数乘一位数」；全程没有出现任何「综合」字样。
 - **分片参照（只作对照，不复述）**：desktop-ui 手工用例 MTC-UI-006；paper-export 的 TC-UI-FUNCTIONAL-001、006。
+
+### STC-MAIN-002
+
+- **Title**：带详解：六年级和九年级各出一份，试卷、答案表、详解、预览对得上
+- **covers**：S1, S2, S3, S4, S5, S6, S7（含 hand-off 衔接 S5→S6、S6→S7）
+- **refs (BH)**：question-generation/grade-term-catalog#BH-01, desktop-ui/select-grade-term#BH-03, desktop-ui/select-question-type#BH-06, desktop-ui/choose-answer-explanation#SC-58, desktop-ui/choose-answer-explanation#SC-59, question-generation/simplest-form-answers#SC-81, question-generation/explain-answers-grade5-6#SC-65, question-generation/explain-answers-grade7-9#SC-71, paper-export/answer-explanation-export#SC-29, paper-export/answer-explanation-export#SC-30, paper-export/docx-math-rendering#SC-18, desktop-ui/generate-result-page#BH-22, desktop-ui/preview-questions#BH-30, desktop-ui/choose-answer-explanation#SC-67, desktop-ui/generate-result-page#BH-25
+- **Preconditions**：应用刚启动，还没有勾选过「详解」；保存目录是空目录。第一轮用「六年级上册」+「化简比与求比值口算」，第二轮用「九年级上册」+「特殊角三角函数口算」；都是每页 20 题、2 页。
+- **流程与逐步断言**：
+  1. **[S1] 选择年级学期**：操作 在首页点「六年级」的「上 册」 → 断言 进入六年级第一学期的题型选择页。
+  2. **[S2] 选择题型**：操作 点「化简比与求比值口算」 → 断言 进入参数输入页，年级和题型与所选一致。
+  3. **[S3] 设置参数**：操作 改为 20 题、2 页，先看「详解」，再勾「同时导出答案」和「详解」 → 断言 「详解」先是灰色未勾选，勾了答案后才能勾选；没有「五年级起支持」。
+  4. **[S4] 生成题目**：操作 点「确 定」 → 断言 没有报错，结果页显示共 40 道题。
+  5. **[S5] 导出文档**：操作 打开保存目录里的两个文件 → 断言 只有一个试卷文件和一个答案文件，文件名与不勾详解时相同；试卷和答案表每页都从 `1.` 编到 `20.`；答案表后另起一页写详解，分「第 1 页，第 1 ~ 20 题」「第 2 页，第 1 ~ 20 题」两组，共 40 道；第 2 页第 5 题在试卷、答案表、详解三处是同一道题；答案是最简整数比，与详解最后一步相同。
+  6. **[S6] 查看结果与预览**：操作 点「实时预览题目」，看两个页签并切到第 2 页 → 断言 没有题号和详解；第 2 页第 5 个算式就是文档里第 2 页第 5 题，答案写法相同。**hand-off S5→S6（system→user）**：结果页显示的路径与实际文件一致。
+  7. **[S7] 打开试卷**：操作 点「在 Word 中打开试卷」 → 断言 打开的是本次带题号的试卷。**hand-off S6→S7（user→system）**：打开的就是结果页显示的那个文件。
+- **第二轮**：返回主菜单，按同样步骤选「九年级上册」+「特殊角三角函数口算」，断言进入输入页时「同时导出答案」和「详解」仍勾着；详解里写明函数值的来历，分数上下排。
+- **端到端最终态断言**：保存目录里恰有 `六年级上册`、`九年级上册` 各一份试卷和一份答案，没有单独的详解文件。
 
 ---
 
@@ -147,7 +173,7 @@ source_storyline: sdlc/specs/storylines/paper-generation-flow.md
 ### STC-ALT-008
 
 - **Title**：年级综合变体：跳过题型选择，标签、文件名、标题、预览全程按综合呈现
-- **covers**：A4（并对照 S1, S3, S4, S5, S6, S7；本变体无 S2）
+- **covers**：A5（并对照 S1, S3, S4, S5, S6, S7；本变体无 S2）
 - **refs (BH)**：desktop-ui/grade-mixed-mode#SC-50, desktop-ui/grade-mixed-mode#SC-51, desktop-ui/grade-mixed-mode#SC-52, paper-export/answer-export#SC-25, paper-export/answer-export#SC-26, paper-export/answer-export#SC-27, question-generation/grade-mixed-quiz#SC-63
 - **触发条件**：在 S1 首页，点击「七年级」卡片的「年级综合」按钮。保存目录为空目录；题量 20、页数 2、勾选「同时导出答案」。
 - **断言**（按 step 对照）：
@@ -164,7 +190,7 @@ source_storyline: sdlc/specs/storylines/paper-generation-flow.md
 ### STC-ALT-009
 
 - **Title**：点「关闭年级综合」回首页，之后重选按单学期单题型出题
-- **covers**：A4
+- **covers**：A5
 - **refs (BH)**：desktop-ui/grade-mixed-mode#SC-53, desktop-ui/grade-mixed-mode#SC-54, question-generation/grade-mixed-quiz#SC-64
 - **触发条件**：已在「七年级」综合模式输入页（S3），点击「关闭年级综合」按钮。
 - **断言**：
@@ -175,7 +201,7 @@ source_storyline: sdlc/specs/storylines/paper-generation-flow.md
 ### STC-ALT-010
 
 - **Title**：综合输入页点「返 回」或按 ESC 回首页并关闭综合
-- **covers**：A4
+- **covers**：A5
 - **refs (BH)**：desktop-ui/grade-mixed-mode#SC-56
 - **触发条件**：已在「七年级」综合模式输入页（S3），分别执行 ① 点底部「返 回」；② 先点页面空白处取消输入框焦点，再按 ESC。
 - **断言**：两种方式都回到首页（不是题型页，这是对单学期「返回上一级」的例外）；综合模式已关闭：之后选「三年级」「上 册」+「整十整百数乘一位数」进入输入页，标签是「三年级第一学期」+ 题型名，没有「关闭年级综合」按钮；导出同样按单学期命名。另：在综合输入页先把题量改为 30、页数改为 3，再点「返 回」回首页，重新点「七年级」「年级综合」进入输入页，题量、页数仍为 30、3（保留上次填的值）。
@@ -183,10 +209,18 @@ source_storyline: sdlc/specs/storylines/paper-generation-flow.md
 ### STC-ALT-011
 
 - **Title**：单学期模式标签、文件名、标题保持原样（综合改动不外溢）
-- **covers**：A4
+- **covers**：A5
 - **refs (BH)**：desktop-ui/grade-mixed-mode#SC-55, paper-export/answer-export#SC-28
 - **触发条件**：在做过一轮年级综合并关闭之后，再走一遍单学期「三年级上册」+「整十整百数乘一位数」并生成。
 - **断言**：输入页与结果页标签仍为「三年级第一学期」与「整十整百数乘一位数」；保存路径文件名 `三年级上册_口算题.docx`；Word 中主标题「三年级第一学期口算题」、副标题「整十整百数乘一位数」；文档与界面都没有「全册综合」「三年级综合」；结果页预览弹窗标题为「题目与答案实时预览 - 整十整百数乘一位数」，不是「…- 三年级综合」之类的综合写法（desktop-ui/grade-mixed-mode#SC-55）。
+
+### STC-ALT-012
+
+- **Title**：没勾答案或一到四年级时不带详解，文档没有题号
+- **covers**：A4
+- **refs (BH)**：desktop-ui/choose-answer-explanation#SC-60, desktop-ui/choose-answer-explanation#SC-62, desktop-ui/choose-answer-explanation#SC-65, paper-export/answer-explanation-export#SC-33
+- **触发条件**：① 在五到九年级输入页（S3）不勾「同时导出答案」，点「详解」；② 在五到九年级勾了答案和详解之后，改选三年级题型并生成。
+- **断言**：① 「详解」保持灰色、未勾选，点「确 定」只生成没有题号的试卷；② 三年级输入页的「详解」是灰色、未勾选，旁边写「五年级起支持」，生成的试卷和答案都没有题号和详解；再改回五到九年级，「详解」恢复为勾选。
 
 ---
 
@@ -196,7 +230,7 @@ source_storyline: sdlc/specs/storylines/paper-generation-flow.md
 
 - **Title**：题面答案无「^」且含分数的算式在试卷与预览中都是上下真分式
 - **covers**：R1
-- **refs (BH)**：paper-export/docx-math-rendering#BH-18, desktop-ui/preview-questions#BH-35
+- **refs (BH)**：paper-export/docx-math-rendering#SC-18, desktop-ui/preview-questions#BH-35
 - **约束**：题面与答案使用规范 Unicode 数学符号，不含 `^`（CI-002）；含分数的算式在试卷与预览中均以上下真分式呈现（CI-005）。
 - **断言**：选一个含分数、含乘方的题型（例如六年级或初中的分数运算与乘方类题型）生成后：预览弹窗与 Word 试卷里，分数都是分子在上、分母在下，不是「1/2」斜杠写法；题面与答案里搜不到「^」字符，乘方显示为上标等规范符号；答案文档里同样如此。
 
@@ -224,15 +258,23 @@ source_storyline: sdlc/specs/storylines/paper-generation-flow.md
 - **约束**：始终生成 `{前缀}_口算题.docx`；仅勾选「同时导出答案」时另生成 `{前缀}_答案.docx`；预览中的参考答案不受此影响。
 - **断言**：对单学期（三年级上册）与综合（七年级）各走一遍「勾选」「不勾选」：勾选时目录里是两个文件（`三年级上册_口算题.docx` + `三年级上册_答案.docx`；`七年级综合_口算题.docx` + `七年级综合_答案.docx`）；不勾选时只有 `{前缀}_口算题.docx`，没有答案文件；两种情况下点「实时预览题目」，「参考答案」页签都有内容。
 
+### STC-RULE-005
+
+- **Title**：详解只写进答案文档，不另生成文件，预览不显示题号和详解
+- **covers**：R2
+- **refs (BH)**：paper-export/answer-explanation-export#SC-29, desktop-ui/choose-answer-explanation#SC-67
+- **约束**：详解写在答案文档内，不另生成文件；预览弹窗的参考答案不显示题号和详解。
+- **断言**：八年级综合勾选答案和详解后生成：目录里只有 `八年级综合_口算题.docx` 和 `八年级综合_答案.docx`；答案文档里有详解；预览两个页签都没有题号，也找不到「依据：」。
+
 > hand-off 衔接断言**写在 MAIN 内**（S5→S6、S6→S7），不单独成段。
 
 ---
 
 ## 完备性自检（落盘前逐项过 — 详 SSoT §4，本段仅勾选不复述铁律）
 
-- [x] 每个 storyline step 在 MAIN 有独立断言（S1~S7 共 7 步，无哑步骤）
-- [x] 每条 Alt Flow 分支有 ≥1 ALT（A1→ALT-001~003、A2→ALT-004、A3→ALT-005~007、A4→ALT-008~011）
-- [x] 每条 Business Rule 有 ≥1 RULE（R1→RULE-001~003、R2→RULE-004）
+- [x] 每个 storyline step 在 MAIN 有独立断言（S1~S7 共 7 步，无哑步骤；MAIN-002 走带详解的同一主线）
+- [x] 每条 Alt Flow 分支有 ≥1 ALT（A1→ALT-001~003、A2→ALT-004、A3→ALT-005~007、A4→ALT-012、A5→ALT-008~011）
+- [x] 每条 Business Rule 有 ≥1 RULE（R1→RULE-001~003、R2→RULE-004、005）
 - [x] 每个 actor hand-off 在 MAIN 内有衔接断言点（S5→S6、S6→S7 共 2 处；S6 的 `system → user` 与 S7 的 `user → system`）
 - [x] 每条 STC 的 refs (BH) 全部解析到真实 Scenario（已逐条核对 BH-NN / SC-NN 标题；STC-RULE-003 的 CI-004 约束没有对应的单一 Scenario，已列待确认项）
 - [x] 预览弹窗标题分流：单学期带题型名（MAIN-001 S6、ALT-011，SC-55），综合为「X年级综合」且不含题型名（ALT-008 S6，SC-57）

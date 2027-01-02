@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mathquestion.generator.ExplainGrade9Test" tests="13" failures="0" errors="0" skipped="0">
+  <testcase name="TC-API-IDEMPOTENT-001 核对同一种子两次的详解相同（九年级）/question-generation/explain-answers-grade7-9" classname="com.mathquestion.generator.ExplainGrade9Test" time="0.898"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-006 核对九年级固定题目的依据和步骤/question-generation/explain-answers-grade7-9" classname="com.mathquestion.generator.ExplainGrade9Test" time="0.02"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-011 核对九年级固定题目的依据和步骤/question-generation/explain-answers-grade7-9" classname="com.mathquestion.generator.ExplainGrade9Test" time="0.02"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-012 核对八个特殊角函数值的来历/question-generation/explain-answers-grade7-9" classname="com.mathquestion.generator.ExplainGrade9Test" time="0.222"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-001 九年级 8 种题型各 5000 道的详解/question-generation/explain-answers-grade7-9" classname="com.mathquestion.generator.ExplainGrade9Test" time="39.808"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-003 九年级 8 种题型各 5000 道的详解/question-generation/explain-answers-grade7-9" classname="com.mathquestion.generator.ExplainGrade9Test" time="39.808"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-004 九年级 8 种题型各 5000 道的详解/question-generation/explain-answers-grade7-9" classname="com.mathquestion.generator.ExplainGrade9Test" time="39.808"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-007 九年级 8 种题型各 5000 道的详解/question-generation/explain-answers-grade7-9" classname="com.mathquestion.generator.ExplainGrade9Test" time="39.808"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-011 九年级 8 种题型各 5000 道的详解/question-generation/explain-answers-grade7-9" classname="com.mathquestion.generator.ExplainGrade9Test" time="39.808"></testcase>
+  <testcase name="TC-API-BOUNDARY-002 九年级 8 种题型各 5000 道的详解/question-generation/explain-answers-grade7-9" classname="com.mathquestion.generator.ExplainGrade9Test" time="39.808"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-013 核对 2sin30°＋tan45° 的详解/question-generation/explain-answers-grade7-9" classname="com.mathquestion.generator.ExplainGrade9Test" time="0.008"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-014 核对其他五种混合运算的来历/question-generation/explain-answers-grade7-9" classname="com.mathquestion.generator.ExplainGrade9Test" time="0.022"></testcase>
+  <testcase name="TC-API-BOUNDARY-002 检查方法能分出对错（九年级）/question-generation/explain-answers-grade7-9" classname="com.mathquestion.generator.ExplainGrade9Test" time="0.017"></testcase>
+</testsuite>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mathquestion.generator.GradeMixedQuizTest" tests="2" failures="0" errors="0" skipped="0">
+  <testcase name="TC-API-FUNCTIONAL-002 按单学期单题型批量出题且同种子可复现/question-generation/grade-mixed-quiz" classname="com.mathquestion.generator.GradeMixedQuizTest" time="0.012"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-001 生成三年级综合题目并校验数量与有效性/question-generation/grade-mixed-quiz" classname="com.mathquestion.generator.GradeMixedQuizTest" time="0.01"></testcase>
+</testsuite>

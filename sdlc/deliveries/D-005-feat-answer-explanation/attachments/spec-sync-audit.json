@@ -1,0 +1,4232 @@
+{
+ "status": "partial",
+ "base_ref": "fe99a4929a6e50784b1e0fe3c88a650cc1cff5ec",
+ "enumerated": {
+  "total": 174,
+  "method": "git diff --name-status fe99a49...HEAD 加 git status --porcelain -uall（去掉不属于本交付的 .quality-lint-state.json）",
+  "paths": [
+   "CLAUDE.md",
+   "sdlc/deliveries/D-005-feat-answer-explanation/_index.md",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/spec-sync-audit.json",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.AllFeaturesVerificationTest.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.BaselineCompareTest.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.ExplainGrade5To6Test.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.ExplainGrade7Test.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.ExplainGrade8Test.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.ExplainGrade9Test.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.ExplanationSectionTest.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.ExportWithExplanationTest.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.ExporterTest.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.GradeMixedQuizTest.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.MaxSizeExportTest.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.NumberedTableTest.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.QuestionGeneratorTest.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.SimplestAnswerTest.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.model.ExplanationModelTest.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.model.GradeTest.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.ui.MainViewExplanationUiTest.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.ui.MainViewMixedModeUiTest.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.ui.StorylineUiTest-headless.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.ui.StorylineUiTest.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.BaselineCompareTest.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.ExplainGrade5To6Test.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.ExplainGrade7Test.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.ExplainGrade8Test.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.ExplainGrade9Test.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.ExplanationSectionTest.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.ExportWithExplanationTest.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.ExporterTest.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.GradeMixedQuizTest.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.MaxSizeExportTest.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.NumberedTableTest.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.QuestionGeneratorTest.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.SimplestAnswerTest.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.model.ExplanationModelTest.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.model.GradeTest.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.ui.MainViewExplanationUiTest.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.ui.MainViewMixedModeUiTest.xml",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/test-run-log.jsonl",
+   "sdlc/deliveries/D-005-feat-answer-explanation/attachments/wps-sample-results.md",
+   "sdlc/deliveries/D-005-feat-answer-explanation/branch-base.json",
+   "sdlc/deliveries/D-005-feat-answer-explanation/code-review-report.md",
+   "sdlc/deliveries/D-005-feat-answer-explanation/coverage.md",
+   "sdlc/deliveries/D-005-feat-answer-explanation/data-testid-audit.md",
+   "sdlc/deliveries/D-005-feat-answer-explanation/decisions.md",
+   "sdlc/deliveries/D-005-feat-answer-explanation/design-digest.md",
+   "sdlc/deliveries/D-005-feat-answer-explanation/flow-diagrams.md",
+   "sdlc/deliveries/D-005-feat-answer-explanation/gate-events.md",
+   "sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g2.html",
+   "sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g2.md",
+   "sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g3.html",
+   "sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g3.md",
+   "sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g4.md",
+   "sdlc/deliveries/D-005-feat-answer-explanation/gate/index.html",
+   "sdlc/deliveries/D-005-feat-answer-explanation/gate/questions-g2.json",
+   "sdlc/deliveries/D-005-feat-answer-explanation/gate/questions-g3.json",
+   "sdlc/deliveries/D-005-feat-answer-explanation/gate/questions-g4.json",
+   "sdlc/deliveries/D-005-feat-answer-explanation/gate/receipts/D-005-feat-answer-explanation-g2-r2.json",
+   "sdlc/deliveries/D-005-feat-answer-explanation/gate/receipts/D-005-feat-answer-explanation-g2-r4.json",
+   "sdlc/deliveries/D-005-feat-answer-explanation/gate/receipts/D-005-feat-answer-explanation-g3-r2.json",
+   "sdlc/deliveries/D-005-feat-answer-explanation/ops-checklist.md",
+   "sdlc/deliveries/D-005-feat-answer-explanation/scope.md",
+   "sdlc/deliveries/D-005-feat-answer-explanation/sources-audit.md",
+   "sdlc/deliveries/D-005-feat-answer-explanation/tasks.md",
+   "sdlc/deliveries/D-005-feat-answer-explanation/test-coverage-map.md",
+   "sdlc/deliveries/D-005-feat-answer-explanation/test-plan.md",
+   "sdlc/deliveries/D-005-feat-answer-explanation/test-report.md",
+   "sdlc/deliveries/D-005-feat-answer-explanation/test-run-log.jsonl",
+   "sdlc/deliveries/D-005-feat-answer-explanation/ui/pc-count-input.proposal.html",
+   "sdlc/deliveries/D-005-feat-answer-explanation/validation-report-local-20261231-2315.md",
+   "sdlc/specs/architecture/system.md",
+   "sdlc/specs/concepts/paper.md",
+   "sdlc/specs/concepts/question.md",
+   "sdlc/specs/features/desktop-ui/_index.md",
+   "sdlc/specs/features/desktop-ui/behaviors/_index.md",
+   "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin",
+   "sdlc/specs/features/desktop-ui/contracts.md",
+   "sdlc/specs/features/desktop-ui/storylines/desktop-paper-flow.md",
+   "sdlc/specs/features/desktop-ui/storylines/test/desktop-paper-flow.md",
+   "sdlc/specs/features/desktop-ui/test/choose-answer-explanation/manual-cases.md",
+   "sdlc/specs/features/desktop-ui/test/choose-answer-explanation/review-report.md",
+   "sdlc/specs/features/desktop-ui/test/choose-answer-explanation/test-cases.md",
+   "sdlc/specs/features/desktop-ui/test/choose-answer-explanation/test-points.md",
+   "sdlc/specs/features/desktop-ui/ui/scene-registry.md",
+   "sdlc/specs/features/desktop-ui/ui/views/_index.md",
+   "sdlc/specs/features/desktop-ui/ui/views/pc-count-input.md",
+   "sdlc/specs/features/desktop-ui/ui/views/pc-count-input.prototype.html",
+   "sdlc/specs/features/desktop-ui/ui/views/pc-preview-dialog.md",
+   "sdlc/specs/features/paper-export/_index.md",
+   "sdlc/specs/features/paper-export/algorithms.md",
+   "sdlc/specs/features/paper-export/behaviors/_index.md",
+   "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin",
+   "sdlc/specs/features/paper-export/behaviors/docx-math-rendering.gherkin",
+   "sdlc/specs/features/paper-export/contracts.md",
+   "sdlc/specs/features/paper-export/test/answer-explanation-export/api-test-procedure.md",
+   "sdlc/specs/features/paper-export/test/answer-explanation-export/manual-cases.md",
+   "sdlc/specs/features/paper-export/test/answer-explanation-export/review-report.md",
+   "sdlc/specs/features/paper-export/test/answer-explanation-export/test-cases.md",
+   "sdlc/specs/features/paper-export/test/answer-explanation-export/test-points.md",
+   "sdlc/specs/features/paper-export/test/answer-explanation-export/ui-test-procedure.md",
+   "sdlc/specs/features/paper-export/test/docx-math-rendering/api-test-procedure.md",
+   "sdlc/specs/features/paper-export/test/docx-math-rendering/manual-cases.md",
+   "sdlc/specs/features/paper-export/test/docx-math-rendering/review-report.md",
+   "sdlc/specs/features/paper-export/test/docx-math-rendering/test-cases.md",
+   "sdlc/specs/features/paper-export/test/docx-math-rendering/test-points.md",
+   "sdlc/specs/features/question-generation/_index.md",
+   "sdlc/specs/features/question-generation/algorithms.md",
+   "sdlc/specs/features/question-generation/behaviors/_index.md",
+   "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin",
+   "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin",
+   "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin",
+   "sdlc/specs/features/question-generation/contracts.md",
+   "sdlc/specs/features/question-generation/test/explain-answers-grade5-6/api-test-procedure.md",
+   "sdlc/specs/features/question-generation/test/explain-answers-grade5-6/manual-cases.md",
+   "sdlc/specs/features/question-generation/test/explain-answers-grade5-6/review-report.md",
+   "sdlc/specs/features/question-generation/test/explain-answers-grade5-6/test-cases.md",
+   "sdlc/specs/features/question-generation/test/explain-answers-grade5-6/test-points.md",
+   "sdlc/specs/features/question-generation/test/explain-answers-grade7-9/api-test-procedure.md",
+   "sdlc/specs/features/question-generation/test/explain-answers-grade7-9/manual-cases.md",
+   "sdlc/specs/features/question-generation/test/explain-answers-grade7-9/review-report.md",
+   "sdlc/specs/features/question-generation/test/explain-answers-grade7-9/test-cases.md",
+   "sdlc/specs/features/question-generation/test/explain-answers-grade7-9/test-points.md",
+   "sdlc/specs/features/question-generation/test/simplest-form-answers/api-test-procedure.md",
+   "sdlc/specs/features/question-generation/test/simplest-form-answers/manual-cases.md",
+   "sdlc/specs/features/question-generation/test/simplest-form-answers/review-report.md",
+   "sdlc/specs/features/question-generation/test/simplest-form-answers/test-cases.md",
+   "sdlc/specs/features/question-generation/test/simplest-form-answers/test-points.md",
+   "sdlc/specs/storylines/paper-generation-flow.md",
+   "sdlc/specs/storylines/test/paper-generation-flow.md",
+   "src/main/java/com/mathquestion/generator/DocxGenerator.java",
+   "src/main/java/com/mathquestion/generator/ExplanationBuilder.java",
+   "src/main/java/com/mathquestion/generator/Exporter.java",
+   "src/main/java/com/mathquestion/generator/QuestionGenerator.java",
+   "src/main/java/com/mathquestion/model/Explanation.java",
+   "src/main/java/com/mathquestion/model/Question.java",
+   "src/main/java/com/mathquestion/ui/MainView.java",
+   "src/test/java/com/mathquestion/generator/BaselineCompareTest.java",
+   "src/test/java/com/mathquestion/generator/DocxReader.java",
+   "src/test/java/com/mathquestion/generator/ExactMath.java",
+   "src/test/java/com/mathquestion/generator/ExplainChecks.java",
+   "src/test/java/com/mathquestion/generator/ExplainGrade5To6Test.java",
+   "src/test/java/com/mathquestion/generator/ExplainGrade7Test.java",
+   "src/test/java/com/mathquestion/generator/ExplainGrade8Test.java",
+   "src/test/java/com/mathquestion/generator/ExplainGrade9Test.java",
+   "src/test/java/com/mathquestion/generator/ExplanationSectionTest.java",
+   "src/test/java/com/mathquestion/generator/ExportWithExplanationTest.java",
+   "src/test/java/com/mathquestion/generator/MaxSizeExportTest.java",
+   "src/test/java/com/mathquestion/generator/NumberedTableTest.java",
+   "src/test/java/com/mathquestion/generator/SimplestAnswerTest.java",
+   "src/test/java/com/mathquestion/generator/WpsMeasure.java",
+   "src/test/java/com/mathquestion/model/ExplanationModelTest.java",
+   "src/test/java/com/mathquestion/ui/MainViewExplanationUiTest.java",
+   "src/test/java/com/mathquestion/ui/MainViewMixedModeUiTest.java",
+   "src/test/java/com/mathquestion/ui/StorylineUiTest.java",
+   "src/test/resources/baseline/doc-100x1-answer.xml",
+   "src/test/resources/baseline/doc-100x1-paper.xml",
+   "src/test/resources/baseline/doc-20x1-answer.xml",
+   "src/test/resources/baseline/doc-20x1-paper.xml",
+   "src/test/resources/baseline/doc-20x3-answer.xml",
+   "src/test/resources/baseline/doc-20x3-paper.xml",
+   "src/test/resources/baseline/expressions.tsv",
+   "tests/api/paper-export/measure-docx-wps.ps1",
+   "tests/api/paper-export/test_answer_explanation_export.py",
+   "tests/api/paper-export/test_docx_math_rendering.py",
+   "tests/api/question-generation/test_explain_answers_grade5_6.py",
+   "tests/api/question-generation/test_explain_answers_grade7_9.py",
+   "tests/api/question-generation/test_simplest_form_answers.py",
+   "tests/browser/desktop-ui/choose-answer-explanation-mvn.js",
+   "tests/browser/paper-export/answer-explanation-export-mvn.js",
+   "tests/browser/paper-export/docx-math-rendering-mvn.js",
+   "tests/browser/question-generation/simplest-form-answers-mvn.js",
+   "tests/reports/split-tc-cases.js"
+  ]
+ },
+ "covered": [
+  "src/main/java/com/mathquestion/generator/DocxGenerator.java",
+  "src/main/java/com/mathquestion/generator/ExplanationBuilder.java",
+  "src/main/java/com/mathquestion/generator/Exporter.java",
+  "src/main/java/com/mathquestion/generator/QuestionGenerator.java",
+  "src/main/java/com/mathquestion/model/Explanation.java",
+  "src/main/java/com/mathquestion/model/Question.java",
+  "src/main/java/com/mathquestion/ui/MainView.java"
+ ],
+ "covered_counts": {
+  "synced": 84,
+  "drift": 0,
+  "no-sync": 2,
+  "spec-absent": 1
+ },
+ "uncovered_paths": [
+  "CLAUDE.md",
+  "sdlc/deliveries/D-005-feat-answer-explanation/_index.md",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/spec-sync-audit.json",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.AllFeaturesVerificationTest.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.BaselineCompareTest.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.ExplainGrade5To6Test.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.ExplainGrade7Test.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.ExplainGrade8Test.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.ExplainGrade9Test.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.ExplanationSectionTest.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.ExportWithExplanationTest.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.ExporterTest.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.GradeMixedQuizTest.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.MaxSizeExportTest.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.NumberedTableTest.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.QuestionGeneratorTest.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.generator.SimplestAnswerTest.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.model.ExplanationModelTest.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.model.GradeTest.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.ui.MainViewExplanationUiTest.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.ui.MainViewMixedModeUiTest.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.ui.StorylineUiTest-headless.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-com.mathquestion.ui.StorylineUiTest.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.BaselineCompareTest.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.ExplainGrade5To6Test.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.ExplainGrade7Test.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.ExplainGrade8Test.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.ExplainGrade9Test.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.ExplanationSectionTest.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.ExportWithExplanationTest.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.ExporterTest.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.GradeMixedQuizTest.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.MaxSizeExportTest.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.NumberedTableTest.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.QuestionGeneratorTest.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.generator.SimplestAnswerTest.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.model.ExplanationModelTest.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.model.GradeTest.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.ui.MainViewExplanationUiTest.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.ui.MainViewMixedModeUiTest.xml",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/test-run-log.jsonl",
+  "sdlc/deliveries/D-005-feat-answer-explanation/attachments/wps-sample-results.md",
+  "sdlc/deliveries/D-005-feat-answer-explanation/branch-base.json",
+  "sdlc/deliveries/D-005-feat-answer-explanation/code-review-report.md",
+  "sdlc/deliveries/D-005-feat-answer-explanation/coverage.md",
+  "sdlc/deliveries/D-005-feat-answer-explanation/data-testid-audit.md",
+  "sdlc/deliveries/D-005-feat-answer-explanation/decisions.md",
+  "sdlc/deliveries/D-005-feat-answer-explanation/design-digest.md",
+  "sdlc/deliveries/D-005-feat-answer-explanation/flow-diagrams.md",
+  "sdlc/deliveries/D-005-feat-answer-explanation/gate-events.md",
+  "sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g2.html",
+  "sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g2.md",
+  "sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g3.html",
+  "sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g3.md",
+  "sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g4.md",
+  "sdlc/deliveries/D-005-feat-answer-explanation/gate/index.html",
+  "sdlc/deliveries/D-005-feat-answer-explanation/gate/questions-g2.json",
+  "sdlc/deliveries/D-005-feat-answer-explanation/gate/questions-g3.json",
+  "sdlc/deliveries/D-005-feat-answer-explanation/gate/questions-g4.json",
+  "sdlc/deliveries/D-005-feat-answer-explanation/gate/receipts/D-005-feat-answer-explanation-g2-r2.json",
+  "sdlc/deliveries/D-005-feat-answer-explanation/gate/receipts/D-005-feat-answer-explanation-g2-r4.json",
+  "sdlc/deliveries/D-005-feat-answer-explanation/gate/receipts/D-005-feat-answer-explanation-g3-r2.json",
+  "sdlc/deliveries/D-005-feat-answer-explanation/ops-checklist.md",
+  "sdlc/deliveries/D-005-feat-answer-explanation/scope.md",
+  "sdlc/deliveries/D-005-feat-answer-explanation/sources-audit.md",
+  "sdlc/deliveries/D-005-feat-answer-explanation/tasks.md",
+  "sdlc/deliveries/D-005-feat-answer-explanation/test-coverage-map.md",
+  "sdlc/deliveries/D-005-feat-answer-explanation/test-plan.md",
+  "sdlc/deliveries/D-005-feat-answer-explanation/test-report.md",
+  "sdlc/deliveries/D-005-feat-answer-explanation/test-run-log.jsonl",
+  "sdlc/deliveries/D-005-feat-answer-explanation/ui/pc-count-input.proposal.html",
+  "sdlc/deliveries/D-005-feat-answer-explanation/validation-report-local-20261231-2315.md",
+  "sdlc/specs/architecture/system.md",
+  "sdlc/specs/concepts/paper.md",
+  "sdlc/specs/concepts/question.md",
+  "sdlc/specs/features/desktop-ui/_index.md",
+  "sdlc/specs/features/desktop-ui/behaviors/_index.md",
+  "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin",
+  "sdlc/specs/features/desktop-ui/contracts.md",
+  "sdlc/specs/features/desktop-ui/storylines/desktop-paper-flow.md",
+  "sdlc/specs/features/desktop-ui/storylines/test/desktop-paper-flow.md",
+  "sdlc/specs/features/desktop-ui/test/choose-answer-explanation/manual-cases.md",
+  "sdlc/specs/features/desktop-ui/test/choose-answer-explanation/review-report.md",
+  "sdlc/specs/features/desktop-ui/test/choose-answer-explanation/test-cases.md",
+  "sdlc/specs/features/desktop-ui/test/choose-answer-explanation/test-points.md",
+  "sdlc/specs/features/desktop-ui/ui/scene-registry.md",
+  "sdlc/specs/features/desktop-ui/ui/views/_index.md",
+  "sdlc/specs/features/desktop-ui/ui/views/pc-count-input.md",
+  "sdlc/specs/features/desktop-ui/ui/views/pc-count-input.prototype.html",
+  "sdlc/specs/features/desktop-ui/ui/views/pc-preview-dialog.md",
+  "sdlc/specs/features/paper-export/_index.md",
+  "sdlc/specs/features/paper-export/algorithms.md",
+  "sdlc/specs/features/paper-export/behaviors/_index.md",
+  "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin",
+  "sdlc/specs/features/paper-export/behaviors/docx-math-rendering.gherkin",
+  "sdlc/specs/features/paper-export/contracts.md",
+  "sdlc/specs/features/paper-export/test/answer-explanation-export/api-test-procedure.md",
+  "sdlc/specs/features/paper-export/test/answer-explanation-export/manual-cases.md",
+  "sdlc/specs/features/paper-export/test/answer-explanation-export/review-report.md",
+  "sdlc/specs/features/paper-export/test/answer-explanation-export/test-cases.md",
+  "sdlc/specs/features/paper-export/test/answer-explanation-export/test-points.md",
+  "sdlc/specs/features/paper-export/test/answer-explanation-export/ui-test-procedure.md",
+  "sdlc/specs/features/paper-export/test/docx-math-rendering/api-test-procedure.md",
+  "sdlc/specs/features/paper-export/test/docx-math-rendering/manual-cases.md",
+  "sdlc/specs/features/paper-export/test/docx-math-rendering/review-report.md",
+  "sdlc/specs/features/paper-export/test/docx-math-rendering/test-cases.md",
+  "sdlc/specs/features/paper-export/test/docx-math-rendering/test-points.md",
+  "sdlc/specs/features/question-generation/_index.md",
+  "sdlc/specs/features/question-generation/algorithms.md",
+  "sdlc/specs/features/question-generation/behaviors/_index.md",
+  "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin",
+  "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin",
+  "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin",
+  "sdlc/specs/features/question-generation/contracts.md",
+  "sdlc/specs/features/question-generation/test/explain-answers-grade5-6/api-test-procedure.md",
+  "sdlc/specs/features/question-generation/test/explain-answers-grade5-6/manual-cases.md",
+  "sdlc/specs/features/question-generation/test/explain-answers-grade5-6/review-report.md",
+  "sdlc/specs/features/question-generation/test/explain-answers-grade5-6/test-cases.md",
+  "sdlc/specs/features/question-generation/test/explain-answers-grade5-6/test-points.md",
+  "sdlc/specs/features/question-generation/test/explain-answers-grade7-9/api-test-procedure.md",
+  "sdlc/specs/features/question-generation/test/explain-answers-grade7-9/manual-cases.md",
+  "sdlc/specs/features/question-generation/test/explain-answers-grade7-9/review-report.md",
+  "sdlc/specs/features/question-generation/test/explain-answers-grade7-9/test-cases.md",
+  "sdlc/specs/features/question-generation/test/explain-answers-grade7-9/test-points.md",
+  "sdlc/specs/features/question-generation/test/simplest-form-answers/api-test-procedure.md",
+  "sdlc/specs/features/question-generation/test/simplest-form-answers/manual-cases.md",
+  "sdlc/specs/features/question-generation/test/simplest-form-answers/review-report.md",
+  "sdlc/specs/features/question-generation/test/simplest-form-answers/test-cases.md",
+  "sdlc/specs/features/question-generation/test/simplest-form-answers/test-points.md",
+  "sdlc/specs/storylines/paper-generation-flow.md",
+  "sdlc/specs/storylines/test/paper-generation-flow.md",
+  "src/test/java/com/mathquestion/generator/BaselineCompareTest.java",
+  "src/test/java/com/mathquestion/generator/DocxReader.java",
+  "src/test/java/com/mathquestion/generator/ExactMath.java",
+  "src/test/java/com/mathquestion/generator/ExplainChecks.java",
+  "src/test/java/com/mathquestion/generator/ExplainGrade5To6Test.java",
+  "src/test/java/com/mathquestion/generator/ExplainGrade7Test.java",
+  "src/test/java/com/mathquestion/generator/ExplainGrade8Test.java",
+  "src/test/java/com/mathquestion/generator/ExplainGrade9Test.java",
+  "src/test/java/com/mathquestion/generator/ExplanationSectionTest.java",
+  "src/test/java/com/mathquestion/generator/ExportWithExplanationTest.java",
+  "src/test/java/com/mathquestion/generator/MaxSizeExportTest.java",
+  "src/test/java/com/mathquestion/generator/NumberedTableTest.java",
+  "src/test/java/com/mathquestion/generator/SimplestAnswerTest.java",
+  "src/test/java/com/mathquestion/generator/WpsMeasure.java",
+  "src/test/java/com/mathquestion/model/ExplanationModelTest.java",
+  "src/test/java/com/mathquestion/ui/MainViewExplanationUiTest.java",
+  "src/test/java/com/mathquestion/ui/MainViewMixedModeUiTest.java",
+  "src/test/java/com/mathquestion/ui/StorylineUiTest.java",
+  "src/test/resources/baseline/doc-100x1-answer.xml",
+  "src/test/resources/baseline/doc-100x1-paper.xml",
+  "src/test/resources/baseline/doc-20x1-answer.xml",
+  "src/test/resources/baseline/doc-20x1-paper.xml",
+  "src/test/resources/baseline/doc-20x3-answer.xml",
+  "src/test/resources/baseline/doc-20x3-paper.xml",
+  "src/test/resources/baseline/expressions.tsv",
+  "tests/api/paper-export/measure-docx-wps.ps1",
+  "tests/api/paper-export/test_answer_explanation_export.py",
+  "tests/api/paper-export/test_docx_math_rendering.py",
+  "tests/api/question-generation/test_explain_answers_grade5_6.py",
+  "tests/api/question-generation/test_explain_answers_grade7_9.py",
+  "tests/api/question-generation/test_simplest_form_answers.py",
+  "tests/browser/desktop-ui/choose-answer-explanation-mvn.js",
+  "tests/browser/paper-export/answer-explanation-export-mvn.js",
+  "tests/browser/paper-export/docx-math-rendering-mvn.js",
+  "tests/browser/question-generation/simplest-form-answers-mvn.js",
+  "tests/reports/split-tc-cases.js"
+ ],
+ "units": [
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1300",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是出题的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-81",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F QuestionGenerator -- sdlc/specs；题型名「化简比与求比值口算」"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：simplest-form-answers.gherkin、contracts.md「答案写法约定」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "question-generation/_index.md:52 → SC-81~SC-88；US-05 AC-1 → SC-81"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-81",
+     "sdlc/specs/features/question-generation/contracts.md#答案写法约定|比"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "algorithms.md 的 ALG-003 也写了化简规则，不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-81",
+    "reason": "按规格，4 : 8 化简得 1:2；代码前后项同除以最大公因数 4，得 1:2"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1300",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是出题的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/contracts.md#答案写法约定|比",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 最简 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：contracts.md「答案写法约定」、simplest-form-answers.gherkin；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:71 的 covers 列 → SC-81"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/contracts.md#答案写法约定|比"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "paper-export 契约没有单列比的写法，靠引用本功能契约"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/contracts.md#答案写法约定|比",
+    "reason": "按该行应写最简整数比、用半角冒号；代码输出「前项/g:后项/g」，同为 1:2 的形式"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1820",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是出题的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-82",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F gcd -- sdlc/specs（只命中 algorithms.md）"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：simplest-form-answers.gherkin、contracts.md「答案写法约定」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "question-generation/_index.md:52；US-05 AC-2 → SC-82"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-82",
+     "sdlc/specs/features/question-generation/contracts.md#答案写法约定|分数"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "ALG-003 的分数化简步骤不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-82",
+    "reason": "按表中 10 道例题逐题推演 G3T1_5、G3T1_6、G5T2_4、G6T1_3、G6T1_4（825、833、1157、1252、1261 行）：得 1/2、0、1/2、1、1/2、1、1/2、1、3、3/2，与表相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1820",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是出题的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/contracts.md#答案写法约定|分数",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 最简 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：contracts.md「答案写法约定」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:72 的 covers 列 → SC-82"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/contracts.md#答案写法约定|分数"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "grade3-6-random-variants.gherkin 的 BH-40~BH-49 描述题面范围，未逐条作为本处元素展开"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/contracts.md#答案写法约定|分数",
+    "reason": "按该行，能整除写整数、为 0 写 0、其余约成最简；simplestFraction 分母约成 1 时返回整数，分子为 0 时返回 0，其余返回约分后的 a/b"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1832",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是出题的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-83",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "题型名「合并同类项口算」、git grep -F 最简 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：simplest-form-answers.gherkin、contracts.md「答案写法约定」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "question-generation/_index.md:52；US-05 AC-3 → SC-83"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-83",
+     "sdlc/specs/features/question-generation/contracts.md#答案写法约定|含字母的一次项"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "junior-high-random-variants.gherkin 的 BH-50~BH-54 是题面范围，未逐条展开"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-83",
+    "reason": "3a＋-2a 系数为 1，规格写 a；2a＋-3a 系数为 -1，规格写 -a。simplestTerm（由 G7T1_5，1431 行调用）对 1 和 -1 省略数字，结果相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1832",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是出题的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/contracts.md#答案写法约定|含字母的一次项",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 省略 -- sdlc/specs/features/question-generation"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：contracts.md「答案写法约定」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:73 的 covers 列 → SC-83"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/contracts.md#答案写法约定|含字母的一次项"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "ALG-003 的系数规则不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/contracts.md#答案写法约定|含字母的一次项",
+    "reason": "按该行系数为 1、-1 时写 a、-a；代码同样只在这两种系数时省略 1，其余照写"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1838",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是出题的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-84",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "题型名「二次根式乘除法口算」、git grep -F 最简 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：simplest-form-answers.gherkin、contracts.md「答案写法约定」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "question-generation/_index.md:52；US-05 AC-4 → SC-84"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-84",
+     "sdlc/specs/features/question-generation/contracts.md#答案写法约定|二次根式"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "ALG-003 的根式化简步骤不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-84",
+    "reason": "按规格三题得 2、2√2、√6；G8T2_2（1618-1634 行）对 √4、√8、√6 提出最大平方因数，结果相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1838",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是出题的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/contracts.md#答案写法约定|二次根式",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 二次根式 -- sdlc/specs/features/question-generation"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：contracts.md「答案写法约定」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:74 的 covers 列 → SC-84"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/contracts.md#答案写法约定|二次根式"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "ALG-003 的根式化简步骤不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/contracts.md#答案写法约定|二次根式",
+    "reason": "按该行写最简根式、开得尽写整数；simplestRadical 在余下的被开方数为 1 时返回整数，外系数为 1 时只写根号部分，其余写成 2√2 的形式"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1827",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是出题的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-85",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 末尾 -- sdlc/specs/features/question-generation"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：simplest-form-answers.gherkin、contracts.md「答案写法约定」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "question-generation/_index.md:52；US-05 AC-5 → SC-85"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-85",
+     "sdlc/specs/features/question-generation/contracts.md#答案写法约定|小数"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "ALG-003 的小数规则不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-85",
+    "reason": "按表六题得 7、2、0.6、1、889、0.1；G3T2_2、G3T2_3、G5T1_2、G5T1_3、G5T1_6、G6T2_1（868、877、1031、1042、1074、1325 行）都经 simplestDecimal 去尾 0，推演结果相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1827",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是出题的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/contracts.md#答案写法约定|小数",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 小数 -- sdlc/specs/features/question-generation/contracts.md"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：contracts.md「答案写法约定」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:75 的 covers 列 → SC-85"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/contracts.md#答案写法约定|小数"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "G5T1_4 仍用 String.valueOf(double)，没走 simplestDecimal；按乘积 0.01~0.81 推演不会出现多余的 0"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/contracts.md#答案写法约定|小数",
+    "reason": "按该行去掉末尾 0、整数写整数；simplestDecimal 用十进制数去尾 0 后按普通写法输出，不会出现科学计数法"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1820",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是出题的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-86",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 预览 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation 的 simplest-form-answers、grade-mixed-quiz、junior-high-random-variants 与 desktop-ui 的 choose-answer-explanation；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "question-generation/_index.md:52；US-05 AC-6 → SC-86，同一 AC 另有 desktop-ui SC-67"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-86",
+     "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-67"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "grade-mixed-quiz.gherkin 的 SC-63、SC-64 只约束数量和可复现，未单独展开"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-86",
+    "reason": "规格要求综合题、答案文档、预览写法与单项相同；综合方法直接转调单项方法，答案文档和预览都取同一个 Question.getFullEquation()，写法相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1022",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是出题的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-87",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 随机种子 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：simplest-form-answers.gherkin、generate-question-by-type.gherkin、contracts.md「详解」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "BaselineCompareTest.java:85、115 的 covers → SC-87；US-05 AC-7"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-87"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "generate-question-by-type.gherkin 的 BH-14（同种子可复现）由同一依据成立，未单列"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-87",
+    "reason": "规格要求同种子算式与旧版逐题相同、不受详解影响；差异中取随机数的次数和顺序没变，详解内容里不取随机数，出题没有详解开关。属静态比对，未运行"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1820",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是出题的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-88",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 未化简 -- sdlc/specs；代码侧检索 \"/\"、double、format( 的全部出现处"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：simplest-form-answers.gherkin、contracts.md「答案写法约定」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "question-generation/_index.md:52；US-05 AC-8 → SC-88"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-88"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "没改动的一到四年级题型只按关键字检索，没有逐个推演"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-88",
+    "reason": "规格要求 133 种题型都没有未化简答案；检索出的分数、小数、比、根式、系数输出处都已化简或取值范围内不会出现。属静态推断，5000 题随机未运行"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1810",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是出题的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-82",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F gcd -- sdlc/specs（只命中 question-generation/algorithms.md 3 处）"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：simplest-form-answers.gherkin、contracts.md；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "question-generation/_index.md:52 → SC-82"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-82"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "algorithms.md 提到 gcd 的 3 处不在元素值域内"
+   },
+   "verdict": "no-sync",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/behaviors/simplest-form-answers.gherkin#SC-82",
+    "reason": "gcd 只从私有实例方法改成包内静态方法，算法没变；SC-82 只约定约分后的答案，不涉及方法可见范围，无需改"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1022",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是出题的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin#SC-65",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 详解 -- sdlc/specs/features/question-generation"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：explain-answers-grade5-6.gherkin、contracts.md「详解」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "ExplainGrade5To6Test.java:170、180 的 covers → SC-65；_index.md:51"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin#SC-65"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "desktop-ui 另有同号 SC-65（改选年级），已单独判定"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin#SC-65",
+    "reason": "规格要求 24 种题型每题至少一条依据和一步；20 种单项方法（1022-1350 行）都经 explain 且每个分支都写步骤，4 种综合转调单项。静态阅读，5000 题未运行"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1053",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是出题的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin#SC-66",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 小数乘法的计算法则 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：explain-answers-grade5-6.gherkin、contracts.md「详解」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "ExplainGrade5To6Test.java:187 的 covers → SC-66"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin#SC-66"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "ALG-004 的步骤示例不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin#SC-66",
+    "reason": "按规格 0.3×0.4 先列「小数乘法的计算法则」，再用 0.3、0.4、3、4 逐步写；代码由本题两个因数拼步骤，每步带依据，结果相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1120",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是出题的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin#SC-67",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 最后一步 -- sdlc/specs/features/question-generation"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：explain-answers-grade5-6.gherkin、contracts.md「详解」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "ExplainGrade5To6Test.java:198 的 covers → SC-67；contracts.md:93"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin#SC-67"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "ALG-004 的末步规则不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin#SC-67",
+    "reason": "规格要求 1/6＋1/3 末步为 1/2；代码通分得 3/6 后再约分写 1/2。其余 19 种题型逐一推演，末步与答案写法相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1022",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是出题的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin#SC-68",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 依据 -- sdlc/specs；以 20 个题型名逐个对照"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：explain-answers-grade5-6.gherkin、contracts.md「详解」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "ExplainGrade5To6Test.java:207 的 covers → SC-68；contracts.md:88"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin#SC-68",
+     "sdlc/specs/features/question-generation/contracts.md#详解|依据"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "ALG-004 的逐题型步骤表不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin#SC-68",
+    "reason": "按表逐行对照 20 种题型（1022-1350 行）：每种列出的依据及分支条件与表相同，额外用到约分时才加分数的基本性质"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1188",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是出题的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin#SC-69",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 两边同时 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：explain-answers-grade5-6.gherkin；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "ExplainGrade5To6Test.java:214 的 covers → SC-69"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin#SC-69"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "规格只举加法方程，其他形式的文字只在 ALG-004（值域外）"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin#SC-69",
+    "reason": "x＋5＝20 按规格依据为「等式的性质」、步骤为「两边同时减 5，得 x＝15」；代码拼出的文字逐字相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/ExplanationBuilder.java:222",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是构造详解的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin#SC-70",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F ExplanationBuilder -- sdlc/specs（命中 _index.md 与 system.md）"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：explain-answers-grade5-6.gherkin；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "ExplainGrade5To6Test.java:230 的 covers → SC-70"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin#SC-70"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "公倍数列举到第几个只在 ALG-004 约定，不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin#SC-70",
+    "reason": "按规格五题结果为 -3、0、6、4、3，依据分别取同 0 相加、互为相反数；代码对应分支（QuestionGenerator 1022、1103、1261 行）推演结果相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1396",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是出题的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-71",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 详解 -- sdlc/specs/features/question-generation"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：explain-answers-grade7-9.gherkin、contracts.md「详解」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "ExplainGrade7Test:79、ExplainGrade8Test:84、ExplainGrade9Test:77 的 covers → SC-71"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-71"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "junior-high-random-variants.gherkin 的 SC-60~SC-62 约束综合练习抽题，本次未改，未展开"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-71",
+    "reason": "规格要求 33 种题型每题都有依据和步骤；27 种单项方法（1396-1767 行）都经 explain 且每个分支都写步骤，6 种综合转调单项。静态阅读，5000 题未运行"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1403",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是出题的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-72",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 有理数减法法则 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：explain-answers-grade7-9.gherkin；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "ExplainGrade7Test.java:95 的 covers → SC-72"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-72"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "ALG-004 的减法步骤表不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-72",
+    "reason": "按规格 3－(-5) 写成 3－(-5)＝3＋5、3＋5＝8，依据先减法法则后同号相加；代码输出的两步和两条依据相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1618",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是出题的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-73",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F √2×√4 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：explain-answers-grade7-9.gherkin、contracts.md「详解」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "ExplainGrade8Test.java:100 的 covers → SC-73；contracts.md:93"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-73"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "ALG-004 的根式步骤不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-73",
+    "reason": "规格要求 √2×√4 末步为 2√2；代码从 √8 继续化简到 2√2。27 种单项题型逐一推演，末步与答案写法相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1396",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是出题的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-74",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 依据 -- sdlc/specs；以 27 个题型名逐个对照"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：explain-answers-grade7-9.gherkin、contracts.md「详解」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "ExplainGrade7Test:106、ExplainGrade8Test:111、ExplainGrade9Test:93 的 covers → SC-74"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-74",
+     "sdlc/specs/features/question-generation/contracts.md#详解|依据"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "ALG-004 的逐题型步骤表不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-74",
+    "reason": "按表逐行对照 27 种题型（1396-1767 行）：列出的依据、公式和按本题情况取用的分支与表相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1482",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是出题的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-75",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 平方差公式 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：explain-answers-grade7-9.gherkin；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "ExplainGrade7Test.java:113 的 covers → SC-75"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-75"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "完全平方公式的代入文字只在 ALG-004（值域外）"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-75",
+    "reason": "按规格先写公式、说明 a 是 x、b 是 3，再得 x²－3² 和 x²－9；代码写出的依据和步骤相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1495",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是出题的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-76",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 两边同时 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：explain-answers-grade7-9.gherkin；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "ExplainGrade7Test.java:125 的 covers → SC-76"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-76"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "ALG-004 的方程步骤不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-76",
+    "reason": "3x－5＝10 按规格两步为「两边同时加 5，得 3x＝15」「两边同时除以 3，得 x＝5」；代码文字逐字相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1708",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是出题的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-77",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 两个解 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：explain-answers-grade7-9.gherkin；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "ExplainGrade9Test.java:93 的 covers → SC-77"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-77"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "ALG-004 的一元二次方程步骤不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-77",
+    "reason": "按规格写明 3²＝9 且 (-3)²＝9 得 x＝±3，以及 x＝0 或 x－4＝0 得 x＝0或4；代码（1708、1714 行）写出的内容相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1431",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是出题的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-78",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 0a＋3a -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：explain-answers-grade7-9.gherkin；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "ExplainGrade7Test.java:140 的 covers → SC-78"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-78"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "「左右恒等」对全部随机组合没有运行验证"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-78",
+    "reason": "按规格四题末步为 3a、-a、0、-2；按代码（1431、1495 行）推演结果相同，方程各步代入解后两边相等"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/ExplanationBuilder.java:202",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是构造详解的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-79",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 等腰直角三角形 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：explain-answers-grade7-9.gherkin；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "ExplainGrade9Test.java:112 的 covers → SC-79"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-79"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "ALG-004 的三角函数表不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-79",
+    "reason": "表中八个函数值的来历与代码 202-219 行的文字逐字对照，全部相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/QuestionGenerator.java:1741",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是出题的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-80",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 2sin30° -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：explain-answers-grade7-9.gherkin；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "ExplainGrade9Test.java:130、141 的 covers → SC-80"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-80"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "其余五种混合形式的步骤只在 ALG-004（值域外）"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade7-9.gherkin#SC-80",
+    "reason": "按规格先分别写 sin30°、tan45° 的来历，再写 2×1/2＋1，得 2；代码步骤的内容和顺序相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/ExplanationBuilder.java:26",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是构造详解的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/contracts.md#详解|依据",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F ExplanationBuilder -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：contracts.md「详解」、explain-answers 两份 gherkin；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:93 covers → SC-65~SC-80"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/contracts.md#详解|依据"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "依据的完整措辞表在 ALG-004，不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/contracts.md#详解|依据",
+    "reason": "按该行依据至少一条，内容取公式、法则等；代码每写一步先登记依据并去重（118-129 行），所以有步骤就有依据"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/ExplanationBuilder.java:125",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是构造详解的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/contracts.md#详解|步骤",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F ExplanationBuilder -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：contracts.md「详解」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:93 covers → SC-65~SC-80"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/contracts.md#详解|步骤"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "ALG-004 的书写顺序规则不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/contracts.md#详解|步骤",
+    "reason": "按该行至少一步、按书写顺序；代码按调用顺序追加到列表，47 种单项题型每个分支都至少追加一步"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/ExplanationBuilder.java:132",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是构造详解的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/contracts.md#详解|步骤.算式",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F ExplanationBuilder -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：contracts.md「详解」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:93 covers → SC-65~SC-80"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/contracts.md#详解|步骤.算式"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "ALG-004 的有理数、小数写法细则不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/contracts.md#详解|步骤.算式",
+    "reason": "按该行数字来自本题，分数写 a/b、乘方用上标；代码 132-199 行用本题算式和上一步结果拼接，写法相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/ExplanationBuilder.java:127",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是构造详解的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/contracts.md#详解|步骤.依据",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F ExplanationBuilder -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：contracts.md「详解」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:93 covers → SC-65~SC-80"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/contracts.md#详解|步骤.依据"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "步骤只写依据短名的约定在 ALG-004，不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/contracts.md#详解|步骤.依据",
+    "reason": "按该行每步依据不能为空；代码每步写 basis.name()，26-90 行的依据常量名称都非空"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/ExplanationBuilder.java:149",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是构造详解的生产代码",
+   "spec_element": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin#SC-67",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F DECIMAL_ZERO -- sdlc/specs（无命中）；git grep -F 最后一步 命中 SC-67"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：explain-answers-grade5-6.gherkin、contracts.md「详解」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "ExplainGrade5To6Test.java:198 的 covers → SC-67"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin#SC-67"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "约分步、去 0 步何时出现只在 ALG-004 约定，不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/behaviors/explain-answers-grade5-6.gherkin#SC-67",
+    "reason": "规格要求末步与答案同写法；simplify 约分或写成整数，dropZero（156-160 行）去掉末尾 0，补上的这一步正好得到化简后的答案"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/ExplanationBuilder.java:105",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是构造详解的生产代码",
+   "spec_element": null,
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 构造详解 -- sdlc/specs：只命中 question-generation/algorithms.md（值域外）"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：contracts.md「详解」与「错误码」、explain-answers 两份 gherkin、generate-question-by-type.gherkin，都没写构造失败的后果；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "_index.md:51 → SC-65~SC-80，无一描述失败分支；对应单测「构造详解出错时题目照常返回」（ExplainGrade5To6Test.java:335）前没有 covers 注释"
+     }
+    ],
+    "hits": [],
+    "no_hit_declared": "失败后果只写在 algorithms.md 的 ALG-004 通用规则 7，算法记录不在元素值域内；契约「详解」只写没有详解时返回 null，没写何种失败会这样",
+    "residual_risk": "contracts.md「详解」的「没有详解时返回 null」是相邻描述，若认为它已涵盖失败情形，可改判"
+   },
+   "verdict": "spec-absent",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": null,
+   "shared_anchor": null,
+   "absent_basis": "sdlc/specs/features/question-generation/_index.md 的 spec_level: L3，没有豁免声明；失败后果属可观测行为，本应有场景或契约条目",
+   "disposition": "unaddressed",
+   "disposition_reason": "建议在 question-generation/contracts.md「详解」补一句：构造详解出错时记日志，题目照常返回、详解为 null。文字可取自 ALG-004 规则 7，代码不用改",
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/model/Explanation.java:11",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是详解的数据模型",
+   "spec_element": "sdlc/specs/features/question-generation/contracts.md#详解",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F \"Explanation(\" -- sdlc/specs（命中 contracts.md、_index.md）"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：contracts.md「详解」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:93 covers → SC-65~SC-80"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/contracts.md#详解"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "concepts/question.md 的 explanation 属性不在元素值域内，内容与代码一致"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/contracts.md#详解",
+    "reason": "按该节应有 Explanation(List<String> bases, List<Step> steps) 和 Step(String text, String basis) 两个不可变记录，在 com.mathquestion.model；代码签名、包名相同，并复制成不可变列表"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/model/Question.java:9",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是题目的数据模型",
+   "spec_element": "sdlc/specs/features/question-generation/contracts.md#详解",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F getExplanation -- sdlc/specs（命中 contracts.md、_index.md）"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：contracts.md「Question」「详解」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:93 covers → SC-65~SC-80"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/contracts.md#详解"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "contracts.md「Question」字段表没有列 explanation，见 notes"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/contracts.md#详解",
+    "reason": "按该节应有三参构造、保留两参构造且等价于没有详解、getExplanation() 无详解时返回 null；代码 11-34 行相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/model/Question.java:11",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是题目的数据模型",
+   "spec_element": "sdlc/specs/features/question-generation/contracts.md#Question|getFullEquation()",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F getFullEquation -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 question-generation：contracts.md「Question」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:32 covers → BH-09"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/question-generation/contracts.md#Question|getFullEquation()"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "generate-question-by-type.gherkin 的 BH-09 与该行同义，未单列"
+   },
+   "verdict": "no-sync",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/question-generation/contracts.md#Question|getFullEquation()",
+    "reason": "两参构造改为转调三参构造后，expression、answer 的赋值不变；该行说的「expression + answer 直接拼接」仍成立，无需改"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:354",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-29",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F DocxGenerator -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：answer-explanation-export.gherkin、contracts.md「题号与详解段」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "paper-export/_index.md:45；ExplanationSectionTest.java:48 → SC-29"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-29",
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解位置"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "paper-export 的 ALG-004 文档结构不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-29",
+    "reason": "按规格全部答案表结束后另起一页写详解；代码在所有表格循环之后结束一节，末节类型为 nextPage，写在同一文档"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:354",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解位置",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 另起一页 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：contracts.md「题号与详解段」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:110 covers → SC-29"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解位置"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "paper-export 的 ALG-004 不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解位置",
+    "reason": "按该行详解在全部答案表之后另起一页、同一文件；代码用 nextPage 分节，写入同一个 document.xml"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:433",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-30",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 题号 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：answer-explanation-export.gherkin、contracts.md「题号与详解段」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "paper-export/_index.md:45；ExportWithExplanationTest.java:63、95 → SC-30"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-30",
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|题号样式",
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|题号范围",
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|出现位置",
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|页码标注"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "storylines/paper-generation-flow.md 提到题号，不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-30",
+    "reason": "按规格每页从 1 编号，数字开头写「79. 3.82」、其他写「1.(」；代码三处都用 numberText(i + 1, q)，只在首字符是 0~9 时加空格，多页时副标题和组标题都写页码"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:433",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|题号样式",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 题号 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：contracts.md「题号与详解段」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:100 covers → SC-30"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|题号样式"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "paper-export 的 ALG-003 题号写法不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|题号样式",
+    "reason": "按该行算式以 0~9 开头时题号后加一个半角空格，否则不加；代码判断条件和空格数相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:332",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|题号范围",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 题号 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：contracts.md「题号与详解段」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:101 covers → SC-30, SC-35"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|题号范围"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "上限 200 由 desktop-ui 的 input-count-pages-and-dir.gherkin 校验，导出层自身不限制"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|题号范围",
+    "reason": "按该行每页从 1 编到该页题数；代码用页内下标加 1，每页重新开始。最大 200 来自界面的题量上限"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:474",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|出现位置",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 题号 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：contracts.md「题号与详解段」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:102 covers → SC-30"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|出现位置"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "预览弹窗不显示题号，由 desktop-ui SC-67 约束"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|出现位置",
+    "reason": "按该行试卷、答案表、详解三处题号相同；代码 332 行和 474 行对同一个 pages 列表用同一编号方法"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:468",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|页码标注",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 组标题 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：contracts.md「题号与详解段」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:103 covers → SC-30, SC-31"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|页码标注"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "docx-layout-and-pagination.gherkin 的副标题页码场景本次未改，未展开"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|页码标注",
+    "reason": "按该行多页时表格用副标题「（第 X 页 / 共 N 页）」、详解用组标题；代码 201-203 行和 468-471 行相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:466",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-31",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 第 1 ~ 20 题 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：answer-explanation-export.gherkin、contracts.md「题号与详解段」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "ExplanationSectionTest.java:76、99 → SC-31"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-31",
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解分组",
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解分组位置"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "组标题字号 21 半磅加粗只在 ALG-004 约定，不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-31",
+    "reason": "3 页各 20 题按规格有 60 道详解、每组写「第 2 页，第 1 ~ 20 题」，1 页不写；代码逐页逐题循环，组标题文字相同，页数大于 1 才写"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:468",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解分组",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 组标题 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：contracts.md「题号与详解段」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:111 covers → SC-31"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解分组"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "空页不写组标题的分支没有规格条目；界面最少 1 题，实际走不到"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解分组",
+    "reason": "按该行组标题写页码和题号范围，一页时不写；代码条件为 pages.size() > 1，文字含这两项"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:466",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解分组位置",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 不另起一页 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：contracts.md「题号与详解段」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:108 covers → SC-31"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解分组位置"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "paper-export 的 ALG-004 不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解分组位置",
+    "reason": "按该行各组接着往下排；代码组与组之间没有分页符或分节"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:509",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-32",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F DocxGenerator -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：answer-explanation-export.gherkin、docx-math-rendering.gherkin、contracts.md「题号与详解段」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "ExplanationSectionTest.java:111、138 → SC-32"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-32",
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解数学写法"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "ALG-004 对分母含根号的说明不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-32",
+    "reason": "按规格依据和步骤里的分数上下排、乘方为上标；代码把匹配到的分数写成上下分式（含 1/√2），上标直接用上标字符"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:509",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解数学写法",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 上下分式 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：contracts.md「题号与详解段」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:116 covers → SC-32"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解数学写法"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "docx-math-rendering.gherkin 的 SC-17~SC-19 约束表格，沿用原方法，未在此展开"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解数学写法",
+    "reason": "按该行分数为上下分式、乘方为上标；代码用 m:f 的 bar 类型写分数，上标为 Unicode 字符，与答案表相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:169",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-33",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F buildMultiPageDocumentXml -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：answer-explanation-export.gherkin、docx-layout-and-pagination.gherkin、contracts.md；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "NumberedTableTest.java:43、ExportWithExplanationTest.java:147、171 → SC-33"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-33",
+     "sdlc/specs/features/paper-export/contracts.md#DOCX 固定文本与版式常量|表格"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "docx-layout-and-pagination.gherkin 的 BH-07~BH-16 由同一依据成立，未逐条展开"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-33",
+    "reason": "规格要求不勾选时版式与原来完全一致；withExplanation=false 时表宽、列宽、边距、元素顺序、单元格方法都走原值，不写固定布局和详解"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:279",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/contracts.md#DOCX 固定文本与版式常量|表格",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 9026 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：contracts.md「DOCX 固定文本与版式常量」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "paper-export/_index.md:42 → BH-07~BH-16 指向该节"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/contracts.md#DOCX 固定文本与版式常量|表格"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "paper-export 的 ALG-001 表格步骤不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/contracts.md#DOCX 固定文本与版式常量|表格",
+    "reason": "按该行不带详解时表宽 9026、列宽 2256、不换行；代码在 withExplanation=false 时取这两个值并写 noWrap"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:466",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-34",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 10000 -- sdlc/specs/features/paper-export"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：answer-explanation-export.gherkin、contracts.md「题号与详解段」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "MaxSizeExportTest.java:75、146 → SC-34"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-34",
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|最大题量"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "nfr-baseline.md 的性能要求不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-34",
+    "reason": "200 题、50 页按规格有 10000 道详解；代码逐页逐题写出，没有截断或上限。能否生成成功、能否在 WPS 打开没有运行核实"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:466",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|最大题量",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 10000 -- sdlc/specs/features/paper-export"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：contracts.md「题号与详解段」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:112 covers → SC-34"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|最大题量"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "题量上限的校验在 desktop-ui 的 input-count-pages-and-dir.gherkin，本次未改"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|最大题量",
+    "reason": "按该行共 10000 道详解；代码循环不设上限，数量相同。WPS 打开未运行核实"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:553",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-35",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 不折行 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：answer-explanation-export.gherkin、contracts.md「题号与详解段」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "MaxSizeExportTest.java:215 → SC-35"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-35",
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|带题号的字号",
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|带题号的表格"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "ALG-003 的字宽表不在元素值域内；代码算出 18 半磅后不再检查是否放得下"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-35",
+    "reason": "规格要求每行 4 题、不折行；代码保持 4 列和 noWrap，放不下时整页用 18 半磅，手算 200.y＝(x－1)²＋3 顶点＝(1,3) 约 13.04 字宽 × 9 磅 = 117.4 磅，小于 118.95。WPS 实际显示未核实"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:215",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|带题号的字号",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 最小字号 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：contracts.md「题号与详解段」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:105 covers → SC-35"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|带题号的字号"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "ALG-003 的判断细则不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|带题号的字号",
+    "reason": "按该行放得下用 22 或 19，放不下整页用 18，试卷和答案表分别判断；代码 214-215、553-561 行按 isAnswer 取各自内容，取值相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:279",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|带题号的表格",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 9636 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：contracts.md「题号与详解段」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:104 covers → SC-35, SC-36"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|带题号的表格"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "paper-export 的 ALG-001 表格步骤不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|带题号的表格",
+    "reason": "按该行表宽 9636、列宽固定 2409、左 30 右 0、行高不变；代码 216、279、289、293-294、308 行取值相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:440",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|带题号的对齐",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 正体 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：contracts.md「题号与详解段」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:106 covers → SC-30, SC-35"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|带题号的对齐"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "docx-math-rendering.gherkin 的 SC-17~SC-19 要求分数上下排、顺序不变，本方法沿用同一匹配规则，未单列"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|带题号的对齐",
+    "reason": "按该行都靠左、题号正体、含分数也靠左；代码公式段对齐为 left，题号加 m:nor，普通题为默认左对齐文字"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:212",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-36",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 100 题 -- sdlc/specs/features/paper-export"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：answer-explanation-export.gherkin、contracts.md「题号与详解段」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "MaxSizeExportTest.java:248 → SC-36"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-36",
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|带题号的表格"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "docx-layout-and-pagination.gherkin 的紧凑排版场景本次未改，未展开"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-36",
+    "reason": "规格要求 100 题仍在一页；代码行高 500 固定值和标题间距都没随详解改变，25 行共 12500 twip，与不带详解时占高相同。WPS 实际分页未核实"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:480",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-37",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 左右两栏 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：answer-explanation-export.gherkin、contracts.md「题号与详解段」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "ExplanationSectionTest.java:151、185 → SC-37"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-37",
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|单题结构",
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解分栏",
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解颜色",
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解完整性",
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解字号"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "带圈序号、缩进等细节只在 ALG-004 约定，不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-37",
+    "reason": "按规格依次为题号和等式（深红）、依据（黑）、带依据的步骤（黑），分两栏；代码 480-498 行顺序和颜色相同，362 行设两栏"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:483",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|单题结构",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 完整等式 -- sdlc/specs/features/paper-export"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：contracts.md「题号与详解段」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:114 covers → SC-37"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|单题结构"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "「依据：」前缀和带圈序号只在 ALG-004 约定，不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|单题结构",
+    "reason": "按该行为题号和等式、依据、步骤，每步带依据；代码按此顺序写段落，步骤末尾括号里写依据"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:362",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解分栏",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 左右两栏 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：contracts.md「题号与详解段」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:113 covers → SC-37"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解分栏"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "栏距 400 和分隔线只在 ALG-004 约定，不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解分栏",
+    "reason": "按该行左右两栏；代码只在详解那一节写 w:cols num=2，答案表仍是单栏"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:490",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解颜色",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F B22222 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：contracts.md「题号与详解段」「DOCX 固定文本与版式常量」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:115 covers → SC-37"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解颜色"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "concepts/paper.md 不变量 4 的说法与此不同，概念文档不在元素值域内，见 notes"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解颜色",
+    "reason": "按该行等式 B22222、依据和步骤黑色；代码 483 行 red=true，490、495 行 red=false"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:500",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解完整性",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 不拆到 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：contracts.md「题号与详解段」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:109 covers → SC-37；MaxSizeExportTest.java:173"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解完整性"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "paper-export 的 ALG-004 不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解完整性",
+    "reason": "按该行一道题不拆开；代码每段设段内不拆，除最后一步外都设与下段同页。WPS 实际效果未核实"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:515",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解字号",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 24 半磅 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：contracts.md「题号与详解段」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:107 covers → SC-32, SC-37"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解字号"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "组标题字号 21 半磅只在 ALG-004 约定，该行没有列"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/contracts.md#题号与详解段|详解字号",
+    "reason": "按该行等式 19、依据和步骤 18、分子分母 24 且正体；代码 483、490、495、515 行取值相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:485",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/contracts.md#题号与详解段",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 没有详解 -- sdlc/specs（命中 paper-export/contracts.md:118）"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：contracts.md「题号与详解段」及表下说明；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "paper-export/_index.md:45；对应单测 ExplanationSectionTest.java:202 没有 covers"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "answer-explanation-export.gherkin 没有写这个异常分支的场景，只有契约说明"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/contracts.md#题号与详解段",
+    "reason": "该节说明写「某道题没有详解时只写题号和完整等式，并记录日志」；代码写完等式段后打印日志并返回，结果相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:81",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/contracts.md#题号与详解段",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F withExplanation -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：contracts.md「题号与详解段」「数据传递契约」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "paper-export/_index.md:45 → SC-29~SC-37"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "「数据传递契约」各行首列都是 api，无法做唯一的行锚点"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/contracts.md#题号与详解段",
+    "reason": "该节说明三个方法各多一个末位参数的重载、原签名等价于 false；代码 81-97、117-132、169-178 行签名和默认值相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:545",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/behaviors/docx-math-rendering.gherkin#SC-20",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F B22222 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：docx-math-rendering.gherkin、contracts.md；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "ExportWithExplanationTest.java:218 → SC-20"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/behaviors/docx-math-rendering.gherkin#SC-20",
+     "sdlc/specs/features/paper-export/contracts.md#DOCX 固定文本与版式常量|答案着色"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "concepts/paper.md 不变量 4 未同步，见 notes"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/behaviors/docx-math-rendering.gherkin#SC-20",
+    "reason": "按规格答案表和详解里不含分数的完整等式为深红；代码答案表传 isAnswer=true、详解等式传 red=true（483 行），都写 B22222"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:522",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/behaviors/docx-math-rendering.gherkin#SC-21",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F B22222 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：docx-math-rendering.gherkin、contracts.md；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "ExportWithExplanationTest.java:238、ExplanationSectionTest.java:111 → SC-21"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/behaviors/docx-math-rendering.gherkin#SC-21"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "concepts/paper.md 不变量 4 提到分子分母颜色，未同步，见 notes"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/behaviors/docx-math-rendering.gherkin#SC-21",
+    "reason": "按规格答案表和详解的完整等式里，分子与分母都为深红；代码把等式的 red=true 同时传给分子和分母，都写 B22222"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/DocxGenerator.java:483",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是生成 Word 文档的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/contracts.md#DOCX 固定文本与版式常量|答案着色",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F B22222 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：contracts.md「DOCX 固定文本与版式常量」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:91 covers → SC-20, SC-21"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/contracts.md#DOCX 固定文本与版式常量|答案着色"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "concepts/paper.md 不变量 4 未同步，见 notes"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/contracts.md#DOCX 固定文本与版式常量|答案着色",
+    "reason": "按该行答案表和详解的完整等式 B22222，依据和步骤黑色；代码答案表按 isAnswer、详解按 red 参数着色，结果相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/Exporter.java:89",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是导出入口的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/contracts.md#题号与详解段",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F withExplanation -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：contracts.md「题号与详解段」「数据传递契约」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:27 covers → SC-23~SC-37"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/contracts.md#题号与详解段"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "「数据传递契约」的 exportPages 行首列是 api，无法做唯一的行锚点"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/contracts.md#题号与详解段",
+    "reason": "该节说明末位多 withExplanation 参数、exportAnswer=false 时当作 false；代码 90 行取两者同时为真，签名相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/Exporter.java:80",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是导出入口的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-33",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F exportPages -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：answer-explanation-export.gherkin、answer-export.gherkin、contracts.md；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "ExportWithExplanationTest.java:171 → SC-33"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-33"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "answer-export.gherkin 的 SC-23~SC-28 命名和标题逻辑本次未改，未展开"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-33",
+    "reason": "规格要求没勾选时没有题号和详解；代码原签名转调时传 false，只导试卷时也不生效，两种情况都走原版式"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/generator/Exporter.java:112",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是导出入口的生产代码",
+   "spec_element": "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-29",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 答案.docx -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 paper-export：answer-explanation-export.gherkin、answer-export.gherkin、contracts.md；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "ExportWithExplanationTest.java:46 → SC-29"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-29"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "contracts.md「答案文件名」行本次未改，未单列"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin#SC-29",
+    "reason": "规格要求仍只有一个答案文件、文件名不变；代码只把详解参数传下去，文件名仍为 前缀_答案.docx"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/ui/MainView.java:410",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是桌面界面的生产代码",
+   "spec_element": "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-58",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F exportExplanation -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 desktop-ui：choose-answer-explanation.gherkin、contracts.md；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "desktop-ui/_index.md:53 → SC-58~SC-67；US-01 AC-1"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-58"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "ui/views/pc-count-input.md 的第 8 项和 scene-registry.md 的 MOD-6 不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-58",
+    "reason": "按规格「同时导出答案」旁有「详解」且首次未勾；代码把两个勾选框放在同一行，默认值 false"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/ui/MainView.java:548",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是桌面界面的生产代码",
+   "spec_element": "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-59",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F withExplanation -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 desktop-ui：choose-answer-explanation.gherkin、contracts.md；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "desktop-ui/_index.md:53；US-01 AC-2、AC-5 → SC-59"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-59"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "desktop-ui/contracts.md 的 Exporter 调用行首列不唯一，未做行锚点"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-59",
+    "reason": "按规格勾选答案后「详解」可勾，确定后答案带详解；代码 417-424 行解除灰色，548 行在五年级起且两项都勾时传 true"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/ui/MainView.java:412",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是桌面界面的生产代码",
+   "spec_element": "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-60",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F exportExplanation -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 desktop-ui：choose-answer-explanation.gherkin；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "desktop-ui/_index.md:53；US-01 AC-2 → SC-60"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-60"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "question-generation 也有 SC-60（八年级综合练习），与本处无关"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-60",
+    "reason": "规格要求没勾答案时点「详解」仍灰色未勾；代码 exportAnswer=false 时禁用该控件，点击不起作用"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/ui/MainView.java:417",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是桌面界面的生产代码",
+   "spec_element": "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-61",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F exportExplanation -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 desktop-ui：choose-answer-explanation.gherkin；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "desktop-ui/_index.md:53；US-01 AC-3 → SC-61"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-61"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "pc-count-input.md 的联动表不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-61",
+    "reason": "规格要求取消答案后详解未勾且灰色，重新勾答案后可勾但未勾；代码取消时清掉记住值和勾选并禁用，再勾只解除禁用"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/ui/MainView.java:427",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是桌面界面的生产代码",
+   "spec_element": "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-62",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 五年级起支持 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 desktop-ui：choose-answer-explanation.gherkin、contracts.md；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "desktop-ui/_index.md:53；US-01 AC-4 → SC-62"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-62",
+     "sdlc/specs/features/desktop-ui/contracts.md#常量与界面文案（MainView）|详解不支持说明"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "说明文字的字号和颜色在界面规格里没写，不在元素值域内"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-62",
+    "reason": "规格要求一到四年级始终灰色未勾，写明「五年级起支持」；代码年级小于 5 时始终禁用、不勾，并加同样文字"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/ui/MainView.java:411",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是桌面界面的生产代码",
+   "spec_element": "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-63",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F exportExplanation -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 desktop-ui：choose-answer-explanation.gherkin、contracts.md；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "desktop-ui/_index.md:53；US-01 AC-6 → SC-63"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-63"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "question-generation 也有 SC-63（年级综合），与本处无关"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-63",
+    "reason": "规格要求再次进入时两项仍勾选；代码把两项存为窗口对象的字段，进入页面时按字段回填"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/ui/MainView.java:45",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是桌面界面的生产代码",
+   "spec_element": "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-64",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F exportExplanation -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 desktop-ui：choose-answer-explanation.gherkin、output-directory-preference.gherkin；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "desktop-ui/_index.md:53；US-01 AC-6 → SC-64"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-64"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "question-generation 也有 SC-64（按题型出题），与本处无关"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-64",
+    "reason": "规格要求重开软件后未勾选；代码字段初值 false，没有写入 Preferences 或文件"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/ui/MainView.java:414",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是桌面界面的生产代码",
+   "spec_element": "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-65",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F exportExplanation -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 desktop-ui：choose-answer-explanation.gherkin；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "desktop-ui/_index.md:53；US-01 AC-7 → SC-65"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-65"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "question-generation 也有 SC-65（五六年级详解），已单独判定"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-65",
+    "reason": "规格要求改到一到四年级时显示未勾、导出不带详解，改回后恢复；代码低年级不改记住值，548 行因年级小于 5 传 false，改回后按记住值回填"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/ui/MainView.java:419",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是桌面界面的生产代码",
+   "spec_element": "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-66",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F exportExplanation -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 desktop-ui：choose-answer-explanation.gherkin；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "desktop-ui/_index.md:53；US-01 AC-3、AC-7 → SC-66"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-66"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "question-generation 也有 SC-66（详解先列依据），已单独判定"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-66",
+    "reason": "规格要求在低年级取消答案也清除记住的详解；代码 420 行直接置 false，不看年级，改回高年级后可勾但未勾"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/ui/MainView.java:549",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是桌面界面的生产代码",
+   "spec_element": "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-67",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 预览 -- sdlc/specs/features/desktop-ui"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 desktop-ui：choose-answer-explanation.gherkin、preview-questions.gherkin、contracts.md；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "desktop-ui/_index.md:53；US-05 AC-6 → SC-67"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-67"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "pc-preview-dialog.md 的说明不在元素值域内；question-generation 的同号 SC-67 已单独判定"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin#SC-67",
+    "reason": "规格要求预览显示化简后的完整等式、没有题号和详解；详解参数只传给导出，预览 768-783 行仍直接用 getFullEquation()"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/ui/MainView.java:45",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是桌面界面的生产代码",
+   "spec_element": "sdlc/specs/features/desktop-ui/contracts.md#MainView 界面状态字段|exportExplanation",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F exportExplanation -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 desktop-ui：contracts.md「MainView 界面状态字段」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "desktop-ui/_index.md:53 → SC-58~SC-67"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/desktop-ui/contracts.md#MainView 界面状态字段|exportExplanation"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "architecture/system.md 的状态字段清单没列该字段，不在元素值域内，见 notes"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/desktop-ui/contracts.md#MainView 界面状态字段|exportExplanation",
+    "reason": "按该行默认 false、软件不关时保留、取消答案时清除；代码字段初值和 420 行清除逻辑相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/ui/MainView.java:410",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是桌面界面的生产代码",
+   "spec_element": "sdlc/specs/features/desktop-ui/contracts.md#常量与界面文案（MainView）|答案勾选项",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 同时导出答案 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 desktop-ui：contracts.md「常量与界面文案（MainView）」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "desktop-ui/_index.md:53 → SC-58~SC-67"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/desktop-ui/contracts.md#常量与界面文案（MainView）|答案勾选项"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "pc-count-input.prototype.html 没画「详解」，不在元素值域内，见 notes"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/desktop-ui/contracts.md#常量与界面文案（MainView）|答案勾选项",
+    "reason": "按该行文字为「同时导出答案」和「详解」；代码 406、410 行文字逐字相同"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  },
+  {
+   "change_ref": "src/main/java/com/mathquestion/ui/MainView.java:428",
+   "bucket": "product-source",
+   "bucket_basis": "路径在 src/main 下，是桌面界面的生产代码",
+   "spec_element": "sdlc/specs/features/desktop-ui/contracts.md#常量与界面文案（MainView）|详解不支持说明",
+   "element_search": {
+    "methods_run": [
+     {
+      "method": "by-name",
+      "evidence": "git grep -F 五年级起支持 -- sdlc/specs"
+     },
+     {
+      "method": "by-anchor",
+      "evidence": "正查 desktop-ui：contracts.md「常量与界面文案（MainView）」；无实体定义文件"
+     },
+     {
+      "method": "by-coverage",
+      "evidence": "contracts.md:78 covers → SC-62"
+     }
+    ],
+    "hits": [
+     "sdlc/specs/features/desktop-ui/contracts.md#常量与界面文案（MainView）|详解不支持说明"
+    ],
+    "no_hit_declared": null,
+    "residual_risk": "scene-registry.md 的 MOD-7 不在元素值域内，文字与代码一致"
+   },
+   "verdict": "synced",
+   "drift_form": null,
+   "drift_diff": null,
+   "evidence": {
+    "element_ref": "sdlc/specs/features/desktop-ui/contracts.md#常量与界面文案（MainView）|详解不支持说明",
+    "reason": "按该行文字「五年级起支持」且只在一到四年级显示；代码文字逐字相同，条件为年级小于 5"
+   },
+   "shared_anchor": null,
+   "absent_basis": null,
+   "disposition": null,
+   "disposition_reason": null,
+   "disposition_verified": null,
+   "debt_item_ref": null,
+   "reclassified_from": null,
+   "reclassify_reason": null,
+   "human_verdict": null,
+   "human_verdict_at": null
+  }
+ ],
+ "notes": [
+  "不一致（值域外，建议改）：sdlc/specs/concepts/paper.md:39 不变量 4 写「答案卷文字（含真分式分子分母）为深红色 `B22222`」，但带详解时依据和步骤是黑色（DocxGenerator.java:490、495，red=false）。paper-export 的 _index.md 和 contracts.md 已更新，这份概念文档没有更新。同文件第 17 行「排版模式」只写 22、19 半磅，没提带题号且放不下时用 18 半磅；第 5 行定义也没提题号和详解。",
+  "分散但不矛盾：sdlc/specs/features/question-generation/contracts.md 的「Question」字段表（58-65 行）和数据传递契约的 Question 行（32 行）只列算式和答案，没有 explanation、getExplanation()；同文件「详解」节（81-83 行）写了，所以没有判漂移。",
+  "没列全：sdlc/specs/architecture/system.md 的界面状态字段清单没有 exportExplanation；exportAnswer、gradeMixedMode 原本也没列。",
+  "原型没跟上：sdlc/specs/features/desktop-ui/ui/views/pc-count-input.prototype.html 里没有「详解」勾选框和「五年级起支持」。",
+  "规格没有承诺、不算漂移：说明文字 12px、颜色 #718096，两个勾选框间距 18，见 MainView.java:425、429。",
+  "元素值域盲区：判据只认场景、实体定义、契约条目三类。算法记录（question-generation ALG-003、ALG-004，paper-export ALG-003、ALG-004）、界面规格、概念、架构文档不计入判定；前两类算法和 pc-count-input.md 已人工对照，除以上几条外没发现不一致。",
+  "全部判定来自静态阅读和手算，没有运行测试或程序。没有核实：paper-export SC-34 一万题能否生成并在 WPS 打开、SC-35 是否真的不折行不裁切、SC-36 是否真的排在一页、SC-37 一题是否真的不跨栏；question-generation SC-65、SC-71、SC-88 的 5000 题随机结果，SC-87 与旧版逐题对照。",
+  "没有读：desktop-ui/algorithms.md 全文、各功能 test/ 目录的用例文档。引用的测试 covers 只看了注释和用例名，没有核对断言。",
+  "按钮「确  定」「返  回」与规格的空格差异是已知的原有问题，按要求没有重复调查。"
+ ]
+}

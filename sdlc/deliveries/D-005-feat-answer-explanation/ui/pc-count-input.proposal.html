@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>答案详解：改动后的参数输入页和文档样子</title>
+<style>
+  *{box-sizing:border-box}
+  body{font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;font-size:13px;background:#E6E8EC;margin:0;padding:16px;color:#333}
+  .demo{width:880px;margin:0 auto 14px;background:#FFFBEA;border:1px dashed #B7791F;border-radius:6px;padding:10px 14px;line-height:2.1}
+  .demo b{color:#744210}.demo button{margin-right:6px;padding:3px 10px;border:1px solid #B7791F;background:#fff;border-radius:4px;cursor:pointer}
+  .demo button.on{background:#B7791F;color:#fff}
+  .win{width:880px;margin:0 auto;border:1px solid #C0C5CF;background:#E6E8EC}
+  .head{background:#DDE1E7;border-bottom:1px solid #C0C5CF;padding:18px;text-align:center;font-size:26px;font-weight:bold;color:#155874}
+  .page{background:#fff;border-radius:8px;margin:16px;padding:24px 36px 20px}
+  .main{display:flex;gap:45px;justify-content:center;align-items:center}
+  .left{width:250px}.left .k{font-size:16px;font-weight:bold}
+  .left .v{color:#0E7738;font-size:18px;font-weight:bold;margin-top:15px}
+  .closemix{margin-top:15px;font-size:13px;padding:5px 12px;color:#C05621;background:#FFFAF0;border:1px solid #C05621;border-radius:4px;cursor:pointer}
+  .right{width:330px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+  .t{color:#0E7738;font-size:16px;font-weight:bold}
+  input[type=text]{width:140px;height:34px;border:1.5px solid #333;border-radius:2px;font-size:16px;font-weight:bold;color:#C00000;padding:4px 8px}
+  .chips{display:flex;gap:8px}.chips button{background:#F0F2F5;border:1px solid #CCD0D9;border-radius:12px;font-size:12px;color:#444;padding:3px 10px;cursor:pointer}
+  .sum{font-weight:bold;color:#2B6CB0;background:#EBF8FF;border:1px solid #BEE3F8;border-radius:4px;padding:4px 8px}
+  .dir{display:flex;gap:10px;align-items:center;font-size:12px;color:#666}.dir button{font-size:12px;padding:3px 8px}
+  .opts{display:flex;align-items:center;gap:18px}
+  .opt{display:flex;align-items:center;gap:6px;color:#2D3748}.opt.off{opacity:.4}
+  .hint{font-size:12px;color:#718096;margin-left:-8px}
+  .btns{display:flex;gap:30px;justify-content:center;padding:31px 0 5px}
+  .btns button{width:120px;height:36px;font-size:14px;font-weight:bold;border:1.5px solid #555;border-radius:4px;background:linear-gradient(#EEE,#CCC);cursor:pointer}
+  .btns .p{background:linear-gradient(#2B88D8,#1860A8);border-color:#124A80;color:#fff}
+  .mod{outline:2px solid #E53E3E;outline-offset:3px;position:relative}
+  .dot{position:absolute;top:-14px;right:-14px;min-width:20px;height:20px;border-radius:10px;border:0;background:#E53E3E;color:#fff;font-size:11px;cursor:pointer;z-index:2}
+  #pop{display:none;position:fixed;right:20px;bottom:20px;width:340px;background:#fff;border:1px solid #E53E3E;border-radius:6px;padding:12px 14px;box-shadow:0 4px 16px rgba(0,0,0,.2);line-height:1.7;z-index:5}
+  #docs{width:880px;margin:18px auto 0}
+  .docname{font-weight:bold;font-size:15px;margin:18px 0 6px}
+  .sheet{background:#fff;border:1px solid #CBD5E0;padding:22px 34px 28px;margin-bottom:10px;font-family:"SimSun","Microsoft YaHei",serif;font-size:14px}
+  .sheet h3{font-family:"SimHei","Microsoft YaHei";text-align:center;font-size:20px;margin:0 0 4px}
+  .sheet .sub{text-align:center;margin-bottom:8px}.sheet .stu{text-align:center;font-size:12px;margin-bottom:12px}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);row-gap:16px;white-space:nowrap}
+  .red{color:#B22222}
+  .no{margin-right:.45em}
+  .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px;font-size:.88em}
+  .fr i{font-style:normal;padding:0 2px}.fr i:first-child{border-bottom:1px solid currentColor}
+  .grp{font-weight:bold;margin:14px 0 8px;border-bottom:1px solid #999;padding-bottom:3px}
+  .exp.two{columns:2;column-gap:28px}
+  .item{break-inside:avoid;margin-bottom:14px;line-height:1.75;font-size:13px}
+  .item .q{font-weight:bold;font-size:14px}
+</style>
+</head>
+<body>
+<div class="demo">
+  <b>演示操作（黄色框不属于软件界面）</b><br>
+  选年级：<span id="gBtns"></span><button id="restart">关闭软件再打开</button><br>
+  点「确 定」看导出的文档。文档固定用每页 4 题、共 2 页的例子；题号每页都从 1 开始，靠「第几页」区分。
+</div>
+
+<div class="win">
+  <div class="head">中小学数学口算题出题系统 (苏教版 1-9年级)</div>
+  <div class="page">
+    <div class="main">
+      <div class="left">
+        <div class="k">您选择的是:</div>
+        <div class="v" id="gradeLabel" data-field="selectedGrade"></div>
+        <div class="v" data-field="selectedType" data-field-state="show-when:!gradeMixedMode" style="display:none">有理数加法（含负数）</div>
+        <button class="closemix" data-field="gradeMixedMode" data-field-state="show-when:gradeMixedMode">关闭年级综合</button>
+      </div>
+      <div class="right">
+        <div class="t">输入题目数 (每页):</div>
+        <input type="text" id="count" data-field="countField" value="4">
+        <div class="chips" data-for="count"><button>20 题</button><button>50 题</button><button>80 题</button><button>100 题</button></div>
+        <div class="t">出多少页:</div>
+        <input type="text" id="pages" data-field="pageField" value="2">
+        <div class="chips" data-for="pages"><button>1 页</button><button>2 页</button><button>3 页</button><button>5 页</button><button>10 页</button></div>
+        <div class="sum" id="sum" data-field="summaryLabel"></div>
+        <div class="dir"><span data-field="outputDirectory">保存路径: C:\口算题</span><button>更改目录...</button></div>
+        <div class="opts">
+          <label class="opt"><input type="checkbox" id="ans" data-field="exportAnswer">同时导出答案</label>
+          <span class="mod"><label class="opt" id="expWrap"><input type="checkbox" id="exp" data-field="exportExplanation">详解</label><button class="dot dot-2dev" data-patch-id="MOD-6">6</button></span>
+          <span class="hint mod" id="hint" data-field="explanationHint">五年级起支持<button class="dot dot-2dev" data-patch-id="MOD-7">7</button></span>
+        </div>
+      </div>
+    </div>
+    <div class="btns"><button class="p" id="ok">确  定</button><button>返  回</button></div>
+  </div>
+</div>
+<div id="docs"></div>
+<div id="pop"></div>
+
+<script type="application/json" id="proposal-mods">
+{
+  "type": "proposal",
+  "delivery": "D-005-feat-answer-explanation",
+  "feature": "desktop-ui",
+  "target_view": "pc-count-input",
+  "baseline_from": "sdlc/specs/features/desktop-ui/ui/views/pc-count-input.prototype.html",
+  "baseline_commit_at_g1": "dad6c23",
+  "depends_on": [],
+  "patch_note": "patches 只说明界面这部分的改法；详解如何传给导出由 Design 确定",
+  "mods": [
+    {
+      "id": "MOD-6",
+      "type": "add-field",
+      "summary": "「同时导出答案」右侧新增「详解」勾选框：五到九年级勾选「同时导出答案」后可勾，取消「同时导出答案」时一起取消，软件不关就记住",
+      "behaviors": ["SC-58", "SC-59", "SC-60", "SC-61", "SC-63", "SC-64", "SC-65", "SC-66"],
+      "cross_file": false, "cross_system": false, "cross_stack": false,
+      "data_field": { "name": "exportExplanation", "type": "boolean", "default": false, "source": "MainView 界面状态，不写入磁盘" },
+      "visual_anchor": { "selector": "[data-patch-id='MOD-6']", "position": "tr", "number": 6, "data_patch_id": "MOD-6" },
+      "patches": [
+        {
+          "id": "P-6-1", "layer": "frontend", "status": "pending",
+          "desc": "新增记住勾选的界面状态",
+          "file": "src/main/java/com/mathquestion/ui/MainView.java",
+          "operation": "append-after",
+          "anchor": { "unique_old_string": "private boolean exportAnswer = false;" },
+          "new_block": "    private boolean exportExplanation = false; // 答案是否带详解，软件不关闭时保留",
+          "verify": [ { "type": "grep_count", "pattern": "private boolean exportExplanation", "expected": 1 } ]
+        },
+        {
+          "id": "P-6-2", "layer": "frontend", "status": "pending",
+          "desc": "新增勾选框，并让「同时导出答案」的变化带动它",
+          "file": "src/main/java/com/mathquestion/ui/MainView.java",
+          "operation": "replace",
+          "anchor": { "unique_old_string": "exportAnswerCheck.selectedProperty().addListener((obs, oldV, newV) -> exportAnswer = newV);" },
+          "new_block": "boolean explanationSupported = selectedGrade.getYear() >= 5; // 五年级起支持详解\nCheckBox explanationCheck = new CheckBox(\"详解\");\nexplanationCheck.setSelected(explanationSupported && exportExplanation);\nexplanationCheck.setDisable(!explanationSupported || !exportAnswer);\nexplanationCheck.setStyle(\"-fx-font-size: 13px; -fx-text-fill: #2D3748;\");\nexplanationCheck.selectedProperty().addListener((obs, oldV, newV) -> {\n    if (explanationSupported) exportExplanation = newV;\n});\nexportAnswerCheck.selectedProperty().addListener((obs, oldV, newV) -> {\n    exportAnswer = newV;\n    if (!newV) {\n        exportExplanation = false;\n        explanationCheck.setSelected(false);\n    }\n    explanationCheck.setDisable(!explanationSupported || !newV);\n});\nHBox answerBox = new HBox(18, exportAnswerCheck, explanationCheck);\nanswerBox.setAlignment(Pos.CENTER_LEFT);",
+          "verify": [ { "type": "grep_count", "pattern": "new CheckBox\\(\"详解\"\\)", "expected": 1 } ]
+        },
+        {
+          "id": "P-6-3", "layer": "frontend", "status": "pending",
+          "desc": "把两个勾选框放在同一行",
+          "file": "src/main/java/com/mathquestion/ui/MainView.java",
+          "operation": "replace",
+          "anchor": { "unique_old_string": "summaryLabel, dirBox, exportAnswerCheck" },
+          "new_block": "summaryLabel, dirBox, answerBox",
+          "verify": [ { "type": "grep_count", "pattern": "summaryLabel, dirBox, answerBox", "expected": 1 } ]
+        }
+      ],
+      "implement_tasks": [
+        { "layer": "frontend", "desc": "参数输入页新增「详解」勾选框及可用、清除、记住规则", "file": "src/main/java/com/mathquestion/ui/MainView.java" },
+        { "layer": "qa", "desc": "界面用例覆盖 SC-58 ~ SC-61、SC-63 ~ SC-66", "file": "src/test/java/com/mathquestion/ui/" }
+      ]
+    },
+    {
+      "id": "MOD-7",
+      "type": "add-field",
+      "summary": "一到四年级（含年级综合）「详解」始终灰色、未勾选，右侧写明「五年级起支持」",
+      "behaviors": ["SC-62", "SC-65"],
+      "cross_file": false, "cross_system": false, "cross_stack": false,
+      "data_field": { "name": "explanationHint", "type": "string", "default": "五年级起支持", "source": "固定文案" },
+      "visual_anchor": { "selector": "[data-patch-id='MOD-7']", "position": "tr", "number": 7, "data_patch_id": "MOD-7" },
+      "patches": [
+        {
+          "id": "P-7-1", "layer": "frontend", "status": "pending",
+          "desc": "一到四年级显示说明文字（在 P-6-2 之后应用）",
+          "file": "src/main/java/com/mathquestion/ui/MainView.java",
+          "operation": "append-after",
+          "prerequisite_read": "P-6-2",
+          "anchor": { "unique_old_string": "answerBox.setAlignment(Pos.CENTER_LEFT);" },
+          "new_block": "if (!explanationSupported) {\n    Label explanationHint = new Label(\"五年级起支持\");\n    explanationHint.setStyle(\"-fx-font-size: 12px; -fx-text-fill: #718096;\");\n    answerBox.getChildren().add(explanationHint);\n}",
+          "verify": [ { "type": "grep_count", "pattern": "五年级起支持", "expected": 1 } ]
+        }
+      ],
+      "implement_tasks": [
+        { "layer": "frontend", "desc": "一到四年级显示「五年级起支持」", "file": "src/main/java/com/mathquestion/ui/MainView.java" },
+        { "layer": "qa", "desc": "界面用例覆盖 SC-62", "file": "src/test/java/com/mathquestion/ui/" }
+      ]
+    }
+  ]
+}
+</script>
+<script>
+  const $ = id => document.getElementById(id);
+  // 每题：算式、答案、依据、步骤[算式, 这一步的依据]
+  const DATA = {
+    '三年级综合': { year: 3, q: [['1/4＋1/4＝','1/2'],['3.5＋3.5＝','7'],['7/8－3/8＝','1/2'],['5.2－3.2＝','2'],['3/6－3/6＝','0'],['0.7＋0.5＝','1.2'],['2/5＋1/5＝','3/5'],['4.6－1.5＝','3.1']] },
+    '五年级综合': { year: 5, q: [
+      ['x＋5＝20, x＝','15','等式的性质',[['两边同时减 5，得 x＝15','等式两边同时减去相同的数，等式仍然成立']]],
+      ['0.3×0.4＝','0.12','小数乘法的计算法则',[['3×4＝12','先按整数乘'],['0.3×0.4＝0.12','两个因数共有两位小数，积也点出两位小数']]],
+      ['1/6＋1/3＝','1/2','异分母分数加法的法则；分数的基本性质',[['1/6＋1/3＝1/6＋2/6','先通分'],['1/6＋2/6＝3/6','分母不变，分子相加'],['3/6＝1/2','约分']]],
+      ['[4, 6]最小公倍数＝','12','最小公倍数的意义',[['4 的倍数有 4、8、12……；6 的倍数有 6、12……','依次列出两个数的倍数'],['最小的公有倍数是 12','两个数公有的倍数中最小的一个']]],
+      ['0.25＋0.35＝','0.6','小数加法的计算法则',[['0.25＋0.35＝0.60','小数点对齐，相同数位相加'],['0.60＝0.6','小数末尾的 0 去掉，大小不变']]],
+      ['7/8－1/4＝','5/8','异分母分数减法的法则；分数的基本性质',[['7/8－1/4＝7/8－2/8','先通分'],['7/8－2/8＝5/8','分母不变，分子相减']]],
+      ['3x＝15, x＝','5','等式的性质',[['两边同时除以 3，得 x＝5','等式两边同时除以相同的不为 0 的数，等式仍然成立']]],
+      ['(-4)＋4＝','0','互为相反数的两个数相加得 0',[['(-4)＋4＝0','-4 和 4 互为相反数']]] ] },
+    '七年级综合': { year: 7, q: [
+      ['3－(-5)＝','8','有理数减法法则：减去一个数，等于加这个数的相反数',[['3－(-5)＝3＋5','-5 的相反数是 5'],['3＋5＝8','同号两数相加']]],
+      ['3x－5＝10, x＝','5','等式的性质',[['两边同时加 5，得 3x＝15','等式两边同时加上相同的数，等式仍然成立'],['两边同时除以 3，得 x＝5','等式两边同时除以相同的不为 0 的数，等式仍然成立']]],
+      ['(x＋3)(x－3)＝','x²－9','平方差公式 (a＋b)(a－b)＝a²－b²',[['(x＋3)(x－3)＝x²－3²','公式中的 a 是 x，b 是 3'],['x²－3²＝x²－9','3²＝9']]],
+      ['3a＋-2a＝','a','合并同类项法则（系数相加，字母和字母的指数不变）',[['3a＋(-2a)＝(3－2)a','系数相加'],['(3－2)a＝a','系数是 1 时省略不写']]],
+      ['(-2)³＝','-8','乘方的意义；负数的奇次幂是负数',[['(-2)³＝(-2)×(-2)×(-2)','3 个 -2 相乘'],['(-2)×(-2)×(-2)＝-8','负数的奇次幂是负数']]],
+      ['2x·3x²＝','6x³','单项式乘单项式法则（系数、同底数幂分别相乘）',[['2x·3x²＝(2×3)·(x·x²)','系数、同底数幂分别相乘'],['(2×3)·(x·x²)＝6x³','同底数幂相乘，指数相加']]],
+      ['(-12)÷4＝','-3','有理数除法法则（异号得负，并把绝对值相除）',[['(-12)÷4＝-(12÷4)','异号得负'],['-(12÷4)＝-3','绝对值相除']]],
+      ['(x＋2)²＝','x²＋4x＋4','完全平方公式 (a＋b)²＝a²＋2ab＋b²',[['(x＋2)²＝x²＋2·x·2＋2²','公式中的 a 是 x，b 是 2'],['x²＋2·x·2＋2²＝x²＋4x＋4','逐项计算']]] ] }
+  };
+  let grade = '七年级综合', exportAnswer = false, exportExplanation = false;
+
+  const supported = () => DATA[grade].year >= 5;
+  const math = s => s.replace(/(\d+)\/(\d+)/g, '<span class="fr"><i>$1</i><i>$2</i></span>');
+  function group(id, names, cur, pick){
+    $(id).innerHTML = '';
+    names.forEach(n => { const b = document.createElement('button'); b.textContent = n; if (n === cur) b.className = 'on'; b.onclick = () => pick(n); $(id).append(b); });
+  }
+  function render(){
+    group('gBtns', Object.keys(DATA), grade, n => { grade = n; $('docs').innerHTML = ''; render(); });
+    $('gradeLabel').textContent = grade;
+    $('ans').checked = exportAnswer;
+    $('exp').checked = supported() && exportExplanation;
+    $('exp').disabled = !supported() || !exportAnswer;
+    $('expWrap').classList.toggle('off', $('exp').disabled);
+    $('hint').style.display = supported() ? 'none' : '';
+  }
+  function refreshSum(){
+    const a = $('count').value.trim(), b = $('pages').value.trim(), c = Number(a), p = Number(b);
+    if (!a || !b || !Number.isInteger(c) || !Number.isInteger(p)) $('sum').textContent = '请输入有效的题目数与页数';
+    else if (c > 0 && p > 0) $('sum').textContent = `📊 共计: ${c*p} 道题（共 ${p} 页，每页 ${c} 题）`;
+    else $('sum').textContent = '请输入大于 0 的有效数字';
+  }
+  function showDocs(){
+    const q = DATA[grade].q, withExp = supported() && exportAnswer && exportExplanation;
+    const no = i => withExp ? `<span class="no">${i + 1}.</span>` : ''; // i 是页内序号，每页从 0 开始
+    const table = (p, ans) => `<div class="sheet"><h3>${grade}口算题${ans ? '答案' : ''}</h3><div class="sub">全册综合（第 ${p+1} 页 / 共 2 页）</div>`
+      + (ans ? '' : '<div class="stu">班级：__________    学号：________    姓名：__________    成绩：__________</div>')
+      + `<div class="grid ${ans ? 'red' : ''}">` + q.slice(p*4, p*4+4).map((x, i) => `<div>${no(i)}${math(x[0] + (ans ? x[1] : ''))}</div>`).join('') + '</div></div>';
+    let h = `<div class="docname">📘 ${grade}_口算题.docx</div>` + table(0) + table(1);
+    if (exportAnswer) h += `<div class="docname">📗 ${grade}_答案.docx</div>` + table(0, true) + table(1, true);
+    if (withExp) {
+      h += `<div class="sheet"><h3>${grade}口算题详解</h3>`;
+      for (const p of [0, 1]) {
+        h += `<div class="grp">第 ${p+1} 页（第 1 ~ 4 题）</div><div class="exp two">`
+          + q.slice(p*4, p*4+4).map((x, i) => `<div class="item"><div class="q red">${no(i)}${math(x[0] + x[1])}</div><div>依据：${math(x[2])}</div>`
+            + x[3].map((s, k) => `<div>第 ${k+1} 步：${math(s[0])}（${math(s[1])}）</div>`).join('') + '</div>').join('') + '</div>';
+      }
+      h += '</div>';
+    }
+    $('docs').innerHTML = h;
+  }
+  $('ans').onchange = e => { exportAnswer = e.target.checked; if (!exportAnswer) exportExplanation = false; render(); };
+  $('exp').onchange = e => { if (supported()) exportExplanation = e.target.checked; render(); };
+  $('restart').onclick = () => { exportAnswer = exportExplanation = false; $('docs').innerHTML = ''; render(); };
+  $('ok').onclick = () => { showDocs(); $('docs').scrollIntoView({ behavior: 'smooth' }); };
+  document.querySelectorAll('.chips button').forEach(b => b.onclick = () => { $(b.parentNode.dataset.for).value = parseInt(b.textContent); refreshSum(); });
+  $('count').oninput = $('pages').oninput = refreshSum;
+  const MODS = JSON.parse($('proposal-mods').textContent).mods;
+  document.querySelectorAll('.dot').forEach(d => d.onclick = e => {
+    e.preventDefault(); e.stopPropagation();
+    const m = MODS.find(x => x.id === d.dataset.patchId), pop = $('pop');
+    if (pop.dataset.id === m.id) { pop.style.display = 'none'; pop.dataset.id = ''; return; }
+    pop.dataset.id = m.id; pop.style.display = 'block';
+    pop.textContent = `${m.id}：${m.summary}（${m.behaviors.join('、')}）`;
+  });
+  render(); refreshSum();
+</script>
+</body>
+</html>

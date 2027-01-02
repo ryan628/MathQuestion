@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mathquestion.ui.MainViewMixedModeUiTest" tests="25" failures="0" errors="0" skipped="0">
+  <testcase name="TC-UI-FUNCTIONAL-001 点击七年级年级综合直达输入页/desktop-ui/grade-mixed-mode" classname="com.mathquestion.ui.MainViewMixedModeUiTest" time="8.639"></testcase>
+  <testcase name="TC-UI-FUNCTIONAL-001 首页进入三年级综合并生成 60 题/question-generation/grade-mixed-quiz" classname="com.mathquestion.ui.MainViewMixedModeUiTest" time="3.572"></testcase>
+  <testcase name="TC-UI-BOUNDARY-001 一年级与九年级综合标签/desktop-ui/grade-mixed-mode" classname="com.mathquestion.ui.MainViewMixedModeUiTest" time="6.803"></testcase>
+  <testcase name="TC-UI-FUNCTIONAL-012 综合模式预览弹窗标题只显示七年级综合/desktop-ui/grade-mixed-mode" classname="com.mathquestion.ui.MainViewMixedModeUiTest" time="9.67"></testcase>
+  <testcase name="TC-UI-FUNCTIONAL-001 界面勾选后导出两份文件/paper-export/answer-export" classname="com.mathquestion.ui.MainViewMixedModeUiTest" time="8.158"></testcase>
+  <testcase name="TC-UI-FUNCTIONAL-002 界面不勾选仅得到试卷/paper-export/answer-export" classname="com.mathquestion.ui.MainViewMixedModeUiTest" time="7.872"></testcase>
+  <testcase name="TC-UI-FUNCTIONAL-006 界面单学期流程回归/paper-export/answer-export" classname="com.mathquestion.ui.MainViewMixedModeUiTest" time="7.99"></testcase>
+  <testcase name="TC-UI-FUNCTIONAL-003 界面综合模式结果页文件名/paper-export/answer-export" classname="com.mathquestion.ui.MainViewMixedModeUiTest" time="9.622"></testcase>
+  <testcase name="TC-UI-FUNCTIONAL-004 Word 中查看综合试卷标题/paper-export/answer-export" classname="com.mathquestion.ui.MainViewMixedModeUiTest" time="3.116"></testcase>
+  <testcase name="TC-UI-FUNCTIONAL-005 界面综合模式勾选答案/paper-export/answer-export" classname="com.mathquestion.ui.MainViewMixedModeUiTest" time="3.164"></testcase>
+  <testcase name="TC-UI-FUNCTIONAL-002 关闭年级综合回首页/question-generation/grade-mixed-quiz" classname="com.mathquestion.ui.MainViewMixedModeUiTest" time="20.159"></testcase>
+  <testcase name="TC-UI-FUNCTIONAL-003 关闭后重选单学期单题型并生成/question-generation/grade-mixed-quiz" classname="com.mathquestion.ui.MainViewMixedModeUiTest" time="5.094"></testcase>
+  <testcase name="TC-UI-FUNCTIONAL-004 抽检导出题面属于所选题型/question-generation/grade-mixed-quiz" classname="com.mathquestion.ui.MainViewMixedModeUiTest" time="5.099"></testcase>
+  <testcase name="TC-UI-FUNCTIONAL-002 综合模式输入页只显示七年级综合/desktop-ui/grade-mixed-mode" classname="com.mathquestion.ui.MainViewMixedModeUiTest" time="4.975"></testcase>
+  <testcase name="TC-UI-FUNCTIONAL-003 综合模式结果页只显示七年级综合/desktop-ui/grade-mixed-mode" classname="com.mathquestion.ui.MainViewMixedModeUiTest" time="4.87"></testcase>
+  <testcase name="TC-UI-FUNCTIONAL-006 单学期输入页与结果页标签不变/desktop-ui/grade-mixed-mode" classname="com.mathquestion.ui.MainViewMixedModeUiTest" time="4.891"></testcase>
+  <testcase name="TC-UI-FUNCTIONAL-004 关闭年级综合回首页并退出综合模式/desktop-ui/grade-mixed-mode" classname="com.mathquestion.ui.MainViewMixedModeUiTest" time="20.045"></testcase>
+  <testcase name="TC-UI-FUNCTIONAL-007 综合模式点返回回首页并关闭综合/desktop-ui/grade-mixed-mode" classname="com.mathquestion.ui.MainViewMixedModeUiTest" time="19.958"></testcase>
+  <testcase name="TC-UI-FUNCTIONAL-008 综合模式按 ESC 回首页并关闭综合/desktop-ui/grade-mixed-mode" classname="com.mathquestion.ui.MainViewMixedModeUiTest" time="19.626"></testcase>
+  <testcase name="TC-UI-FUNCTIONAL-009 单学期输入页无关闭开关且返回仍回题型页/desktop-ui/grade-mixed-mode" classname="com.mathquestion.ui.MainViewMixedModeUiTest" time="19.423"></testcase>
+  <testcase name="TC-UI-FUNCTIONAL-005 关闭综合后按三年级上册单题型出题/desktop-ui/grade-mixed-mode" classname="com.mathquestion.ui.MainViewMixedModeUiTest" time="9.441"></testcase>
+  <testcase name="TC-UI-FUNCTIONAL-011 综合结果页返回主菜单后改选单学期/desktop-ui/grade-mixed-mode" classname="com.mathquestion.ui.MainViewMixedModeUiTest" time="9.453"></testcase>
+  <testcase name="TC-UI-EXCEPTION-001 综合输入页非法题量不破坏综合状态/desktop-ui/grade-mixed-mode" classname="com.mathquestion.ui.MainViewMixedModeUiTest" time="3.872"></testcase>
+  <testcase name="TC-UI-IDEMPOTENT-001 两轮进入关闭综合模式表现一致且回填上次题量页数/desktop-ui/grade-mixed-mode" classname="com.mathquestion.ui.MainViewMixedModeUiTest" time="4.279"></testcase>
+  <testcase name="TC-UI-FUNCTIONAL-010 综合结果页再出一组题保持综合/desktop-ui/grade-mixed-mode" classname="com.mathquestion.ui.MainViewMixedModeUiTest" time="2.956"></testcase>
+</testsuite>

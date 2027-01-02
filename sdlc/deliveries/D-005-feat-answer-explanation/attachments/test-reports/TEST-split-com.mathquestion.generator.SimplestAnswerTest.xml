@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mathquestion.generator.SimplestAnswerTest" tests="10" failures="0" errors="0" skipped="0">
+  <testcase name="TC-API-FUNCTIONAL-005 核对小数示例/question-generation/simplest-form-answers" classname="com.mathquestion.generator.SimplestAnswerTest" time="9.394"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-006 独立验算 14 种题型的随机题/question-generation/simplest-form-answers" classname="com.mathquestion.generator.SimplestAnswerTest" time="3.434"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-007 比较综合出题与单独练习的答案/question-generation/simplest-form-answers" classname="com.mathquestion.generator.SimplestAnswerTest" time="3.803"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-004 核对二次根式乘法示例/question-generation/simplest-form-answers" classname="com.mathquestion.generator.SimplestAnswerTest" time="0.354"></testcase>
+  <testcase name="TC-API-BOUNDARY-002 核对边界结果的写法/question-generation/simplest-form-answers" classname="com.mathquestion.generator.SimplestAnswerTest" time="1.336"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-003 核对合并同类项示例/question-generation/simplest-form-answers" classname="com.mathquestion.generator.SimplestAnswerTest" time="0.071"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-008 核对答案文档中的等式/question-generation/simplest-form-answers" classname="com.mathquestion.generator.SimplestAnswerTest" time="1.261"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-002 核对分数示例/question-generation/simplest-form-answers" classname="com.mathquestion.generator.SimplestAnswerTest" time="0.762"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-001 核对化简比示例/question-generation/simplest-form-answers" classname="com.mathquestion.generator.SimplestAnswerTest" time="0.033"></testcase>
+  <testcase name="TC-API-BOUNDARY-001 抽查 133 种题型各 5000 道/question-generation/simplest-form-answers" classname="com.mathquestion.generator.SimplestAnswerTest" time="12.259"></testcase>
+</testsuite>

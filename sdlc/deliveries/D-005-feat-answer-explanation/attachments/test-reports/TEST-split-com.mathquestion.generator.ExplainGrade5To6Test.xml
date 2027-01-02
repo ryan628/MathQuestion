@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mathquestion.generator.ExplainGrade5To6Test" tests="15" failures="0" errors="0" skipped="0">
+  <testcase name="TC-API-BOUNDARY-001 核对五道特殊数字题/question-generation/explain-answers-grade5-6" classname="com.mathquestion.generator.ExplainGrade5To6Test" time="0.567"></testcase>
+  <testcase name="TC-API-IDEMPOTENT-001 核对同一种子两次的详解相同/question-generation/explain-answers-grade5-6" classname="com.mathquestion.generator.ExplainGrade5To6Test" time="4.429"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-006 核对 20 种题型固定题目的依据和步骤/question-generation/explain-answers-grade5-6" classname="com.mathquestion.generator.ExplainGrade5To6Test" time="9.577"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-005 核对 1/6＋1/3 的详解/question-generation/explain-answers-grade5-6" classname="com.mathquestion.generator.ExplainGrade5To6Test" time="0.019"></testcase>
+  <testcase name="TC-API-BOUNDARY-004 核对一到四年级题目没有详解/question-generation/explain-answers-grade5-6" classname="com.mathquestion.generator.ExplainGrade5To6Test" time="0.205"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-001 24 种题型各 5000 道的详解/question-generation/explain-answers-grade5-6" classname="com.mathquestion.generator.ExplainGrade5To6Test" time="54.686"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-003 24 种题型各 5000 道的详解/question-generation/explain-answers-grade5-6" classname="com.mathquestion.generator.ExplainGrade5To6Test" time="54.686"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-004 24 种题型各 5000 道的详解/question-generation/explain-answers-grade5-6" classname="com.mathquestion.generator.ExplainGrade5To6Test" time="54.686"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-007 24 种题型各 5000 道的详解/question-generation/explain-answers-grade5-6" classname="com.mathquestion.generator.ExplainGrade5To6Test" time="54.686"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-009 24 种题型各 5000 道的详解/question-generation/explain-answers-grade5-6" classname="com.mathquestion.generator.ExplainGrade5To6Test" time="54.686"></testcase>
+  <testcase name="TC-API-BOUNDARY-002 24 种题型各 5000 道的详解/question-generation/explain-answers-grade5-6" classname="com.mathquestion.generator.ExplainGrade5To6Test" time="54.686"></testcase>
+  <testcase name="TC-API-BOUNDARY-003 核对化简步和去 0 步该有才有/question-generation/explain-answers-grade5-6" classname="com.mathquestion.generator.ExplainGrade5To6Test" time="1.924"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-002 核对 0.3×0.4 的详解/question-generation/explain-answers-grade5-6" classname="com.mathquestion.generator.ExplainGrade5To6Test" time="0.007"></testcase>
+  <testcase name="TC-API-BOUNDARY-002 检查方法能分出对错/question-generation/explain-answers-grade5-6" classname="com.mathquestion.generator.ExplainGrade5To6Test" time="0.021"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-008 核对 x＋5＝20 的详解/question-generation/explain-answers-grade5-6" classname="com.mathquestion.generator.ExplainGrade5To6Test" time="0.026"></testcase>
+</testsuite>

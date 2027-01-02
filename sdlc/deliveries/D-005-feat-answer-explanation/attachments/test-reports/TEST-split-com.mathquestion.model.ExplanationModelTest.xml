@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mathquestion.model.ExplanationModelTest" tests="1" failures="0" errors="0" skipped="0">
+  <testcase name="TC-API-FUNCTIONAL-010 核对详解内容不能被外部改动/question-generation/explain-answers-grade5-6" classname="com.mathquestion.model.ExplanationModelTest" time="0.005"></testcase>
+</testsuite>

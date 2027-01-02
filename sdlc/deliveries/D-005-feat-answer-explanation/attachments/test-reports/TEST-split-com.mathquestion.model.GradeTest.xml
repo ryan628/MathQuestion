@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mathquestion.model.GradeTest" tests="1" failures="0" errors="0" skipped="0">
+  <testcase name="TC-API-BOUNDARY-001 十八个学期综合名称与上下册一致/paper-export/answer-export" classname="com.mathquestion.model.GradeTest" time="0.004"></testcase>
+</testsuite>

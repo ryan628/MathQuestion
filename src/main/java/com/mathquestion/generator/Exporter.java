@@ -78,6 +78,16 @@ public class Exporter {
      * @param gradeMixed true 时文件名前缀与文档标题按「X年级综合」，不读取 type
      */
     public static ExportResult exportPages(File targetDir, Grade grade, QuestionType type, List<List<Question>> pages, boolean exportAnswer, boolean gradeMixed) throws IOException {
+        return exportPages(targetDir, grade, type, pages, exportAnswer, gradeMixed, false);
+    }
+
+    /**
+     * 多页题目导出核心方法（可指定是否带详解）
+     *
+     * @param withExplanation true 时试卷和答案带题号，答案表后面写详解；不导出答案时不起作用
+     */
+    public static ExportResult exportPages(File targetDir, Grade grade, QuestionType type, List<List<Question>> pages, boolean exportAnswer, boolean gradeMixed, boolean withExplanation) throws IOException {
+        boolean explain = exportAnswer && withExplanation;
         if (!targetDir.exists()) {
             boolean created = targetDir.mkdirs();
             if (!created && !targetDir.exists()) {
@@ -94,12 +104,12 @@ public class Exporter {
                     : "";
         }
         File questionDocx = new File(targetDir, prefix + "口算题.docx");
-        DocxGenerator.generateQuestionDocxPages(questionDocx, grade, type, pages, gradeMixed);
+        DocxGenerator.generateQuestionDocxPages(questionDocx, grade, type, pages, gradeMixed, explain);
 
         File answerDocx = null;
         if (exportAnswer) {
             answerDocx = new File(targetDir, prefix + "答案.docx");
-            DocxGenerator.generateAnswerDocxPages(answerDocx, grade, type, pages, gradeMixed);
+            DocxGenerator.generateAnswerDocxPages(answerDocx, grade, type, pages, gradeMixed, explain);
         }
 
         int totalCount = 0;

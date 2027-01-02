@@ -14,8 +14,9 @@
 | [output-directory-preference.gherkin](output-directory-preference.gherkin) | 输出目录偏好记忆 | 5 | 无 | stable |
 | [app-startup.gherkin](app-startup.gherkin) | 应用启动与窗口初始化 | 5 | 无 | stable |
 | [grade-mixed-mode.gherkin](grade-mixed-mode.gherkin) | 年级综合模式界面 | 8 | 无 | stable |
+| [choose-answer-explanation.gherkin](choose-answer-explanation.gherkin) | 选择答案是否带详解 | 10 | 无 | draft |
 
-**总计**: 8 Rules, 57 Scenarios
+**总计**: 9 Rules, 67 Scenarios
 
 字段说明：
 - **守护机制**: 该 Rule 由哪个 hook/guard 实施（便于实现时定位，无则留空）
@@ -27,4 +28,8 @@
 ### adopt @ 2026-12-15
 
 - code: `src/main/java/com/mathquestion/ui/MainView.java`, `App.java`, `Launcher.java`, `src/main/resources/css/style.css`
+
+### feat-answer-explanation @ 2026-12-26
+
+- backlog：`sdlc/backlog/feat-answer-explanation/stories.md#US-01`
 <!-- sources-manifest:end -->

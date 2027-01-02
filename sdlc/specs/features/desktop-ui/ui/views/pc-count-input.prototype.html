@@ -2,55 +2,81 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>baseline（现状）：综合模式 参数输入页 / 结果页</title>
+<title>参数输入页（现状）</title>
 <style>
-  body{font-family:"Microsoft YaHei",sans-serif;background:#f4f6f9;margin:0;padding:16px;color:#333}
-  .tip{background:#FFF5F5;border:1px solid #FEB2B2;color:#9B2C2C;padding:8px 12px;border-radius:6px;margin-bottom:12px;font-size:13px}
-  .tabs button{padding:6px 16px;border:1px solid #CBD5E0;background:#fff;cursor:pointer;border-radius:4px 4px 0 0}
-  .tabs button.on{background:#2B6CB0;color:#fff;border-color:#2B6CB0}
-  .win{background:#fff;border:1px solid #CBD5E0;border-radius:6px;padding:24px;max-width:760px}
-  .row{display:flex;gap:40px}
-  .left{min-width:220px}.left .k{font-weight:bold;font-size:16px;margin-bottom:8px}
-  .v{color:#2F855A;font-weight:bold;font-size:18px;margin:6px 0}
-  .right{flex:1}.right label{display:block;font-weight:bold;margin:10px 0 4px}
-  input[type=text]{padding:6px;width:160px}
-  .chip{display:inline-block;border:1px solid #CBD5E0;border-radius:12px;padding:2px 10px;margin:4px 4px 0 0;font-size:12px;background:#fff}
-  .sum{background:#EBF8FF;border:1px solid #BEE3F8;color:#2B6CB0;font-weight:bold;padding:4px 8px;border-radius:4px;display:inline-block;margin-top:10px;font-size:13px}
-  .btns{text-align:center;margin-top:20px}.btns button{padding:8px 28px;margin:0 14px;border-radius:4px;border:1px solid #A0AEC0;background:#fff}
-  .btns .p{background:#2B6CB0;color:#fff;border-color:#2B6CB0}
-  .scr{display:none}.scr.on{display:block}
-  .card{border:1px solid #E2E8F0;border-radius:6px;padding:12px;background:#F7FAFC;margin-top:10px;font-size:13px}
+  *{box-sizing:border-box}
+  body{font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;font-size:13px;background:#E6E8EC;margin:0;padding:16px;color:#333}
+  .win{width:880px;margin:0 auto;border:1px solid #C0C5CF;background:#E6E8EC}
+  .head{background:#DDE1E7;border-bottom:1px solid #C0C5CF;padding:18px;text-align:center;font-size:26px;font-weight:bold;color:#155874}
+  .page{background:#fff;border-radius:8px;margin:16px;padding:24px 36px 20px}
+  .main{display:flex;gap:45px;justify-content:center;align-items:center}
+  .left{width:250px}.left .k{font-size:16px;font-weight:bold}
+  .left .v{color:#0E7738;font-size:18px;font-weight:bold;margin-top:15px}
+  .closemix{margin-top:15px;font-size:13px;padding:5px 12px;color:#C05621;background:#FFFAF0;border:1px solid #C05621;border-radius:4px;cursor:pointer}
+  .right{width:330px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+  .t{color:#0E7738;font-size:16px;font-weight:bold}
+  input[type=text]{width:140px;height:34px;border:1.5px solid #333;border-radius:2px;font-size:16px;font-weight:bold;color:#C00000;padding:4px 8px}
+  .chips{display:flex;gap:8px}.chips button{background:#F0F2F5;border:1px solid #CCD0D9;border-radius:12px;font-size:12px;color:#444;padding:3px 10px;cursor:pointer}
+  .sum{font-weight:bold;color:#2B6CB0;background:#EBF8FF;border:1px solid #BEE3F8;border-radius:4px;padding:4px 8px}
+  .dir{display:flex;gap:10px;align-items:center;font-size:12px;color:#666}.dir button{font-size:12px;padding:3px 8px}
+  .opt{display:flex;align-items:center;gap:6px;color:#2D3748}
+  .btns{display:flex;gap:30px;justify-content:center;padding:31px 0 5px}
+  .btns button{width:120px;height:36px;font-size:14px;font-weight:bold;border:1.5px solid #555;border-radius:4px;background:linear-gradient(#EEE,#CCC);cursor:pointer}
+  .btns .p{background:linear-gradient(#2B88D8,#1860A8);border-color:#124A80;color:#fff}
 </style>
 </head>
 <body>
-<div class="tip">baseline = 当前已部署行为（D-003 合入后）。综合模式的标签/文件名误用单学期值：年级标签显示「7年级综合」、题型标签显示上册第一个题型名，且无关闭开关。</div>
-<div class="tabs"><button class="on" onclick="go('s1',this)">参数输入页</button><button onclick="go('s2',this)">生成结果页</button></div>
-
-<div id="s1" class="win scr on">
-  <div class="row">
-    <div class="left"><div class="k">您选择的是:</div><div class="v">7年级综合</div><div class="v">有理数加法（含负数）</div></div>
-    <div class="right">
-      <label>输入题目数 (每页):</label><input type="text" value="100">
-      <div><span class="chip">20 题</span><span class="chip">50 题</span><span class="chip">80 题</span><span class="chip">100 题</span></div>
-      <label>出多少页:</label><input type="text" value="1">
-      <div><span class="chip">1 页</span><span class="chip">2 页</span><span class="chip">3 页</span><span class="chip">5 页</span><span class="chip">10 页</span></div>
-      <div class="sum">📊 共计: 100 道题（共 1 页，每页 100 题）</div>
-      <div class="card">保存路径: C:\口算题 <button>更改目录...</button></div>
-      <div style="margin-top:10px"><label style="display:inline"><input type="checkbox"> 同时导出答案</label></div>
+<div class="win">
+  <div class="head">中小学数学口算题出题系统 (苏教版 1-9年级)</div>
+  <div class="page">
+    <div class="main">
+      <div class="left">
+        <div class="k">您选择的是:</div>
+        <div class="v" data-field="selectedGrade">七年级综合</div>
+        <div class="v" data-field="selectedType" data-field-state="show-when:!gradeMixedMode" style="display:none">有理数加法（含负数）</div>
+        <button class="closemix" data-field="gradeMixedMode" data-field-state="show-when:gradeMixedMode">关闭年级综合</button>
+      </div>
+      <div class="right">
+        <div class="t">输入题目数 (每页):</div>
+        <input type="text" id="count" data-field="countField" value="100">
+        <div class="chips" data-for="count"><button>20 题</button><button>50 题</button><button>80 题</button><button>100 题</button></div>
+        <div class="t">出多少页:</div>
+        <input type="text" id="pages" data-field="pageField" value="1">
+        <div class="chips" data-for="pages"><button>1 页</button><button>2 页</button><button>3 页</button><button>5 页</button><button>10 页</button></div>
+        <div class="sum" id="sum" data-field="summaryLabel"></div>
+        <div class="dir"><span data-field="outputDirectory">保存路径: C:\口算题</span><button>更改目录...</button></div>
+        <label class="opt"><input type="checkbox" data-field="exportAnswer">同时导出答案</label>
+      </div>
     </div>
-  </div>
-  <div class="btns"><button class="p">确  定</button><button>返  回</button></div>
-</div>
-
-<div id="s2" class="win scr">
-  <div class="row">
-    <div class="left"><div class="k">您选择的是:</div><div class="v">7年级综合</div><div class="v">有理数加法（含负数）</div>
-      <div class="k" style="margin-top:12px">出题规格:</div><div style="color:#2B6CB0;font-weight:bold">每页 100 题 × 共 1 页</div>
-      <div style="color:#22543D;font-weight:bold;margin-top:6px">共计: 100 道题目</div></div>
-    <div class="right"><div class="card">📘 七年级上册_口算题.docx (标准 Word 试卷排版)<br>保存路径: C:\口算题\七年级上册_口算题.docx</div>
-      <div class="btns" style="text-align:left"><button class="p">📄 在 Word 中打开试卷 (DOCX)</button></div></div>
+    <div class="btns"><button class="p">确  定</button><button>返  回</button></div>
   </div>
 </div>
-<script>function go(id,b){document.querySelectorAll('.scr').forEach(e=>e.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.tabs button').forEach(e=>e.classList.remove('on'));b.classList.add('on')}</script>
+<script type="application/json" id="baseline-meta">
+{
+  "type": "baseline",
+  "baseline_form": "vue-transcribe",
+  "form_note": "JavaFX 桌面页面，没有 .vue 和网页快照；按 MainView.showCountInputPage() 与 style.css 逐项转写",
+  "feature": "desktop-ui",
+  "target_view": "pc-count-input",
+  "target_source": "src/main/java/com/mathquestion/ui/MainView.java",
+  "spec_baseline": "sdlc/specs/features/desktop-ui/ui/views/pc-count-input.md",
+  "baseline_commit": "14d47b1",
+  "baseline_date": "2026-12-26",
+  "m12_comparison_baseline": "R2-self-check",
+  "m12_geometry": { "overflow": false, "dividerGaps": [], "bizSlotBorders": [], "console_errors": 0, "cdn_failures": [] },
+  "default_state": { "gradeMixedMode": true, "exportAnswer": false, "questionsPerPage": 100, "pageCount": 1 }
+}
+</script>
+<script>
+  const $ = id => document.getElementById(id);
+  function refresh(){
+    const c = Number($('count').value.trim()), p = Number($('pages').value.trim());
+    if (!Number.isInteger(c) || !Number.isInteger(p) || !$('count').value.trim() || !$('pages').value.trim()) $('sum').textContent = '请输入有效的题目数与页数';
+    else if (c > 0 && p > 0) $('sum').textContent = `📊 共计: ${c*p} 道题（共 ${p} 页，每页 ${c} 题）`;
+    else $('sum').textContent = '请输入大于 0 的有效数字';
+  }
+  document.querySelectorAll('.chips button').forEach(b => b.onclick = () => { $(b.parentNode.dataset.for).value = parseInt(b.textContent); refresh(); });
+  $('count').oninput = $('pages').oninput = refresh; refresh();
+</script>
 </body>
 </html>

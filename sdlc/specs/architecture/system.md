@@ -42,7 +42,7 @@
 │            文件系统 (输出目录/口算题.docx)                        │
 │            java.util.prefs.Preferences (导出目录偏好)          │
 │                                                              │
-│  model: Grade(18学期) / QuestionType(133题型) / Question       │
+│  model: Grade(18学期) / QuestionType(133题型) / Question / Explanation │
 │  util.IconConverter (一次性开发工具，main 入口，不属运行路径)      │
 └──────────────────────────────────────────────────────────────┘
 ```
@@ -51,8 +51,8 @@
 
 | 模块 | 对应 Feature | 核心职责 | 关键组件 |
 |------|-------------|---------|---------|
-| model（数据模型） | question-generation | 学期枚举、题型枚举、题目值对象 | `Grade`、`QuestionType`、`Question` |
-| generator（出题引擎） | question-generation | 按题型随机生成口算题（算式 + 答案） | `QuestionGenerator`（generateSingle/generateBatch/toSuperscript 等） |
+| model（数据模型） | question-generation | 学期枚举、题型枚举、题目值对象、详解值对象 | `Grade`、`QuestionType`、`Question`、`Explanation` |
+| generator（出题引擎） | question-generation | 按题型随机生成口算题（算式 + 答案），五到九年级附依据和步骤 | `QuestionGenerator`（generateSingle/generateBatch/toSuperscript 等）、`ExplanationBuilder` |
 | generator（试卷导出） | paper-export | 试卷分页排版与 DOCX 写入 | `Exporter`、`DocxGenerator` |
 | ui（桌面界面） | desktop-ui | 学期/题型选择、参数输入、生成结果、预览弹窗 | `MainView`、`App`、`Launcher`、`style.css` |
 | util（开发期工具） | —（不属产品 Feature） | 一次性图标转换 | `IconConverter` |
@@ -64,7 +64,7 @@
 | `com.mathquestion.generator.QuestionGenerator` | 公开方法 3（generateBatch / generateSingle / toSuperscript；另带 seed 构造器） | 同进程 UI / 测试 | 按题型批量或单题生成 `Question`、数字转 Unicode 上标 |
 | `com.mathquestion.generator.Exporter` | 公开方法 2（export / exportPages；另含 record ExportResult 与 main） | 同进程 UI / 测试 | 将分页题目列表导出为 `口算题.docx` 并返回 `ExportResult` |
 | `com.mathquestion.generator.DocxGenerator` | 静态公开方法 6（generateQuestionDocx / generateAnswerDocx / generateQuestionDocxPages / generateAnswerDocxPages / buildMultiPageDocumentXml / buildCellMathXml） | 同进程 Exporter / 测试 | 原生 OpenXML 文档 XML 构建与 DOCX ZIP 写入 |
-| `com.mathquestion.model.*` | Grade（18 枚举值 + 查询）、QuestionType（133 枚举值 + 按学期查询）、Question（不可变值对象） | 全模块 | 业务字典与题目模型 |
+| `com.mathquestion.model.*` | Grade（18 枚举值 + 查询）、QuestionType（133 枚举值 + 按学期查询）、Question、Explanation（不可变值对象） | 全模块 | 业务字典与题目模型 |
 
 **设计要点**：无跨进程/网络接口；上述公开类方法即本产品全部对外可复用能力（Q8 确认「仅进程内公开 API」）。
 

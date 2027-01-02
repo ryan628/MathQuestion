@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.mathquestion.generator.ExporterTest" tests="13" failures="0" errors="0" skipped="0">
+  <testcase name="TC-API-BOUNDARY-003 旧签名等价于 gradeMixed 为 false/paper-export/answer-export" classname="com.mathquestion.generator.ExporterTest" time="0.139"></testcase>
+  <testcase name="TC-API-BOUNDARY-002 多页副标题追加页码/paper-export/answer-export" classname="com.mathquestion.generator.ExporterTest" time="0.054"></testcase>
+  <testcase name="TC-API-BOUNDARY-005 综合模式题型参数为空时不抛异常/paper-export/answer-export" classname="com.mathquestion.generator.ExporterTest" time="0.07"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-002 答案文档深红色且无学生信息栏/paper-export/answer-export" classname="com.mathquestion.generator.ExporterTest" time="0.083"></testcase>
+  <testcase name="TC-API-EXCEPTION-001 综合模式导出目录无法创建时报错/paper-export/answer-export" classname="com.mathquestion.generator.ExporterTest" time="0.02"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-001 单学期勾选答案生成两份文件/paper-export/answer-export" classname="com.mathquestion.generator.ExporterTest" time="0.063"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-003 不勾选仅生成试卷/paper-export/answer-export" classname="com.mathquestion.generator.ExporterTest" time="0.048"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-004 综合模式试卷文件名/paper-export/answer-export" classname="com.mathquestion.generator.ExporterTest" time="0.035"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-005 综合试卷主副标题/paper-export/answer-export" classname="com.mathquestion.generator.ExporterTest" time="0.032"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-006 综合加答案的两个文件名/paper-export/answer-export" classname="com.mathquestion.generator.ExporterTest" time="0.06"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-007 综合答案文档标题/paper-export/answer-export" classname="com.mathquestion.generator.ExporterTest" time="0.056"></testcase>
+  <testcase name="TC-API-FUNCTIONAL-008 单学期标题与文件名回归/paper-export/answer-export" classname="com.mathquestion.generator.ExporterTest" time="0.033"></testcase>
+  <testcase name="TC-API-BOUNDARY-004 单页副标题不追加页码/paper-export/answer-export" classname="com.mathquestion.generator.ExporterTest" time="0.03"></testcase>
+</testsuite>
