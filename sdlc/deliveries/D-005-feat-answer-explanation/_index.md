@@ -88,7 +88,7 @@ gates:
     commit: "203a0eda1b7d93bfa6fbb642e999df46aada0ac0"
     review_doc: "gate/gate-review-g3.md"
     storylines_touched: [sdlc/specs/storylines/test/paper-generation-flow.md, sdlc/specs/features/desktop-ui/storylines/test/desktop-paper-flow.md]
-  g4: { type: "hard", status: "pending", decided_at: null, review_doc: "gate/gate-review-g4.md", subject_fingerprint: "sha256:56f44322647f" }
+  g4: { type: "hard", status: "passed", decided_at: "2027-01-02T04:21:07.601Z", pinned_commit: "2e6fc5535bc687dd2200f641e013c11fb2c66270", review_doc: "gate/gate-review-g4.md", subject_fingerprint: "sha256:56f44322647f" }
   g5: { type: "hard", status: "pending", decided_at: null }
 artifacts:
   gate_events:
@@ -1667,4 +1667,20 @@ quality_checkpoint:
 **review_id**: 99479537893a10a221270f6308ce0e361edcd237a1bfa218db6a5bef8683949e
 **reviewed_commit**: 203a0eda1b7d93bfa6fbb642e999df46aada0ac0
 **Decision**: passed — 2026-12-30T07:10:37.474Z
+<!-- /sdlc:gate-receipt -->
+<!-- sdlc:gate-receipt gate=g4 review_id=d99876226a4c0a70f7edfde8df7285fc3a282d3a350959362532b4dce15cc57b -->
+### G4 Review — 2026-12-31T15:42:36.661Z
+**Q1**: "框架默认要验证两遍：先在本机，再到一个接近真实使用的环境（框架里叫 TF）。这个项目是装在电脑上的软件，没有第二个环境，所以第二遍没有做，账本里写的是「未放行」。需要你确认：能不能只凭本机结果加上你的审核来放行。"
+**A**: "认可，只凭本机结果放行（推荐）"
+**Q2**: "自动测试只能证明依据和步骤算得对，不能判断孩子看不看得懂，这一点还没有人看过。五到九年级各准备了一份样卷，每份 20 题，从第二页开始是详解，位置是 D:\\projects\\MathQuestion\\.sdlc\\worktrees\\D-005-feat-answer-explanation\\sdlc\\deliveries\\D-005-feat-answer-explanation\\attachments\\samples 。样卷是随机抽题，不一定包含每一种题型。另外，详解和你早先看过的原型有几处不同：没有「口算题详解」大标题；等式没有加粗；步骤写成「① …」，不是「第 1 步：…」；步骤括号里多是法则名称，如「有理数减法法则」，原型里多是具体解释，如「-5 的相反数是 5」；分组标题没有横线，两栏中间多一条分隔线。这些符合你批准的规格，但当时没有逐项指出，请看样卷时一起确认。"
+**A**: "看过样卷，认可现在的写法（推荐）"
+**Q3**: "软件的实际做法是：万一某道题的详解构造出错，就记一条日志，题目照常给出，只是这题没有详解。这个做法已经写在你批准过的算法说明里，也有测试；但接口约定文件里只写了「没有详解时返回空」，没说出错时也会这样。软件不用改，差的是一句说明。"
+**A**: "保持现状，记入待办，下次改到这里时补上（推荐）"
+**Q4**: "这次要做的功能都有测试。但早期整理规格时留下的 122 条原有场景，一直没有和测试逐条对应：有些其实测到了，有些没有，现在说不出准确数字。已知没测的有：苹果电脑上打开文件、非 Windows 系统的默认目录、软件启动、按回车提交、选择目录的系统窗口、成功打开试卷和文件夹。没有发现它们坏了。另外，SC-60 到 SC-67 这 8 个场景编号在界面和出题两个功能里重复，导致对账脚本漏报。"
+**A**: "记入待办，以后单独梳理测试和编号（推荐）"
+**Q5**: "188 条自动测试在本机全部重跑，没有失败；163 条用例编号都有通过记录。最大题量的文档能在 WPS 里打开，版面逐项测量过。已知没有验证的：微软 Word、其他电脑、界面上几处操作（按回车、选择目录的系统窗口、成功打开文件等）、代码覆盖率，以及一部分原有功能。通过后我会写发布说明，合入主线之前还会再请你确认一次。"
+**A**: "通过（推荐）"
+**review_id**: d99876226a4c0a70f7edfde8df7285fc3a282d3a350959362532b4dce15cc57b
+**reviewed_commit**: 2e6fc5535bc687dd2200f641e013c11fb2c66270
+**Decision**: passed — 2027-01-02T04:21:07.601Z
 <!-- /sdlc:gate-receipt -->

@@ -24,3 +24,4 @@
 | 2026-12-29T06:30:03Z | G2 | passed→pending | rollback | Design | human-directive | requirement-change | 用户选择只用 WPS 验收文档，并选定算式以数字开头时题号后空一格 | scope.md 容量约束与样式说明；answer-explanation-export.gherkin 的 SC-30、SC-34；引用它们的设计和测试材料 | — |
 | 2026-12-29T10:39:02Z | G2 | pending→passed | repass | Design | — | — | — | — | 2 |
 | 2026-12-30T07:27:02Z | G3 | pending→passed | pass | Implement | — | — | — | — | — |
+| 2027-01-02T04:26:51Z | G4 | pending→passed | pass | Verify | — | — | — | — | — |
