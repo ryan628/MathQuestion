@@ -267,8 +267,8 @@ verification:
       env: tf
       api_pass_rate: "N/A"
       ui_pass_rate: "N/A"
-      released: false  # 等用户在 G4 单独确认
-      release_reason: null
+      released: true
+      release_reason: "没有实测：桌面软件，没有 TF 环境。用户 2027-01-02 在 G4 单独确认只凭本机结果放行，接受换电脑或换 WPS 版本未验证"
       cross_feature_pass: "N/A"
       na_reasons:
         api: "桌面软件，没有 TF 环境"
