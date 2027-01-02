@@ -89,7 +89,7 @@ gates:
     review_doc: "gate/gate-review-g3.md"
     storylines_touched: [sdlc/specs/storylines/test/paper-generation-flow.md, sdlc/specs/features/desktop-ui/storylines/test/desktop-paper-flow.md]
   g4: { type: "hard", status: "passed", decided_at: "2027-01-02T04:21:07.601Z", pinned_commit: "2e6fc5535bc687dd2200f641e013c11fb2c66270", review_doc: "gate/gate-review-g4.md", subject_fingerprint: "sha256:56f44322647f" }
-  g5: { type: "hard", status: "pending", decided_at: null }
+  g5: { type: "hard", status: "pending", decided_at: null, review_doc: "gate/gate-review-g5.md" }
 artifacts:
   gate_events:
     path: gate-events.md
@@ -130,6 +130,9 @@ artifacts:
   ops_checklist:
     path: ops-checklist.md
     role: 运维侧待办清单
+  release_plan:
+    path: release-plan.md
+    role: 发布计划
   validation_report:
     path: validation-report-local-20261231-2315.md
     role: 验收报告
@@ -1430,6 +1433,45 @@ quality_checkpoint:
           reviewer_mode: "fresh-subagent"
           fallback: "none"
           runtime: "claude-code"
+    g5:
+      contract_ref: "deliver-g5-release"
+      units:
+        - unit_id: "release:release-plan.md"
+          subject_fingerprint: "sha256:eb29c9b0659b"
+          state: "satisfied"
+          source_ref: { path: "sdlc/deliveries/D-005-feat-answer-explanation/release-plan.md", selector: "" }
+          operation: "added"
+          fingerprint_version: 2
+          dependencies:
+            - { path: "sdlc/deliveries/D-005-feat-answer-explanation/validation-report-local-20261231-2315.md", selector: "" }
+          trigger_trace:
+            signals: [1]
+            decision: "evaluate"
+            signal_trace:
+              - { signal: 1, hit: true, reason: "发布计划写完即触发" }
+              - { signal: 2, hit: false, reason: "没有改动上游材料" }
+              - { signal: 3, hit: false, reason: "几份材料的说法已一致" }
+              - { signal: 4, hit: false, reason: "演练已实际执行" }
+              - { signal: 5, hit: false, reason: "同类问题没有反复出现" }
+              - { signal: 6, hit: false, reason: "没有验证的范围已写明" }
+          loop_control:
+            round: 2
+            prev_digest: { count: 11, max_severity: "blocking" }
+            consecutive_no_progress: 0
+            root_cause_studied: false
+          evaluation_provenance: { reviewer_mode: "fresh-subagent", fallback: "none", runtime: "claude-code" }
+      node_closure:
+        state: "satisfied"
+        round: 2
+        subject_fingerprint: "sha256:eb29c9b0659b"
+        evidence:
+          mechanical: "G4 当前指纹 sha256:56f44322647f 与批准时一致；发布计划 100 行；运维清单已定为没有上线动作；依据抽查 3 条全部一致，摘录已复核"
+          semantic: "独立审查第一轮提出 2 条必须改、5 条应改、4 条建议，第二轮确认全部改好，两条判据都满足。之后采纳它最后 2 条建议，并合并几行以控制篇幅，这些改动没有再送审"
+          behavioral: "在临时副本里演练了合并、打包、打开新版、换回旧版、撤销合并，以及登记完成之后再撤销；输出只在会话里"
+        evaluation_provenance:
+          reviewer_mode: "fresh-subagent"
+          fallback: "none"
+          runtime: "claude-code"
   pending:
     -
       id: "p-83257878ac0d88a5e741"
@@ -1499,7 +1541,7 @@ quality_checkpoint:
 <!-- change-ledger:begin -->
 ## 本交付变更清单
 
-> `f6b8ef7...16a40a7` @ 2026-12-31 · 机械派生，手工编辑会被覆盖
+> `76024c5...59c4b70` @ 2027-01-02 · 机械派生，手工编辑会被覆盖
 
 **specs 变更**：
 
@@ -1512,7 +1554,7 @@ quality_checkpoint:
 | 修改 | [_index.md](../../specs/features/desktop-ui/behaviors/_index.md) <!-- sdlc/specs/features/desktop-ui/behaviors/_index.md --> |
 | 新增 | [choose-answer-explanation.gherkin](../../specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin) <!-- sdlc/specs/features/desktop-ui/behaviors/choose-answer-explanation.gherkin --> |
 | 修改 | [contracts.md](../../specs/features/desktop-ui/contracts.md) <!-- sdlc/specs/features/desktop-ui/contracts.md --> |
-| 修改 | [desktop-paper-flow.md](../../specs/features/desktop-ui/storylines/desktop-paper-flow.md) <!-- sdlc/specs/features/desktop-ui/storylines/desktop-paper-flow.md --> |
+| 修改 | [desktop-paper-flow.md](../../specs/features/desktop-ui/storylines/desktop-paper-flow.md)（未提交） <!-- sdlc/specs/features/desktop-ui/storylines/desktop-paper-flow.md --> |
 | 新增 | [desktop-paper-flow.md](../../specs/features/desktop-ui/storylines/test/desktop-paper-flow.md) <!-- sdlc/specs/features/desktop-ui/storylines/test/desktop-paper-flow.md --> |
 | 新增 | [manual-cases.md](../../specs/features/desktop-ui/test/choose-answer-explanation/manual-cases.md) <!-- sdlc/specs/features/desktop-ui/test/choose-answer-explanation/manual-cases.md --> |
 | 新增 | [review-report.md](../../specs/features/desktop-ui/test/choose-answer-explanation/review-report.md) <!-- sdlc/specs/features/desktop-ui/test/choose-answer-explanation/review-report.md --> |
@@ -1562,7 +1604,7 @@ quality_checkpoint:
 | 新增 | [review-report.md](../../specs/features/question-generation/test/simplest-form-answers/review-report.md) <!-- sdlc/specs/features/question-generation/test/simplest-form-answers/review-report.md --> |
 | 新增 | [test-cases.md](../../specs/features/question-generation/test/simplest-form-answers/test-cases.md) <!-- sdlc/specs/features/question-generation/test/simplest-form-answers/test-cases.md --> |
 | 新增 | [test-points.md](../../specs/features/question-generation/test/simplest-form-answers/test-points.md) <!-- sdlc/specs/features/question-generation/test/simplest-form-answers/test-points.md --> |
-| 修改 | [paper-generation-flow.md](../../specs/storylines/paper-generation-flow.md) <!-- sdlc/specs/storylines/paper-generation-flow.md --> |
+| 修改 | [paper-generation-flow.md](../../specs/storylines/paper-generation-flow.md)（未提交） <!-- sdlc/specs/storylines/paper-generation-flow.md --> |
 | 修改 | [paper-generation-flow.md](../../specs/storylines/test/paper-generation-flow.md) <!-- sdlc/specs/storylines/test/paper-generation-flow.md --> |
 
 **本 delivery 产物**：
@@ -1608,33 +1650,42 @@ quality_checkpoint:
 | 新增 | [TEST-split-com.mathquestion.model.GradeTest.xml](attachments/test-reports/TEST-split-com.mathquestion.model.GradeTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.model.GradeTest.xml --> |
 | 新增 | [TEST-split-com.mathquestion.ui.MainViewExplanationUiTest.xml](attachments/test-reports/TEST-split-com.mathquestion.ui.MainViewExplanationUiTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.ui.MainViewExplanationUiTest.xml --> |
 | 新增 | [TEST-split-com.mathquestion.ui.MainViewMixedModeUiTest.xml](attachments/test-reports/TEST-split-com.mathquestion.ui.MainViewMixedModeUiTest.xml) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/test-reports/TEST-split-com.mathquestion.ui.MainViewMixedModeUiTest.xml --> |
-| 新增 | [](attachments/ui-compare)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/ui-compare/ --> |
+| 新增 | [app-g3.png](attachments/ui-compare/app-g3.png) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/ui-compare/app-g3.png --> |
+| 新增 | [app-g7-off.png](attachments/ui-compare/app-g7-off.png) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/ui-compare/app-g7-off.png --> |
+| 新增 | [app-g7-on.png](attachments/ui-compare/app-g7-on.png) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/ui-compare/app-g7-on.png --> |
+| 新增 | [proto-g3.png](attachments/ui-compare/proto-g3.png) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/ui-compare/proto-g3.png --> |
+| 新增 | [proto-g7-off.png](attachments/ui-compare/proto-g7-off.png) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/ui-compare/proto-g7-off.png --> |
+| 新增 | [proto-g7-on.png](attachments/ui-compare/proto-g7-on.png) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/ui-compare/proto-g7-on.png --> |
 | 新增 | [wps-sample-results.md](attachments/wps-sample-results.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/attachments/wps-sample-results.md --> |
 | 新增 | [branch-base.json](branch-base.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/branch-base.json --> |
 | 新增 | [code-review-report.md](code-review-report.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/code-review-report.md --> |
 | 新增 | [coverage.md](coverage.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/coverage.md --> |
 | 新增 | [data-testid-audit.md](data-testid-audit.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/data-testid-audit.md --> |
 | 新增 | [decisions.md](decisions.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/decisions.md --> |
-| 新增 | [design-digest.md](design-digest.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/design-digest.md --> |
-| 新增 | [fidelity-pc-count-input.md](fidelity-pc-count-input.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/fidelity-pc-count-input.md --> |
+| 新增 | [design-digest.md](design-digest.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/design-digest.md --> |
+| 新增 | [fidelity-pc-count-input.md](fidelity-pc-count-input.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/fidelity-pc-count-input.md --> |
 | 新增 | [flow-diagrams.md](flow-diagrams.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/flow-diagrams.md --> |
 | 新增 | [gate-events.md](gate-events.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate-events.md --> |
 | 新增 | [gate-review-g2.html](gate/gate-review-g2.html) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g2.html --> |
 | 新增 | [gate-review-g2.md](gate/gate-review-g2.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g2.md --> |
 | 新增 | [gate-review-g3.html](gate/gate-review-g3.html) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g3.html --> |
 | 新增 | [gate-review-g3.md](gate/gate-review-g3.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g3.md --> |
-| 新增 | [gate-review-g4.html](gate/gate-review-g4.html)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g4.html --> |
-| 新增 | [gate-review-g4.md](gate/gate-review-g4.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g4.md --> |
-| 新增 | [index.html](gate/index.html)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/index.html --> |
+| 新增 | [gate-review-g4.html](gate/gate-review-g4.html) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g4.html --> |
+| 新增 | [gate-review-g4.md](gate/gate-review-g4.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g4.md --> |
+| 新增 | [gate-review-g5.md](gate/gate-review-g5.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/gate-review-g5.md --> |
+| 新增 | [index.html](gate/index.html) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/index.html --> |
 | 新增 | [questions-g2.json](gate/questions-g2.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/questions-g2.json --> |
 | 新增 | [questions-g3.json](gate/questions-g3.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/questions-g3.json --> |
-| 新增 | [questions-g4.json](gate/questions-g4.json)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/questions-g4.json --> |
+| 新增 | [questions-g4.json](gate/questions-g4.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/questions-g4.json --> |
+| 新增 | [questions-g5.json](gate/questions-g5.json)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/questions-g5.json --> |
 | 新增 | [D-005-feat-answer-explanation-g2-r2.json](gate/receipts/D-005-feat-answer-explanation-g2-r2.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/receipts/D-005-feat-answer-explanation-g2-r2.json --> |
 | 新增 | [D-005-feat-answer-explanation-g2-r4.json](gate/receipts/D-005-feat-answer-explanation-g2-r4.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/receipts/D-005-feat-answer-explanation-g2-r4.json --> |
 | 新增 | [D-005-feat-answer-explanation-g3-r2.json](gate/receipts/D-005-feat-answer-explanation-g3-r2.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/receipts/D-005-feat-answer-explanation-g3-r2.json --> |
-| 新增 | [ops-checklist.md](ops-checklist.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/ops-checklist.md --> |
+| 新增 | [D-005-feat-answer-explanation-g4-r2.json](gate/receipts/D-005-feat-answer-explanation-g4-r2.json) <!-- sdlc/deliveries/D-005-feat-answer-explanation/gate/receipts/D-005-feat-answer-explanation-g4-r2.json --> |
+| 新增 | [ops-checklist.md](ops-checklist.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/ops-checklist.md --> |
+| 新增 | [release-plan.md](release-plan.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/release-plan.md --> |
 | 新增 | [scope.md](scope.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/scope.md --> |
-| 新增 | [sources-audit.md](sources-audit.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/sources-audit.md --> |
+| 新增 | [sources-audit.md](sources-audit.md)（未提交） <!-- sdlc/deliveries/D-005-feat-answer-explanation/sources-audit.md --> |
 | 新增 | [tasks.md](tasks.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/tasks.md --> |
 | 新增 | [test-coverage-map.md](test-coverage-map.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/test-coverage-map.md --> |
 | 新增 | [test-plan.md](test-plan.md) <!-- sdlc/deliveries/D-005-feat-answer-explanation/test-plan.md --> |

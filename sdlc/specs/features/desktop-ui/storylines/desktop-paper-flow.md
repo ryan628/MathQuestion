@@ -1,6 +1,6 @@
 ---
 slug: desktop-paper-flow
-status: draft
+status: approved
 involved_features:
   - desktop-ui
 actors:

@@ -274,9 +274,27 @@ phases:
         verdict: "consistent"
         note: "sdlc/specs/features/paper-export/behaviors/answer-explanation-export.gherkin:77 说法相同。代码一致：src/main/java/com/mathquestion/generator/DocxGenerator.java:483 写等式时 red 为 true，490、495 行写依据和步骤时为 false，不设颜色即默认黑色；130 行答案卷的学生信息传 null"
   g5:
-    state: todo
-    audited_at: null
-    evidence: []
+    state: done
+    audited_at: "2027-01-02"
+    evidence:
+      - artifact: "release-plan.md"
+        assertion: '**不勾详解时**：除上面的答案写法外，试卷和答案文档与以前一样。'
+        source_ref: sdlc/deliveries/D-005-feat-answer-explanation/validation-report-local-20261231-2315.md:378
+        excerpt: "- 不勾「详解」时，用固定题目导出的 6 份文档正文与改动前保存的样本完全相同（`BaselineCompareTest`、`NumberedTableTest`）。比较的是文档正文，不含样式和设置文件；样本用 20 道写死的题，都按五年级上册导出。"
+        verdict: "consistent"
+        note: "与 scope.md:42 的功能约束也一致。断言比测试范围宽，已另看 DocxGenerator.java、Exporter.java 与 main 的差异补足：新的表宽、列宽、字号、题号和详解段都只在 withExplanation 为 true 时生效，为 false 时取原值；样式和设置文件的生成代码没有改动。两个测试类的归档报告都是 0 失败。局限：自动比对只覆盖五年级上册的 20 道固定题，其余靠读代码，本次没有重跑测试"
+      - artifact: "release-plan.md"
+        assertion: '本次三个功能的原有测试全部通过'
+        source_ref: sdlc/deliveries/D-005-feat-answer-explanation/validation-report-local-20261231-2315.md:21
+        excerpt: "**回归**：三个功能的原有测试全部通过"
+        verdict: "consistent"
+        note: "逐个核对归档报告：QuestionGeneratorTest 7、GradeMixedQuizTest 2、AllFeaturesVerificationTest 2、ExporterTest 17、GradeTest 1、MainViewMixedModeUiTest 25，共 54 条，失败、错误、跳过都是 0，与验收报告 372 ~ 374 行一致。与 main 比较，原有测试里只有 MainViewMixedModeUiTest 改过，只是去掉辅助方法的 private，用例和断言没变。局限：核对的是 2026-12-31 的归档结果，本次没有重跑"
+      - artifact: "release-plan.md"
+        assertion: '| LIM-001 | 接口约定只写「没有详解时返回空」 | 详解构造出错时也返回空，并记日志，题目照常给出 |'
+        source_ref: src/main/java/com/mathquestion/generator/ExplanationBuilder.java:112
+        excerpt: 'System.err.println("构造详解失败，本题不带详解: " + expression + ", " + e);'
+        verdict: "consistent"
+        note: "摘录支撑「记日志」；同文件 106 行详解初值为 null，111 行捕获 RuntimeException，114 行照常返回题目。接口约定的依据在 sdlc/specs/features/question-generation/contracts.md:81（没有详解时返回 null），该文件确实没写构造出错的情况；sdlc/specs/features/question-generation/algorithms.md:161 写的规则与代码一致。局限：日志只输出到标准错误，界面不会提示；同一行「你已同意记入待办」属用户答复，不在本条核对范围"
 # Human 覆盖放行留痕：覆盖只改变放行判定，violations/evidence 记录保留不清除。
 override: null           # null | {gate, reason, by, at}
 ---

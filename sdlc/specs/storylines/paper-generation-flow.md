@@ -1,6 +1,6 @@
 ---
 slug: paper-generation-flow
-status: draft
+status: approved
 involved_features:
   - question-generation
   - paper-export
