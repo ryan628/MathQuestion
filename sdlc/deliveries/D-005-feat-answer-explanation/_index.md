@@ -10,13 +10,13 @@ release_branch: main
 workspace_mode: full
 flow_diagrams_produced: flow-diagrams.md
 created: "2026-12-26"
-updated: "2026-12-31"
+updated: "2027-01-02"
 review_format: 2
 ledger_generation: 2
 features: [question-generation, paper-export, desktop-ui]
 features_affected: [question-generation, paper-export, desktop-ui]
 feature_type: cross-feature
-lifecycle: in_progress
+lifecycle: done
 phases:
   define: done
   define_summary:
@@ -75,8 +75,8 @@ phases:
     has_ui: true
   design: done
   implement: done
-  verify: in_progress
-  deliver: pending
+  verify: done
+  deliver: done
 gates:
   g1: { type: "hard", status: "passed", decided_at: "2026-12-29" }
   g2: { type: "hard", status: "passed", decided_at: "2026-12-29T10:12:24.384Z", review_doc: "gate/gate-review-g2.md", pinned_commit: "aceb5f7122bc9c0e0028dc37b6fb9883f4f2d315", commit: "aceb5f7122bc9c0e0028dc37b6fb9883f4f2d315", subject_fingerprint: "sha256:4fac6596f30a" }
@@ -162,7 +162,7 @@ artifacts:
     role: 各 Gate 题集
   gate_receipts:
     path: gate/receipts/
-deploy_commit: null
+deploy_commit: 85e7181c814c7af43142d1972d5ba96e32ea060e
 reverted: false
 knowledge_capture_seeded: true
 verify_code_changes: []

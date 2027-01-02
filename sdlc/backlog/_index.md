@@ -14,11 +14,12 @@ extensions: []
 |------|------|--------|------|
 | [feat-answer-docx/](feat-answer-docx/) | done | P2 | 新增答案.docx（含按年级命名） |
 | [feat-grade-mixed-quiz/](feat-grade-mixed-quiz/) | done | P2 | 新增年级综合出题 |
-| [feat-answer-explanation/](feat-answer-explanation/) | in_delivery | P1 | 答案文档增加详解选项（五到九年级：公式/定理 + 逐步依据），并修正 14 种题型的旧答案写法 |
+| [test-legacy-scenario-mapping/](test-legacy-scenario-mapping/) | collected | P2 | 122 条早期场景与测试逐条对应，并消除两个功能之间的重复编号 |
+| [spec-explanation-error-contract/](spec-explanation-error-contract/) | collected | P3 | 接口说明补上详解拼不出来时的处理：记日志、题目照常返回、详解为空 |
 
 ## Archive
 
-已归档 2 条（`_archive/`）：fix-spec-semantic-drift（done，2026-12-17）、fix-grade-mixed-mode（done，2026-12-21）。
+已归档 3 条（`_archive/`）：fix-spec-semantic-drift（done，2026-12-17）、fix-grade-mixed-mode（done，2026-12-21）、feat-answer-explanation（done，2027-01-02）。
 
 ## 快速导航
 

@@ -1,11 +1,11 @@
 ---
 slug: feat-answer-explanation
-status: in_delivery
+status: done
 priority: P1
 feature_type: cross-feature
 related_features: [question-generation, paper-export, desktop-ui]
 created_at: 2026-12-26
-updated_at: 2026-12-29
+updated_at: 2027-01-02
 rollback_from: feat-answer-explanation
 rollback_reason: "技术设计时发现本机没有微软 Word，用户选择只用 WPS 验收，与已批准的 US-02 AC-6（Word 能打开）不一致；只退回重批需求，交付分支和已完成的规格、设计保留"
 rollback_at: 2026-12-29
@@ -157,9 +157,9 @@ quality_checkpoint:
 **slug**：feat-answer-explanation
 **优先级**：P1（2026-12-26 确认）
 **类型**：新功能，跨三个 Feature（cross-feature）
-**状态**：in_delivery（2026-12-29 重新批准后继续原交付）
+**状态**：done（2026-12-29 重新批准后继续原交付，2027-01-02 合入主线）
 **创建于**：2026-12-26
-**更新于**：2026-12-29
+**更新于**：2027-01-02
 
 ---
 
