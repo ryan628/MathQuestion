@@ -12,6 +12,13 @@ has_ops_actions: false
 
 打包和替换 jar 属于普通发布步骤，写在 [release-plan.md](release-plan.md)。
 
+## 持久化结构变更（DDL）
+
+检查工具误报 1 处，不需要执行任何操作：
+
+- [x] 无需执行：算法说明被误认成数据表定义（追溯：sdlc/specs/features/question-generation/algorithms.md）
+<!-- ddl-item: {"channel":"entities-spec-change","status":"误报否决","evidence":"sdlc/specs/features/question-generation/algorithms.md 只写出题和拼详解的算法，没有数据表；本项目是桌面软件，不使用数据库"} -->
+
 ## 信源清单
 
 <!-- sources-manifest:begin -->
